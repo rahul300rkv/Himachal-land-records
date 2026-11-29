@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { ArrowRight, CalendarDays, ChevronDown, ExternalLink, ListOrdered, ShieldAlert } from 'lucide-react';
 import { setRequestLocale } from 'next-intl/server';
 import { JsonLd } from '@/components/seo/JsonLd';
+import { JamabandiWalkthrough } from '@/components/seo/JamabandiWalkthrough';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import type { Locale } from '@/i18n/routing';
 import { BLOG_GUIDES, getBlogGuide, type BlogGuide } from '@/lib/blog-guides';
@@ -187,6 +188,7 @@ export default async function GuidePage({ params }: Props) {
   setRequestLocale(locale as Locale);
   const language: Lang = locale === 'hi' ? 'hi' : 'en';
   const articleUrl = absoluteUrl(`/${locale}/blog/${slug}`);
+  const showJamabandiWalkthrough = slug === 'how-to-read-jamabandi-khewat-khatauni-khasra';
 
   const labels =
     language === 'hi'
@@ -228,7 +230,13 @@ export default async function GuidePage({ params }: Props) {
   const faqSection = guide.sections.find(isFaqSection);
   const faqItems = faqSection ? parseFaq(faqSection.list?.[language] ?? []) : [];
   const modifiedAt = guide.updatedAt ?? guide.publishedAt;
-  const relatedGuides = BLOG_GUIDES.filter((g) => g.slug !== guide.slug).slice(0, 3);
+  const relatedSlugs = showJamabandiWalkthrough
+    ? ['ehimbhoomi-himachal-land-records-guide', 'himachal-land-mutation-intkal-guide', 'tatima-plot-map-boundary-access-check']
+    : BLOG_GUIDES.filter((item) => item.slug !== guide.slug).slice(0, 3).map((item) => item.slug);
+  const relatedGuides = relatedSlugs.flatMap((relatedSlug) => {
+    const related = getBlogGuide(relatedSlug);
+    return related ? [related] : [];
+  });
 
   const jsonLd: Record<string, unknown>[] = [
     {
@@ -311,6 +319,12 @@ export default async function GuidePage({ params }: Props) {
           </span>
         </p>
 
+        {showJamabandiWalkthrough && (
+          <p className="mt-3 text-sm text-muted-foreground">
+            {language === 'hi' ? 'लेखक' : 'Written by'}{' '}
+            <a href={`/${locale}/about`} className="font-semibold text-primary underline underline-offset-4">HimLand Check</a>
+          </p>
+        )}
         <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{guide.intro[language]}</p>
       </header>
 
@@ -324,6 +338,12 @@ export default async function GuidePage({ params }: Props) {
           <ListOrdered className="size-5" aria-hidden="true" />
           {labels.toc}
         </h2>
+        {showJamabandiWalkthrough && (
+          <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-primary">
+            <li><a className="underline underline-offset-4" href="#jamabandi-fields">{language === 'hi' ? 'जमाबंदी के चित्र' : 'Annotated Jamabandi fields'}</a></li>
+            <li><a className="underline underline-offset-4" href="#jamabandi-share-calculation">{language === 'hi' ? 'हिस्से की गणना' : 'Worked share calculation'}</a></li>
+          </ul>
+        )}
         <ol className="mt-3 grid gap-x-8 gap-y-2 text-sm sm:grid-cols-2">
           {guide.sections.map((section, index) => (
             <li key={section.title.en} className="flex gap-2">
@@ -347,6 +367,8 @@ export default async function GuidePage({ params }: Props) {
           />
         </figure>
       )}
+
+      {showJamabandiWalkthrough && <JamabandiWalkthrough language={language} />}
 
       {/* Sections */}
       <div className="mt-10 space-y-8">
