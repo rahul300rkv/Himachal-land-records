@@ -67,6 +67,36 @@ export default async function ToolsPage({ params }: Props) {
           </li>
         ))}
       </ul>
+      <section className="mt-14 max-w-4xl border-t border-border pt-8" aria-labelledby="tool-workflow-title">
+        <h2 id="tool-workflow-title" className="text-2xl sm:text-3xl">
+          {locale === 'hi' ? 'हिमाचल भूमि रिकॉर्ड जाँच का सही क्रम' : 'A practical order for checking Himachal land records'}
+        </h2>
+        <p className="mt-3 leading-relaxed text-muted-foreground">
+          {locale === 'hi'
+            ? 'पहले जिला, तहसील और गाँव से सही रिकॉर्ड पहचानें। फिर जमाबंदी में मालिक, खसरा, क्षेत्रफल और इंतकाल देखें; भू-नक्शा से स्थान और सीमा मिलाएँ; अंत में दस्तावेज़, रास्ता, मुकदमे और लागू भूमि-कानून की पेशेवर जाँच करें।'
+            : 'Start by identifying the correct district, tehsil and village. Then read the Jamabandi for owners, khasra, area and mutations; use BhuNaksha to compare location and boundaries; and finish with professional checks of documents, access, litigation and applicable land rules.'}
+        </p>
+        <div className="mt-5 grid gap-4 sm:grid-cols-3">
+          {(
+            locale === 'hi'
+              ? [
+                  ['रिकॉर्ड खोजें', 'जिला, तहसील, गाँव और खसरा की पहचान करें।', '/search'],
+                  ['दस्तावेज़ पढ़ें', 'जमाबंदी और इंतकाल की प्रविष्टियाँ मिलाएँ।', '/check'],
+                  ['प्लॉट सत्यापित करें', 'भू-नक्शा, रास्ता और खरीद से जुड़े जोखिम देखें।', '/verify'],
+                ]
+              : [
+                  ['Find the record', 'Identify the district, tehsil, village and khasra.', '/search'],
+                  ['Read the documents', 'Compare Jamabandi and mutation entries.', '/check'],
+                  ['Verify the plot', 'Review BhuNaksha, access and purchase risks.', '/verify'],
+                ]
+          ).map(([title, body, href]) => (
+            <Link key={href} href={href as '/search' | '/check' | '/verify'} className="rounded-xl border border-border bg-card p-4 transition-colors hover:border-primary/50">
+              <span className="font-semibold text-primary">{title}</span>
+              <span className="mt-2 block text-sm leading-relaxed text-muted-foreground">{body}</span>
+            </Link>
+          ))}
+        </div>
+      </section>
       <JsonLd data={itemList} />
     </article>
   );
