@@ -33,7 +33,7 @@ export const LANDING_PAGES: LandingPage[] = [
     steps: ['Locate the record using the official district, tehsil and village sequence.', 'Upload the Jamabandi PDF to read its record fields and mutation remarks.', 'Compare the extracted owner and khasra information with the certified nakal before acting.'],
     checks: ['Recorded owner groups and shares', 'Khasra number, area and land classification', 'Inheritance, sale, mortgage and other mutation remarks', 'Pending litigation references and Section 118 questions'],
     cta: { label: 'Check a Jamabandi', href: '/check' },
-    related: [{ label: 'Search Himachal records', href: '/search' }, { label: 'Verify a plot before purchase', href: '/verify' }, { label: 'Open the BhuNaksha map', href: '/map' }],
+    related: [{ label: 'Search Himachal records', href: '/search' }, { label: 'Verify a plot before purchase', href: '/verify' }, { label: 'Open the BhuNaksha map', href: '/map' }, { label: 'Read the illustrated Jamabandi guide', href: '/blog/how-to-read-jamabandi-khewat-khatauni-khasra' }],
     faq: [
       { question: 'Is a HimLand Check report an official Jamabandi?', answer: 'No. It is an independent reading aid. Use the official portal or a certified copy from the Patwari or Tehsil office for legal reliance.' },
       { question: 'What should I compare in a Jamabandi?', answer: 'Compare the owner names and shares, khata and khasra numbers, area, land classification, possession, mutations, mortgage entries and litigation references.' },
@@ -146,7 +146,7 @@ const HI_COPY: Record<string, HindiCopy> = {
     steps: ['जिला, तहसील और गाँव के क्रम से रिकॉर्ड ढूँढें।', 'जमाबंदी PDF अपलोड करके उसके रिकॉर्ड और इंतकाल की टिप्पणियाँ पढ़ें।', 'कार्रवाई से पहले निकली जानकारी को प्रमाणित नकल से मिलाएँ।'],
     checks: ['दर्ज मालिकों के समूह और हिस्से', 'खसरा नंबर, क्षेत्रफल और भूमि की किस्म', 'विरासत, बिक्री, बंधक और अन्य इंतकाल टिप्पणियाँ', 'लंबित मुकदमे और धारा 118 से जुड़े प्रश्न'],
     cta: { label: 'जमाबंदी जाँचें', href: '/check' },
-    related: [{ label: 'हिमाचल रिकॉर्ड खोजें', href: '/search' }, { label: 'प्लॉट का सत्यापन करें', href: '/verify' }, { label: 'भू-नक्शा खोलें', href: '/map' }],
+    related: [{ label: 'हिमाचल रिकॉर्ड खोजें', href: '/search' }, { label: 'प्लॉट का सत्यापन करें', href: '/verify' }, { label: 'भू-नक्शा खोलें', href: '/map' }, { label: 'चित्रों से जमाबंदी पढ़ें', href: '/blog/how-to-read-jamabandi-khewat-khatauni-khasra' }],
     faq: [{ question: 'क्या HimLand Check की रिपोर्ट सरकारी जमाबंदी है?', answer: 'नहीं। यह स्वतंत्र संदर्भ-सहायता है। कानूनी भरोसे के लिए आधिकारिक पोर्टल या पटवारी/तहसील कार्यालय से प्रमाणित नकल लें।' }, { question: 'जमाबंदी में क्या मिलाना चाहिए?', answer: 'मालिकों के नाम और हिस्से, खाता-खसरा नंबर, क्षेत्रफल, भूमि की किस्म, कब्जा, इंतकाल, बंधक और मुकदमे की प्रविष्टियाँ मिलाएँ।' }],
   },
   'himachal-bhunaksha-khasra-map': {

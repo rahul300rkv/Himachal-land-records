@@ -43,6 +43,13 @@ export async function RelatedTools({ current }: { current: ToolKey }) {
           </div>
         </div>
       )}
+      {current === 'nakal' && (
+        <p className="mt-4">
+          <Link href="/blog/how-to-read-jamabandi-khewat-khatauni-khasra" className="font-semibold text-primary underline underline-offset-4">
+            {locale === 'hi' ? 'चित्रों से जमाबंदी के खाने और हिस्से समझें' : 'Read the illustrated Jamabandi field and share guide'}
+          </Link>
+        </p>
+      )}
       <Link href="/tools" className="mt-4 inline-flex min-h-10 items-center font-medium text-primary underline underline-offset-4">
         {t('related.all')}
       </Link>

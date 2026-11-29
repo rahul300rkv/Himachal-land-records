@@ -33,9 +33,10 @@ export const BLOG_GUIDES: BlogGuide[] = [
     slug: 'how-to-read-jamabandi-khewat-khatauni-khasra',
     image: '/images/land-record-guides.webp',
     publishedAt: '2026-11-17T10:00:00+05:30',
-    readTime: { en: '8 minute guide', hi: '8 मिनट की मार्गदर्शिका' },
+    updatedAt: '2026-11-30T00:00:00+05:30',
+    readTime: { en: '10 minute guide', hi: '10 मिनट की मार्गदर्शिका' },
     title: { en: 'How to read a Himachal Jamabandi: Khewat, Khatauni and Khasra explained', hi: 'हिमाचल जमाबंदी कैसे पढ़ें: खेवट, खतौनी और खसरा समझें' },
-    summary: { en: 'A practical field-by-field guide to the ownership, cultivation, plot and remarks columns in a Himachal Pradesh record of rights.', hi: 'हिमाचल प्रदेश के अधिकार अभिलेख में स्वामित्व, काश्त, भूखंड और टिप्पणी कॉलम समझने की व्यावहारिक मार्गदर्शिका।' },
+    summary: { en: 'An illustrated guide to Himachal Jamabandi: find Khata, Khatauni, Khasra, owner shares and mutation remarks, then calculate the area represented by a share.', hi: 'चित्रों से हिमाचल जमाबंदी के खाता, खतौनी, खसरा, मालिकों के हिस्से और इंतकाल की कैफियत पहचानें। उदाहरण से दर्ज हिस्से का क्षेत्रफल निकालें।' },
     intro: {
       en: 'A Jamabandi is often treated as a single answer to the question “who owns this land?” In reality, it is a structured revenue record that connects an ownership account, a cultivation account and individual survey plots for a particular estate and settlement year. Reading only the seller’s name is risky. A useful review follows the relationship between Khewat, Khatauni and Khasra, checks the seller’s fractional share, reads the land classification and then studies the remarks column for later events. The online HimBhoomi copy is an excellent starting point, but its own disclaimer says the information is for public benefit and that data updates remain the responsibility of revenue officials. Use it to frame questions, then compare it with a current certified copy and the underlying deeds.',
       hi: 'जमाबंदी को अक्सर “ज़मीन किसकी है?” का एकमात्र उत्तर मान लिया जाता है। वास्तव में यह किसी राजस्व गाँव और बंदोबस्त वर्ष के लिए मालिकाना खाते, काश्त खाते और अलग-अलग सर्वे भूखंडों को जोड़ने वाला अभिलेख है। केवल विक्रेता का नाम देखना पर्याप्त नहीं। खेवट, खतौनी और खसरा का संबंध, विक्रेता का हिस्सा, भूमि की किस्म और टिप्पणी कॉलम—सब साथ पढ़ें। हिमभूमि की ऑनलाइन प्रति प्रारंभिक जाँच के लिए उपयोगी है, पर इसे नई प्रमाणित नकल और मूल विलेखों से मिलाना चाहिए।',
@@ -47,9 +48,26 @@ export const BLOG_GUIDES: BlogGuide[] = [
       { title: { en: 'Khasra identifies the survey parcel', hi: 'खसरा सर्वे भूखंड की पहचान है' }, body: { en: 'A Khasra number identifies a surveyed parcel within the revenue estate. The corresponding row normally records area, land type, irrigation and links back to the relevant accounts. It does not by itself show the boundary that a broker points out on a hillside. Copy every Khasra number from the proposed deed and compare it with the Jamabandi, Tatima or BhuNaksha view, the total area and the site. Watch for subdivisions, old and new number references, repeated numbers across villages and sales of an undivided share. If only part of a Khasra is offered, demand the lawful subdivision record and a clear map rather than relying on painted stones or oral measurements.', hi: 'खसरा राजस्व गाँव के भीतर सर्वे किए भूखंड की पहचान करता है। उसकी पंक्ति में क्षेत्रफल, भूमि किस्म और संबंधित खाते होते हैं। दलाल द्वारा मौके पर दिखाई सीमा इससे अपने-आप सिद्ध नहीं होती। डीड, जमाबंदी, ततीमा/भू-नक्शा और मौके के सभी खसरा नंबर व क्षेत्रफल मिलाएँ।' } },
       { title: { en: 'Read land class and area together', hi: 'भूमि किस्म और क्षेत्रफल साथ पढ़ें' }, body: { en: 'The area and classification columns affect far more than price. They may indicate agricultural land, orchard, grazing, uncultivable area, built use or another locally recorded category. Classification does not replace planning, forest, municipal or development permission, but a mismatch with the seller’s advertised use is an immediate question. Add the areas of the offered Khasras and verify the unit used in that estate; do not casually convert local units using a generic internet calculator. Compare the revenue area with the deed schedule, Tatima and any sanctioned plan. A small difference may reflect measurement history, but it still needs a written, professional explanation before consideration is fixed.', hi: 'क्षेत्रफल और भूमि वर्ग कीमत तथा उपयोग दोनों को प्रभावित करते हैं। कृषि, बागीचा, चरागाह, गैर-मुमकिन या निर्मित उपयोग जैसी प्रविष्टि विक्रेता के दावे से मेल खानी चाहिए। स्थानीय इकाई की सही समझ लें और राजस्व क्षेत्रफल को डीड, ततीमा तथा स्वीकृत योजना से मिलाएँ।' } },
       { title: { en: 'Remarks and mutations tell the later story', hi: 'टिप्पणी और इंतकाल बाद की कहानी बताते हैं' }, body: { en: 'The remarks or Kaifiyat column can point to mutations, mortgages, releases, court orders, partitions, acquisitions or corrections that changed the apparent position after the main entry. Treat every referenced mutation number as a document to retrieve, not a decorative note. Check whether it is proposed, attested, rejected or later superseded and compare its date with the sale deed chain. A mutation is a revenue entry; it does not cure an invalid underlying transfer or replace title due diligence. Conversely, a valid registered transaction may not yet appear in an older Jamabandi. Build a chronology of deeds, mutations and Jamabandi years so gaps and reversals become visible.', hi: 'कैफियत/टिप्पणी कॉलम इंतकाल, बंधक, मुक्ति, न्यायालय आदेश, बँटवारा, अधिग्रहण या सुधार की ओर संकेत कर सकता है। हर इंतकाल नंबर का आदेश और स्थिति लें। इंतकाल राजस्व प्रविष्टि है; यह गलत मूल हस्तांतरण को वैध नहीं बनाता। डीड, इंतकाल और जमाबंदी वर्षों की समयरेखा बनाएँ।' } },
+      {
+        title: { en: 'Frequently asked questions', hi: 'अक्सर पूछे जाने वाले प्रश्न' },
+        body: { en: 'Use the record heading, the parcel row and the remarks together when reading these entries.', hi: 'इन प्रविष्टियों को पढ़ते समय नकल का शीर्ष भाग, खसरे की पंक्ति और कैफियत साथ देखें।' },
+        list: {
+          en: [
+            'What does total shares (कुल भाग) mean in a Jamabandi? It is the denominator for the share group being described. If the owner entry says 3 shares out of 8, the fraction is 3/8 for that group. Confirm which holding or parcel the figure refers to.',
+            'How do I read 00–06–40 in a Himachal Jamabandi? If the header uses hectares, ares and centiares, it means 0 hectares, 6 ares and 40 centiares, or 640 square metres. Read the unit first because the same three-part notation can be used with local units.',
+            'What if a later mutation names a different owner? Read the mutation number, status, parties, parcel and transferred fraction, then compare the underlying documents and latest certified entry. Keep the original owner entry and the later transfer separate while checking them.',
+          ],
+          hi: [
+            'जमाबंदी में कुल भाग का क्या मतलब है? यह संबंधित हिस्सेदारी समूह का कुल अंश है। किसी मालिक के 8 में से 3 भाग हों तो उसका हिस्सा 3/8 है। पहले देखें कि ये भाग किस खाते या खसरे पर लागू हैं।',
+            'जमाबंदी में 00–06–40 कैसे पढ़ें? अगर शीर्ष भाग में इकाई हेक्टेयर, आर और सेंटिआर है तो यह 0 हेक्टेयर, 6 आर और 40 सेंटिआर, यानी 640 वर्ग मीटर है। स्थानीय इकाई में यही अंक अलग अर्थ दे सकते हैं।',
+            'बाद के इंतकाल में अलग मालिक दिखे तो क्या करें? इंतकाल नंबर, स्थिति, पक्ष, खसरा और हस्तांतरित अंश देखें। फिर मूल दस्तावेज़ और नवीनतम प्रमाणित प्रविष्टि मिलाएँ। जाँच के दौरान पुरानी मालिकाना प्रविष्टि और बाद का हस्तांतरण अलग रखें।',
+          ],
+        },
+      },
     ],
     takeaway: { en: 'A reliable reading moves from record identity to Khewat ownership, Khatauni possession, Khasra parcel, area and class, and finally remarks. All of those elements must agree with the registered chain, map and site inspection. Any mismatch is a reason to investigate before money moves—not something to “correct later” after registration.', hi: 'विश्वसनीय जाँच क्रम है: अभिलेख पहचान, खेवट स्वामित्व, खतौनी कब्जा, खसरा भूखंड, क्षेत्रफल/किस्म और अंत में टिप्पणी। इन्हें पंजीकृत डीड, नक्शे और मौके की जाँच से मेल खाना चाहिए। असंगति हो तो भुगतान से पहले समाधान लें।' },
     sources: [
+      { label: 'Official HimBhoomi Jamabandi format', url: 'https://himbhoomilmk.nic.in/viewNakal.aspx' },
       { label: 'HimBhoomi public land records', url: 'https://himbhoomilmk.nic.in/viewlandrecords.aspx' },
       { label: 'Himachal Pradesh Revenue Department', url: 'https://himachal.nic.in/revenue' },
     ],
@@ -1064,6 +1082,7 @@ export const BLOG_GUIDES: BlogGuide[] = [
             'अंतिम सत्यापन: सक्षम कार्यालय या योग्य हिमाचली संपत्ति वकील से प्रमाणित दस्तावेज़ और कानूनी पात्रता जाँचें।',
           ],
         },
+        link: { href: '/en/blog/how-to-read-jamabandi-khewat-khatauni-khasra', label: { en: 'Read the illustrated Jamabandi field and share guide', hi: 'चित्रों से जमाबंदी के खाने और हिस्से समझें' } },
       },
       {
         title: { en: 'Frequently asked questions', hi: 'अक्सर पूछे जाने वाले प्रश्न' },

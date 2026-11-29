@@ -230,7 +230,13 @@ export default async function GuidePage({ params }: Props) {
   const faqSection = guide.sections.find(isFaqSection);
   const faqItems = faqSection ? parseFaq(faqSection.list?.[language] ?? []) : [];
   const modifiedAt = guide.updatedAt ?? guide.publishedAt;
-  const relatedGuides = BLOG_GUIDES.filter((g) => g.slug !== guide.slug).slice(0, 3);
+  const relatedSlugs = showJamabandiWalkthrough
+    ? ['ehimbhoomi-himachal-land-records-guide', 'himachal-land-mutation-intkal-guide', 'tatima-plot-map-boundary-access-check']
+    : BLOG_GUIDES.filter((item) => item.slug !== guide.slug).slice(0, 3).map((item) => item.slug);
+  const relatedGuides = relatedSlugs.flatMap((relatedSlug) => {
+    const related = getBlogGuide(relatedSlug);
+    return related ? [related] : [];
+  });
 
   const jsonLd: Record<string, unknown>[] = [
     {
@@ -313,6 +319,12 @@ export default async function GuidePage({ params }: Props) {
           </span>
         </p>
 
+        {showJamabandiWalkthrough && (
+          <p className="mt-3 text-sm text-muted-foreground">
+            {language === 'hi' ? 'लेखक' : 'Written by'}{' '}
+            <a href={`/${locale}/about`} className="font-semibold text-primary underline underline-offset-4">HimLand Check</a>
+          </p>
+        )}
         <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{guide.intro[language]}</p>
       </header>
 
