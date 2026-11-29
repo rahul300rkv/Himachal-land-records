@@ -16,6 +16,7 @@ const PATHS = [
   '/stamp-duty-calculator',
   '/circle-rate',
   '/map',
+  '/verify',
   '/tools',
   '/guides',
   '/blog',
