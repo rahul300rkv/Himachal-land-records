@@ -20,6 +20,11 @@
 - Hindi verification workspace: /hi/verify
 - English buyer guide: /en/blog/7-documents-before-buying-land
 - Hindi buyer guide: /hi/blog/7-documents-before-buying-land
+- English Jamabandi guide: /en/land-records/himachal-jamabandi-checker-online
+- English BhuNaksha guide: /en/land-records/himachal-bhunaksha-khasra-map
+- English mutation guide: /en/land-records/himachal-mutation-intkal-status
+- English Section 118 guide: /en/land-records/section-118-land-purchase-himachal
+- Hindi versions of these guides use the same `/hi/land-records/` paths
 
 ## Source and safety policy
 
