@@ -2,6 +2,7 @@ import { Calculator, CircleAlert, FileSearch, MapPinned, Plus, SearchX, TestTube
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { DisclaimerPanel } from '@/components/layout/DisclaimerPanel';
+import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { StateMessage } from '@/components/layout/StateMessage';
 import { ListingCard } from '@/components/marketplace/ListingCard';
 import { MarketplaceFilters } from '@/components/marketplace/MarketplaceFilters';
@@ -60,6 +61,13 @@ export default async function MarketplacePage({ params, searchParams }: Props) {
 
   return (
     <div className="container py-10 sm:py-14">
+      <Breadcrumbs
+        className="mb-6"
+        trail={[
+          { name: locale === 'hi' ? 'होम' : 'Home', href: '/' },
+          { name: locale === 'hi' ? 'मार्केटप्लेस' : 'Marketplace', href: '' },
+        ]}
+      />
       <header className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
         <div className="max-w-2xl">
           <h1 className="text-3xl sm:text-4xl">{t('title')}</h1>
