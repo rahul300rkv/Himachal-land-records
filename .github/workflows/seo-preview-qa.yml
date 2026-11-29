@@ -1,11 +1,12 @@
 name: SEO preview QA
 on:
-  push:
-    branches: [qa/seo-preview]
+  pull_request:
+    branches: [seo/page-by-page-review]
 permissions:
   contents: read
 jobs:
   mobile:
+    if: github.head_ref == 'qa/seo-preview'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
