@@ -1,3 +1,4 @@
+import { JsonLd } from '@/components/seo/JsonLd';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -26,7 +27,6 @@ export default async function BottomFunnelPage({ params }: Props) {
   const page = getLocalizedLandingPage(slug, locale);
   if (!page) notFound();
 
-  const pageUrl = `https://himachal-land-records.vercel.app/${locale}/land-records/${slug}`;
   const faq = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -42,15 +42,6 @@ export default async function BottomFunnelPage({ params }: Props) {
     name: page.h1,
     description: page.answer,
     step: page.steps.map((step, index) => ({ '@type': 'HowToStep', position: index + 1, name: `Step ${index + 1}`, text: step })),
-  };
-  const breadcrumbs = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: locale === 'hi' ? 'होम' : 'Home', item: `https://himachal-land-records.vercel.app/${locale}` },
-      { '@type': 'ListItem', position: 2, name: locale === 'hi' ? 'भूमि रिकॉर्ड' : 'Land records', item: `https://himachal-land-records.vercel.app/${locale}/tools` },
-      { '@type': 'ListItem', position: 3, name: page.h1, item: pageUrl },
-    ],
   };
   const hi = locale === 'hi';
   const officialSources = [
@@ -73,7 +64,7 @@ export default async function BottomFunnelPage({ params }: Props) {
         trail={[
           { name: ui.home, href: '/' },
           { name: ui.tools, href: '/tools' },
-          { name: page.h1, href: '' },
+          { name: page.h1, href: `/land-records/${slug}` },
         ]}
       />
 
@@ -165,7 +156,7 @@ export default async function BottomFunnelPage({ params }: Props) {
       </section>
 
       <p className="mt-8 text-sm leading-relaxed text-muted-foreground">{ui.disclaimer}</p>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([faq, howTo, breadcrumbs]) }} />
+      <JsonLd data={[faq, howTo]} />
     </article>
   );
 }

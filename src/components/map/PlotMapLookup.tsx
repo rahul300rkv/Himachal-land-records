@@ -1,7 +1,6 @@
 'use client';
 
 import { ArrowUpRight, MapPinned } from 'lucide-react';
-import { useSearchParams } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useMemo, useState } from 'react';
 import { Button } from '@/components/ui/button';
@@ -50,8 +49,8 @@ export function PlotMapLookup() {
 
   // Opened from a marketplace listing: /map?gis=<10-digit village code>&plot=<khasra>.
   // Fill in the village and plot and show the map straight away.
-  const searchParams = useSearchParams();
   useEffect(() => {
+    const searchParams = new URLSearchParams(window.location.search);
     const gis = searchParams.get('gis') ?? '';
     if (!/^\d{10}$/.test(gis)) return;
     setDistrictId(gis.slice(0, 2));
@@ -63,8 +62,6 @@ export function PlotMapLookup() {
     setViewerOpen(true);
     const timer = window.setTimeout(() => document.getElementById('plot-map-viewer')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 400);
     return () => window.clearTimeout(timer);
-    // Only the address the page was opened with matters, not later changes.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -105,10 +102,10 @@ export function PlotMapLookup() {
     if (!districtId || !tehsilId || !villageId) return;
     let cancelled = false;
     setLocationStatus('loading');
-    fetch('/api/bhunaksha/viewer?gisCode=' + districtId + tehsilId + villageId)
+    fetch('/api/bhunaksha/viewer?view=plots&gisCode=' + districtId + tehsilId + villageId)
       .then(async (response) => {
-        const data = await response.json() as { extent?: unknown; plots?: unknown };
-        if (!response.ok || !data.extent) throw new Error('location');
+        const data = await response.json() as { plots?: unknown };
+        if (!response.ok) throw new Error('location');
         if (cancelled) return;
         setAvailablePlots(normalizePlotNumbers(data.plots));
         setLocationStatus('ready');

@@ -65,7 +65,7 @@ export default async function MarketplacePage({ params, searchParams }: Props) {
         className="mb-6"
         trail={[
           { name: locale === 'hi' ? 'होम' : 'Home', href: '/' },
-          { name: locale === 'hi' ? 'मार्केटप्लेस' : 'Marketplace', href: '' },
+          { name: locale === 'hi' ? 'मार्केटप्लेस' : 'Marketplace', href: '/marketplace' },
         ]}
       />
       <header className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">

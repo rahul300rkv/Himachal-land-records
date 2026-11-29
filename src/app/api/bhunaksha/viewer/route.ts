@@ -40,15 +40,24 @@ function requestJson<T>(url: string, method: 'GET' | 'POST' = 'GET', body = '', 
 export async function GET(request: NextRequest) {
   const gisCode = request.nextUrl.searchParams.get('gisCode')?.trim() ?? '';
   const plot = request.nextUrl.searchParams.get('plot')?.trim() ?? '';
+  const view = request.nextUrl.searchParams.get('view');
   // BhuNaksha codes are district (2) + tehsil/sub-tehsil (2) + village (6).
   if (!/^\d{10}$/.test(gisCode)) return NextResponse.json({ error: 'Invalid BhuNaksha code' }, { status: 400 });
   try {
+    const plotsUrl = `${BASE}/masterdata/getPlotNosByBhucode?bhucode=${encodeURIComponent(gisCode)}`;
+    if (view === 'plots') {
+      const plots = await requestJson<unknown>(plotsUrl);
+      return NextResponse.json({ plots: Array.isArray(plots) ? plots : [] });
+    }
+
     const form = new URLSearchParams({ gisLevels: `${gisCode.slice(0, 2)},${gisCode.slice(2, 4)},${gisCode.slice(4, 10)}` });
     const plotBody = new URLSearchParams({ giscode: gisCode, plotno: plot }).toString();
     const [extentResult, plotsResult, attributionResult, plotResult] = await Promise.allSettled([
       requestJson<{ xmin: number; ymin: number; xmax: number; ymax: number; crs?: string }>(`${BASE}/MapInfo/getVVVVExtentGeoref`, 'POST', form.toString(), 'application/x-www-form-urlencoded;charset=UTF-8'),
-      requestJson<unknown>(`${BASE}/masterdata/getPlotNosByBhucode?bhucode=${encodeURIComponent(gisCode)}`),
-      requestJson<{ attribution?: string }>(`${BASE}/masterdata/getAttributionInfo?gisCode=${encodeURIComponent(gisCode)}`, 'POST', '{}', 'application/json'),
+      view === 'canvas' ? Promise.resolve([]) : requestJson<unknown>(plotsUrl),
+      view === 'canvas'
+        ? Promise.resolve({ attribution: '' })
+        : requestJson<{ attribution?: string }>(`${BASE}/masterdata/getAttributionInfo?gisCode=${encodeURIComponent(gisCode)}`, 'POST', '{}', 'application/json'),
       plot
         ? requestJson<{ minx: number; miny: number; maxx: number; maxy: number; id: string; kide: string }>(`${BASE}/MapInfo/getPlotByPlotNo`, 'POST', plotBody, 'application/x-www-form-urlencoded;charset=UTF-8')
         : Promise.resolve(null),
