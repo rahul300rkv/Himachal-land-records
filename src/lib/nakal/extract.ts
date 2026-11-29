@@ -1,6 +1,7 @@
 import 'server-only';
 import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs';
 import { rawNakalSchema, type RawNakal } from './schema';
+import { inferMutationKind, readMutationEvidence, type NakalWithEvidence } from './mutation-evidence';
 
 /**
  * Reads a nakal PDF with Google's Gemini API (free tier works with an AI Studio key).
@@ -53,7 +54,7 @@ Rules:
 - If a value is unreadable or absent use null. Never guess. List unsure fields in low_confidence_fields.
 - owners: one entry per printed share line. The PDF owner block appears before mutation remarks; keep all printed owner groups, including the final group, and attach each share to the same line. If several people share one line (e.g. "bhag barabar (989)") keep them together in ONE entry with the printed share number.
 - mutations: every intkal number in the khasra rows AND in the "note" lines at the bottom. kind: sale (baiy/bai), inheritance (vrasat), gift (hiba), partition (taqsim), mortgage/charge (rahan, bank, ऋण, गिरवी, बंधक), exchange (tabadla), else other. Take date, area transferred, lender/bank or buyer, and the complete printed note text when visible. A bank loan or rahan entry is an encumbrance and must never be treated as a clean record.
-- owner_updates: this is separate from the original owners block. For every accepted inheritance, sale, gift or partition note that names a new owner, create one entry for each printed recipient group. Copy the recipient names exactly as printed and copy the fractional share exactly as printed, such as "45/715", "209/715" or "22/715". Do not treat the old Jamabandi owners as the post-mutation owners, and do not invent a share when the note does not state one.
+- owner_updates: give the accepted mutation number and date on EVERY recipient row, including continuation pages. Copy only recipient names following वहक / व हक / हक में; exclude the deceased predecessor and all transferors following मिन जानिब. For a sale, the fraction before मिन जानिब is the aggregate transferred share; later fractions before वहक are transferor contributions. When there is one recipient group, give it the aggregate fraction. For inheritance, retain distinct printed groups and do not assume a per-person split. Keep the full note in mutations, starting at its printed mutation number and ending at the acceptance line, even if the note continues on another page. Short index labels belong only to entries without a detailed note.
 - HimBhoomi PDFs may have a corrupted Hindi text layer (Crystal Reports). Read the rendered page visually. Do not infer a name or number from a broken glyph. Preserve each khasra row separately.
 - litigation: the English stamp "A Case Number ... related to ... titled as ... instituted on ... in the court of ... and is currently ...". One entry per distinct case number (the stamp repeats on pages).
 - Ignore page headers, footers and page numbers.`;
@@ -72,16 +73,25 @@ type PdfTextItem = { str?: string; transform?: number[] };
  * avoids a second model request and prevents the vision model from having to
  * infer a mutation number that is already present in the PDF structure.
  */
-async function supplementCrystalReport(pdf: Buffer, raw: RawNakal): Promise<RawNakal> {
+async function supplementCrystalReport(pdf: Buffer, raw: RawNakal): Promise<NakalWithEvidence> {
   try {
     const doc = await getDocument({ data: Uint8Array.from(pdf) }).promise;
     const pages: string[] = [];
+    const remarks: string[] = [];
     const mutationRows: { number: string; kind: RawNakal['mutations'][number]['kind'] }[] = [];
     for (let pageNumber = 1; pageNumber <= doc.numPages; pageNumber++) {
       const page = await doc.getPage(pageNumber);
       const content = await page.getTextContent();
       const items = content.items as PdfTextItem[];
       pages.push(items.map((item) => item.str ?? '').join('\n'));
+      const [, , width, height] = page.view;
+      if (width > height) {
+        remarks.push(items.filter((item) => {
+          const x = item.transform?.[4] ?? 0;
+          const y = item.transform?.[5] ?? 0;
+          return x >= width * 0.80 && y > height * 0.06 && y < height * 0.87;
+        }).map((item) => item.str ?? '').join(' '));
+      }
 
       // On the landscape HimBhoomi Crystal Reports layout, the mutation index
       // is the left edge of the right-hand remarks column on page 1. Restrict
@@ -97,11 +107,7 @@ async function supplementCrystalReport(pdf: Buffer, raw: RawNakal): Promise<RawN
             .filter((candidate) => Math.abs((candidate.transform?.[5] ?? 0) - y) <= 2 && (candidate.transform?.[4] ?? 0) >= x)
             .map((candidate) => candidate.str ?? '')
             .join(' ');
-          const kind = /वरासत|वरकसत|वकसत/.test(nearby)
-            ? 'inheritance'
-            : /ब[ैह]|बह/.test(nearby)
-              ? 'sale'
-              : 'other';
+          const kind = inferMutationKind(nearby.replace(/^\d+\s*/u, ''));
           mutationRows.push({ number, kind });
         }
       }
@@ -116,41 +122,12 @@ async function supplementCrystalReport(pdf: Buffer, raw: RawNakal): Promise<RawN
 
     const text = pages.join('\n');
 
-    // Crystal Reports wraps remarks across pages. The vision model can attach
-    // a wrapped remark to the next mutation number, so re-associate each
-    // remark from its own printed mutation marker and number.
-    const markerPositions = [...text.matchAll(/ननट|नोट|ननटट/g)]
-      .map((match) => match.index ?? -1)
-      .filter((index) => index >= 0);
-    const crystalNotes = new Map<string, string>();
-    for (const row of mutationRows) {
-      const numberPosition = text.lastIndexOf(row.number);
-      if (numberPosition < 0) continue;
-      const start = markerPositions.filter((position) => position < numberPosition).at(-1);
-      if (start === undefined) continue;
-      const nextMarker = markerPositions.find((position) => position > start + 4);
-      const casePosition = text.indexOf('A Case Number', start + 4);
-      const endCandidates = [nextMarker, casePosition >= 0 ? casePosition : undefined].filter(
-        (position): position is number => position !== undefined && position > start,
-      );
-      const end = endCandidates.length > 0 ? Math.min(...endCandidates) : text.length;
-      const note = text.slice(start, end).replace(/\s+/g, ' ').trim();
-      if (note) crystalNotes.set(row.number, note);
-    }
-
+    // The PDF text layer can recover dates and quantities across pages.
+    // Names and full Hindi notes come from the rendered-page extraction.
+    const mutationEvidence = readMutationEvidence(remarks.join(' '));
     const correctedMutations = mergedMutations.map((mutation) => {
-      const crystalNote = mutation.number ? crystalNotes.get(mutation.number) : undefined;
-      const indexed = mutation.number ? mutationRows.find((row) => row.number === mutation.number) : undefined;
-      // Prefer the vision model's rendered-page note when it names its own
-      // mutation. The embedded Crystal Reports Hindi layer is structurally
-      // useful but often corrupts names such as Buddhu/Arti.
-      const modelNoteBelongsToMutation = Boolean(
-        mutation.note && mutation.number && mutation.note.includes(mutation.number),
-      );
-      const note = modelNoteBelongsToMutation ? mutation.note : crystalNote ?? mutation.note;
-      return note || indexed
-        ? { ...mutation, kind: indexed?.kind ?? mutation.kind, note }
-        : mutation;
+      const indexed = mutationRows.find((row) => row.number === mutation.number);
+      return { ...mutation, kind: mutation.kind === 'other' ? indexed?.kind ?? 'other' : mutation.kind };
     });
 
     const caseMatch = text.match(new RegExp(
@@ -167,7 +144,7 @@ async function supplementCrystalReport(pdf: Buffer, raw: RawNakal): Promise<RawN
         status: caseMatch[6],
       });
     }
-    return rawNakalSchema.parse({ ...raw, mutations: correctedMutations, litigation: mergedLitigation });
+    return { ...rawNakalSchema.parse({ ...raw, mutations: correctedMutations, litigation: mergedLitigation }), mutationEvidence };
   } catch {
     // Supplementation is best effort. The original model result remains valid
     // if a particular PDF has a different layout or pdfjs cannot read it.
@@ -175,12 +152,31 @@ async function supplementCrystalReport(pdf: Buffer, raw: RawNakal): Promise<RawN
   }
 }
 
-export async function extractNakal(pdf: Buffer): Promise<{ raw: RawNakal; model: string }> {
+export async function extractNakal(pdf: Buffer): Promise<{ raw: NakalWithEvidence; model: string }> {
   const key = process.env.GEMINI_API_KEY;
   const nvidiaKey = process.env.NVIDIA_API_KEY?.trim();
   if (!key && !nvidiaKey) throw new ExtractionError('not_configured', 'No document provider is configured');
   const deadline = Date.now() + EXTRACTION_TIMEOUT_MS;
   const geminiDeadline = deadline - (nvidiaKey ? 25_000 : 0);
+
+  let geminiParts = [{ inlineData: { mimeType: 'application/pdf', data: pdf.toString('base64') } }];
+  if (key && geminiDeadline > Date.now()) {
+    try {
+      const { renderNakalImages } = await import('./nvidia');
+      const remaining = geminiDeadline - Date.now();
+      if (remaining > 8000) {
+        const images = await renderNakalImages(pdf, AbortSignal.timeout(5000), {
+          cropContinuation: false,
+          crystalOnly: true,
+        });
+        if (images?.length) {
+          geminiParts = images.map(image => ({ inlineData: { mimeType: 'image/jpeg', data: image.toString('base64') } }));
+        }
+      }
+    } catch {
+      // The PDF request remains available if local rendering cannot finish.
+    }
+  }
 
   let last: ExtractionError = new ExtractionError('model_error', 'No model configured');
   for (const [index, model] of MODELS.entries()) {
@@ -196,7 +192,7 @@ export async function extractNakal(pdf: Buffer): Promise<{ raw: RawNakal; model:
             {
               role: 'user',
               parts: [
-                { inlineData: { mimeType: 'application/pdf', data: pdf.toString('base64') } },
+                ...geminiParts,
                 { text: PROMPT },
               ],
             },
