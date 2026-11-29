@@ -7,6 +7,7 @@ import { meghDistricts } from '@/lib/megh-circle-rates';
 import { districtLabel } from '@/lib/data/districts';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { RelatedTools } from '@/components/seo/RelatedTools';
+import { PageIntro } from '@/components/layout/PageIntro';
 
 const topics = ['lookup', 'meaning', 'variation', 'date', 'unit', 'valuation', 'missing'] as const;
 const lookupKeys = ['district', 'office', 'choose', 'submit', 'loading', 'failed', 'empty', 'file', 'uploaded', 'download'] as const;
@@ -26,10 +27,7 @@ export default async function CircleRatePage({ params }: Props) {
   return (
     <article className="container max-w-6xl py-10 sm:py-14">
       <Breadcrumbs current="circleRate" className="mb-6" />
-      <header className="max-w-3xl">
-        <h1 className="text-4xl sm:text-5xl">{t('title')}</h1>
-        <p className="mt-4 text-lg text-muted-foreground">{t('intro')}</p>
-      </header>
+      <PageIntro title={t('title')} description={t('intro')} />
       <section className="mt-8 rounded-xl border bg-card p-5 sm:p-6">
         <h2 className="text-2xl">{t('lookup')}</h2>
         <p className="mt-2 text-muted-foreground">{t('lookupHelp')}</p>
