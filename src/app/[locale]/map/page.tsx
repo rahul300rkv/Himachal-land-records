@@ -1,3 +1,4 @@
+import { Link } from '@/i18n/navigation';
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { PlotMapLookup } from '@/components/map/PlotMapLookup';
@@ -50,6 +51,14 @@ export default async function MapPage({ params }: Props) {
           <li>{t('overview.identify')}</li>
           <li>{t('overview.compare')}</li>
         </ul>
+      </section>
+      <section aria-labelledby="map-district-examples" className="mt-10 max-w-3xl border-t pt-6">
+        <h2 id="map-district-examples" className="text-2xl sm:text-3xl">{locale === 'hi' ? 'कांगड़ा और हमीरपुर में खसरा नक्शा कैसे खोजें?' : 'How to find a Khasra map in Kangra or Hamirpur'}</h2>
+        <ul className="mt-3 space-y-2 leading-relaxed text-muted-foreground">
+          <li><strong>{locale === 'hi' ? 'कांगड़ा' : 'Kangra'}</strong>{' '}{locale === 'hi' ? 'अगर जमाबंदी में पालमपुर तहसील दर्ज है, तो कांगड़ा → पालमपुर → नकल में दर्ज राजस्व गाँव चुनें। फिर पूरा खसरा नंबर दर्ज करें, जैसे 128/2।' : 'If the Jamabandi lists Palampur tehsil, select Kangra → Palampur → the revenue village shown on the nakal. Enter the full Khasra number, including any subdivision such as 128/2.'}</li>
+          <li><strong>{locale === 'hi' ? 'हमीरपुर' : 'Hamirpur'}</strong>{' '}{locale === 'hi' ? 'अगर नकल में नादौन तहसील लिखी है, तो हमीरपुर → नादौन → उसी राजस्व गाँव को चुनें। खसरा न दिखे तो पहले गाँव और पूरे खसरा नंबर की पुष्टि करें।' : 'If the nakal lists Nadaun tehsil, select Hamirpur → Nadaun → the same revenue village. If the parcel is missing, first check the village and the complete Khasra number.'}</li>
+        </ul>
+        <Link href="/search" className="mt-3 inline-flex min-h-10 items-center text-sm font-semibold text-primary underline underline-offset-4">{locale === 'hi' ? 'खसरा नंबर के लिए जमाबंदी खोजें' : 'Find the Khasra number in your Jamabandi'}</Link>
       </section>
       <section aria-labelledby="map-context" className="mt-10 max-w-3xl">
         <h2 id="map-context" className="text-2xl sm:text-3xl">{t('contextTitle')}</h2>

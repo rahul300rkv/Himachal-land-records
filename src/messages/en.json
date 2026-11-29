@@ -1141,8 +1141,8 @@
           "a": "HimBhoomi uses the official district, tehsil and village codes. Selecting a listed village helps match your request to the correct revenue records."
         },
         "b": {
-          "q": "What if I do not know the khasra number?",
-          "a": "You can continue with the available record-number choices. If you know it, enter the khasra exactly as printed, including a slash such as 123/4."
+          "q": "Can I search for a Himachal Jamabandi by owner name?",
+          "a": "After choosing the district, tehsil, revenue village and Jamabandi year, use the owner-name option if HimBhoomi offers it. Match the name against the recorded particulars. If the option is absent, use a Khewat, Khatauni or Khasra number."
         },
         "c": {
           "q": "Why does the Jamabandi year list change by village?",
@@ -1176,8 +1176,8 @@
       "next": "Next",
       "page": "Page {page}"
     },
-    "howTitle": "How the search works",
-    "howBody": "The search connects to HimBhoomi — Himachal Pradesh's official land records portal — through the public interface. When you choose a district, tehsil, village and jamabandi year, the selectors load the options that HimBhoomi makes available for that combination. After you complete the CAPTCHA, HimBhoomi returns the record choices available for the selected location: Jamabandi (by khewat, khatauni or khasra number) or Shajra Nasab. Choose the identifier that matches the number in your record and load the official nakal. The receipt number returned by HimBhoomi is your reference for that specific record retrieval.",
+    "howTitle": "How to find a Himachal Jamabandi Nakal online",
+    "howBody": "Select the revenue location and Jamabandi year, then use the record options HimBhoomi supplies for that village. Keep the receipt number so you can identify the copy you viewed.",
     "whatTitle": "What to look for in the record",
     "whatBody": "Once the jamabandi loads, check four things. First, confirm the owner entries: the name, share and basis of ownership for every khata. Second, trace the mutation chain: each intkal entry records a change — sale, inheritance, gift, court order — with a date and status. A pending or rejected mutation needs follow-up at the Tehsil. Third, check the khasra area and land-use classification against what the seller stated. Fourth, read the remarks column: entries about mortgages, court stays or other charges appear there and are easy to miss when reading quickly. Use the nakal checker to scan these fields automatically and flag items that need attention.",
     "captchaNote": "The CAPTCHA is controlled by HimBhoomi and cannot be bypassed or automated. If the CAPTCHA image does not load or the code is not accepted, use the New code button to request a fresh one. If HimBhoomi is temporarily unavailable, the search will show an error — this is a condition of the official portal and is outside our control.",
@@ -1197,7 +1197,7 @@
       "two": {
         "label": "Step 2",
         "title": "Load the official record",
-        "body": "Complete the HimBhoomi CAPTCHA, then choose Jamabandi and the Khewat, Khatauni or Khasra number you need."
+        "body": "Choose the Jamabandi record and its available search option. Enter the Khewat, Khatauni or Khasra number when requested, then complete the HimBhoomi CAPTCHA."
       },
       "three": {
         "label": "Step 3",

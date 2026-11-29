@@ -326,6 +326,12 @@ export default async function GuidePage({ params }: Props) {
           </p>
         )}
         <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{guide.intro[language]}</p>
+        {slug === 'ehimbhoomi-himachal-land-records-guide' && (
+          <a href="https://himbhoomilmk.nic.in/viewlandrecords.aspx" className="mt-3 inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-primary underline underline-offset-4">
+            {language === 'hi' ? 'आधिकारिक हिमभूमि जमाबंदी खोज खोलें' : 'Open the official HimBhoomi Jamabandi search'}
+            <ExternalLink className="size-4" aria-hidden="true" />
+          </a>
+        )}
       </header>
 
       <figure className="concept-card relative mt-9 aspect-[16/9] overflow-hidden rounded-3xl border bg-muted shadow-[8px_9px_0_rgba(42,16,45,0.08)]">
