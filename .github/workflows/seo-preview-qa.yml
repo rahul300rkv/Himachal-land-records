@@ -1,4 +1,4 @@
-name: SEO preview QA
+name: Production map regression check
 on:
   pull_request:
     branches: [seo/page-by-page-review]
@@ -8,67 +8,89 @@ jobs:
   mobile:
     if: github.head_ref == 'qa/seo-preview'
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 8
     steps:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - run: npm install --no-save playwright lighthouse
       - run: npx playwright install --with-deps chromium
-      - name: Wait for map data and exercise location selection
+      - name: Verify both map locales and measure mobile performance
         shell: bash
         run: |
           node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
           import { chromium, devices } from 'playwright';
-          const browser = await chromium.launch();
-          const locales = ['en', 'hi'];
-          await Promise.all(locales.map(async locale => {
+          import lighthouse from 'lighthouse';
+          const origin = 'https://himachal-land-records.vercel.app';
+          let xml = '';
+          for (let attempt=0; attempt<16; attempt++) {
+            const sitemap = await fetch(origin + '/sitemap.xml', {cache:'no-store'});
+            if (sitemap.ok) xml = await sitemap.text();
+            if (xml && !xml.includes('/en/verify') && !xml.includes('/hi/verify')) break;
+            await new Promise(resolve=>setTimeout(resolve,8000));
+          }
+          assert.equal((xml.match(/<loc>/g) || []).length, 62);
+          assert.ok(!xml.includes('/en/verify') && !xml.includes('/hi/verify'));
+          const llms = await fetch(origin + '/llms.txt').then(r=>r.text());
+          assert.ok(!llms.includes('/en/verify')&&!llms.includes('/hi/verify'));
+          console.log('SITEMAP PASS', '62 entries, no verification workspace entries');
+          const browser = await chromium.launch({args:['--remote-debugging-port=9222']});
+          try {
             const context = await browser.newContext(devices['Pixel 7']);
             const page = await context.newPage();
-            const result = {locale, errors: [], apiStatuses: []};
-            await page.addInitScript(() => {
-              window.shifts = [];
-              new PerformanceObserver(list => {
-                for (const entry of list.getEntries()) if (!entry.hadRecentInput) {
-                  window.shifts.push({value:entry.value,sources:entry.sources.map(s=>({tag:s.node?.nodeName,id:s.node?.id,classes:String(s.node?.className).slice(0,100),y:s.currentRect.y-s.previousRect.y}))});
-                }
-              }).observe({type:'layout-shift',buffered:true});
-            });
-            page.on('pageerror', error => result.errors.push(error.message));
-            page.on('response', r => {
-              const path = new URL(r.url()).pathname;
-              if (path.startsWith('/api/')) result.apiStatuses.push([path,r.status()]);
-            });
-            try {
-              const url = 'https://himachal-land-records.vercel.app/' + locale + '/map';
-              await page.goto(url, {waitUntil:'domcontentloaded',timeout:25000});
-              await page.waitForFunction(() => [...document.querySelectorAll('#map-district option')].some(o=>o.value),{},{timeout:20000});
-              const map = page.locator('.leaflet-container');
-              await map.waitFor({timeout:15000}).catch(() => {});
-              result.defaultMapVisible = await map.first().isVisible();
-              result.shifts = await page.evaluate(() => window.shifts);
-              const district = page.locator('#map-district');
-              const selected = await district.inputValue();
-              const options = await district.locator('option').evaluateAll(o => o.map(option => option.value).filter(Boolean));
-              const next = options.find(value => value !== selected);
-              if (next) {
-                await district.selectOption(next);
-                await page.waitForFunction(() => {
-                  const field = document.querySelector('#map-tehsil');
-                  return field && !field.disabled && [...field.options].some(o => o.value);
-                }, {}, {timeout:15000});
-                result.changedDistrict = await district.inputValue();
-                const tehsil = page.locator('#map-tehsil');
-                const tehsilValue = await tehsil.locator('option').evaluateAll(o => o.find(option=>option.value)?.value);
-                await tehsil.selectOption(tehsilValue);
-                await page.waitForFunction(() => {
-                  const field = document.querySelector('#map-village');
-                  return field && !field.disabled && [...field.options].some(o => o.value);
-                }, {}, {timeout:15000});
-                result.villageOptions = await page.locator('#map-village option').count();
+            let failures = 0;
+            for (const locale of ['en','hi']) {
+              const url = origin + '/' + locale + '/map';
+              try {
+                const firstResponse = page.waitForResponse(r=>r.url().includes('view=canvas&gisCode=0237011601'),{timeout:30000});
+                await page.goto(url,{waitUntil:'domcontentloaded'});
+                assert.ok((await firstResponse).ok(), 'default village API failed');
+                const map = page.locator('.leaflet-container');
+                await map.waitFor({timeout:25000});
+                const box = await map.boundingBox();
+                assert.ok(box.height >= 360);
+                const zoom = map.locator('.leaflet-control-zoom-in');
+                assert.ok(await zoom.isVisible());
+                await zoom.click();
+                const opacity = page.locator('input[type=range]');
+                await opacity.focus();
+                await opacity.press('ArrowLeft');
+                assert.equal(await opacity.inputValue(),'75');
+                const district = page.locator('#map-district');
+                await page.waitForFunction(()=>[...document.querySelector('#map-district').options].some(o=>o.value==='01'));
+                await district.selectOption('01');
+                await page.waitForFunction(()=>[...document.querySelector('#map-tehsil').options].some(o=>o.value)&&!document.querySelector('#map-tehsil').disabled);
+                assert.equal(await district.inputValue(),'01');
+                const qs = '?gis=0237011601&plot=5%2F1';
+                const sharedResponse = page.waitForResponse(r=>r.url().includes('view=canvas&gisCode=0237011601&plot=5%2F1'),{timeout:30000});
+                await page.goto(url+qs,{waitUntil:'domcontentloaded'});
+                assert.ok((await sharedResponse).ok(),'shared plot API failed');
+                await map.waitFor({timeout:25000});
+                assert.equal(await page.locator('#plot-number').inputValue(),'5/1');
+                console.log('MOBILE PASS',locale,'default map, zoom control, opacity, district cascade, full shared plot number');
+              } catch (e) { failures++; console.log('MOBILE FAIL',locale,e.message); }
+            }
+            for (const locale of ['en','hi']) {
+              for (const route of ['marketplace','land-records/himachal-jamabandi-checker-online']) {
+                const url = origin + '/' + locale + '/' + route;
+                await page.goto(url,{waitUntil:'domcontentloaded'});
+                const trails = await page.locator('script[type="application/ld+json"]').evaluateAll(nodes=>nodes.flatMap(n=>JSON.parse(n.textContent)).filter(x=>x['@type']==='BreadcrumbList').map(x=>x.itemListElement.at(-1).item));
+                assert.deepEqual(trails,[url]);
+                console.log('BREADCRUMB PASS',url);
               }
-            } catch (e) { result.failure = e.message; }
-            finally { console.log('MAP DETAIL',JSON.stringify(result)); await context.close(); }
-          }));
-          await browser.close();
+            }
+            await context.close();
+            for (const locale of ['en','hi']) {
+              const url = origin + '/' + locale + '/map';
+              for (let run=1;run<=2;run++) {
+                try {
+                  const {lhr} = await lighthouse(url,{port:9222,onlyCategories:['performance'],logLevel:'error'});
+                  const a = lhr.audits;
+                  console.log('LIGHTHOUSE',JSON.stringify({locale,run,score:lhr.categories.performance.score,LCPms:a['largest-contentful-paint'].numericValue,CLS:a['cumulative-layout-shift'].numericValue,TBTms:a['total-blocking-time'].numericValue}));
+                } catch(e){failures++;console.log('LIGHTHOUSE FAIL',locale,run,e.message);}
+              }
+            }
+            if(failures) process.exitCode=1;
+          } finally { await browser.close(); }
           JS
