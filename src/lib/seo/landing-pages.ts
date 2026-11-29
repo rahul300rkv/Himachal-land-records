@@ -5,6 +5,11 @@ export type LandingPage = {
   h1: string;
   answer: string;
   audience: string;
+  localGuide: {
+    title: string;
+    body: string;
+    checks: string[];
+  };
   steps: string[];
   checks: string[];
   cta: { label: string; href: string };
@@ -20,6 +25,11 @@ export const LANDING_PAGES: LandingPage[] = [
     h1: 'Check Himachal Pradesh Jamabandi online',
     answer: 'To check a Himachal Jamabandi, use the official location details to identify the district, tehsil and village, then review the nakal for the khata, khasra, recorded owners, area, land classification, mutation entries and litigation notes. HimLand Check helps organise the record and highlights items that should be verified with the Revenue Department.',
     audience: 'For buyers, owners, heirs and professionals who already have a Jamabandi PDF or want to locate the correct record.',
+    localGuide: {
+      title: 'Use the Himachal location hierarchy carefully',
+      body: 'A Jamabandi search is tied to the revenue location, not only to the name of a nearby town. A property described as being in Palampur, Dharamshala or Mandi may be recorded under a particular village and tehsil. Select the district, tehsil or sub-tehsil and village exactly as shown in the official record before comparing a khata or khasra number.',
+      checks: ['District and tehsil match the nakal', 'Revenue village is not confused with a nearby town or colony', 'Khata, khasra and record year are copied exactly', 'Differences are confirmed with the Patwari or Tehsil office'],
+    },
     steps: ['Locate the record using the official district, tehsil and village sequence.', 'Upload the Jamabandi PDF to read its record fields and mutation remarks.', 'Compare the extracted owner and khasra information with the certified nakal before acting.'],
     checks: ['Recorded owner groups and shares', 'Khasra number, area and land classification', 'Inheritance, sale, mortgage and other mutation remarks', 'Pending litigation references and Section 118 questions'],
     cta: { label: 'Check a Jamabandi', href: '/check' },
@@ -36,6 +46,11 @@ export const LANDING_PAGES: LandingPage[] = [
     h1: 'Himachal Pradesh BhuNaksha Khasra map',
     answer: 'Himachal BhuNaksha helps locate a digitised khasra parcel within its revenue village and compare its outline with neighbouring parcels. Select the district, tehsil and village, enter the plot number, and compare the map with the Jamabandi or Patwari-certified tatima. The map is a location and boundary aid; it does not prove ownership, possession or legal access.',
     audience: 'For someone who has a khasra number and needs to see where the parcel sits in the village map.',
+    localGuide: {
+      title: 'A BhuNaksha result is village-specific',
+      body: 'Kangra, Shimla, Mandi, Chamba and other districts contain many revenue villages with similar or transliterated names. The correct sequence is district, tehsil or sub-tehsil, village and then khasra number. If the map is empty, do not substitute a nearby village or assume that the parcel has no legal record; ask for a tatima or local field verification.',
+      checks: ['Village name and sub-tehsil are verified', 'Khasra and sub-division notation match the Jamabandi', 'Roads, channels and neighbouring parcels are compared', 'Missing digital coverage is recorded as an uncertainty'],
+    },
     steps: ['Select the official BhuNaksha location in order.', 'Enter the khasra or plot number exactly as written in the Jamabandi.', 'Compare the parcel shape, neighbouring plots, roads and landmarks with the record and tatima.'],
     checks: ['Khasra number and parcel outline', 'Relationship with neighbouring plots and roads', 'Differences between BhuNaksha, Jamabandi and tatima', 'Whether the map is available for the selected village'],
     cta: { label: 'Open the Khasra map', href: '/map' },
@@ -52,6 +67,11 @@ export const LANDING_PAGES: LandingPage[] = [
     h1: 'Check mutation and intkal entries in Himachal land records',
     answer: 'A mutation or intkal records a revenue entry such as sale, inheritance, gift, partition or mortgage. It helps explain how the record changed, but a mutation entry alone is not a title certificate. Check the mutation number, date, transferor, beneficiary, share or area and acceptance note against the deed and the latest certified Jamabandi.',
     audience: 'For buyers and heirs trying to understand how the names and shares in a Jamabandi changed over time.',
+    localGuide: {
+      title: 'Read an intkal in the context of the local record',
+      body: 'A mutation number is meaningful only with its village, khata, khasra, acceptance date and revenue note. In a Kangra or Mandi record, for example, a later sale or inheritance entry may explain a change that is not yet reflected in an older Jamabandi owner block. Treat the entry as a chain to verify, not as a standalone ownership certificate.',
+      checks: ['Mutation number belongs to the selected village and khata', 'Transferor, beneficiary and vahak wording are kept separate', 'Share or area is calculated from the note, not guessed', 'The deed, order or inheritance document is available'],
+    },
     steps: ['Read the original Jamabandi owner block as the historical starting point.', 'Follow each accepted mutation in date order.', 'Separate transferors from beneficiaries and verify the stated share or area against the underlying deed.'],
     checks: ['Mutation number and accepted date', 'Transferor and beneficiary names', 'Share or area transferred', 'Mortgage, litigation and post-mutation changes'],
     cta: { label: 'Review a Jamabandi PDF', href: '/check' },
@@ -68,6 +88,11 @@ export const LANDING_PAGES: LandingPage[] = [
     h1: 'Documents to check before buying land in Himachal Pradesh',
     answer: 'Before buying land in Himachal Pradesh, check the latest certified Jamabandi, khasra and khata details, mutation history, BhuNaksha or tatima, mortgage and charge entries, court or partition cases, land classification, access and Section 118 eligibility. No single online page proves clear title; the documents must agree and should be verified with the competent Revenue and registration authorities.',
     audience: 'For a buyer who is evaluating a specific plot rather than looking for general property advice.',
+    localGuide: {
+      title: 'Match the documents to the exact Himachal plot',
+      body: 'A property advertisement may use a market, panchayat or nearby town name, while the revenue record uses a different village and tehsil. Before paying a token or signing an agreement, create one consistent identity for the property using district, tehsil, village, khata and khasra. Then compare the Jamabandi, mutation history, BhuNaksha or tatima, access and encumbrance information.',
+      checks: ['Seller’s location description matches the revenue village', 'Latest Jamabandi is compared with earlier mutations', 'Map boundaries and physical access are inspected', 'Unresolved differences are documented before payment'],
+    },
     steps: ['Record the exact district, tehsil, village, khata and khasra identifiers.', 'Compare the Jamabandi ownership and mutation chain with the plot map.', 'Ask the Patwari, Tehsil office and advocate to verify unresolved differences before paying or signing.'],
     checks: ['Latest certified Jamabandi or nakal', 'Khasra, khata, khewat and khatauni consistency', 'BhuNaksha, tatima, access and boundaries', 'Mutation, mortgage, litigation and Section 118 issues'],
     cta: { label: 'Start a plot verification', href: '/verify' },
@@ -84,6 +109,11 @@ export const LANDING_PAGES: LandingPage[] = [
     h1: 'Section 118 land-purchase check for Himachal Pradesh',
     answer: 'Section 118 of the Himachal Pradesh Tenancy and Land Reforms Act can restrict land transfers to non-agriculturists and may require permission or a qualifying exception. Treat this as a legal eligibility question, not a simple ownership check. Confirm the buyer’s status, land classification, proposed use and current government requirements with a qualified advocate and the competent authority.',
     audience: 'For a prospective buyer who has identified a plot and needs to assess whether a transaction can legally proceed.',
+    localGuide: {
+      title: 'Section 118 requires parcel-specific advice',
+      body: 'The fact that land is in Kangra, Shimla, Solan or another Himachal district does not by itself answer the Section 118 question. The buyer’s status, land classification, proposed use, ownership structure and the current permission or exception must be considered together. Use the online record to prepare questions for the competent authority and advocate, not to make the legal decision alone.',
+      checks: ['Land classification is read from the latest record', 'Buyer category and intended use are stated clearly', 'Any permission or exception is confirmed in writing', 'Registration is not treated as proof that every restriction was satisfied'],
+    },
     steps: ['Check the land classification and recorded use in the Jamabandi.', 'Identify the buyer’s eligibility and proposed use under the current rules.', 'Obtain written professional and authority-level confirmation before entering the transaction.'],
     checks: ['Agricultural or non-agricultural classification', 'Buyer status and eligibility', 'Required permission or applicable exception', 'Consistency between Jamabandi, mutation and proposed use'],
     cta: { label: 'Check the plot record', href: '/verify' },
@@ -108,6 +138,11 @@ const HI_COPY: Record<string, HindiCopy> = {
     h1: 'हिमाचल प्रदेश की जमाबंदी ऑनलाइन जाँचें',
     answer: 'हिमाचल की जमाबंदी जाँचने के लिए जिला, तहसील और गाँव की सही जानकारी से रिकॉर्ड पहचानें। इसके बाद खाता, खसरा, दर्ज मालिक, क्षेत्रफल, भूमि की किस्म, इंतकाल और मुकदमे से जुड़ी प्रविष्टियाँ देखें। HimLand Check रिकॉर्ड को व्यवस्थित करने और जाँच योग्य बिंदु पहचानने में सहायता करता है; कानूनी उपयोग के लिए प्रमाणित नकल आवश्यक है।',
     audience: 'यह उन खरीदारों, मालिकों, वारिसों और पेशेवरों के लिए है जिनके पास जमाबंदी PDF है या जो सही रिकॉर्ड ढूँढना चाहते हैं।',
+    localGuide: {
+      title: 'हिमाचल की location hierarchy सही रखें',
+      body: 'जमाबंदी की खोज केवल पास के शहर के नाम पर नहीं, बल्कि राजस्व स्थान पर आधारित होती है। पालमपुर, धर्मशाला या मंडी के पास की संपत्ति किसी विशेष गाँव और तहसील में दर्ज हो सकती है। आधिकारिक रिकॉर्ड में दिए जिला, तहसील या उप-तहसील और गाँव के क्रम से खाता या खसरा मिलाएँ।',
+      checks: ['जिला और तहसील नकल से मिलते हैं', 'राजस्व गाँव को पास के शहर या कॉलोनी से अलग पहचानते हैं', 'खाता, खसरा और रिकॉर्ड वर्ष ठीक लिखते हैं', 'अंतर की पुष्टि पटवारी या तहसील कार्यालय से करते हैं'],
+    },
     steps: ['जिला, तहसील और गाँव के क्रम से रिकॉर्ड ढूँढें।', 'जमाबंदी PDF अपलोड करके उसके रिकॉर्ड और इंतकाल की टिप्पणियाँ पढ़ें।', 'कार्रवाई से पहले निकली जानकारी को प्रमाणित नकल से मिलाएँ।'],
     checks: ['दर्ज मालिकों के समूह और हिस्से', 'खसरा नंबर, क्षेत्रफल और भूमि की किस्म', 'विरासत, बिक्री, बंधक और अन्य इंतकाल टिप्पणियाँ', 'लंबित मुकदमे और धारा 118 से जुड़े प्रश्न'],
     cta: { label: 'जमाबंदी जाँचें', href: '/check' },
@@ -120,6 +155,11 @@ const HI_COPY: Record<string, HindiCopy> = {
     h1: 'हिमाचल प्रदेश भू-नक्शा खसरा मैप',
     answer: 'हिमाचल भू-नक्शा राजस्व गाँव में डिजिटल खसरा प्लॉट का स्थान और आसपास के प्लॉटों की सीमा देखने में सहायता करता है। जिला, तहसील और गाँव चुनकर खसरा नंबर दर्ज करें और मैप को जमाबंदी या पटवारी की प्रमाणित ततीमा से मिलाएँ। मैप स्वामित्व, कब्जे या रास्ते का कानूनी प्रमाण नहीं है।',
     audience: 'यह उन लोगों के लिए है जिनके पास खसरा नंबर है और वे गाँव के मैप में प्लॉट का स्थान देखना चाहते हैं।',
+    localGuide: {
+      title: 'भू-नक्शा का परिणाम गाँव-विशेष होता है',
+      body: 'कांगड़ा, शिमला, मंडी और चंबा जैसे जिलों में मिलते-जुलते या अलग लिप्यंतरण वाले कई राजस्व गाँव हो सकते हैं। सही क्रम जिला, तहसील या उप-तहसील, गाँव और फिर खसरा नंबर है। मैप खाली हो तो पास का गाँव चुनकर निष्कर्ष न निकालें; ततीमा या स्थानीय मैदानी सत्यापन लें।',
+      checks: ['गाँव और उप-तहसील की पुष्टि होती है', 'खसरा और उप-विभाजन जमाबंदी से मिलते हैं', 'सड़क, नाला और पड़ोसी प्लॉट मिलाए जाते हैं', 'डिजिटल कवरेज न मिलने को uncertainty माना जाता है'],
+    },
     steps: ['आधिकारिक भू-नक्शा स्थान का क्रम सही चुनें।', 'जमाबंदी में लिखे खसरा नंबर को ठीक उसी रूप में दर्ज करें।', 'प्लॉट की सीमा, पड़ोसी प्लॉट, सड़क और स्थल-चिह्न को रिकॉर्ड और ततीमा से मिलाएँ।'],
     checks: ['खसरा नंबर और प्लॉट की सीमा', 'पड़ोसी प्लॉट और रास्तों से संबंध', 'भू-नक्शा, जमाबंदी और ततीमा में अंतर', 'चयनित गाँव में मैप की उपलब्धता'],
     cta: { label: 'खसरा मैप खोलें', href: '/map' },
@@ -132,6 +172,11 @@ const HI_COPY: Record<string, HindiCopy> = {
     h1: 'हिमाचल भूमि रिकॉर्ड में इंतकाल जाँचें',
     answer: 'इंतकाल या म्यूटेशन बिक्री, विरासत, उपहार, बँटवारे या बंधक जैसी राजस्व प्रविष्टि को दर्ज करता है। इससे रिकॉर्ड में बदलाव समझने में सहायता मिलती है, लेकिन अकेली इंतकाल प्रविष्टि स्वामित्व प्रमाणपत्र नहीं है। इंतकाल नंबर, तारीख, हस्तांतरक, लाभार्थी, हिस्सा या क्षेत्रफल और स्वीकृति टिप्पणी को deed और नवीनतम प्रमाणित जमाबंदी से मिलाएँ।',
     audience: 'यह उन खरीदारों और वारिसों के लिए है जो समझना चाहते हैं कि जमाबंदी में नाम और हिस्से समय के साथ कैसे बदले।',
+    localGuide: {
+      title: 'स्थानीय रिकॉर्ड के संदर्भ में इंतकाल पढ़ें',
+      body: 'इंतकाल नंबर तभी अर्थपूर्ण है जब गाँव, खाता, खसरा, स्वीकृति तारीख और राजस्व टिप्पणी भी साथ पढ़ी जाए। कांगड़ा या मंडी के रिकॉर्ड में बाद की बिक्री या विरासत प्रविष्टि पुराने जमाबंदी मालिक ब्लॉक में न दिखने वाले बदलाव को समझा सकती है। इसे अकेला स्वामित्व प्रमाण न मानें।',
+      checks: ['इंतकाल उसी गाँव और खाते का है', 'हस्तांतरक, लाभार्थी और वाहक शब्द अलग रखे जाते हैं', 'हिस्सा या क्षेत्रफल टिप्पणी से निकाला जाता है', 'deed, आदेश या विरासत दस्तावेज़ उपलब्ध है'],
+    },
     steps: ['पुरानी जमाबंदी के मालिकों को ऐतिहासिक प्रारंभिक रिकॉर्ड मानें।', 'हर स्वीकृत इंतकाल को तारीख के क्रम में पढ़ें।', 'हस्तांतरक और लाभार्थी अलग करें तथा हिस्सा या क्षेत्रफल deed से मिलाएँ।'],
     checks: ['इंतकाल नंबर और स्वीकृति तारीख', 'हस्तांतरक और लाभार्थी के नाम', 'हस्तांतरित हिस्सा या क्षेत्रफल', 'बंधक, मुकदमा और बाद के बदलाव'],
     cta: { label: 'जमाबंदी PDF जाँचें', href: '/check' },
@@ -144,6 +189,11 @@ const HI_COPY: Record<string, HindiCopy> = {
     h1: 'हिमाचल प्रदेश में जमीन खरीदने से पहले जाँचें',
     answer: 'हिमाचल में जमीन खरीदने से पहले नवीनतम प्रमाणित जमाबंदी, खसरा और खाता विवरण, इंतकाल इतिहास, भू-नक्शा या ततीमा, बंधक और charge entries, अदालत या बँटवारे के मामले, भूमि की किस्म, रास्ता और धारा 118 की पात्रता जाँचें। कोई एक ऑनलाइन पेज साफ title साबित नहीं करता; सभी दस्तावेज़ों का आपस में मिलना और राजस्व तथा पंजीकरण अधिकारियों से सत्यापन आवश्यक है।',
     audience: 'यह उस खरीदार के लिए है जो किसी विशेष प्लॉट का मूल्यांकन कर रहा है, केवल सामान्य जानकारी नहीं खोज रहा।',
+    localGuide: {
+      title: 'दस्तावेज़ों को उसी हिमाचली प्लॉट से मिलाएँ',
+      body: 'विज्ञापन में बाजार, पंचायत या नज़दीकी शहर का नाम हो सकता है, जबकि राजस्व रिकॉर्ड में अलग गाँव और तहसील लिखी हो। token या agreement से पहले जिला, तहसील, गाँव, खाता और खसरा से संपत्ति की एक समान पहचान बनाएँ। फिर जमाबंदी, इंतकाल, भू-नक्शा या ततीमा, रास्ता और बंधक की जानकारी मिलाएँ।',
+      checks: ['विक्रेता का स्थान-विवरण राजस्व गाँव से मिलता है', 'नवीनतम जमाबंदी पुराने इंतकाल से मिलती है', 'सीमा और वास्तविक रास्ता देखा जाता है', 'भुगतान से पहले अंतर लिखित रूप में दर्ज है'],
+    },
     steps: ['जिला, तहसील, गाँव, खाता और खसरा नंबर लिख लें।', 'जमाबंदी के मालिक और इंतकाल श्रृंखला को प्लॉट मैप से मिलाएँ।', 'भुगतान या agreement से पहले पटवारी, तहसील कार्यालय और अधिवक्ता से अंतर की जाँच कराएँ।'],
     checks: ['नवीनतम प्रमाणित जमाबंदी या नकल', 'खसरा, खाता, खेवट और खतौनी की संगति', 'भू-नक्शा, ततीमा, रास्ता और सीमाएँ', 'इंतकाल, बंधक, मुकदमा और धारा 118'],
     cta: { label: 'प्लॉट सत्यापन शुरू करें', href: '/verify' },
@@ -156,6 +206,11 @@ const HI_COPY: Record<string, HindiCopy> = {
     h1: 'हिमाचल में धारा 118 भूमि खरीद जाँच',
     answer: 'हिमाचल प्रदेश Tenancy and Land Reforms Act की धारा 118 गैर-कृषक को भूमि हस्तांतरण पर रोक लगा सकती है या अनुमति तथा किसी लागू अपवाद की आवश्यकता हो सकती है। इसे केवल स्वामित्व की जाँच न मानें। खरीदार की स्थिति, भूमि की किस्म, प्रस्तावित उपयोग और वर्तमान सरकारी आवश्यकताओं की पुष्टि योग्य अधिवक्ता तथा सक्षम प्राधिकारी से करें।',
     audience: 'यह उस संभावित खरीदार के लिए है जिसने प्लॉट पहचान लिया है और जानना चाहता है कि लेन-देन आगे बढ़ सकता है या नहीं।',
+    localGuide: {
+      title: 'धारा 118 के लिए प्लॉट-विशेष सलाह लें',
+      body: 'भूमि कांगड़ा, शिमला, सोलन या किसी अन्य जिले में है, इससे अकेले धारा 118 का उत्तर नहीं मिलता। खरीदार की स्थिति, भूमि की किस्म, प्रस्तावित उपयोग, स्वामित्व संरचना और लागू permission या exception को साथ देखना पड़ता है। ऑनलाइन रिकॉर्ड से प्रश्न तैयार करें, अंतिम कानूनी निर्णय सक्षम प्राधिकारी और अधिवक्ता से लें।',
+      checks: ['नवीनतम रिकॉर्ड से भूमि की किस्म पढ़ी जाती है', 'खरीदार की श्रेणी और उपयोग स्पष्ट हैं', 'permission या exception लिखित रूप में पुष्ट है', 'registration को सभी restrictions की पूर्ति न माना जाए'],
+    },
     steps: ['जमाबंदी में भूमि की किस्म और दर्ज उपयोग देखें।', 'वर्तमान नियमों के अनुसार खरीदार की पात्रता और प्रस्तावित उपयोग जाँचें।', 'लेन-देन से पहले लिखित professional और authority-level पुष्टि लें।'],
     checks: ['कृषि या गैर-कृषि भूमि की किस्म', 'खरीदार की स्थिति और पात्रता', 'आवश्यक अनुमति या लागू अपवाद', 'जमाबंदी, इंतकाल और प्रस्तावित उपयोग की संगति'],
     cta: { label: 'प्लॉट रिकॉर्ड जाँचें', href: '/verify' },
