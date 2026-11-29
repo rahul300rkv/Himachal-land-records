@@ -1,3 +1,4 @@
+import { VerificationSource } from '@/components/seo/VerificationSource';
 import { CircleAlert, FileText, TestTube2 } from 'lucide-react';
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
@@ -156,6 +157,7 @@ export default async function ReportsPage({ params }: Props) {
         </div>
       </section>
 
+      <VerificationSource locale={locale} tool="reports" />
       <DisclaimerPanel className="mt-14" />
     </div>
   );

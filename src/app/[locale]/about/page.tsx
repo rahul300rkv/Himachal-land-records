@@ -64,7 +64,7 @@ export default async function AboutPage({ params }: Props) {
         <p className="mt-3 text-lg leading-relaxed">{t('whoRuns.body', { company: SITE.companyName })}</p>
       </section>
 
-      <section className="mt-10 border-t pt-8">
+      <section id="review-method" className="mt-10 scroll-mt-24 border-t pt-8">
         <h2 className="text-2xl">{locale === 'hi' ? 'स्रोत और जाँच की पद्धति' : 'Sources and review method'}</h2>
         <p className="mt-3 text-lg leading-relaxed">
           {locale === 'hi'
@@ -81,6 +81,18 @@ export default async function AboutPage({ params }: Props) {
       <section className="mt-10 border-t pt-8">
         <h2 className="text-2xl">{t('contact.title')}</h2>
         <p className="mt-3 text-lg leading-relaxed">{t('contact.body')}</p>
+      </section>
+
+      <section id="editorial-corrections" className="mt-10 scroll-mt-24 border-t pt-8">
+        <h2 className="text-2xl">{locale === 'hi' ? 'मार्गदर्शिकाओं में सुधार' : 'Editorial corrections'}</h2>
+        <p className="mt-3 text-lg leading-relaxed">
+          {locale === 'hi'
+            ? 'गलती बताने के लिए पेज का लिंक, संबंधित अंश और उपलब्ध आधिकारिक संदर्भ भेजें। सुधार की पुष्टि के लिए मूल स्रोत देखे जाते हैं। सामग्री में महत्वपूर्ण बदलाव होने पर लेख की अद्यतन तारीख बदलती है।'
+            : 'Send the page link, the relevant passage and any available official reference. Corrections are checked against the underlying source. A substantive change to a guide is reflected in its update date.'}
+        </p>
+        <Link href="/contact" className="mt-3 inline-flex min-h-10 items-center font-semibold text-primary underline">
+          {locale === 'hi' ? 'सुधार भेजें' : 'Suggest a correction'}
+        </Link>
       </section>
 
       <nav aria-label={t('related')} className="mt-12 flex flex-wrap gap-x-6 gap-y-2 border-t pt-6 text-sm">

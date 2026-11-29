@@ -1,3 +1,4 @@
+import { VerificationSource } from '@/components/seo/VerificationSource';
 import { CircleAlert, Info, SearchX, TestTube2 } from 'lucide-react';
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
@@ -261,6 +262,7 @@ export default async function SearchPage({ params, searchParams }: Props) {
         <p className="mt-3 leading-relaxed text-muted-foreground">{t('whatBody')}</p>
       </section>
 
+      <VerificationSource locale={locale} tool="search" />
       <RelatedTools current="search" />
     </div>
   );

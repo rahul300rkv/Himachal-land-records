@@ -1,3 +1,4 @@
+import { JsonLd } from '@/components/seo/JsonLd';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -26,7 +27,6 @@ export default async function BottomFunnelPage({ params }: Props) {
   const page = getLocalizedLandingPage(slug, locale);
   if (!page) notFound();
 
-  const pageUrl = `https://himachal-land-records.vercel.app/${locale}/land-records/${slug}`;
   const faq = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -41,18 +41,17 @@ export default async function BottomFunnelPage({ params }: Props) {
     '@type': 'HowTo',
     name: page.h1,
     description: page.answer,
-    step: page.steps.map((step, index) => ({ '@type': 'HowToStep', position: index + 1, name: `Step ${index + 1}`, text: step })),
-  };
-  const breadcrumbs = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: locale === 'hi' ? 'होम' : 'Home', item: `https://himachal-land-records.vercel.app/${locale}` },
-      { '@type': 'ListItem', position: 2, name: locale === 'hi' ? 'भूमि रिकॉर्ड' : 'Land records', item: `https://himachal-land-records.vercel.app/${locale}/tools` },
-      { '@type': 'ListItem', position: 3, name: page.h1, item: pageUrl },
-    ],
+    step: page.steps.map((step, index) => ({ '@type': 'HowToStep', position: index + 1, name: locale === 'hi' ? `चरण ${index + 1}` : `Step ${index + 1}`, text: step })),
   };
   const hi = locale === 'hi';
+  const examples: Record<string, readonly [string, string]> = {
+    'himachal-jamabandi-checker-online': ["Compare the record year with the mutation date. If the owner table and a later mutation name different parties, keep the recorded shares and the later transfer separate until you have checked the certified record and underlying documents.","रिकॉर्ड वर्ष और इंतकाल की तारीख मिलाएँ। मालिकों की तालिका और बाद के इंतकाल में अलग नाम हों तो प्रमाणित रिकॉर्ड और मूल दस्तावेज़ देखने तक दर्ज हिस्से और बाद का हस्तांतरण अलग रखें।"],
+    'himachal-bhunaksha-khasra-map': ["A subdivision such as 128/2 needs an exact match. When the map does not show it, compare the full number against the nakal and request the plot-specific Tatima or field verification before assuming an adjacent outline is the parcel.","128/2 जैसे उपविभाजन का पूरा नंबर मिलाएँ। नक्शे में वह न मिले तो नकल से नंबर मिलाएँ और किसी पास की सीमा को अपना भूखंड मानने से पहले उसका ततीमा या मैदानी पुष्टि लें।"],
+    'himachal-mutation-intkal-status': ["For each mutation, note the number, status, date, parties and transferred fraction. Check whether a share refers to the whole khasra or to a particular holder’s interest before comparing it with the subsequent record.","हर इंतकाल का नंबर, स्थिति, तारीख, पक्ष और हस्तांतरित अंश लिखें। अगली प्रविष्टि से मिलाने से पहले देखें कि अंश पूरे खसरे का है या किसी खास हिस्सेदार के हक का।"],
+    'documents-before-buying-land-himachal': ["Keep one row per plot: Khasra number, deed schedule, recorded share, map reference and any unresolved checks. This makes it easier to identify when two documents refer to different parcels or when only part of an undivided holding is offered.","हर भूखंड के लिए एक पंक्ति रखें: खसरा नंबर, विलेख का विवरण, दर्ज हिस्सा, नक्शे का संदर्भ और लंबित जाँच। इससे अलग भूखंड वाले दस्तावेज़ या साझा खाते में बेचे जा रहे सीमित हिस्से की पहचान होती है।"],
+    'section-118-land-purchase-himachal': ["Collect the land classification, the buyer’s relevant documents and the intended use before seeking confirmation. Keep the applicable authority’s written response with the purchase file.","पुष्टि लेने से पहले भूमि की दर्ज किस्म, खरीदार के संबंधित दस्तावेज़ और प्रस्तावित उपयोग जुटाएँ। सक्षम प्राधिकारी का लिखित उत्तर खरीद की फ़ाइल में रखें।"],
+  };
+  const example = examples[slug]?.[hi ? 1 : 0];
   const officialSources = [
     { label: hi ? 'हिमाचल राजस्व विभाग' : 'Himachal Pradesh Revenue Department', url: 'https://himachal.nic.in/revenue' },
     { label: hi ? 'ई-हिमभूमि नागरिक रिकॉर्ड' : 'eHimBhoomi citizen land records', url: 'https://himbhoomilmk.nic.in/viewlandrecords.aspx' },
@@ -73,7 +72,7 @@ export default async function BottomFunnelPage({ params }: Props) {
         trail={[
           { name: ui.home, href: '/' },
           { name: ui.tools, href: '/tools' },
-          { name: page.h1, href: '' },
+          { name: page.h1, href: `/land-records/${slug}` },
         ]}
       />
 
@@ -116,6 +115,7 @@ export default async function BottomFunnelPage({ params }: Props) {
       <section className="mt-12 rounded-2xl border border-primary/20 bg-primary/5 p-6 sm:p-8" aria-labelledby="local-checks">
         <h2 id="local-checks" className="text-2xl sm:text-3xl">{page.localGuide.title}</h2>
         <p className="mt-4 max-w-3xl leading-relaxed text-muted-foreground">{page.localGuide.body}</p>
+        {example && <p className="mt-4 max-w-3xl leading-relaxed text-muted-foreground">{example}</p>}
         <ul className="mt-5 grid gap-3 text-muted-foreground sm:grid-cols-2">
           {page.localGuide.checks.map((check) => (
             <li key={check} className="flex gap-3 leading-relaxed"><span className="text-primary">✓</span><span>{check}</span></li>
@@ -165,7 +165,7 @@ export default async function BottomFunnelPage({ params }: Props) {
       </section>
 
       <p className="mt-8 text-sm leading-relaxed text-muted-foreground">{ui.disclaimer}</p>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([faq, howTo, breadcrumbs]) }} />
+      <JsonLd data={[faq, howTo]} />
     </article>
   );
 }

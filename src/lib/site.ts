@@ -5,12 +5,12 @@
  * qualified advocate before relying on them in production.
  */
 export const SITE = {
-  name: 'HimachalLand Check',
+  name: 'HimLand Check',
   companyName: 'Himland Check',
   contactEmail: 'himlandcheck@gmail.com',
   /** Public service address supplied for the local entity profile. */
   address: {
-    streetAddress: 'Nehru Chowk',
+    streetAddress: 'Nehru Chowk, Tehsil Palampur, District Kangra',
     addressLocality: 'Palampur',
     addressRegion: 'Himachal Pradesh',
     postalCode: '176061',

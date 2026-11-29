@@ -56,5 +56,12 @@ export default async function ContactPage({ params }: Props) {
 
     <section className="mt-8 rounded-2xl border border-notice-border bg-notice p-6"><ShieldAlert className="size-7 text-notice-foreground" aria-hidden="true" /><h2 className="mt-4 text-2xl">{copy.privacyTitle}</h2><p className="mt-3 leading-7 text-notice-foreground">{copy.privacyBody}</p></section>
     <section className="mt-8 rounded-2xl border bg-card p-6 sm:p-8"><h2 className="text-2xl">{copy.limitsTitle}</h2><p className="mt-3 leading-7 text-muted-foreground">{copy.limitsBody}</p><h2 className="mt-7 text-2xl">{copy.officialTitle}</h2><p className="mt-3 leading-7 text-muted-foreground">{copy.officialBody}</p></section>
+    <section className="mt-8 border-t border-border pt-6" aria-labelledby="service-address">
+      <h2 id="service-address" className="text-2xl">{locale === 'hi' ? 'सेवा संपर्क पता' : 'Service contact address'}</h2>
+      <address className="mt-3 not-italic text-muted-foreground">
+        {locale === 'hi' ? 'नेहरू चौक, पालमपुर, तहसील पालमपुर, जिला कांगड़ा, हिमाचल प्रदेश — ' : `${SITE.address.streetAddress}, ${SITE.address.addressRegion} — `}
+        {SITE.address.postalCode}
+      </address>
+    </section>
   </article>;
 }

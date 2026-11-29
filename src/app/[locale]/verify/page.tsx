@@ -1,3 +1,4 @@
+import { VerificationSource } from '@/components/seo/VerificationSource';
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { VerificationWorkspace } from '@/components/verification/VerificationWorkspace';
@@ -29,6 +30,7 @@ export default async function VerifyPage({ params }: Props) {
         titleClassName="text-3xl sm:text-5xl"
       />
       <div className="mt-10"><VerificationWorkspace /></div>
+      <VerificationSource locale={locale} tool="verify" />
       <RelatedTools current="verify" />
     </article>
   );

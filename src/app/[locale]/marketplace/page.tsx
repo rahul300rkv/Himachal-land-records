@@ -1,3 +1,4 @@
+import { VerificationSource } from '@/components/seo/VerificationSource';
 import { Calculator, CircleAlert, FileSearch, MapPinned, Plus, SearchX, TestTube2, type LucideIcon } from 'lucide-react';
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
@@ -153,6 +154,7 @@ export default async function MarketplacePage({ params, searchParams }: Props) {
         )}
       </section>
 
+      <VerificationSource locale={locale} tool="marketplace" />
       <DisclaimerPanel
         className="mt-14"
         points={['independent', 'marketplace', 'notLegalRecord', 'verify', 'landLaws']}
