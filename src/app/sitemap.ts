@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next';
 import { routing } from '@/i18n/routing';
 import { absoluteUrl } from '@/lib/utils';
 import { BLOG_GUIDES } from '@/lib/blog-guides';
+import { LANDING_PAGES } from '@/lib/seo/landing-pages';
 
 // Public, indexable pages. (Record pages hold personal data and are deliberately excluded;
 // add individual marketplace listings here once you want them indexed.)
@@ -20,6 +21,7 @@ const PATHS = [
   '/blog',
   '/blog/7-documents-before-buying-land',
   ...BLOG_GUIDES.map(({ slug }) => `/blog/${slug}`),
+  ...LANDING_PAGES.map(({ slug }) => `/land-records/${slug}`),
   '/about',
   '/contact',
   '/disclaimer',
