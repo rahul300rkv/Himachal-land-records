@@ -65,6 +65,20 @@ export default async function AboutPage({ params }: Props) {
       </section>
 
       <section className="mt-10 border-t pt-8">
+        <h2 className="text-2xl">{locale === 'hi' ? 'स्रोत और जाँच की पद्धति' : 'Sources and review method'}</h2>
+        <p className="mt-3 text-lg leading-relaxed">
+          {locale === 'hi'
+            ? 'HimLand Check सार्वजनिक हिमाचल भूमि-रिकॉर्ड workflows, उपलब्ध Jamabandi और BhuNaksha जानकारी तथा उपयोगकर्ता द्वारा दिए दस्तावेज़ों को व्यवस्थित करने में सहायता करता है। AI से निकली जानकारी को मूल PDF, प्रमाणित नकल, mutation register, registered deed और संबंधित राजस्व कार्यालय से मिलाना आवश्यक है।'
+            : 'HimLand Check organises public Himachal land-record workflows, available Jamabandi and BhuNaksha information, and documents supplied by users. Information extracted with AI must be compared with the original PDF, certified nakal, mutation register, registered deed and the relevant revenue office.'}
+        </p>
+        <p className="mt-3 text-lg leading-relaxed">
+          {locale === 'hi'
+            ? 'स्थानीय संपर्क पता: नेहरू चौक, पालमपुर, तहसील पालमपुर, जिला कांगड़ा, हिमाचल प्रदेश — 176061। यह पता सेवा-संपर्क के लिए है; इसे सरकारी कार्यालय या प्रमाणित रिकॉर्ड जारी करने वाला केंद्र न मानें।'
+            : 'Local service address: Nehru Chowk, Palampur, Tehsil Palampur, District Kangra, Himachal Pradesh — 176061. This is a service contact address; it is not a government office or a centre issuing certified records.'}
+        </p>
+      </section>
+
+      <section className="mt-10 border-t pt-8">
         <h2 className="text-2xl">{t('contact.title')}</h2>
         <p className="mt-3 text-lg leading-relaxed">{t('contact.body')}</p>
       </section>
