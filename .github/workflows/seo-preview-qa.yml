@@ -1,0 +1,69 @@
+name: Verify bilingual Jamabandi checker layout
+on:
+  pull_request:
+    branches: [seo/page-by-page-review]
+permissions:
+  contents: read
+jobs:
+  checker:
+    if: github.head_ref == 'qa/seo-preview'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Exercise upload and report layout with synthetic data
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {chromium,devices} from 'playwright';
+          const origin='https://himachal-land-records.vercel.app';
+          const payload={result:{
+            score:55,band:'high',flags:[{code:'EXTRACTION_INCOMPLETE',severity:'medium',penalty:1,params:{}}],
+            summary:{refNo:'TEST-1',khata:'17',village:'उदाहरण',tehsil:'Test',areaSqm:640,area:{kanal:1,marla:2,sqm:640},shareHolders:1,mutationCount:1,pendingCases:1,litigationCount:1,extractionComplete:false,lowConfidenceCount:1},
+            owners:[{names:'परीक्षण मालिक',shareNum:3,sharePct:37.5}],
+            khasras:[{number:'5/1',area:'00-06-40',landClass:'बागीचा',possession:'काश्त स्वयं'}],
+            mutations:[{number:'2061',kind:'sale',date:'15/07/2025',area:'00-00-80',buyer:'परीक्षण प्राप्तकर्ता',note:'मूल इंतकाल टिप्पणी का परीक्षण। '.repeat(16)}],
+            litigation:[{caseNo:'TEST-CASE',caseType:'Partition',court:'Test Court',filedOn:null,status:'Pending'}],
+            ownerUpdates:[{mutationNumber:'2061',names:'परीक्षण प्राप्तकर्ता',share:'1/8',date:'15/07/2025'}]
+          }};
+          let deployed=false;
+          for(let attempt=0;attempt<18;attempt++){
+            const body=await fetch(origin+'/en/check',{cache:'no-store'}).then(r=>r.text());
+            if(body.includes('nakal-upload-privacy')){deployed=true;break;}
+            await new Promise(resolve=>setTimeout(resolve,8000));
+          }
+          assert.ok(deployed,'Production checker did not update');
+          const browser=await chromium.launch();
+          try {
+            for(const locale of ['en','hi']){
+              for(const mobile of [true,false]){
+                const context=await browser.newContext(mobile?devices['Pixel 7']:{viewport:{width:1280,height:900}});
+                const page=await context.newPage();
+                const errors=[];
+                await page.route('**/api/nakal/analyze',route=>route.fulfill({json:payload}));
+                page.on('pageerror',error=>errors.push(error.message));
+                await page.goto(origin+'/'+locale+'/check');
+                const input=page.locator('#nakal-file');
+                const button=page.getByRole('button',{name:locale==='en'?'Check this record':'इस अभिलेख की जाँच करें',exact:true});
+                assert.ok(await button.isDisabled());
+                await input.setInputFiles({name:'test.pdf',mimeType:'application/pdf',buffer:Buffer.from('%PDF-1.4')});
+                await button.click();
+                for(const id of ['khasras','mutations','litigation','ownerUpdates']){
+                  const card=page.locator('#nakal-'+id).locator('xpath=../..');
+                  await card.locator('h2').waitFor();
+                  assert.equal(await card.locator('ul').isVisible(),mobile);
+                  assert.equal(await card.locator('table').isVisible(),!mobile);
+                }
+                assert.ok(await page.getByText('37.5%',{exact:false}).first().isVisible());
+                assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0);
+                assert.deepEqual(errors,[]);
+                console.log('CHECKER PASS',locale,mobile?'mobile':'desktop');
+                await context.close();
+              }
+            }
+          } finally {await browser.close();}
+          JS
