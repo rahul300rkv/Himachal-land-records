@@ -134,6 +134,28 @@ export default async function ReportsPage({ params }: Props) {
         )}
       </section>
 
+      <section className="mt-14 border-t border-border pt-8" aria-labelledby="report-next-title">
+        <h2 id="report-next-title" className="text-2xl sm:text-3xl">
+          {locale === 'hi' ? 'रिपोर्ट के बाद अगली जाँच' : 'Continue checking the property after the report'}
+        </h2>
+        <p className="mt-3 max-w-3xl leading-relaxed text-muted-foreground">
+          {locale === 'hi'
+            ? 'रिपोर्ट को screening aid की तरह पढ़ें। मूल जमाबंदी, भू-नक्शा, इंतकाल, रास्ता और लागू अनुमति की पुष्टि संबंधित रिकॉर्ड और योग्य पेशेवरों से करें।'
+            : 'Use a report as a screening aid. Confirm the original Jamabandi, BhuNaksha, mutations, access and applicable permissions against official records and qualified professional advice.'}
+        </p>
+        <div className="mt-5 flex flex-wrap gap-3">
+          {[
+            ['/search', locale === 'hi' ? 'जमाबंदी खोजें' : 'Search records'],
+            ['/map', locale === 'hi' ? 'भू-नक्शा खोलें' : 'Open BhuNaksha'],
+            ['/verify', locale === 'hi' ? 'प्लॉट सत्यापित करें' : 'Verify the plot'],
+          ].map(([href, label]) => (
+            <Link key={href} href={href as '/search' | '/map' | '/verify'} className="rounded-full border border-border bg-card px-4 py-2.5 font-semibold text-primary transition hover:border-primary hover:bg-muted">
+              {label}
+            </Link>
+          ))}
+        </div>
+      </section>
+
       <DisclaimerPanel className="mt-14" />
     </div>
   );
