@@ -1,9 +1,10 @@
 import { Mail, TriangleAlert } from 'lucide-react';
 import Image from 'next/image';
-import { useTranslations } from 'next-intl';
+import { getLocale, getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { Logo } from './Logo';
 import { SITE } from '@/lib/site';
+import { getLocalizedLandingPage } from '@/lib/seo/landing-pages';
 
 const LEGAL_LINKS = [
   { href: '/disclaimer', key: 'disclaimer' },
@@ -13,15 +14,28 @@ const LEGAL_LINKS = [
 
 const linkClass = 'inline-flex min-h-12 items-center text-muted-foreground hover:text-primary hover:underline';
 
-export function Footer() {
-  const t = useTranslations('Footer');
-  const nav = useTranslations('Navigation');
+export async function Footer() {
+  const [t, nav, locale] = await Promise.all([
+    getTranslations('Footer'),
+    getTranslations('Navigation'),
+    getLocale(),
+  ]);
   const year = new Date().getFullYear();
+  const landingSlugs = [
+    'himachal-jamabandi-checker-online',
+    'himachal-bhunaksha-khasra-map',
+    'himachal-mutation-intkal-status',
+    'documents-before-buying-land-himachal',
+    'section-118-land-purchase-himachal',
+  ];
+  const landingPages = landingSlugs
+    .map((slug) => getLocalizedLandingPage(slug, locale))
+    .filter((page): page is NonNullable<typeof page> => Boolean(page));
 
   return (
     <footer className="mt-12 border-t bg-muted/50 pb-20 lg:pb-24">
       <div className="container py-10">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr]">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
           <div className="max-w-sm space-y-4 sm:col-span-2 lg:col-span-1">
             <Logo />
             <p className="text-sm text-muted-foreground">{t('tagline')}</p>
@@ -54,6 +68,21 @@ export function Footer() {
                   </a>
                 </li>
               )}
+            </ul>
+          </nav>
+
+          <nav aria-label={locale === 'hi' ? 'लोकप्रिय खोज' : 'Popular searches'}>
+            <h2 className="font-sans text-sm font-semibold tracking-normal">
+              {locale === 'hi' ? 'लोकप्रिय खोज' : 'Popular searches'}
+            </h2>
+            <ul className="mt-3 text-base">
+              {landingPages.map((page) => (
+                <li key={page.slug}>
+                  <Link href={`/land-records/${page.slug}`} className={linkClass}>
+                    {page.h1}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </nav>
 
