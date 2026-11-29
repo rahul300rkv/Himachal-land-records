@@ -40,7 +40,7 @@ function lastModified(path: string) {
 
 function priority(path: string) {
   if (path === '') return 1;
-  if (path === '/search' || path === '/verify' || path === '/blog') return 0.8;
+  if (path === '/search' || path === '/verify' || path === '/blog' || path.startsWith('/land-records/')) return 0.8;
   if (path.startsWith('/blog/')) return 0.75;
   return 0.7;
 }
