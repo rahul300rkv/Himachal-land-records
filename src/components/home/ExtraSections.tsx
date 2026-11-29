@@ -1,3 +1,4 @@
+import { BookOpen } from 'lucide-react';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { getLocalizedLandingPage } from '@/lib/seo/landing-pages';
 import { Link } from '@/i18n/navigation';
@@ -52,10 +53,17 @@ export async function HomeExtraSections() {
               <Link
                 key={page.slug}
                 href={`/land-records/${page.slug}`}
-                className="rounded-2xl border border-border bg-card p-5 transition hover:border-primary hover:bg-muted"
+                className="group relative flex min-h-52 flex-col rounded-2xl border-2 border-primary/20 bg-card p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-primary hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
               >
-                <h3 className="font-semibold">{page.h1}</h3>
+                <span className="inline-flex w-fit items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-primary">
+                  <BookOpen className="size-3.5" aria-hidden="true" />
+                  {locale === 'hi' ? 'मार्गदर्शिका' : 'Guide'}
+                </span>
+                <h3 className="mt-4 text-lg font-semibold leading-snug text-foreground group-hover:text-primary">{page.h1}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{page.description}</p>
+                <span className="mt-auto pt-5 text-sm font-semibold text-primary underline decoration-primary/30 underline-offset-4 group-hover:decoration-primary">
+                  {locale === 'hi' ? 'मार्गदर्शिका पढ़ें' : 'Read this guide'}
+                </span>
               </Link>
             ))}
           </div>
