@@ -1,3 +1,4 @@
+import { VerificationSource } from '@/components/seo/VerificationSource';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
@@ -54,6 +55,7 @@ export default async function CheckPage({ params }: Props) {
           ))}
         </div>
       </section>
+      <VerificationSource locale={locale} tool="check" />
       <RelatedTools current="nakal" />
       <DisclaimerPanel />
     </article>

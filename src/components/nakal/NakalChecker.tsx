@@ -84,6 +84,7 @@ export function NakalChecker() {
           id="nakal-file"
           type="file"
           accept="application/pdf"
+          aria-describedby="nakal-upload-privacy"
           onChange={(e) => { setFile(e.target.files?.[0] ?? null); setResult(null); setError(null); }}
           className="block w-full text-sm file:mr-3 file:rounded-md file:border-0 file:bg-secondary file:px-4 file:py-2 file:text-sm file:font-medium"
         />
@@ -91,7 +92,8 @@ export function NakalChecker() {
           {loading ? <Loader2 className="animate-spin" aria-hidden="true" /> : <FileUp aria-hidden="true" />}
           {loading ? t('analyzing') : t('analyze')}
         </Button>
-        <p className="text-xs text-muted-foreground">{t('privacy')}</p>
+        <p id="nakal-upload-privacy" className="text-xs text-muted-foreground">{t('privacy')}</p>
+        <span role="status" className="sr-only">{loading ? t('analyzing') : ''}</span>
       </div>
 
       {error && (

@@ -1,3 +1,4 @@
+import { VerificationSource } from '@/components/seo/VerificationSource';
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
@@ -91,6 +92,7 @@ export default async function MapPage({ params }: Props) {
         />
       </figure>
       <p className="mt-5 rounded-xl border border-notice-border bg-notice px-4 py-3 text-sm text-notice-foreground">{t('notice')}</p>
+      <VerificationSource locale={locale} tool="map" />
       <RelatedTools current="map" />
       <JsonLd data={faqSchema} />
     </article>

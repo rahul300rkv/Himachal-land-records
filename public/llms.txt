@@ -1,4 +1,4 @@
-# HimachalLand Check
+# HimLand Check
 
 > An independent, bilingual land-record research and buyer-education service for Himachal Pradesh, India. It is not a government website and does not issue certified records or legal opinions.
 
@@ -16,8 +16,7 @@
 - Hindi home: /hi
 - English tools: /en/tools
 - Hindi tools: /hi/tools
-- English verification workspace: /en/verify
-- Hindi verification workspace: /hi/verify
+
 - English buyer guide: /en/blog/7-documents-before-buying-land
 - Hindi buyer guide: /hi/blog/7-documents-before-buying-land
 - English Jamabandi guide: /en/land-records/himachal-jamabandi-checker-online

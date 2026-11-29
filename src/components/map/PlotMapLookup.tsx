@@ -219,7 +219,7 @@ export function PlotMapLookup() {
         <div className="mt-6 grid gap-5 sm:grid-cols-2">
           <div className="min-w-0">
             <Label htmlFor="map-district">{t('districtLabel')}</Label>
-            <Select id="map-district" value={districtId} disabled={loading === 'districts'} aria-invalid={Boolean(errors.district)} onChange={(event) => {
+            <Select id="map-district" value={districtId} disabled={loading === 'districts'} aria-invalid={Boolean(errors.district)} aria-describedby={errors.district ? 'map-district-error' : undefined} onChange={(event) => {
               const nextDistrict = event.target.value;
               setDistrictId(nextDistrict); setTehsilId(''); setVillageId(''); setErrors((current) => ({ ...current, district: '', tehsil: '', village: '' }));
               syncMapQuery(nextDistrict, '', '', '');
@@ -227,11 +227,11 @@ export function PlotMapLookup() {
               <option value="">{loading === 'districts' ? t('loading') : t('districtPlaceholder')}</option>
               {districts.map((item) => <option key={item.id} value={item.id}>{locale === 'hi' ? item.hi : item.name}</option>)}
             </Select>
-            {errors.district && <p className="mt-1.5 text-sm text-destructive">{errors.district}</p>}
+            {errors.district && <p id="map-district-error" className="mt-1.5 text-sm text-destructive">{errors.district}</p>}
           </div>
           <div className="min-w-0">
             <Label htmlFor="map-tehsil">{t('tehsilLabel')}</Label>
-            <Select id="map-tehsil" value={tehsilId} disabled={!districtId || loading === 'tehsils'} aria-invalid={Boolean(errors.tehsil)} onChange={(event) => {
+            <Select id="map-tehsil" value={tehsilId} disabled={!districtId || loading === 'tehsils'} aria-invalid={Boolean(errors.tehsil)} aria-describedby={errors.tehsil ? 'map-tehsil-error' : undefined} onChange={(event) => {
               const nextTehsil = event.target.value;
               setTehsilId(nextTehsil); setVillageId(''); setErrors((current) => ({ ...current, tehsil: '', village: '' }));
               syncMapQuery(districtId, nextTehsil, '', '');
@@ -239,11 +239,11 @@ export function PlotMapLookup() {
               <option value="">{loading === 'tehsils' ? t('loading') : t('tehsilPlaceholder')}</option>
               {tehsils.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
             </Select>
-            {errors.tehsil && <p className="mt-1.5 text-sm text-destructive">{errors.tehsil}</p>}
+            {errors.tehsil && <p id="map-tehsil-error" className="mt-1.5 text-sm text-destructive">{errors.tehsil}</p>}
           </div>
           <div className="min-w-0">
             <Label htmlFor="map-village">{t('villageLabel')}</Label>
-            <Select id="map-village" value={villageId} disabled={!tehsilId || loading === 'villages'} aria-invalid={Boolean(errors.village)} onChange={(event) => {
+            <Select id="map-village" value={villageId} disabled={!tehsilId || loading === 'villages'} aria-invalid={Boolean(errors.village)} aria-describedby={errors.village ? 'map-village-error' : undefined} onChange={(event) => {
               const nextVillage = event.target.value;
               setVillageId(nextVillage); setErrors((current) => ({ ...current, village: '' }));
               syncMapQuery(districtId, tehsilId, nextVillage, plot);
@@ -251,7 +251,7 @@ export function PlotMapLookup() {
               <option value="">{loading === 'villages' ? t('loading') : t('villagePlaceholder')}</option>
               {villages.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
             </Select>
-            {errors.village && <p className="mt-1.5 text-sm text-destructive">{errors.village}</p>}
+            {errors.village && <p id="map-village-error" className="mt-1.5 text-sm text-destructive">{errors.village}</p>}
           </div>
           <div className="min-w-0">
             <Label htmlFor="plot-number">{t('plotLabel')}</Label>

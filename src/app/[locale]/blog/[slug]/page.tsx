@@ -7,6 +7,7 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import type { Locale } from '@/i18n/routing';
 import { BLOG_GUIDES, getBlogGuide, type BlogGuide } from '@/lib/blog-guides';
+import { getRelatedBlogGuides } from '@/lib/seo/related-blog-guides';
 import { pageMetadata } from '@/lib/seo';
 import { absoluteUrl } from '@/lib/utils';
 
@@ -228,7 +229,7 @@ export default async function GuidePage({ params }: Props) {
   const faqSection = guide.sections.find(isFaqSection);
   const faqItems = faqSection ? parseFaq(faqSection.list?.[language] ?? []) : [];
   const modifiedAt = guide.updatedAt ?? guide.publishedAt;
-  const relatedGuides = BLOG_GUIDES.filter((g) => g.slug !== guide.slug).slice(0, 3);
+  const relatedGuides = getRelatedBlogGuides(slug);
 
   const jsonLd: Record<string, unknown>[] = [
     {
@@ -242,22 +243,8 @@ export default async function GuidePage({ params }: Props) {
       dateModified: modifiedAt,
       inLanguage: language === 'hi' ? 'hi-IN' : 'en-IN',
       mainEntityOfPage: articleUrl,
-      author: {
-        '@type': 'Organization',
-        name: 'HimLand Check',
-        url: absoluteUrl('/'),
-        knowsAbout: ['Himachal Pradesh land records', 'Jamabandi', 'BhuNaksha', 'mutation and intkal', 'land purchase due diligence'],
-      },
+      author: { '@type': 'Organization', name: 'HimLand Check', url: absoluteUrl(`/${locale}/about`) },
       publisher: { '@id': `${absoluteUrl('/')}#organization` },
-    },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: labels.home, item: absoluteUrl(`/${locale}`) },
-        { '@type': 'ListItem', position: 2, name: labels.blog, item: absoluteUrl(`/${locale}/blog`) },
-        { '@type': 'ListItem', position: 3, name: guide.title[language], item: articleUrl },
-      ],
     },
   ];
 
@@ -312,6 +299,10 @@ export default async function GuidePage({ params }: Props) {
         </p>
 
         <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{guide.intro[language]}</p>
+        <p className="mt-3 text-sm text-muted-foreground">
+          {language === 'hi' ? 'लेखक' : 'Written by'}{' '}
+          <a href={`/${locale}/about#review-method`} className="font-semibold text-primary underline underline-offset-4">HimLand Check</a>
+        </p>
       </header>
 
       <figure className="concept-card relative mt-9 aspect-[16/9] overflow-hidden rounded-3xl border bg-muted shadow-[8px_9px_0_rgba(42,16,45,0.08)]">
@@ -381,6 +372,12 @@ export default async function GuidePage({ params }: Props) {
         </div>
       </aside>
 
+      <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
+        {language === 'hi'
+          ? 'संबंधित सरकारी संदर्भ नीचे दिए गए हैं। वर्तमान जानकारी की पुष्टि सीधे मूल स्रोत से करें।'
+          : 'The government references below let you verify the details and confirm the current procedure.'}
+        {' '}<a href={`/${locale}/about#editorial-corrections`} className="font-semibold text-primary underline underline-offset-4">{language === 'hi' ? 'स्रोत और सुधार नीति' : 'Sources and corrections policy'}</a>
+      </p>
       {/* Sources */}
       <section className="mt-8 rounded-xl border bg-muted/50 p-6">
         <h2 className="text-xl">{labels.sources}</h2>
