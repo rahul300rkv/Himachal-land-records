@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { getLandingPage, LANDING_PAGES } from '@/lib/seo/landing-pages';
+import { getLocalizedLandingPage, LANDING_PAGES } from '@/lib/seo/landing-pages';
 import { absoluteUrl } from '@/lib/utils';
 import { pageMetadata } from '@/lib/seo';
 import { setRequestLocale } from 'next-intl/server';
@@ -15,7 +15,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
-  const page = getLandingPage(slug);
+  const page = getLocalizedLandingPage(slug, locale);
   if (!page) return {};
   return pageMetadata({ locale, path: `/land-records/${slug}`, title: page.title, description: page.description });
 }
@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function BottomFunnelPage({ params }: Props) {
   const { locale, slug } = await params;
   setRequestLocale(locale as Locale);
-  const page = getLandingPage(slug);
+  const page = getLocalizedLandingPage(slug, locale);
   if (!page) notFound();
 
   const url = absoluteUrl(`/${locale}/land-records/${page.slug}`);
@@ -45,17 +45,23 @@ export default async function BottomFunnelPage({ params }: Props) {
       acceptedAnswer: { '@type': 'Answer', text: item.answer },
     })),
   };
+  const hi = locale === 'hi';
+  const ui = hi ? {
+    home: 'होम', tools: 'भूमि रिकॉर्ड टूल', eyebrow: 'हिमाचल भूमि रिकॉर्ड', steps: 'इस जाँच का उपयोग कैसे करें', checks: 'क्या जाँचें', audience: 'यह किसके लिए है', faq: 'अक्सर पूछे जाने वाले प्रश्न', related: 'सत्यापन जारी रखें', disclaimer: 'HimLand Check एक स्वतंत्र संदर्भ टूल है। ऑनलाइन परिणाम प्रमाणित रिकॉर्ड, title opinion या स्वामित्व का प्रमाण नहीं हैं। कार्रवाई से पहले आधिकारिक पोर्टल, पटवारी, तहसील कार्यालय और योग्य अधिवक्ता से सत्यापन करें।',
+  } : {
+    home: 'Home', tools: 'Land-record tools', eyebrow: 'Himachal land records', steps: 'How to use this check', checks: 'What to verify', audience: 'Who this is for', faq: 'Frequently asked questions', related: 'Continue your verification', disclaimer: 'HimLand Check is an independent reference tool. Online results are not certified records, title opinions or proof of ownership. Verify important facts with the official portal, Patwari, Tehsil office and a qualified advocate before acting.',
+  };
 
   return (
     <article className="container max-w-5xl py-8 sm:py-12">
       <nav aria-label="Breadcrumb" className="mb-8 text-sm text-muted-foreground">
-        <Link href={`/${locale}`}>Home</Link><span className="mx-2">/</span>
-        <Link href={`/${locale}/tools`}>Land-record tools</Link><span className="mx-2">/</span>
+        <Link href={`/${locale}`}>{ui.home}</Link><span className="mx-2">/</span>
+        <Link href={`/${locale}/tools`}>{ui.tools}</Link><span className="mx-2">/</span>
         <span>{page.h1}</span>
       </nav>
 
       <header className="max-w-3xl">
-        <p className="text-sm font-semibold uppercase tracking-[0.18em] text-leaf">Himachal land records</p>
+        <p className="text-sm font-semibold uppercase tracking-[0.18em] text-leaf">{ui.eyebrow}</p>
         <h1 className="mt-3 text-4xl leading-tight sm:text-5xl">{page.h1}</h1>
         <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{page.answer}</p>
         <div className="mt-7 flex flex-wrap gap-3">
@@ -72,13 +78,13 @@ export default async function BottomFunnelPage({ params }: Props) {
 
       <div className="mt-12 grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
         <section className="rounded-2xl border border-border bg-card p-6 sm:p-8" aria-labelledby="steps">
-          <h2 id="steps" className="text-2xl sm:text-3xl">How to use this check</h2>
+          <h2 id="steps" className="text-2xl sm:text-3xl">{ui.steps}</h2>
           <ol className="mt-5 list-decimal space-y-4 pl-5 text-muted-foreground">
             {page.steps.map((step) => <li key={step} className="pl-1 leading-relaxed">{step}</li>)}
           </ol>
         </section>
         <section className="rounded-2xl border border-amber-300/70 bg-amber-50/70 p-6 dark:border-amber-400/30 dark:bg-amber-950/20 sm:p-8" aria-labelledby="checks">
-          <h2 id="checks" className="text-2xl sm:text-3xl">What to verify</h2>
+          <h2 id="checks" className="text-2xl sm:text-3xl">{ui.checks}</h2>
           <ul className="mt-5 space-y-3 text-muted-foreground">
             {page.checks.map((check) => <li key={check} className="flex gap-3 leading-relaxed"><span className="text-primary">✓</span><span>{check}</span></li>)}
           </ul>
@@ -86,12 +92,12 @@ export default async function BottomFunnelPage({ params }: Props) {
       </div>
 
       <section className="mt-12 max-w-3xl" aria-labelledby="for-who">
-        <h2 id="for-who" className="text-2xl sm:text-3xl">Who this is for</h2>
+        <h2 id="for-who" className="text-2xl sm:text-3xl">{ui.audience}</h2>
         <p className="mt-3 leading-relaxed text-muted-foreground">{page.audience}</p>
       </section>
 
       <section className="mt-12 max-w-3xl" aria-labelledby="faq">
-        <h2 id="faq" className="text-2xl sm:text-3xl">Frequently asked questions</h2>
+        <h2 id="faq" className="text-2xl sm:text-3xl">{ui.faq}</h2>
         <div className="mt-5 divide-y divide-border rounded-2xl border border-border bg-card">
           {page.faq.map((item) => (
             <details key={item.question} className="px-5 py-1">
@@ -103,7 +109,7 @@ export default async function BottomFunnelPage({ params }: Props) {
       </section>
 
       <section className="mt-12 rounded-2xl border border-border bg-card p-6 sm:p-8" aria-labelledby="related">
-        <h2 id="related" className="text-2xl">Continue your verification</h2>
+        <h2 id="related" className="text-2xl">{ui.related}</h2>
         <div className="mt-5 grid gap-3 sm:grid-cols-3">
           {page.related.map((link) => (
             <Link key={link.href} href={`/${locale}${link.href}`} className="rounded-xl border border-border px-4 py-4 font-semibold transition hover:border-primary hover:bg-muted">
@@ -113,7 +119,7 @@ export default async function BottomFunnelPage({ params }: Props) {
         </div>
       </section>
 
-      <p className="mt-8 text-sm leading-relaxed text-muted-foreground">HimLand Check is an independent reference tool. Online results are not certified records, title opinions or proof of ownership. Verify important facts with the official portal, Patwari, Tehsil office and a qualified advocate before acting.</p>
+      <p className="mt-8 text-sm leading-relaxed text-muted-foreground">{ui.disclaimer}</p>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faq) }} />
     </article>
