@@ -53,6 +53,13 @@ export default async function BottomFunnelPage({ params }: Props) {
     ],
   };
   const hi = locale === 'hi';
+  const officialSources = [
+    { label: hi ? 'हिमाचल राजस्व विभाग' : 'Himachal Pradesh Revenue Department', url: 'https://himachal.nic.in/revenue' },
+    { label: hi ? 'ई-हिमभूमि नागरिक रिकॉर्ड' : 'eHimBhoomi citizen land records', url: 'https://himbhoomilmk.nic.in/viewlandrecords.aspx' },
+    ...(slug === 'himachal-bhunaksha-khasra-map'
+      ? [{ label: hi ? 'हिमाचल भू-नक्शा पोर्टल' : 'Himachal BhuNaksha portal', url: 'https://bhunakshahp.nic.in/' }]
+      : []),
+  ];
   const ui = hi ? {
     home: 'होम', tools: 'भूमि रिकॉर्ड टूल', eyebrow: 'हिमाचल भूमि रिकॉर्ड', steps: 'इस जाँच का उपयोग कैसे करें', checks: 'क्या जाँचें', audience: 'यह किसके लिए है', local: 'स्थानीय जाँच के महत्वपूर्ण बिंदु', faq: 'अक्सर पूछे जाने वाले प्रश्न', related: 'सत्यापन जारी रखें', disclaimer: 'HimLand Check एक स्वतंत्र संदर्भ टूल है। ऑनलाइन परिणाम प्रमाणित रिकॉर्ड, title opinion या स्वामित्व का प्रमाण नहीं हैं। कार्रवाई से पहले आधिकारिक पोर्टल, पटवारी, तहसील कार्यालय और योग्य अधिवक्ता से सत्यापन करें।',
   } : {
@@ -112,6 +119,24 @@ export default async function BottomFunnelPage({ params }: Props) {
         <ul className="mt-5 grid gap-3 text-muted-foreground sm:grid-cols-2">
           {page.localGuide.checks.map((check) => (
             <li key={check} className="flex gap-3 leading-relaxed"><span className="text-primary">✓</span><span>{check}</span></li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="mt-12 rounded-2xl border border-border bg-muted/40 p-6 sm:p-8" aria-labelledby="official-sources">
+        <h2 id="official-sources" className="text-2xl sm:text-3xl">{hi ? 'आधिकारिक स्रोत और अंतिम पुष्टि' : 'Official sources and final verification'}</h2>
+        <p className="mt-3 leading-relaxed text-muted-foreground">
+          {hi
+            ? 'यह मार्गदर्शिका सरकारी रिकॉर्ड का विकल्प नहीं है। नीचे दिए आधिकारिक स्रोतों से वर्तमान प्रविष्टि, पोर्टल की उपलब्धता और लागू प्रक्रिया की स्वतंत्र पुष्टि करें।'
+            : 'This guide is not a government record. Use the official sources below to independently confirm the current entry, portal availability and applicable process.'}
+        </p>
+        <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+          {officialSources.map((source) => (
+            <li key={source.url}>
+              <a href={source.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary underline-offset-4 hover:underline">
+                {source.label} <span aria-hidden="true">↗</span>
+              </a>
+            </li>
           ))}
         </ul>
       </section>
