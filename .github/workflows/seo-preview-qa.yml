@@ -1,45 +1,97 @@
-name: Diagnose map largest paint
+name: Production map regression check
 on:
   pull_request:
     branches: [seo/page-by-page-review]
 permissions:
   contents: read
 jobs:
-  diagnose:
+  mobile:
     if: github.head_ref == 'qa/seo-preview'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install --no-save playwright
+      - run: npm install --no-save playwright lighthouse
       - run: npx playwright install --with-deps chromium
-      - run: |
+      - name: Verify both map locales and measure mobile performance
+        shell: bash
+        run: |
           node --input-type=module <<'JS'
-          import {chromium,devices} from 'playwright';
-          const browser = await chromium.launch();
+          import assert from 'node:assert/strict';
+          import { chromium, devices } from 'playwright';
+          import lighthouse from 'lighthouse';
+          const origin = 'https://himachal-land-records.vercel.app';
+          const sitemap = await fetch(origin + '/sitemap.xml');
+          assert.ok(sitemap.ok);
+          const xml = await sitemap.text();
+          assert.equal((xml.match(/<loc>/g) || []).length, 62);
+          const pageHtml = await fetch(origin + '/hi/map').then(r=>r.text());
+          assert.ok(pageHtml.includes('as="fetch"') && pageHtml.includes('view=canvas'));
+          const extent = await fetch(origin + '/api/bhunaksha/viewer?view=canvas&gisCode=0237011601&plot=');
+          assert.ok(extent.ok);
+          console.log('PRELOAD PASS', extent.headers.get('x-vercel-cache'));
+          assert.ok(!xml.includes('/en/verify') && !xml.includes('/hi/verify'));
+          const llms = await fetch(origin + '/llms.txt').then(r=>r.text());
+          assert.ok(!llms.includes('/en/verify')&&!llms.includes('/hi/verify'));
+          console.log('SITEMAP PASS', '62 entries, no verification workspace entries');
+          const browser = await chromium.launch({args:['--remote-debugging-port=9222']});
           try {
-            await Promise.all(['en','hi'].map(async locale=>{
-              const context=await browser.newContext(devices['Pixel 7']);
-              const page=await context.newPage();
-              const cdp=await context.newCDPSession(page);
-              await cdp.send('Network.enable');
-              await cdp.send('Network.emulateNetworkConditions',{offline:false,latency:150,downloadThroughput:200000,uploadThroughput:94000});
-              await cdp.send('Emulation.setCPUThrottlingRate',{rate:4});
-              await page.addInitScript(()=>{
-                window.mapPaints=[];
-                new PerformanceObserver(list=>{
-                  for(const e of list.getEntries()) {
-                    const el=e.element;
-                    window.mapPaints.push({ms:e.startTime,size:e.size,id:el?.id,tag:el?.tagName,classes:el?.className,text:el?.textContent?.slice(0,120),src:e.url});
-                  }
-                }).observe({type:'largest-contentful-paint',buffered:true});
-              });
-              await page.goto('https://himachal-land-records.vercel.app/'+locale+'/map',{waitUntil:'domcontentloaded',timeout:45000});
-              await page.waitForTimeout(14500);
-              console.log('PAINT',locale,JSON.stringify(await page.evaluate(()=>({lcp:window.mapPaints,resources:performance.getEntriesByType('resource').filter(r=>/woff|viewer|\.png/.test(r.name)).map(r=>[r.name.split('?')[0].slice(-110),Math.round(r.startTime),Math.round(r.responseEnd)]).slice(0,25)}))));
-              await context.close();
-            }));
+            const context = await browser.newContext(devices['Pixel 7']);
+            const page = await context.newPage();
+            let failures = 0;
+            for (const locale of ['en','hi']) {
+              const url = origin + '/' + locale + '/map';
+              try {
+                const firstResponse = page.waitForResponse(r=>r.url().includes('view=canvas&gisCode=0237011601'),{timeout:30000});
+                await page.goto(url,{waitUntil:'domcontentloaded'});
+                assert.ok((await firstResponse).ok(), 'default village API failed');
+                const map = page.locator('.leaflet-container');
+                await map.waitFor({timeout:25000});
+                const box = await map.boundingBox();
+                assert.ok(box.height >= 360);
+                const zoom = map.locator('.leaflet-control-zoom-in');
+                assert.ok(await zoom.isVisible());
+                await zoom.click();
+                const opacity = page.locator('input[type=range]');
+                await opacity.focus();
+                await opacity.press('ArrowLeft');
+                assert.equal(await opacity.inputValue(),'75');
+                const district = page.locator('#map-district');
+                await page.waitForFunction(()=>[...document.querySelector('#map-district').options].some(o=>o.value==='01'));
+                await district.selectOption('01');
+                await page.waitForFunction(()=>[...document.querySelector('#map-tehsil').options].some(o=>o.value)&&!document.querySelector('#map-tehsil').disabled);
+                assert.equal(await district.inputValue(),'01');
+                const qs = '?gis=0237011601&plot=5%2F1';
+                const sharedResponse = page.waitForResponse(r=>r.url().includes('view=canvas&gisCode=0237011601&plot=5%2F1'),{timeout:30000});
+                await page.goto(url+qs,{waitUntil:'domcontentloaded'});
+                assert.ok((await sharedResponse).ok(),'shared plot API failed');
+                await map.waitFor({timeout:25000});
+                assert.equal(await page.locator('#plot-number').inputValue(),'5/1');
+                console.log('MOBILE PASS',locale,'default map, zoom control, opacity, district cascade, full shared plot number');
+              } catch (e) { failures++; console.log('MOBILE FAIL',locale,e.message); }
+            }
+            for (const locale of ['en','hi']) {
+              for (const route of ['marketplace','land-records/himachal-jamabandi-checker-online']) {
+                const url = origin + '/' + locale + '/' + route;
+                await page.goto(url,{waitUntil:'domcontentloaded'});
+                const trails = await page.locator('script[type="application/ld+json"]').evaluateAll(nodes=>nodes.flatMap(n=>JSON.parse(n.textContent)).filter(x=>x['@type']==='BreadcrumbList').map(x=>x.itemListElement.at(-1).item));
+                assert.deepEqual(trails,[url]);
+                console.log('BREADCRUMB PASS',url);
+              }
+            }
+            await context.close();
+            for (const locale of ['hi']) {
+              const url = origin + '/' + locale + '/map';
+              for (let run=1;run<=2;run++) {
+                try {
+                  const {lhr} = await lighthouse(url,{port:9222,onlyCategories:['performance'],logLevel:'error'});
+                  const a = lhr.audits;
+                  console.log('LIGHTHOUSE',JSON.stringify({locale,run,score:lhr.categories.performance.score,LCPms:a['largest-contentful-paint'].numericValue,CLS:a['cumulative-layout-shift'].numericValue,TBTms:a['total-blocking-time'].numericValue}));
+                } catch(e){failures++;console.log('LIGHTHOUSE FAIL',locale,run,e.message);}
+              }
+            }
+            if(failures) process.exitCode=1;
           } finally { await browser.close(); }
           JS
