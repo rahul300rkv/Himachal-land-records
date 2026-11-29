@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getLocalizedLandingPage, LANDING_PAGES } from '@/lib/seo/landing-pages';
-import { absoluteUrl } from '@/lib/utils';
 import { pageMetadata } from '@/lib/seo';
+import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { setRequestLocale } from 'next-intl/server';
 import { routing, type Locale } from '@/i18n/routing';
 
@@ -26,16 +26,6 @@ export default async function BottomFunnelPage({ params }: Props) {
   const page = getLocalizedLandingPage(slug, locale);
   if (!page) notFound();
 
-  const url = absoluteUrl(`/${locale}/land-records/${page.slug}`);
-  const breadcrumb = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'HimLand Check', item: absoluteUrl(`/${locale}`) },
-      { '@type': 'ListItem', position: 2, name: 'Land-record tools', item: absoluteUrl(`/${locale}/tools`) },
-      { '@type': 'ListItem', position: 3, name: page.h1, item: url },
-    ],
-  };
   const faq = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -54,11 +44,14 @@ export default async function BottomFunnelPage({ params }: Props) {
 
   return (
     <article className="container max-w-5xl py-8 sm:py-12">
-      <nav aria-label="Breadcrumb" className="mb-8 text-sm text-muted-foreground">
-        <Link href={`/${locale}`}>{ui.home}</Link><span className="mx-2">/</span>
-        <Link href={`/${locale}/tools`}>{ui.tools}</Link><span className="mx-2">/</span>
-        <span>{page.h1}</span>
-      </nav>
+      <Breadcrumbs
+        className="mb-8"
+        trail={[
+          { name: ui.home, href: '/' },
+          { name: ui.tools, href: '/tools' },
+          { name: page.h1, href: '' },
+        ]}
+      />
 
       <header className="max-w-3xl">
         <p className="text-sm font-semibold uppercase tracking-[0.18em] text-leaf">{ui.eyebrow}</p>
@@ -120,7 +113,6 @@ export default async function BottomFunnelPage({ params }: Props) {
       </section>
 
       <p className="mt-8 text-sm leading-relaxed text-muted-foreground">{ui.disclaimer}</p>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faq) }} />
     </article>
   );
