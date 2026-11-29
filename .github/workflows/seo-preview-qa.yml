@@ -1,0 +1,76 @@
+name: SEO preview QA
+on:
+  push:
+    branches: [qa/seo-preview]
+permissions:
+  contents: read
+jobs:
+  mobile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save playwright lighthouse
+      - run: npx playwright install --with-deps chromium
+      - name: Check mobile interactions and Lighthouse
+        shell: bash
+        run: |
+          node --input-type=module <<'JS'
+          import { chromium, devices } from 'playwright';
+          import lighthouse from 'lighthouse';
+          const preview = 'https://himachal-land-records-git-seo-pag-11d9b0-rkvs-projects-0f90cdc6.vercel.app';
+          const production = 'https://himachal-land-records.vercel.app';
+          const browser = await chromium.launch({args:['--remote-debugging-port=9222']});
+          try {
+            const context = await browser.newContext(devices['Pixel 7']);
+            const page = await context.newPage();
+            for (const origin of [preview, production]) {
+              for (const locale of ['en','hi']) {
+                for (const route of ['map','check']) {
+                  const url = origin + '/' + locale + '/' + route;
+                  try {
+                    const response = await page.goto(url, {waitUntil:'domcontentloaded',timeout:25000});
+                    console.log(url, response.status(), await page.title());
+                    if (!response.ok() || new URL(page.url()).origin !== origin) continue;
+                    const result = await page.evaluate(() => ({lang: document.documentElement.lang, h1: document.querySelector('main h1')?.textContent, overflow: document.documentElement.scrollWidth - innerWidth}));
+                    if (route === 'map') {
+                      const district = page.locator('#map-district');
+                      await district.waitFor({timeout:12000});
+                      result.districtLabel = await district.evaluate(el => el.labels?.[0]?.textContent);
+                      const current = await district.inputValue();
+                      const options = await district.locator('option').evaluateAll(items => items.map(item => item.value).filter(Boolean));
+                      const next = options.find(value => value !== current);
+                      if (next) {
+                        await district.selectOption(next);
+                        await page.waitForFunction(() => [...document.querySelectorAll('#map-tehsil option')].some(option => option.value) && !document.querySelector('#map-tehsil').disabled,{},{timeout:15000});
+                        result.tehsilOptions = await page.locator('#map-tehsil option').count();
+                      }
+                      result.mapRendered = await page.locator('.leaflet-container').count();
+                    } else {
+                      const file = page.locator('#nakal-file');
+                      await file.waitFor({timeout:12000});
+                      result.fileLabel = await file.evaluate(el => el.labels?.[0]?.textContent);
+                      const button = file.locator('..').locator('button').first();
+                      result.analyzeDisabledBeforeUpload = await button.isDisabled();
+                      // Test local file selection without sending a document to the analysis service.
+                      await file.setInputFiles({name:'synthetic.pdf',mimeType:'application/pdf',buffer:Buffer.from('%PDF-1.4\n%%EOF\n')});
+                      result.analyzeEnabledAfterUpload = await button.isEnabled();
+                    }
+                    console.log('MOBILE', JSON.stringify({url,...result}));
+                  } catch (error) { console.log('MOBILE ERROR', url, error.message); }
+                }
+              }
+            }
+            await context.close();
+            for (const route of ['en/map','en/check','hi/map','hi/check']) {
+              const url = production + '/' + route;
+              try {
+                const report = await lighthouse(url,{port:9222,onlyCategories:['performance'],logLevel:'error'});
+                const audits = report.lhr.audits;
+                console.log('LIGHTHOUSE', JSON.stringify({url, score:report.lhr.categories.performance.score, LCPms:audits['largest-contentful-paint'].numericValue, CLS:audits['cumulative-layout-shift'].numericValue, TBTms:audits['total-blocking-time'].numericValue}));
+              } catch (error) { console.log('LIGHTHOUSE ERROR', url, error.message); }
+            }
+          } finally { await browser.close(); }
+          JS
