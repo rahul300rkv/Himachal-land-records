@@ -75,3 +75,48 @@ jobs:
             }
           } finally { await browser.close(); }
           JS
+
+      - name: Check public field data and Perplexity answer access
+        if: always()
+        shell: bash
+        run: |
+          node --input-type=module <<'JS'
+          import { chromium } from 'playwright';
+          const site = 'https://himachal-land-records.vercel.app';
+          await Promise.all(['/en/map','/hi/map','/en/check','/hi/check'].map(async route => {
+            try {
+              const api = new URL('https://www.googleapis.com/pagespeedonline/v5/runPagespeed');
+              api.search = new URLSearchParams({url:site+route,strategy:'mobile'});
+              const response = await fetch(api,{signal:AbortSignal.timeout(45000)});
+              const data = await response.json();
+              for (const [scope, experience] of [['url',data.loadingExperience],['origin',data.originLoadingExperience]]) {
+                const metrics = experience?.metrics || {};
+                console.log('CRUX', JSON.stringify({route,status:response.status,scope,LCPms:metrics.LARGEST_CONTENTFUL_PAINT_MS?.percentile,INPms:metrics.INTERACTION_TO_NEXT_PAINT?.percentile,CLSx100:metrics.CUMULATIVE_LAYOUT_SHIFT_SCORE?.percentile,available:!!experience?.metrics,error:data.error?.message?.slice(0,250)}));
+              }
+            } catch (e) { console.log('CRUX ERROR',route,e.message); }
+          }));
+          const prompts = [
+            'How do I check Jamabandi online in Himachal Pradesh?',
+            'How do I read owner shares in a Himachal Jamabandi?',
+            'How do I find a Khasra map in Kangra?',
+            'How do I check an intkal entry in Himachal Pradesh?',
+            'What documents should I check before buying land in Himachal Pradesh?',
+            'हिमाचल प्रदेश में ऑनलाइन खसरा नक्शा कैसे देखें?',
+          ];
+          const browser = await chromium.launch();
+          try {
+            for (const prompt of prompts) {
+              const context = await browser.newContext();
+              try {
+                const page = await context.newPage();
+                const response = await page.goto('https://www.perplexity.ai/search?q='+encodeURIComponent(prompt),{waitUntil:'domcontentloaded',timeout:20000});
+                if (response?.ok()) await page.waitForTimeout(8000);
+                const body = await page.locator('body').innerText({timeout:5000});
+                const links = await page.locator('main a[href]').evaluateAll(anchors => anchors.filter(a => a.href.includes('himachal-land-records.vercel.app')).map(a => a.href));
+                console.log('PERPLEXITY',JSON.stringify({prompt,status:response?.status(),finalUrl:page.url(),title:await page.title(),pageExcerpt:body.slice(0,450),siteLinks:[...new Set(links)]}));
+                if (response?.status() === 403 || response?.status() === 429) break;
+              } catch (e) { console.log('PERPLEXITY ERROR',prompt,e.message); }
+              finally { await context.close(); }
+            }
+          } finally { await browser.close(); }
+          JS
