@@ -15,108 +15,60 @@ jobs:
           node-version: 22
       - run: npm install --no-save playwright lighthouse
       - run: npx playwright install --with-deps chromium
-      - name: Check mobile interactions and Lighthouse
+      - name: Wait for map data and exercise location selection
         shell: bash
         run: |
           node --input-type=module <<'JS'
           import { chromium, devices } from 'playwright';
-          import lighthouse from 'lighthouse';
-          const preview = 'https://himachal-land-records-git-seo-pag-11d9b0-rkvs-projects-0f90cdc6.vercel.app';
-          const production = 'https://himachal-land-records.vercel.app';
-          const browser = await chromium.launch({args:['--remote-debugging-port=9222']});
-          try {
+          const browser = await chromium.launch();
+          const locales = ['en', 'hi'];
+          await Promise.all(locales.map(async locale => {
             const context = await browser.newContext(devices['Pixel 7']);
             const page = await context.newPage();
-            for (const origin of [preview, production]) {
-              for (const locale of ['en','hi']) {
-                for (const route of ['map','check']) {
-                  const url = origin + '/' + locale + '/' + route;
-                  try {
-                    const response = await page.goto(url, {waitUntil:'domcontentloaded',timeout:25000});
-                    console.log(url, response.status(), await page.title());
-                    if (!response.ok() || new URL(page.url()).origin !== origin) continue;
-                    const result = await page.evaluate(() => ({lang: document.documentElement.lang, h1: document.querySelector('main h1')?.textContent, overflow: document.documentElement.scrollWidth - innerWidth}));
-                    if (route === 'map') {
-                      const district = page.locator('#map-district');
-                      await district.waitFor({timeout:12000});
-                      result.districtLabel = await district.evaluate(el => el.labels?.[0]?.textContent);
-                      const current = await district.inputValue();
-                      const options = await district.locator('option').evaluateAll(items => items.map(item => item.value).filter(Boolean));
-                      const next = options.find(value => value !== current);
-                      if (next) {
-                        await district.selectOption(next);
-                        await page.waitForFunction(() => [...document.querySelectorAll('#map-tehsil option')].some(option => option.value) && !document.querySelector('#map-tehsil').disabled,{},{timeout:15000});
-                        result.tehsilOptions = await page.locator('#map-tehsil option').count();
-                      }
-                      result.mapRendered = await page.locator('.leaflet-container').count();
-                    } else {
-                      const file = page.locator('#nakal-file');
-                      await file.waitFor({timeout:12000});
-                      result.fileLabel = await file.evaluate(el => el.labels?.[0]?.textContent);
-                      const button = file.locator('..').locator('button').first();
-                      result.analyzeDisabledBeforeUpload = await button.isDisabled();
-                      // Test local file selection without sending a document to the analysis service.
-                      await file.setInputFiles({name:'synthetic.pdf',mimeType:'application/pdf',buffer:Buffer.from('%PDF-1.4\n%%EOF\n')});
-                      result.analyzeEnabledAfterUpload = await button.isEnabled();
-                    }
-                    console.log('MOBILE', JSON.stringify({url,...result}));
-                  } catch (error) { console.log('MOBILE ERROR', url, error.message); }
+            const result = {locale, errors: [], apiStatuses: []};
+            await page.addInitScript(() => {
+              window.shifts = [];
+              new PerformanceObserver(list => {
+                for (const entry of list.getEntries()) if (!entry.hadRecentInput) {
+                  window.shifts.push({value:entry.value,sources:entry.sources.map(s=>({tag:s.node?.nodeName,id:s.node?.id,classes:String(s.node?.className).slice(0,100),y:s.currentRect.y-s.previousRect.y}))});
                 }
-              }
-            }
-            await context.close();
-            for (const route of ['en/map','en/check','hi/map','hi/check']) {
-              const url = production + '/' + route;
-              try {
-                const report = await lighthouse(url,{port:9222,onlyCategories:['performance'],logLevel:'error'});
-                const audits = report.lhr.audits;
-                console.log('LIGHTHOUSE', JSON.stringify({url, score:report.lhr.categories.performance.score, LCPms:audits['largest-contentful-paint'].numericValue, CLS:audits['cumulative-layout-shift'].numericValue, TBTms:audits['total-blocking-time'].numericValue}));
-              } catch (error) { console.log('LIGHTHOUSE ERROR', url, error.message); }
-            }
-          } finally { await browser.close(); }
-          JS
-
-      - name: Check public field data and Perplexity answer access
-        if: always()
-        shell: bash
-        run: |
-          node --input-type=module <<'JS'
-          import { chromium } from 'playwright';
-          const site = 'https://himachal-land-records.vercel.app';
-          await Promise.all(['/en/map','/hi/map','/en/check','/hi/check'].map(async route => {
+              }).observe({type:'layout-shift',buffered:true});
+            });
+            page.on('pageerror', error => result.errors.push(error.message));
+            page.on('response', r => {
+              const path = new URL(r.url()).pathname;
+              if (path.startsWith('/api/')) result.apiStatuses.push([path,r.status()]);
+            });
             try {
-              const api = new URL('https://www.googleapis.com/pagespeedonline/v5/runPagespeed');
-              api.search = new URLSearchParams({url:site+route,strategy:'mobile'});
-              const response = await fetch(api,{signal:AbortSignal.timeout(45000)});
-              const data = await response.json();
-              for (const [scope, experience] of [['url',data.loadingExperience],['origin',data.originLoadingExperience]]) {
-                const metrics = experience?.metrics || {};
-                console.log('CRUX', JSON.stringify({route,status:response.status,scope,LCPms:metrics.LARGEST_CONTENTFUL_PAINT_MS?.percentile,INPms:metrics.INTERACTION_TO_NEXT_PAINT?.percentile,CLSx100:metrics.CUMULATIVE_LAYOUT_SHIFT_SCORE?.percentile,available:!!experience?.metrics,error:data.error?.message?.slice(0,250)}));
+              const url = 'https://himachal-land-records.vercel.app/' + locale + '/map';
+              await page.goto(url, {waitUntil:'domcontentloaded',timeout:25000});
+              await page.waitForFunction(() => [...document.querySelectorAll('#map-district option')].some(o=>o.value),{},{timeout:20000});
+              const map = page.locator('.leaflet-container');
+              await map.waitFor({timeout:15000}).catch(() => {});
+              result.defaultMapVisible = await map.first().isVisible();
+              result.shifts = await page.evaluate(() => window.shifts);
+              const district = page.locator('#map-district');
+              const selected = await district.inputValue();
+              const options = await district.locator('option').evaluateAll(o => o.map(option => option.value).filter(Boolean));
+              const next = options.find(value => value !== selected);
+              if (next) {
+                await district.selectOption(next);
+                await page.waitForFunction(() => {
+                  const field = document.querySelector('#map-tehsil');
+                  return field && !field.disabled && [...field.options].some(o => o.value);
+                }, {}, {timeout:15000});
+                result.changedDistrict = await district.inputValue();
+                const tehsil = page.locator('#map-tehsil');
+                const tehsilValue = await tehsil.locator('option').evaluateAll(o => o.find(option=>option.value)?.value);
+                await tehsil.selectOption(tehsilValue);
+                await page.waitForFunction(() => {
+                  const field = document.querySelector('#map-village');
+                  return field && !field.disabled && [...field.options].some(o => o.value);
+                }, {}, {timeout:15000});
+                result.villageOptions = await page.locator('#map-village option').count();
               }
-            } catch (e) { console.log('CRUX ERROR',route,e.message); }
+            } catch (e) { result.failure = e.message; }
+            finally { console.log('MAP DETAIL',JSON.stringify(result)); await context.close(); }
           }));
-          const prompts = [
-            'How do I check Jamabandi online in Himachal Pradesh?',
-            'How do I read owner shares in a Himachal Jamabandi?',
-            'How do I find a Khasra map in Kangra?',
-            'How do I check an intkal entry in Himachal Pradesh?',
-            'What documents should I check before buying land in Himachal Pradesh?',
-            'हिमाचल प्रदेश में ऑनलाइन खसरा नक्शा कैसे देखें?',
-          ];
-          const browser = await chromium.launch();
-          try {
-            for (const prompt of prompts) {
-              const context = await browser.newContext();
-              try {
-                const page = await context.newPage();
-                const response = await page.goto('https://www.perplexity.ai/search?q='+encodeURIComponent(prompt),{waitUntil:'domcontentloaded',timeout:20000});
-                if (response?.ok()) await page.waitForTimeout(8000);
-                const body = await page.locator('body').innerText({timeout:5000});
-                const links = await page.locator('main a[href]').evaluateAll(anchors => anchors.filter(a => a.href.includes('himachal-land-records.vercel.app')).map(a => a.href));
-                console.log('PERPLEXITY',JSON.stringify({prompt,status:response?.status(),finalUrl:page.url(),title:await page.title(),pageExcerpt:body.slice(0,450),siteLinks:[...new Set(links)]}));
-                if (response?.status() === 403 || response?.status() === 429) break;
-              } catch (e) { console.log('PERPLEXITY ERROR',prompt,e.message); }
-              finally { await context.close(); }
-            }
-          } finally { await browser.close(); }
+          await browser.close();
           JS
