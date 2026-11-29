@@ -97,6 +97,30 @@ export default async function ToolsPage({ params }: Props) {
           ))}
         </div>
       </section>
+      <section className="mt-14 max-w-4xl rounded-2xl border border-border bg-muted/40 p-6 sm:p-8" aria-labelledby="official-sources">
+        <h2 id="official-sources" className="text-2xl sm:text-3xl">
+          {locale === 'hi' ? 'अंतिम जाँच के लिए आधिकारिक स्रोत' : 'Official sources for final verification'}
+        </h2>
+        <p className="mt-3 leading-relaxed text-muted-foreground">
+          {locale === 'hi'
+            ? 'HimLand Check जानकारी व्यवस्थित करता है; प्रमाणित रिकॉर्ड और वर्तमान कानूनी स्थिति के लिए संबंधित सरकारी स्रोत से पुष्टि करें।'
+            : 'HimLand Check organises information; confirm certified records and the current legal position with the relevant government source.'}
+        </p>
+        <ul className="mt-5 grid gap-3 sm:grid-cols-3">
+          {[
+            ['Himachal Revenue Department', 'https://himachal.nic.in/revenue'],
+            ['eHimBhoomi land records', 'https://himbhoomilmk.nic.in/viewlandrecords.aspx'],
+            ['Himachal BhuNaksha', 'https://bhunakshahp.nic.in/'],
+          ].map(([label, href]) => (
+            <li key={href}>
+              <a href={href} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary underline-offset-4 hover:underline">
+                {locale === 'hi' ? (label === 'Himachal Revenue Department' ? 'हिमाचल राजस्व विभाग' : label === 'eHimBhoomi land records' ? 'ई-हिमभूमि भूमि रिकॉर्ड' : 'हिमाचल भू-नक्शा') : label} <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <JsonLd data={itemList} />
     </article>
   );
