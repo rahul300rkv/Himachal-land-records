@@ -1,3 +1,4 @@
+import { Link } from '@/i18n/navigation';
 import { CircleAlert, Info, SearchX, TestTube2 } from 'lucide-react';
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
@@ -127,6 +128,10 @@ export default async function SearchPage({ params, searchParams }: Props) {
       <header className="max-w-2xl">
         <h1 className="text-3xl sm:text-4xl">{t('title')}</h1>
         <p className="mt-3 text-lg text-muted-foreground">{t('subtitle')}</p>
+        <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm font-semibold text-primary">
+          <a href="https://himbhoomilmk.nic.in/viewlandrecords.aspx" className="inline-flex min-h-10 items-center underline underline-offset-4">{locale === 'hi' ? 'आधिकारिक हिमभूमि खोलें' : 'Open official HimBhoomi'}</a>
+          <Link href="/check" className="inline-flex min-h-10 items-center underline underline-offset-4">{locale === 'hi' ? 'नकल PDF है? उसे जाँचें' : 'Already have a Nakal PDF? Check it'}</Link>
+        </div>
       </header>
 
       <section className="mt-8 rounded-xl border bg-card p-5 shadow-sm sm:p-6" aria-label={t('title')}>
@@ -261,6 +266,9 @@ export default async function SearchPage({ params, searchParams }: Props) {
         <p className="mt-3 leading-relaxed text-muted-foreground">{t('whatBody')}</p>
       </section>
 
+      <Link href="/blog/ehimbhoomi-himachal-land-records-guide" className="mt-5 inline-flex min-h-10 items-center text-sm font-semibold text-primary underline underline-offset-4">
+        {locale === 'hi' ? 'ई-हिमभूमि पर जमाबंदी खोजने की मार्गदर्शिका' : 'Read the eHimBhoomi Jamabandi lookup guide'}
+      </Link>
       <RelatedTools current="search" />
     </div>
   );

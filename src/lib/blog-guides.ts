@@ -1015,7 +1015,7 @@ export const BLOG_GUIDES: BlogGuide[] = [
       hi: 'हिमाचल प्रदेश के खसरा भूखंड और ततीमा शैली का चित्रित नक्शा',
     },
     publishedAt: '2026-11-27T16:00:00+05:30',
-    updatedAt: '2026-11-27T16:00:00+05:30',
+    updatedAt: '2026-11-30T00:00:00+05:30',
     readTime: { en: '9 minute guide', hi: '9 मिनट की मार्गदर्शिका' },
     title: {
       en: 'eHimBhoomi Himachal Land Records: Official Portal Guide',
@@ -1026,8 +1026,8 @@ export const BLOG_GUIDES: BlogGuide[] = [
       hi: 'जानें eHimBhoomi, HimBhoomi और BhuNaksha क्या दिखाते हैं, जमाबंदी कैसे खोजें और खरीद से पहले HimLand Check क्या अतिरिक्त सहायता देता है।',
     },
     intro: {
-      en: 'Himachal Pradesh has official online services for viewing Jamabandi and digitised cadastral maps. HimLand Check is an independent guide and verification layer—not a government portal and not a replacement for a certified nakal, registered deed, demarcation or professional advice. This guide explains how the pieces fit together so you can ask better questions before a transaction.',
-      hi: 'हिमाचल प्रदेश में जमाबंदी और डिजिटाइज़ किए गए भू-नक्शे देखने के लिए आधिकारिक ऑनलाइन सेवाएँ हैं। HimLand Check एक स्वतंत्र गाइड और प्रारंभिक जाँच परत है—यह सरकारी पोर्टल नहीं है और प्रमाणित नकल, पंजीकृत विलेख, निशानदेही या पेशेवर सलाह का विकल्प नहीं है। यह गाइड बताती है कि ये सेवाएँ एक-दूसरे से कैसे जुड़ती हैं।',
+      en: 'To find a Himachal Jamabandi online, open the official HimBhoomi search and choose your district, tehsil, revenue village and Jamabandi year. Select the record lookup option offered for that location, complete the CAPTCHA and keep the receipt number. HimLand Check is an independent guide and verification layer—not a government portal and not a replacement for a certified nakal, registered deed, demarcation or professional advice. This guide explains how the pieces fit together so you can ask better questions before a transaction.',
+      hi: 'हिमाचल जमाबंदी ऑनलाइन खोजने के लिए आधिकारिक हिमभूमि खोज खोलें और जिला, तहसील, राजस्व गाँव तथा जमाबंदी वर्ष चुनें। उस स्थान के लिए उपलब्ध विकल्प से रिकॉर्ड खोजें, CAPTCHA पूरा करें और रसीद नंबर रखें। HimLand Check एक स्वतंत्र गाइड और प्रारंभिक जाँच परत है—यह सरकारी पोर्टल नहीं है और प्रमाणित नकल, पंजीकृत विलेख, निशानदेही या पेशेवर सलाह का विकल्प नहीं है। यह गाइड बताती है कि ये सेवाएँ एक-दूसरे से कैसे जुड़ती हैं।',
     },
     sections: [
       {
@@ -1036,12 +1036,12 @@ export const BLOG_GUIDES: BlogGuide[] = [
           en: 'The Himachal Pradesh Revenue Department links citizens to eHimBhoomi services for viewing copies of the Record of Rights, including Jamabandi and Shajra Nasb, where the village data and service are available. The HimBhoomi public interface lets a user select the district, tehsil, village or Hadbast number and Jamabandi year. It may also provide a receipt number so a previous request can be retrieved. Availability and displayed data depend on the concerned revenue records and digitisation status.',
           hi: 'हिमाचल प्रदेश राजस्व विभाग नागरिकों को eHimBhoomi सेवाओं से जोड़ता है, जहाँ उपलब्धता के अनुसार अधिकार अभिलेख, जमाबंदी और शजरा नस्ब की प्रतियाँ देखी जा सकती हैं। HimBhoomi इंटरफेस में जिला, तहसील, गाँव/हदबस्त नंबर और जमाबंदी वर्ष चुनकर खोज की जाती है। पहले किए गए अनुरोध को रसीद नंबर से फिर देखा जा सकता है। उपलब्धता और प्रदर्शित डेटा संबंधित राजस्व अभिलेख व डिजिटलीकरण स्थिति पर निर्भर करते हैं।',
         },
-        link: { href: 'https://trainingehimbhoomi.hp.gov.in/citizen', label: { en: 'Open official eHimBhoomi services', hi: 'आधिकारिक eHimBhoomi सेवाएँ खोलें' } },
+        link: { href: 'https://rms.hp.gov.in/citizenservices.aspx', label: { en: 'Browse HP Revenue citizen services', hi: 'हिमाचल राजस्व विभाग की नागरिक सेवाएँ देखें' } },
       },
       {
         title: { en: 'How to search a Himachal Jamabandi', hi: 'हिमाचल जमाबंदी कैसे खोजें' },
         body: {
-          en: 'Start with the exact property identity, not the seller’s name alone. Select the district, tehsil or sub-tehsil, revenue village, Hadbast number where shown, and the relevant Jamabandi year. Search the owner or cultivator entry and record every Khewat, Khatauni and Khasra number connected to the offer. Retain the receipt or reference number and note the displayed data date. A name match is only one clue: compare shares, area, land class, remarks, mutation references and the registered document chain.',
+          en: 'Start with the exact property identity, not the seller’s name alone. Select the district, tehsil or sub-tehsil, revenue village, Hadbast number where shown, and the relevant Jamabandi year. If owner-name search is offered for the selected location, match the name with the recorded details. Otherwise use a known record number. Note every Khewat, Khatauni and Khasra number connected to the offer. Retain the receipt or reference number and note the displayed data date. A name match is only one clue: compare shares, area, land class, remarks, mutation references and the registered document chain.',
           hi: 'सिर्फ विक्रेता के नाम से शुरुआत न करें। जिला, तहसील/उप-तहसील, राजस्व गाँव, जहाँ दिखे वहाँ हदबस्त नंबर और संबंधित जमाबंदी वर्ष चुनें। प्रस्ताव से जुड़े सभी खेवट, खतौनी और खसरा नंबर लिखें। रसीद/संदर्भ नंबर और प्रदर्शित डेटा तिथि सुरक्षित रखें। नाम का मिलान केवल एक संकेत है—हिस्सा, क्षेत्रफल, भूमि वर्ग, टिप्पणियाँ, इंतकाल संदर्भ और पंजीकृत दस्तावेज़ों की कड़ी भी मिलाएँ।',
         },
         link: { href: 'https://himbhoomilmk.nic.in/viewlandrecords.aspx', label: { en: 'Open the official HimBhoomi record search', hi: 'आधिकारिक HimBhoomi रिकॉर्ड खोज खोलें' } },
@@ -1109,7 +1109,7 @@ export const BLOG_GUIDES: BlogGuide[] = [
     },
     sources: [
       { label: 'Himachal Pradesh Revenue Department', url: 'https://himachal.nic.in/revenue' },
-      { label: 'eHimBhoomi Citizen Services', url: 'https://trainingehimbhoomi.hp.gov.in/citizen' },
+      { label: 'eHimBhoomi Citizen Services', url: 'https://rms.hp.gov.in/citizenservices.aspx' },
       { label: 'HimBhoomi public land records', url: 'https://himbhoomilmk.nic.in/viewlandrecords.aspx' },
       { label: 'BhuNaksha HP', url: 'https://bhunakshahp.nic.in/' },
     ],

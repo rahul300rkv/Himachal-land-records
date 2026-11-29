@@ -1,3 +1,4 @@
+import { Link } from '@/i18n/navigation';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
@@ -29,6 +30,9 @@ export default async function CheckPage({ params }: Props) {
         <p className="mt-2 leading-relaxed text-muted-foreground">{t('intro')}</p>
       </header>
       <NakalChecker />
+      <Link href="/search" className="inline-flex min-h-10 items-center text-sm font-semibold text-primary underline underline-offset-4">
+        {locale === 'hi' ? 'नकल PDF नहीं है? पहले जमाबंदी खोजें' : 'Need a Nakal PDF? Find your Jamabandi online'}
+      </Link>
       <section className="space-y-4 border-t border-border pt-8" aria-labelledby="nakal-overview">
         <h2 id="nakal-overview" className="text-2xl sm:text-3xl">{t('guide.title')}</h2>
         <p className="leading-relaxed text-muted-foreground">{t('guide.body')}</p>
