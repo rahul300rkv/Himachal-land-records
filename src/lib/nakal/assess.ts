@@ -4,6 +4,7 @@
  * Flags carry a code + params; the text is translated in src/messages/*.json (NakalCheck.flags).
  */
 import type { RawNakal } from './schema';
+import { hasTransferor, inferMutationKind, mutationAccepted, mutationArea, mutationDate, normalizeNote, recipientClause, transferFraction, type NakalWithEvidence, type MutationEvidence } from './mutation-evidence';
 import { parseHaAreSqm, sqmToKanalMarla } from './units';
 
 export type Severity = 'critical' | 'high' | 'medium' | 'low';
@@ -50,7 +51,7 @@ export type AssessResult = {
   khasras: { number: string | null; area: string | null; landClass: string | null; possession: string | null }[];
   mutations: { number: string | null; kind: string; date: string | null; area: string | null; buyer: string | null; note: string | null }[];
   litigation: { caseNo: string | null; caseType: string | null; court: string | null; filedOn: string | null; status: string | null }[];
-  ownerUpdates: { mutationNumber: string | null; names: string | null; share: string | null; date: string | null }[];
+  ownerUpdates: { mutationNumber: string | null; names: string | null; share: string | null; date: string | null; shareScope?: 'inheritance' }[];
 };
 
 const RECENT_MONTHS = 24;
@@ -91,120 +92,116 @@ function cleanOwnerName(value: string | null): string {
     .trim();
 }
 
-function normalizeMutationNote(note: string | null): string | null {
-  return note
-    ?.replace(/(?:शमन|समन)\s+जान[िवब]+/g, 'मिन जानिब')
-    .replace(/मिन\s+जानिव/g, 'मिन जानिब')
-    .replace(/मिन\s+जानब/g, 'मिन जानिब') ?? null;
+type OwnerUpdate = AssessResult['ownerUpdates'][number];
+type Mutation = RawNakal['mutations'][number];
+
+function cleanRecipientNames(value: string) {
+  return value.replace(/\s+(?:भाग\s+बराबर|भाग|बराबर)\s*$/u, '').trim() || null;
 }
 
-function dateFromNote(note: string | null): string | null {
-  const dates = note?.match(/\b\d{1,2}\/\d{1,2}\/\d{4}\b/g);
-  return dates?.at(-1) ?? null;
+function inheritanceRecipients(clause: string): { names: string | null; share: string | null }[] {
+  const total = clause.match(/^कुल\s*\((\d+)\)\s*भाग\s*/u);
+  if (!total) return [{ names: cleanRecipientNames(clause), share: null }];
+  const body = clause.slice(total[0].length);
+  let cursor = 0;
+  let allocated = 0;
+  const groups = [...body.matchAll(/\((\d+)\)\s*भाग/gu)].map((part) => {
+    const names = cleanRecipientNames(body.slice(cursor, part.index));
+    cursor = part.index + part[0].length;
+    allocated += Number(part[1]);
+    return { names, share: part[1] + '/' + total[1] };
+  });
+  // These fractions refer to the inherited block. The note does not establish a per-person split.
+  return allocated === Number(total[1]) && !body.slice(cursor).trim() ? groups : [];
 }
 
-function areaFromNote(note: string | null): string | null {
-  return note?.match(/(?:वकदर|वकदर)\s+([0-9]{1,2}-[0-9]{1,2}-[0-9]{1,2})/i)?.[1] ?? null;
-}
-type OwnerUpdate = { mutationNumber: string | null; names: string | null; share: string | null; date: string | null };
-
-function cleanRecipientNames(value: string): string | null {
-  const cleaned = value
-    .replace(/\s+/g, ' ')
-    .replace(/^((?:वहक|भाग|बराबर)\s+)+/g, '')
-    .replace(/\s+भाग\s+बराबर(?:\s+\(\d+\))?\s*$/g, '')
-    .replace(/\s+भाग\s*$/g, '')
-    .replace(/(?:वहक|बराबर)\s*$/g, '')
-    .trim();
-  return cleaned || null;
+function recipientOnly(names: string | null, kind: Mutation['kind']) {
+  if (!names) return null;
+  const text = normalizeNote(names);
+  const clause = recipientClause(text);
+  if (clause) return kind === 'inheritance' ? clause : cleanRecipientNames(clause);
+  if (hasTransferor(text) || /(?:^|\s)(?:मृतक|मृतका|वहक|वाहक|व\s+हक)(?=\s|$)/u.test(text)) return null;
+  // A name field carrying a contribution list needs a complete, role-labelled note.
+  if (kind === 'sale' && /\d+\/\d+|\(\d+\)\s*भाग/u.test(text)) return null;
+  return kind === 'inheritance' ? text : cleanRecipientNames(text);
 }
 
-function reduceFraction(numerator: number, denominator: number): [number, number] {
-  const gcd = (a: number, b: number): number => b === 0 ? a : gcd(b, a % b);
-  const divisor = gcd(Math.abs(numerator), Math.abs(denominator));
-  return [numerator / divisor, denominator / divisor];
-}
-
-function inheritedWholePlotShare(part: number, totalParts: number, sourceShare: number, recordTotal: number): string {
-  const [numerator, denominator] = reduceFraction(part * sourceShare, totalParts * recordTotal);
-  return `${part}/${totalParts} of ${sourceShare}/${recordTotal} = ${numerator}/${denominator} of plot`;
-}
-
-function sourceShareForNote(note: string, owners: RawNakal['owners']): number | null {
-  const source = note.includes('महाराज किशन')
-    ? owners.find((owner) => /महाराज किशन/.test(owner.names ?? ''))
-    : note.includes('कृष्ण कान्ता') || note.includes('कृष्णकान्ता') || /संज[ीश]व|अनिल|सपन|सुनील/.test(note)
-      ? owners.find((owner) => /संज[ीश]व|अनिल|सपन|सुनील/.test(owner.names ?? ''))
-      : null;
-  return source?.share_num ?? null;
-}
-
-/** Derive ownership changes from the printed note. Fractions are converted
- * against the original record total; they are never presented as whole-plot
- * shares when they are only fractions of a deceased owner's share. */
-function ownerUpdatesFromNotes(
-  mutations: RawNakal['mutations'],
-  owners: RawNakal['owners'],
-  recordTotal: number | null,
-): OwnerUpdate[] {
+function ownershipUpdates(mutations: Mutation[], raw: NakalWithEvidence, evidence: Map<string, MutationEvidence>) {
   const updates: OwnerUpdate[] = [];
+  const unresolved: Mutation[] = [];
+  const canTransfer = new Set<Mutation['kind']>(['sale', 'inheritance', 'gift', 'partition', 'exchange']);
   for (const mutation of mutations) {
-    const note = mutation.note;
-    if (!note) continue;
-    const isTransferNote = /वहक\s+/.test(note) && /\d+\/\d+\s*भाग/.test(note);
-    if (!/के नाम|क नाम/.test(note) && !isTransferNote) continue;
-    const date = dateFromNote(note) ?? mutation.date;
-    const endMatch = note.search(/के नाम|क नाम|नकम\s+वककक|नाम\s+वाका|वाका/);
-    const end = endMatch >= 0 ? endMatch : note.length;
+    const number = mutation.number;
+    if (!number || !canTransfer.has(mutation.kind)) continue;
+    const printed = evidence.get(number);
+    const note = mutation.note ? normalizeNote(mutation.note) : null;
+    if (!(printed?.accepted || (note && mutationAccepted(note)))) continue;
 
-    if (mutation.kind === 'sale' || isTransferNote) {
-      // “मिन जानिब” introduces transferors; “वहक ... के नाम” identifies
-      // the beneficiary. Only the beneficiary is a new owner in this sale.
-      const vahak = note.slice(0, end).match(/वहक\s+(.+)$/);
-      if (vahak) {
-        const transferShare = note.match(/(\d+\/\d+)\s*भाग/)?.[1] ?? null;
-        const names = cleanRecipientNames(vahak[1]);
-        if (names) updates.push({ mutationNumber: mutation.number, names, share: transferShare, date });
-      }
-      continue;
+    const totalShare = printed?.transferShare ?? (note ? transferFraction(note) : null);
+    const clause = note ? recipientClause(note) : null;
+    let parties: { names: string | null; share: string | null }[] = [];
+    if (clause) {
+      parties = mutation.kind === 'inheritance'
+        ? inheritanceRecipients(clause)
+        : [{ names: recipientOnly(clause, mutation.kind), share: totalShare }];
     }
-
-    if (mutation.kind === 'inheritance') {
-      const sourceShare = sourceShareForNote(note, owners);
-      const total = note.match(/कुल\s*\((\d+)\)\s*भाग/);
-      if (total) {
-        const bodyStart = note.indexOf(total[0]) + total[0].length;
-        const body = note.slice(bodyStart, end);
-        const parts: { value: string; part: number; index: number; length: number }[] = [];
-        const partPattern = /\((\d+)\)\s*भाग/g;
-        let part: RegExpExecArray | null;
-        while ((part = partPattern.exec(body)) !== null) {
-          parts.push({ value: `${part[1]}/${total[1]}`, part: Number(part[1]), index: part.index, length: part[0].length });
-        }
-        let cursor = 0;
-        for (const part of parts) {
-          const names = cleanRecipientNames(body.slice(cursor, part.index));
-          const share = sourceShare !== null && recordTotal !== null
-            ? inheritedWholePlotShare(part.part, Number(total[1]), sourceShare, recordTotal)
-            : part.value;
-          if (names) updates.push({ mutationNumber: mutation.number, names, share, date });
-          cursor = part.index + part.length;
-        }
-        const tail = cleanRecipientNames(body.slice(cursor));
-        if (tail && updates.length > 0) updates[updates.length - 1].names = `${updates[updates.length - 1].names}, ${tail}`;
-      } else {
-        const rights = note.search(/हक\s+/);
-        const names = rights >= 0 ? cleanRecipientNames(note.slice(rights + 3, end)) : null;
-        const share = sourceShare !== null && recordTotal !== null
-          ? `Within original ${sourceShare}/${recordTotal} owner block; individual split not stated`
-          : null;
-        if (names) updates.push({ mutationNumber: mutation.number, names, share, date });
+    if (!parties.some(party => party.names) && printed?.accepted) {
+      const matching = raw.owner_updates.filter(row => {
+        const date = row.date ? mutationDate(row.date) : null;
+        const inferredByDate = !row.mutation_number && date !== null && date === mutation.date
+          && mutations.filter(candidate => candidate.kind === mutation.kind && candidate.date === date).length === 1;
+        return (row.mutation_number === number || inferredByDate) && (!date || !mutation.date || date === mutation.date);
+      });
+      parties = matching.flatMap(row => {
+        const names = recipientOnly(row.names, mutation.kind);
+        if (!names) return [];
+        if (mutation.kind === 'inheritance') return inheritanceRecipients(names).map(party => ({ ...party, share: party.share ?? row.share }));
+        const share = row.share ? normalizeNote(row.share) : null;
+        // A smaller share on a model row can be a seller contribution, rather than a recipient's allocation.
+        if (mutation.kind === 'sale' && totalShare && share && share !== totalShare) return [];
+        return [{ names, share }];
+      });
+      if (mutation.kind === 'sale') {
+        if (parties.length === 1) parties[0].share = totalShare ?? parties[0].share;
+        else if (parties.length > 1 && totalShare) parties = [];
       }
+    }
+    const resolved = parties.filter(party => party.names);
+    if (resolved.length === 0) unresolved.push(mutation);
+    for (const party of resolved) {
+      updates.push({
+        mutationNumber: number, date: mutation.date, ...party,
+        ...(mutation.kind === 'inheritance' && party.share ? { shareScope: 'inheritance' as const } : {}),
+      });
     }
   }
-  return updates;
+
+  // A continuation page can contain an unnumbered sole recipient after numbered
+  // seller contributions. Only link it if one unresolved accepted sale on
+  // that date has the matching adjacent contribution block and a printed total.
+  const used = new Set<number>();
+  for (const mutation of unresolved) {
+    const printed = evidence.get(mutation.number ?? '');
+    if (mutation.kind !== 'sale' || !printed?.accepted || !printed.transferShare || !mutation.date) continue;
+    if (unresolved.filter(row => row.kind === 'sale' && row.date === mutation.date).length !== 1) continue;
+    const candidates = raw.owner_updates.flatMap((row, index, all) => {
+      if (index === 0 || used.has(index) || row.mutation_number || row.share || !row.date || mutationDate(row.date) !== mutation.date) return [];
+      const prev = all[index - 1];
+      if (prev.mutation_number !== mutation.number || !prev.share || normalizeNote(prev.share) === printed.transferShare) return [];
+      const names = recipientOnly(row.names, mutation.kind);
+      return names ? [{ index, names }] : [];
+    });
+    if (candidates.length !== 1) continue;
+    used.add(candidates[0].index);
+    updates.push({ mutationNumber: mutation.number, names: candidates[0].names, share: printed.transferShare, date: mutation.date });
+  }
+
+  const order = new Map(mutations.map((mutation, index) => [mutation.number, index]));
+  return uniqueBy(updates, update => [update.mutationNumber, update.names, update.share].join('|'))
+    .sort((a, b) => (order.get(a.mutationNumber) ?? 0) - (order.get(b.mutationNumber) ?? 0));
 }
-export function assess(raw: RawNakal, now: Date = new Date()): AssessResult {
+
+export function assess(raw: NakalWithEvidence, now: Date = new Date()): AssessResult {
   const flags: Flag[] = [];
   const add = (code: FlagCode, severity: Severity, penalty: number, params = {}) =>
     flags.push({ code, severity, penalty, params });
@@ -213,15 +210,32 @@ export function assess(raw: RawNakal, now: Date = new Date()): AssessResult {
   const sum = shares.reduce((a, b) => a + b, 0);
   // Repeated mutation/case stamps can occur across Jamabandi pages. Deduplicate
   // before counting or scoring so repetition does not inflate concern levels.
-  const mutations = uniqueBy(raw.mutations.map((mutation) => {
-    const note = normalizeMutationNote(mutation.note);
-    return {
-      ...mutation,
-      note,
-      date: dateFromNote(note) ?? mutation.date,
-      area: areaFromNote(note) ?? mutation.area,
-    };
-  }), (m) => [m.number, m.kind, m.date, m.area, m.buyer, m.note].join('|'));
+  const evidence = new Map((raw.mutationEvidence ?? []).map(item => [item.number, item]));
+  const byNumber = new Map<string, Mutation>();
+  const unnumbered: Mutation[] = [];
+  for (const mutation of raw.mutations) {
+    if (!mutation.number) { unnumbered.push(mutation); continue; }
+    const previous = byNumber.get(mutation.number);
+    const note = (previous?.note?.length ?? 0) > (mutation.note?.length ?? 0) ? previous?.note ?? null : mutation.note;
+    byNumber.set(mutation.number, {
+      ...mutation, note, date: mutation.date ?? previous?.date ?? null,
+      area: mutation.area ?? previous?.area ?? null, buyer: mutation.buyer ?? previous?.buyer ?? null,
+      kind: mutation.kind === 'other' ? previous?.kind ?? 'other' : mutation.kind,
+    });
+  }
+  for (const printed of evidence.values()) {
+    if (!byNumber.has(printed.number)) {
+      byNumber.set(printed.number, { number: printed.number, kind: printed.kind, date: null, area: null, buyer: null, note: null });
+    }
+  }
+  const mutations = [...byNumber.values(), ...uniqueBy(unnumbered, item => JSON.stringify(item))].map(mutation => {
+    const printed = evidence.get(mutation.number ?? '');
+    const note = mutation.note;
+    const kind = printed?.kind && printed.kind !== 'other' ? printed.kind
+      : mutation.kind === 'other' && note ? inferMutationKind(note) : mutation.kind;
+    return { ...mutation, kind, date: printed?.date ?? (note ? mutationDate(note) : null) ?? mutation.date,
+      area: printed?.area ?? (note ? mutationArea(note) : null) ?? mutation.area };
+  });
   const litigation = uniqueBy(raw.litigation, (l) => l.case_no ? `case:${l.case_no}` : JSON.stringify(l));
   const extractionComplete = raw.owners.length > 0 && raw.total_share !== null && raw.khasras.length > 0;
 
@@ -298,7 +312,7 @@ export function assess(raw: RawNakal, now: Date = new Date()): AssessResult {
   else if (raw.low_confidence_fields.length >= 3) score = Math.min(score, 60);
   const band: Band = score >= 80 ? 'low' : score >= 55 ? 'moderate' : 'high';
 
-  const ownerUpdates = ownerUpdatesFromNotes(mutations, raw.owners, raw.total_share);
+  const ownerUpdates = ownershipUpdates(mutations, raw, evidence);
   const recipientsByMutation = new Map<string, string>();
   for (const update of ownerUpdates) {
     if (!update.mutationNumber || !update.names) continue;
@@ -335,7 +349,7 @@ export function assess(raw: RawNakal, now: Date = new Date()): AssessResult {
       kind: m.kind,
       date: m.date,
       area: m.area,
-      buyer: recipientsByMutation.get(m.number ?? '') ?? m.buyer,
+      buyer: recipientsByMutation.get(m.number ?? '') ?? (['sale', 'inheritance', 'gift', 'partition', 'exchange'].includes(m.kind) ? null : m.buyer),
       note: m.note,
     })),
     litigation: litigation.map((l) => ({
@@ -345,12 +359,7 @@ export function assess(raw: RawNakal, now: Date = new Date()): AssessResult {
       filedOn: l.filed_on,
       status: l.status,
     })),
-    ownerUpdates: ownerUpdates.length > 0 ? ownerUpdates : raw.owner_updates.map((o) => ({
-      mutationNumber: o.mutation_number,
-      names: o.names,
-      share: o.share,
-      date: o.date,
-    })),
+    ownerUpdates,
     owners: raw.owners.map((o) => ({
       // Crystal Reports often leaves a khata/khewat column number attached to
       // the end of the owner line. Remove only a trailing numeric artifact;

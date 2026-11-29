@@ -4,19 +4,28 @@ import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs';
 
 const DEFAULT_MODEL = 'microsoft/phi-4-multimodal-instruct';
 
-export async function readWithNvidia(pdf: Buffer, prompt: string, key: string, signal: AbortSignal) {
-  const model = process.env.NVIDIA_MODEL?.trim() || DEFAULT_MODEL;
-  if (!/^[\w.-]+\/[\w.-]+$/.test(model)) throw new Error('Invalid NVIDIA model ID');
-
+export async function renderNakalImages(
+  pdf: Buffer,
+  signal: AbortSignal,
+  { cropContinuation, crystalOnly = false }: { cropContinuation: boolean; crystalOnly?: boolean },
+): Promise<Buffer[] | null> {
   const loading = getDocument({ data: Uint8Array.from(pdf), maxImageSize: 8_000_000 });
   const abort = () => { void loading.destroy().catch(() => {}); };
   signal.addEventListener('abort', abort, { once: true });
-  const images: { type: 'image_url'; image_url: { url: string } }[] = [];
+  const images: Buffer[] = [];
   let pageNumber = 0;
   try {
     signal.throwIfAborted();
     const doc = await loading.promise;
-    if (doc.numPages > 8) throw new Error('NVIDIA fallback supports up to 8 pages');
+    if (doc.numPages > 8) throw new Error('Vision renderer supports up to 8 pages');
+    if (crystalOnly) {
+      pageNumber = 1;
+      const page = await doc.getPage(1);
+      const content = await page.getTextContent();
+      const corrupted = content.items.some(item => 'str' in item && /ननटट?[-: ]|जमरबबदद/u.test(item.str));
+      page.cleanup();
+      if (!corrupted) return null;
+    }
     for (let index = 1; index <= doc.numPages; index++) {
       pageNumber = index;
       signal.throwIfAborted();
@@ -31,7 +40,7 @@ export async function readWithNvidia(pdf: Buffer, prompt: string, key: string, s
         // header/owner/khasra fields, but send a focused crop for continuation
         // pages. This keeps the same three-image request while giving the
         // fallback model materially more pixels for the evidence column.
-        const evidenceCanvas = index === 1
+        const evidenceCanvas = index === 1 || !cropContinuation
           ? canvas
           : (() => {
               const crop = createCanvas(Math.ceil(canvas.width * 0.4), canvas.height);
@@ -46,11 +55,10 @@ export async function readWithNvidia(pdf: Buffer, prompt: string, key: string, s
               return crop;
             })();
         let jpeg = evidenceCanvas.toBuffer('image/jpeg', 78);
-        if (jpeg.length > 130_000) jpeg = evidenceCanvas.toBuffer('image/jpeg', 50);
-        if (jpeg.length > 130_000) jpeg = evidenceCanvas.toBuffer('image/jpeg', 50);
-        if (jpeg.length > 130_000) jpeg = evidenceCanvas.toBuffer('image/jpeg', 32);
-        if (jpeg.length > 130_000) throw new Error('Rendered page exceeds NVIDIA inline image limit');
-        images.push({ type: 'image_url', image_url: { url: `data:image/jpeg;base64,${jpeg.toString('base64')}` } });
+        if (cropContinuation && jpeg.length > 130_000) jpeg = evidenceCanvas.toBuffer('image/jpeg', 50);
+        if (cropContinuation && jpeg.length > 130_000) jpeg = evidenceCanvas.toBuffer('image/jpeg', 32);
+        if (cropContinuation && jpeg.length > 130_000) throw new Error('Rendered page exceeds NVIDIA inline image limit');
+        images.push(jpeg);
         if (evidenceCanvas !== canvas) evidenceCanvas.width = evidenceCanvas.height = 1;
       } finally {
         page.cleanup();
@@ -64,6 +72,18 @@ export async function readWithNvidia(pdf: Buffer, prompt: string, key: string, s
     await loading.destroy().catch(() => {});
   }
 
+  return images;
+}
+
+export async function readWithNvidia(pdf: Buffer, prompt: string, key: string, signal: AbortSignal) {
+  const model = process.env.NVIDIA_MODEL?.trim() || DEFAULT_MODEL;
+  if (!/^[\w.-]+\/[\w.-]+$/.test(model)) throw new Error('Invalid NVIDIA model ID');
+
+  const pages = await renderNakalImages(pdf, signal, { cropContinuation: true });
+  const images = (pages ?? []).map(jpeg => ({
+    type: 'image_url',
+    image_url: { url: `data:image/jpeg;base64,${jpeg.toString('base64')}` },
+  }));
   const endpoint = model === DEFAULT_MODEL ? model : 'chat/completions';
   const response = await fetch(`https://integrate.api.nvidia.com/v1/${endpoint}`, {
     method: 'POST',

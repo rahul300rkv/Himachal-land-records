@@ -196,7 +196,9 @@ export function NakalChecker() {
               description={t('ownerUpdatesIntro')}
               highlighted
               columns={[t('tables.mutation'), t('tables.date'), t('tables.newOwners'), t('tables.share')]}
-              rows={result.ownerUpdates.map((entry) => [entry.mutationNumber ?? t('tables.notRecorded'), entry.date ?? t('tables.notRecorded'), entry.names ?? t('tables.notRecorded'), entry.share ?? t('tables.notRecorded')])}
+              rows={result.ownerUpdates.map((entry) => [entry.mutationNumber ?? t('tables.notRecorded'), entry.date ?? t('tables.notRecorded'), entry.names ?? t('tables.notRecorded'), entry.shareScope === 'inheritance' && entry.share
+                ? (locale === 'hi' ? `विरासत के हिस्से का ${entry.share}` : `${entry.share} of the inherited share`)
+                : entry.share ?? t('tables.notRecorded')])}
             />
           )}
           {result.khasras.length > 0 && (
