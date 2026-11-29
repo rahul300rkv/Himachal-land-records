@@ -47,9 +47,6 @@ export function BhunakshaViewer({ gisCode, plot, attribution, onShare, onStateCh
   const t = useTranslations('MapExplorer');
   const containerRef = useRef<HTMLDivElement>(null);
   const wrapperRef   = useRef<HTMLDivElement>(null);
-  const toolbarRef   = useRef<HTMLDivElement>(null);
-  const statusRef    = useRef<HTMLDivElement>(null);
-  const controlsRef  = useRef<HTMLDivElement>(null);
 
   // keep live Leaflet objects in refs — never in state
   const mapRef        = useRef<import('leaflet').Map | null>(null);
@@ -64,34 +61,6 @@ export function BhunakshaViewer({ gisCode, plot, attribution, onShare, onStateCh
   const [satellite,    setSatellite]    = useState(false);
   const [cadastralOpacity, setCadastralOpacity] = useState(80);
   const [isFullscreen, setIsFullscreen] = useState(false);
-
-  /* ─── canvas sizing (never touches height via className) ─────────── */
-  function setCanvasHeight() {
-    const wrapper   = wrapperRef.current;
-    const container = containerRef.current;
-    const toolbar   = toolbarRef.current;
-    const status    = statusRef.current;
-    const controls  = controlsRef.current;
-    if (!wrapper || !container) return;
-
-    const isFs = !!(document.fullscreenElement ?? (document as WebkitDoc).webkitFullscreenElement);
-    let height: number;
-    if (isFs) {
-      const toolbarH = toolbar?.offsetHeight ?? 48;
-      const statusH  = status?.offsetHeight  ?? 0;
-      const controlsH = controls?.offsetHeight ?? 0;
-      height = window.innerHeight - toolbarH - statusH - controlsH;
-    } else {
-      height = window.innerWidth >= 640
-        ? 480
-        : Math.min(560, Math.max(360, Math.round(window.innerHeight * 0.55)));
-    }
-    container.style.height = `${height}px`;
-
-    window.requestAnimationFrame(() => {
-      mapRef.current?.invalidateSize({ animate: false });
-    });
-  }
 
   /* ─── fullscreen API ─────────────────────────────────────────────── */
   function enterFullscreen() {
@@ -112,7 +81,6 @@ export function BhunakshaViewer({ gisCode, plot, attribution, onShare, onStateCh
       const doc  = document as WebkitDoc;
       const fsEl = doc.fullscreenElement ?? doc.webkitFullscreenElement;
       setIsFullscreen(fsEl === wrapperRef.current);
-      window.requestAnimationFrame(() => window.requestAnimationFrame(setCanvasHeight));
     }
     document.addEventListener('fullscreenchange', onFsChange);
     document.addEventListener('webkitfullscreenchange', onFsChange);
@@ -137,11 +105,10 @@ export function BhunakshaViewer({ gisCode, plot, attribution, onShare, onStateCh
 
   /* ─── ResizeObserver keeps canvas sized correctly ────────────────── */
   useEffect(() => {
-    const wrapper = wrapperRef.current;
-    if (!wrapper) return;
-    const ro = new ResizeObserver(() => window.requestAnimationFrame(setCanvasHeight));
-    ro.observe(wrapper);
-    setCanvasHeight();
+    const container = containerRef.current;
+    if (!container) return;
+    const ro = new ResizeObserver(() => mapRef.current?.invalidateSize({ animate: false }));
+    ro.observe(container);
     return () => ro.disconnect();
   }, []);
 
@@ -206,19 +173,17 @@ export function BhunakshaViewer({ gisCode, plot, attribution, onShare, onStateCh
     (async () => {
       onStateChange?.('loading');
       try {
-        const response = await fetch(
-          `/api/bhunaksha/viewer?gisCode=${encodeURIComponent(gisCode)}&plot=${encodeURIComponent(plot)}`,
-        );
+        const [response, mod] = await Promise.all([
+          fetch(`/api/bhunaksha/viewer?view=canvas&gisCode=${encodeURIComponent(gisCode)}&plot=${encodeURIComponent(plot)}`),
+          import('leaflet'),
+        ]);
         if (!response.ok) throw new Error('viewer');
         const data = await response.json() as {
           extent: Extent;
           selectedPlot?: SelectedPlot | null;
         };
 
-        const mod = await import('leaflet');
         const L = ('default' in mod ? mod.default : mod) as typeof import('leaflet');
-        // MapLibre must stay browser-only: importing it at module scope makes
-        // Next.js evaluate window during server prerendering.
         if (cancelled || !containerRef.current) return;
 
         // tear down any previous instance
@@ -452,18 +417,16 @@ export function BhunakshaViewer({ gisCode, plot, attribution, onShare, onStateCh
       style={isFullscreen ? { display: 'flex', flexDirection: 'column', borderRadius: 0, border: 'none' } : undefined}
     >
       {/* top map panel */}
-      <div ref={toolbarRef} className="flex items-center justify-between gap-3 border-b border-border/70 bg-card px-4 py-3 text-sm">
+      <div className="flex shrink-0 items-center justify-between gap-3 border-b border-border/70 bg-card px-4 py-3 text-sm">
         <div className="flex min-w-0 items-center gap-2">
           <MapPinned className="size-4 shrink-0 text-primary" />
           <div className="min-w-0">
             <p className="truncate font-semibold">
               {plot ? t('viewer.khasra') + ' ' + plot : t('viewer.villageMap')}
             </p>
-            {attribution && (
-              <p className="truncate text-xs text-muted-foreground" title={attribution}>
-                {attribution}
-              </p>
-            )}
+            <p className="min-h-4 truncate text-xs text-muted-foreground" title={attribution}>
+              {attribution}
+            </p>
           </div>
         </div>
 
@@ -504,17 +467,26 @@ export function BhunakshaViewer({ gisCode, plot, attribution, onShare, onStateCh
         </div>
       </div>
 
-      {/* map canvas */}
-      <div
-        ref={containerRef}
-        role="region"
-        aria-label={t('viewer.mapLabel')}
-        className="w-full bg-muted/30"
-        style={{ height: '420px' }}
-      />
+      <div className={isFullscreen ? 'relative min-h-0 flex-1' : 'relative h-[clamp(360px,55svh,560px)] sm:h-[480px]'}>
+        <div
+          ref={containerRef}
+          role="region"
+          aria-label={t('viewer.mapLabel')}
+          className="absolute inset-0 bg-muted/30"
+        />
+        <div role="status" className="pointer-events-none absolute inset-x-3 top-3 z-[1000] flex justify-center text-center text-sm">
+          {state !== 'ready' && (
+            <span className="inline-flex items-center gap-2 rounded-lg border bg-card px-3 py-2 text-muted-foreground shadow-sm">
+              {state === 'loading'
+                ? <><LoaderCircle className="size-4 shrink-0 animate-spin" aria-hidden="true" /> {t('viewer.loading')}</>
+                : t('viewer.error')}
+            </span>
+          )}
+        </div>
+      </div>
 
       {/* controls below the map */}
-      <div ref={controlsRef} className="flex flex-wrap items-center justify-between gap-3 border-t border-border/70 bg-card px-3 py-2.5 text-[11px] text-muted-foreground" aria-label="Map layer controls">
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-border/70 bg-card px-3 py-2.5 text-[11px] text-muted-foreground" aria-label="Map layer controls">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
           <span className="inline-flex items-center gap-1.5">
             <span className="h-0.5 w-5 rounded-full bg-[#7b3f78]" aria-hidden="true" />
@@ -541,15 +513,6 @@ export function BhunakshaViewer({ gisCode, plot, attribution, onShare, onStateCh
         </div>
       </div>
 
-      {/* status bar */}
-      {state !== 'ready' && (
-        <div ref={statusRef} className="flex items-center justify-center gap-2 border-t bg-card px-4 py-3 text-sm text-muted-foreground">
-          {state === 'loading'
-            ? <><LoaderCircle className="size-4 animate-spin" /> {t('viewer.loading')}</>
-            : t('viewer.error')
-          }
-        </div>
-      )}
     </div>
   );
 }

@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { Suspense } from 'react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { PlotMapLookup } from '@/components/map/PlotMapLookup';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
@@ -40,13 +39,10 @@ export default async function MapPage({ params }: Props) {
       <Breadcrumbs current="map" className="mb-6" />
       <header className="max-w-3xl">
         <p className="text-sm font-semibold uppercase tracking-[0.18em] text-leaf">{t('eyebrow')}</p>
-        <h1 className="mt-3 text-4xl sm:text-5xl">{t('title')}</h1>
+        <h1 className="mt-3 font-sans text-4xl sm:text-5xl">{t('title')}</h1>
         <p className="mt-4 text-lg text-muted-foreground">{t('intro')}</p>
       </header>
-      {/* The lookup reads ?gis=&plot= from the address, which needs a Suspense boundary. */}
-      <Suspense fallback={null}>
-        <PlotMapLookup />
-      </Suspense>
+      <PlotMapLookup />
       <section aria-labelledby="map-overview" className="mt-10 max-w-3xl">
         <h2 id="map-overview" className="text-2xl sm:text-3xl">{t('overview.title')}</h2>
         <p className="mt-3 text-muted-foreground">{t('overview.body')}</p>
