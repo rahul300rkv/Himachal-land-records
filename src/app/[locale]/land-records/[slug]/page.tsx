@@ -37,9 +37,9 @@ export default async function BottomFunnelPage({ params }: Props) {
   };
   const hi = locale === 'hi';
   const ui = hi ? {
-    home: 'होम', tools: 'भूमि रिकॉर्ड टूल', eyebrow: 'हिमाचल भूमि रिकॉर्ड', steps: 'इस जाँच का उपयोग कैसे करें', checks: 'क्या जाँचें', audience: 'यह किसके लिए है', faq: 'अक्सर पूछे जाने वाले प्रश्न', related: 'सत्यापन जारी रखें', disclaimer: 'HimLand Check एक स्वतंत्र संदर्भ टूल है। ऑनलाइन परिणाम प्रमाणित रिकॉर्ड, title opinion या स्वामित्व का प्रमाण नहीं हैं। कार्रवाई से पहले आधिकारिक पोर्टल, पटवारी, तहसील कार्यालय और योग्य अधिवक्ता से सत्यापन करें।',
+    home: 'होम', tools: 'भूमि रिकॉर्ड टूल', eyebrow: 'हिमाचल भूमि रिकॉर्ड', steps: 'इस जाँच का उपयोग कैसे करें', checks: 'क्या जाँचें', audience: 'यह किसके लिए है', local: 'स्थानीय जाँच के महत्वपूर्ण बिंदु', faq: 'अक्सर पूछे जाने वाले प्रश्न', related: 'सत्यापन जारी रखें', disclaimer: 'HimLand Check एक स्वतंत्र संदर्भ टूल है। ऑनलाइन परिणाम प्रमाणित रिकॉर्ड, title opinion या स्वामित्व का प्रमाण नहीं हैं। कार्रवाई से पहले आधिकारिक पोर्टल, पटवारी, तहसील कार्यालय और योग्य अधिवक्ता से सत्यापन करें।',
   } : {
-    home: 'Home', tools: 'Land-record tools', eyebrow: 'Himachal land records', steps: 'How to use this check', checks: 'What to verify', audience: 'Who this is for', faq: 'Frequently asked questions', related: 'Continue your verification', disclaimer: 'HimLand Check is an independent reference tool. Online results are not certified records, title opinions or proof of ownership. Verify important facts with the official portal, Patwari, Tehsil office and a qualified advocate before acting.',
+    home: 'Home', tools: 'Land-record tools', eyebrow: 'Himachal land records', steps: 'How to use this check', checks: 'What to verify', audience: 'Who this is for', local: 'Local checks that matter', faq: 'Frequently asked questions', related: 'Continue your verification', disclaimer: 'HimLand Check is an independent reference tool. Online results are not certified records, title opinions or proof of ownership. Verify important facts with the official portal, Patwari, Tehsil office and a qualified advocate before acting.',
   };
 
   return (
@@ -87,6 +87,16 @@ export default async function BottomFunnelPage({ params }: Props) {
       <section className="mt-12 max-w-3xl" aria-labelledby="for-who">
         <h2 id="for-who" className="text-2xl sm:text-3xl">{ui.audience}</h2>
         <p className="mt-3 leading-relaxed text-muted-foreground">{page.audience}</p>
+      </section>
+
+      <section className="mt-12 rounded-2xl border border-primary/20 bg-primary/5 p-6 sm:p-8" aria-labelledby="local-checks">
+        <h2 id="local-checks" className="text-2xl sm:text-3xl">{page.localGuide.title}</h2>
+        <p className="mt-4 max-w-3xl leading-relaxed text-muted-foreground">{page.localGuide.body}</p>
+        <ul className="mt-5 grid gap-3 text-muted-foreground sm:grid-cols-2">
+          {page.localGuide.checks.map((check) => (
+            <li key={check} className="flex gap-3 leading-relaxed"><span className="text-primary">✓</span><span>{check}</span></li>
+          ))}
+        </ul>
       </section>
 
       <section className="mt-12 max-w-3xl" aria-labelledby="faq">
