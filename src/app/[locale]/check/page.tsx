@@ -22,11 +22,11 @@ export default async function CheckPage({ params }: Props) {
   const t = await getTranslations('NakalCheck');
 
   return (
-    <article className="container max-w-2xl space-y-6 py-8 sm:py-12">
+    <article className="container max-w-4xl space-y-6 py-8 sm:py-12">
       <Breadcrumbs current="nakal" />
-      <header>
+      <header className="max-w-2xl">
         <h1 className="text-3xl leading-tight sm:text-4xl">{t('title')}</h1>
-        <p className="mt-2 text-sm text-muted-foreground">{t('intro')}</p>
+        <p className="mt-2 leading-relaxed text-muted-foreground">{t('intro')}</p>
       </header>
       <NakalChecker />
       <section className="space-y-4 border-t border-border pt-8" aria-labelledby="nakal-overview">
@@ -38,7 +38,7 @@ export default async function CheckPage({ params }: Props) {
             alt={t('guide.sample')}
             width={1200}
             height={675}
-            sizes="(max-width: 672px) 100vw, 672px"
+            sizes="(max-width: 896px) 100vw, 896px"
             className="h-auto w-full"
           />
         </figure>
