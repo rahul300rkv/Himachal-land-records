@@ -164,8 +164,118 @@ const HI_COPY: Record<string, HindiCopy> = {
   },
 };
 
+type LocalFaq = { question: string; answer: string };
+
+const LOCAL_FAQS: Record<string, LocalFaq[]> = {
+  'himachal-jamabandi-checker-online': [
+    {
+      question: 'How do I check a Jamabandi from Kangra, Palampur or another Himachal district?',
+      answer: 'Start with the district, then choose the relevant tehsil or sub-tehsil and revenue village in the official record workflow. For a Kangra or Palampur record, confirm the village spelling and the khata or khasra details in the nakal before comparing the PDF or extracted result.',
+    },
+    {
+      question: 'What if the village name appears differently in Hindi and English?',
+      answer: 'Use the spelling shown in the official location selector and compare the village, tehsil and district together. Transliteration differences are common, but a different village or sub-tehsil should not be treated as the same record without confirmation from the Patwari or Tehsil office.',
+    },
+  ],
+  'himachal-bhunaksha-khasra-map': [
+    {
+      question: 'Can I locate a Kangra or Palampur khasra on BhuNaksha?',
+      answer: 'Yes, when the selected revenue village has published digital parcel coverage. Choose Kangra, the relevant tehsil or sub-tehsil and village, then enter the khasra exactly as shown in the Jamabandi. Availability can vary by village, so a missing map is not proof that the parcel does not exist.',
+    },
+    {
+      question: 'Which location details are needed to find a Himachal plot map?',
+      answer: 'You generally need the district, tehsil or sub-tehsil, revenue village and khasra or plot number. A locality, market name or nearby town such as Palampur is not always the revenue-village name, so match the official BhuNaksha selector before searching.',
+    },
+  ],
+  'himachal-mutation-intkal-status': [
+    {
+      question: 'How can I understand a mutation entry for land in Kangra or Mandi?',
+      answer: 'Read the mutation number, acceptance date, recorded parties, transferred share or area and the revenue officer’s note in sequence. Then compare the entry with the registered deed, inheritance document or order and obtain the latest certified Jamabandi for the relevant village.',
+    },
+    {
+      question: 'Where should I verify an unclear Himachal mutation note?',
+      answer: 'Verify it with the Patwari and the competent Tehsil or sub-tehsil revenue office for the village named in the record. Online extraction can help organise a long note, but it cannot replace the original mutation register, deed or certified revenue record.',
+    },
+  ],
+  'documents-before-buying-land-himachal': [
+    {
+      question: 'What should a buyer check for a plot in Kangra, Shimla or another Himachal district?',
+      answer: 'Check the latest certified Jamabandi, khata and khasra details, mutation chain, BhuNaksha or tatima, access, possession, mortgage or charge entries, court matters and Section 118 position. The district and tehsil determine which local revenue office and records should be consulted.',
+    },
+    {
+      question: 'Does a plot near a Himachal town have the same record as the town name?',
+      answer: 'Not necessarily. A property marketed as being near Shimla, Dharamshala, Palampur or Mandi may fall in a different revenue village and tehsil. Use the exact district, tehsil, village, khata and khasra identifiers from the official record rather than the marketing locality alone.',
+    },
+  ],
+  'section-118-land-purchase-himachal': [
+    {
+      question: 'Does Section 118 apply in every Himachal district and village in the same way?',
+      answer: 'Do not assume that a district, town or village name alone answers the question. The assessment depends on the buyer’s status, land classification, proposed use and the applicable law, permissions and exceptions. Confirm the position for the specific parcel with the competent authority and a qualified advocate.',
+    },
+    {
+      question: 'Which local records help with a Section 118 land-purchase check?',
+      answer: 'Use the latest Jamabandi for land classification and recorded use, the mutation history for changes, and the BhuNaksha or tatima for the parcel location. Then confirm the current permission process with the relevant district or tehsil authority before making a commitment.',
+    },
+  ],
+};
+
+const LOCAL_HI_FAQS: Record<string, LocalFaq[]> = {
+  'himachal-jamabandi-checker-online': [
+    {
+      question: 'कांगड़ा, पालमपुर या हिमाचल के किसी अन्य जिले की जमाबंदी कैसे जाँचें?',
+      answer: 'पहले जिला चुनें, फिर संबंधित तहसील या उप-तहसील और राजस्व गाँव चुनें। कांगड़ा या पालमपुर के रिकॉर्ड में गाँव की वर्तनी तथा नकल में दिए खाता या खसरा विवरण को PDF या निकली जानकारी से अवश्य मिलाएँ।',
+    },
+    {
+      question: 'हिंदी और अंग्रेज़ी में गाँव का नाम अलग दिखाई दे तो क्या करें?',
+      answer: 'आधिकारिक location selector में दिख रहे नाम से जिला, तहसील और गाँव तीनों मिलाएँ। लिप्यंतरण में अंतर सामान्य है, लेकिन अलग गाँव या उप-तहसील को पटवारी या तहसील कार्यालय से पुष्टि किए बिना एक ही रिकॉर्ड न मानें।',
+    },
+  ],
+  'himachal-bhunaksha-khasra-map': [
+    {
+      question: 'क्या कांगड़ा या पालमपुर का खसरा भू-नक्शा में खोज सकते हैं?',
+      answer: 'हाँ, यदि चुने गए राजस्व गाँव में डिजिटल प्लॉट कवरेज उपलब्ध है। कांगड़ा, संबंधित तहसील या उप-तहसील और गाँव चुनकर जमाबंदी में लिखा खसरा दर्ज करें। मैप उपलब्ध न होना इस बात का प्रमाण नहीं है कि प्लॉट मौजूद नहीं है।',
+    },
+    {
+      question: 'हिमाचल में प्लॉट मैप खोजने के लिए कौन-सी जानकारी चाहिए?',
+      answer: 'आमतौर पर जिला, तहसील या उप-तहसील, राजस्व गाँव और खसरा या प्लॉट नंबर चाहिए। पालमपुर जैसे नज़दीकी शहर का नाम हमेशा राजस्व गाँव का नाम नहीं होता, इसलिए आधिकारिक भू-नक्शा selector से सही गाँव मिलाएँ।',
+    },
+  ],
+  'himachal-mutation-intkal-status': [
+    {
+      question: 'कांगड़ा या मंडी की भूमि के इंतकाल को कैसे समझें?',
+      answer: 'इंतकाल नंबर, स्वीकृति तारीख, दर्ज पक्षों, हस्तांतरित हिस्से या क्षेत्रफल और राजस्व टिप्पणी को क्रम से पढ़ें। फिर उसे registered deed, विरासत दस्तावेज़ या आदेश और संबंधित गाँव की नवीनतम प्रमाणित जमाबंदी से मिलाएँ।',
+    },
+    {
+      question: 'हिमाचल की अस्पष्ट इंतकाल टिप्पणी की पुष्टि कहाँ करें?',
+      answer: 'रिकॉर्ड में दिए गाँव के संबंधित पटवारी और सक्षम तहसील या उप-तहसील राजस्व कार्यालय से पुष्टि करें। ऑनलाइन extraction लंबी टिप्पणी व्यवस्थित करने में सहायता कर सकता है, लेकिन मूल रजिस्टर, deed या प्रमाणित रिकॉर्ड का विकल्प नहीं है।',
+    },
+  ],
+  'documents-before-buying-land-himachal': [
+    {
+      question: 'कांगड़ा, शिमला या हिमाचल के किसी अन्य जिले में प्लॉट खरीदने से पहले क्या जाँचें?',
+      answer: 'नवीनतम प्रमाणित जमाबंदी, खाता-खसरा, इंतकाल श्रृंखला, भू-नक्शा या ततीमा, रास्ता, कब्जा, बंधक, charge entries, मुकदमे और धारा 118 की स्थिति जाँचें। जिला और तहसील से यह भी तय होता है कि किस स्थानीय राजस्व कार्यालय से सत्यापन करना है।',
+    },
+    {
+      question: 'क्या हिमाचल के किसी शहर के पास का प्लॉट उसी शहर के नाम से दर्ज होता है?',
+      answer: 'ज़रूरी नहीं। शिमला, धर्मशाला, पालमपुर या मंडी के पास बताया गया प्लॉट किसी अलग राजस्व गाँव और तहसील में हो सकता है। केवल marketing locality पर निर्भर न रहें; आधिकारिक जिला, तहसील, गाँव, खाता और खसरा पहचान मिलाएँ।',
+    },
+  ],
+  'section-118-land-purchase-himachal': [
+    {
+      question: 'क्या धारा 118 हर हिमाचल जिले और गाँव में एक ही तरह लागू होती है?',
+      answer: 'केवल जिले, शहर या गाँव के नाम से निष्कर्ष न निकालें। स्थिति खरीदार की श्रेणी, भूमि की किस्म, प्रस्तावित उपयोग और लागू कानून, permission तथा exceptions पर निर्भर करती है। संबंधित सक्षम प्राधिकारी और योग्य अधिवक्ता से विशेष प्लॉट की पुष्टि करें।',
+    },
+    {
+      question: 'धारा 118 की भूमि खरीद जाँच में कौन-से स्थानीय रिकॉर्ड उपयोगी हैं?',
+      answer: 'भूमि की किस्म और दर्ज उपयोग के लिए नवीनतम जमाबंदी, बदलावों के लिए इंतकाल इतिहास और स्थान के लिए भू-नक्शा या ततीमा देखें। भुगतान या commitment से पहले संबंधित जिला या तहसील प्राधिकारी से वर्तमान permission process की पुष्टि करें।',
+    },
+  ],
+};
+
 export function getLocalizedLandingPage(slug: string, locale: string): LandingPage | undefined {
   const page = getLandingPage(slug);
-  if (!page || locale !== 'hi') return page;
-  return { ...page, ...HI_COPY[slug] };
+  if (!page) return undefined;
+  const localized = locale === 'hi' ? { ...page, ...HI_COPY[slug] } : page;
+  const faq = locale === 'hi' ? LOCAL_HI_FAQS[slug] : LOCAL_FAQS[slug];
+  return faq?.length ? { ...localized, faq: [...localized.faq, ...faq] } : localized;
 }
