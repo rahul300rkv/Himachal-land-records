@@ -5,6 +5,7 @@ import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { RelatedTools } from '@/components/seo/RelatedTools';
 import type { Locale } from '@/i18n/routing';
 import { pageMetadata } from '@/lib/seo';
+import { PageIntro } from '@/components/layout/PageIntro';
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -21,11 +22,12 @@ export default async function VerifyPage({ params }: Props) {
   return (
     <article className="container max-w-6xl py-8 sm:py-12">
       <Breadcrumbs current="verify" className="mb-6" />
-      <header className="max-w-3xl">
-        <p className="text-sm font-semibold uppercase tracking-[0.18em] text-leaf">{t('eyebrow')}</p>
-        <h1 className="mt-3 text-3xl leading-tight sm:text-5xl">{t('title')}</h1>
-        <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{t('intro')}</p>
-      </header>
+      <PageIntro
+        eyebrow={t('eyebrow')}
+        title={t('title')}
+        description={t('intro')}
+        titleClassName="text-3xl sm:text-5xl"
+      />
       <div className="mt-10"><VerificationWorkspace /></div>
       <RelatedTools current="verify" />
     </article>
