@@ -8,6 +8,14 @@ export const SITE = {
   name: 'HimachalLand Check',
   companyName: 'Himland Check',
   contactEmail: 'himlandcheck@gmail.com',
+  /** Public service address supplied for the local entity profile. */
+  address: {
+    streetAddress: 'Nehru Chowk',
+    addressLocality: 'Palampur',
+    addressRegion: 'Himachal Pradesh',
+    postalCode: '176061',
+    addressCountry: 'IN',
+  },
   /** TODO: set your Blogger address (e.g. https://yourblog.blogspot.com). Leave empty to hide the footer link. */
   bloggerUrl: 'https://himlandcheck.blogspot.com/',
   /** TODO: confirm the place whose courts have jurisdiction (see Terms of use). */
