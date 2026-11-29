@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import https from 'node:https';
 import { constants } from 'node:crypto';
+import { DEFAULT_BHUNAKSHA_GIS_CODE } from '@/lib/bhunaksha-map';
 
 const BASE = 'https://bhunakshahp.nic.in/bhunakshaserver';
 const BROWSER_HEADERS = {
@@ -71,7 +72,14 @@ export async function GET(request: NextRequest) {
     const attribution = attributionResult.status === 'fulfilled' ? attributionResult.value : {};
     if (![extent.xmin, extent.ymin, extent.xmax, extent.ymax].every(Number.isFinite)) throw new Error('invalid_extent');
     const selectedPlot = plotResult.status === 'fulfilled' ? plotResult.value : null;
-    return NextResponse.json({ extent, plots: Array.isArray(plots) ? plots : [], selectedPlot, attribution: attribution.attribution ?? '', gisCode });
+    const data = { extent, plots: Array.isArray(plots) ? plots : [], selectedPlot, attribution: attribution.attribution ?? '', gisCode };
+    if (view === 'canvas' && gisCode === DEFAULT_BHUNAKSHA_GIS_CODE && !plot) {
+      // Reuse the default public map viewport across visits. Selected parcels always load fresh.
+      return NextResponse.json(data, {
+        headers: { 'Vercel-CDN-Cache-Control': 's-maxage=300, stale-while-revalidate=60' },
+      });
+    }
+    return NextResponse.json(data);
   } catch {
     return NextResponse.json({ error: 'BhuNaksha viewer is temporarily unavailable' }, { status: 502 });
   }

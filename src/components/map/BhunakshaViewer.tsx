@@ -4,6 +4,7 @@ import 'leaflet/dist/leaflet.css';
 import { Layers, LoaderCircle, Maximize2, Minimize2, MapPinned, Share2 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
+import { bhunakshaCanvasUrl } from '@/lib/bhunaksha-map';
 
 export type ViewerState = 'loading' | 'ready' | 'error' | 'plot-found' | 'plot-unavailable';
 type Props = {
@@ -174,7 +175,7 @@ export function BhunakshaViewer({ gisCode, plot, attribution, onShare, onStateCh
       onStateChange?.('loading');
       try {
         const [response, mod] = await Promise.all([
-          fetch(`/api/bhunaksha/viewer?view=canvas&gisCode=${encodeURIComponent(gisCode)}&plot=${encodeURIComponent(plot)}`),
+          fetch(bhunakshaCanvasUrl(gisCode, plot)),
           import('leaflet'),
         ]);
         if (!response.ok) throw new Error('viewer');
@@ -212,8 +213,6 @@ export function BhunakshaViewer({ gisCode, plot, attribution, onShare, onStateCh
 
         const defaultCenter: [number, number] = [31.9, 77.2];
         const map = L.map(containerRef.current, {
-          center: defaultCenter,
-          zoom: 8,
           scrollWheelZoom: false,
           attributionControl: true,
         });
@@ -312,12 +311,8 @@ export function BhunakshaViewer({ gisCode, plot, attribution, onShare, onStateCh
           maxZoom: 21,
           zIndex: 0,
           attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-        }).addTo(map);
+        });
         baseLayerRef.current = baseLayer;
-
-        if (satellite) {
-          map.removeLayer(baseLayer);
-        }
 
         const villageLayer = createWmsGrid(
           'VILLAGE_MAP',
@@ -338,10 +333,6 @@ export function BhunakshaViewer({ gisCode, plot, attribution, onShare, onStateCh
 
         villageLayerRef.current = villageLayer;
         selectedLayerRef.current = selectedLayer;
-        villageLayer.addTo(map);
-        selectedLayer?.addTo(map);
-
-
         const validPoint = ([lat, lng]: [number, number]) =>
           Number.isFinite(lat) && Number.isFinite(lng) &&
           lat >= 30 && lat <= 34 && lng >= 74 && lng <= 80;
@@ -368,6 +359,11 @@ export function BhunakshaViewer({ gisCode, plot, attribution, onShare, onStateCh
         } else {
           map.setView(defaultCenter, 8, { animate: false });
         }
+
+        // Attach layers once the camera is set, so no tiles are requested for a temporary viewport.
+        if (!satellite) baseLayer.addTo(map);
+        villageLayer.addTo(map);
+        selectedLayer?.addTo(map);
 
         map.on('moveend', () => {
           if (!map || !containerRef.current || containerRef.current.clientHeight === 0) return;

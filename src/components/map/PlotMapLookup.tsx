@@ -3,6 +3,8 @@
 import { ArrowUpRight, MapPinned } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useMemo, useState } from 'react';
+import { preconnect, preload } from 'react-dom';
+import { bhunakshaCanvasUrl, DEFAULT_BHUNAKSHA_GIS_CODE, DEFAULT_BHUNAKSHA_LOCATION } from '@/lib/bhunaksha-map';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -28,14 +30,17 @@ function normalizePlotNumbers(value: unknown): string[] {
 }
 
 export function PlotMapLookup() {
+  preload(bhunakshaCanvasUrl(DEFAULT_BHUNAKSHA_GIS_CODE, ''), { as: 'fetch', crossOrigin: 'anonymous' });
+  preconnect('https://tile.openstreetmap.org');
+  preconnect('https://bhunakshahp.nic.in');
   const t = useTranslations('MapExplorer');
   const locale = useLocale();
   const [districts, setDistricts] = useState<Option[]>([]);
   const [tehsils, setTehsils] = useState<Option[]>([]);
   const [villages, setVillages] = useState<Option[]>([]);
-  const [districtId, setDistrictId] = useState('02');
-  const [tehsilId, setTehsilId] = useState('37');
-  const [villageId, setVillageId] = useState('011601');
+  const [districtId, setDistrictId] = useState<string>(DEFAULT_BHUNAKSHA_LOCATION.districtId);
+  const [tehsilId, setTehsilId] = useState<string>(DEFAULT_BHUNAKSHA_LOCATION.tehsilId);
+  const [villageId, setVillageId] = useState<string>(DEFAULT_BHUNAKSHA_LOCATION.villageId);
   const [loading, setLoading] = useState<'districts' | 'tehsils' | 'villages' | ''>('districts');
   const [plot, setPlot] = useState('');
   const [errors, setErrors] = useState<Record<string, string>>({});
