@@ -1,8 +1,19 @@
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
+import { getLocalizedLandingPage } from '@/lib/seo/landing-pages';
 import { Link } from '@/i18n/navigation';
 
 export async function HomeExtraSections() {
-  const t = await getTranslations('Home');
+  const [t, locale] = await Promise.all([getTranslations('Home'), getLocale()]);
+  const landingSlugs = [
+    'himachal-jamabandi-checker-online',
+    'himachal-bhunaksha-khasra-map',
+    'documents-before-buying-land-himachal',
+    'himachal-mutation-intkal-status',
+    'section-118-land-purchase-himachal',
+  ];
+  const landingPages = landingSlugs
+    .map((slug) => getLocalizedLandingPage(slug, locale))
+    .filter((page): page is NonNullable<typeof page> => Boolean(page));
 
   return (
     <>
@@ -20,6 +31,34 @@ export async function HomeExtraSections() {
           <Link href="/verify" className="mt-6 inline-flex items-center gap-2 font-semibold text-primary underline-offset-4 hover:underline">
             Open the verification checklist
           </Link>
+        </div>
+      </section>
+
+      <section className="border-t bg-background">
+        <div className="container max-w-5xl py-16 sm:py-20">
+          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-leaf">
+            {locale === 'hi' ? 'लोकप्रिय भूमि रिकॉर्ड खोज' : 'Popular land-record searches'}
+          </p>
+          <h2 className="mt-3 text-2xl sm:text-3xl">
+            {locale === 'hi' ? 'अपनी जाँच के लिए सही मार्गदर्शिका चुनें' : 'Find the right guide for your land-record question'}
+          </h2>
+          <p className="mt-4 max-w-3xl text-lg leading-relaxed text-muted-foreground">
+            {locale === 'hi'
+              ? 'जमाबंदी, भू-नक्शा, इंतकाल और भूमि खरीद से जुड़े सामान्य प्रश्नों के लिए सीधे उत्तर और अगले कदम देखें।'
+              : 'Get direct answers and next steps for common questions about Jamabandi, BhuNaksha, mutations and buying land.'}
+          </p>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {landingPages.map((page) => (
+              <Link
+                key={page.slug}
+                href={`/land-records/${page.slug}`}
+                className="rounded-2xl border border-border bg-card p-5 transition hover:border-primary hover:bg-muted"
+              >
+                <h3 className="font-semibold">{page.h1}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{page.description}</p>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
     </>
