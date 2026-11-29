@@ -136,13 +136,15 @@ export default async function LocaleLayout({ children, params }: Props) {
   const structuredData = [
     {
       '@context': 'https://schema.org',
-      '@type': 'Organization',
+      '@type': 'ProfessionalService',
       '@id': `${absoluteUrl('/')}#organization`,
       name: SITE.name,
       url: absoluteUrl('/'),
       logo: absoluteUrl('/icon.svg'),
       description: metadata('description'),
+      address: { '@type': 'PostalAddress', ...SITE.address },
       areaServed: { '@type': 'AdministrativeArea', name: 'Himachal Pradesh, India' },
+      knowsAbout: ['Himachal Pradesh land records', 'Jamabandi', 'BhuNaksha', 'khasra verification', 'mutation and intkal', 'land purchase due diligence'],
       contactPoint: { '@type': 'ContactPoint', email: SITE.contactEmail, contactType: 'customer support', availableLanguage: ['English', 'Hindi'] },
     },
     {
