@@ -26,6 +26,7 @@ export default async function BottomFunnelPage({ params }: Props) {
   const page = getLocalizedLandingPage(slug, locale);
   if (!page) notFound();
 
+  const pageUrl = `https://himachal-land-records.vercel.app/${locale}/land-records/${slug}`;
   const faq = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -34,6 +35,22 @@ export default async function BottomFunnelPage({ params }: Props) {
       name: item.question,
       acceptedAnswer: { '@type': 'Answer', text: item.answer },
     })),
+  };
+  const howTo = {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name: page.h1,
+    description: page.answer,
+    step: page.steps.map((step, index) => ({ '@type': 'HowToStep', position: index + 1, name: `Step ${index + 1}`, text: step })),
+  };
+  const breadcrumbs = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: locale === 'hi' ? 'होम' : 'Home', item: `https://himachal-land-records.vercel.app/${locale}` },
+      { '@type': 'ListItem', position: 2, name: locale === 'hi' ? 'भूमि रिकॉर्ड' : 'Land records', item: `https://himachal-land-records.vercel.app/${locale}/tools` },
+      { '@type': 'ListItem', position: 3, name: page.h1, item: pageUrl },
+    ],
   };
   const hi = locale === 'hi';
   const ui = hi ? {
@@ -123,7 +140,7 @@ export default async function BottomFunnelPage({ params }: Props) {
       </section>
 
       <p className="mt-8 text-sm leading-relaxed text-muted-foreground">{ui.disclaimer}</p>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faq) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([faq, howTo, breadcrumbs]) }} />
     </article>
   );
 }
