@@ -5,6 +5,7 @@ import { pageMetadata } from '@/lib/seo';
 import { LandConverter } from '@/components/tools/LandConverter';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { RelatedTools } from '@/components/seo/RelatedTools';
+import { PageIntro } from '@/components/layout/PageIntro';
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -28,13 +29,13 @@ export default async function ConverterPage({ params }: Props) {
     <article className="container max-w-3xl py-10 sm:py-16">
       <Breadcrumbs current="converter" className="mb-6" />
 
-      <header className="mb-10">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
-          HimLand Check · Field guide
-        </p>
-        <h1 className="text-4xl leading-tight sm:text-5xl">{t('title')}</h1>
-        <p className="mt-4 text-lg leading-7 text-muted-foreground">{t('intro')}</p>
-      </header>
+      <PageIntro
+        className="mb-10"
+        eyebrow="HimLand Check · Field guide"
+        title={t('title')}
+        description={t('intro')}
+        descriptionClassName="leading-7"
+      />
 
       {/* Calculator card */}
       <div className="rounded-2xl border border-border bg-card p-5 shadow-[0_20px_70px_-35px_hsl(var(--primary)/0.45)] sm:p-10">
