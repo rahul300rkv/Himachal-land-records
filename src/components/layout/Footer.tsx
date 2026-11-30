@@ -22,7 +22,6 @@ export async function Footer() {
   ]);
   const year = new Date().getFullYear();
   const landingSlugs = [
-    'himachal-jamabandi-checker-online',
     'himachal-bhunaksha-khasra-map',
     'himachal-mutation-intkal-status',
     'documents-before-buying-land-himachal',
@@ -76,6 +75,7 @@ export async function Footer() {
               {locale === 'hi' ? 'लोकप्रिय खोज' : 'Popular searches'}
             </h2>
             <ul className="mt-3 text-base">
+              <li><Link href="/search" className={linkClass}>{t('findJamabandi')}</Link></li>
               {landingPages.map((page) => (
                 <li key={page.slug}>
                   <Link href={`/land-records/${page.slug}`} className={linkClass}>

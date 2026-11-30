@@ -101,6 +101,7 @@
     "title": "Important legal disclaimer"
   },
   "Footer": {
+    "findJamabandi": "Himachal Jamabandi Nakal search",
     "tagline": "A private, independent platform for Himachal Pradesh land records.",
     "explore": "Explore",
     "company": "Company",
@@ -111,6 +112,7 @@
     "readDisclaimer": "Read the full disclaimer"
   },
   "Home": {
+    "findJamabandi": "Find your Himachal Jamabandi Nakal",
     "hero": {
       "title": "Search Himachal Jamabandi & Land Records Before You Buy",
       "subtitle": "Search Bhulekh and Jamabandi records by district, tehsil and village through eHimBhoomi, then check the BhuNaksha plot map before any land transaction.",
@@ -1014,7 +1016,17 @@
   },
   "Search": {
     "title": "Himachal Land Records Online: Jamabandi & Bhulekh Search",
-    "subtitle": "Choose the district, tehsil, village and Jamabandi year used by HimBhoomi (eHimBhoomi), then compare the result with the current official record.",
+    "metaTitle": "HP Land Records: Jamabandi Nakal Search",
+    "subtitle": "Find your Himachal Jamabandi Nakal using HimBhoomi. Choose the district, tehsil, revenue village and year, then search by Khewat, Khatauni or Khasra.",
+    "lookupExample": {
+      "title": "Example: Find a Jamabandi by Khasra number",
+      "location": "Use the district, tehsil and revenue village printed at the top of an older Nakal. Then pick the Jamabandi year you want to check from the available years.",
+      "khasra": "If the parcel column shows 128/2, choose Jamabandi and the Khasra option, then select the full number 128/2. Keep the slash and subdivision when matching the number.",
+      "result": "Complete the HimBhoomi CAPTCHA. When the record loads, choose Download report and match 128/2 in the PDF’s parcel details.",
+      "guide": "See where to find Khewat, Khatauni and Khasra on a Nakal",
+      "imageAlt": "Sample Jamabandi parcel rows showing Khasra 128/2 and 129",
+      "caption": "Illustrative Nakal excerpt. Khasra 128/2 appears in the parcel number column."
+    },
     "official": {
       "privacy": "The selectors and record choices below are loaded from HimBhoomi through HimLand Check. You remain on this website throughout the search.",
       "district": "District",
@@ -1125,14 +1137,6 @@
       "error": {
         "title": "Search is unavailable",
         "body": "We could not load records right now. Please try again in a moment."
-      },
-      "idle": {
-        "title": "How to search",
-        "tips": {
-          "a": "Pick the district and tehsil, then select the village from the official directory.",
-          "b": "Know the plot? Add the khasra number exactly as written in the record, for example 123/4.",
-          "c": "Enter a Jamabandi year available for that village on HimBhoomi."
-        }
       },
       "faq": {
         "title": "Search FAQ",

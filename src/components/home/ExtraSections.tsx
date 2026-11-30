@@ -36,6 +36,9 @@ export async function HomeExtraSections() {
                   ? 'जिला, तहसील और राजस्व गाँव चुनकर नवीनतम जमाबंदी में मालिकों, हिस्सों, खसरा, क्षेत्रफल, भूमि की किस्म और इंतकाल इतिहास मिलाएँ। ऑनलाइन निकला परिणाम प्रमाणित रिकॉर्ड या title opinion नहीं है; महत्वपूर्ण तथ्य पटवारी, तहसील कार्यालय और मूल दस्तावेज़ से सत्यापित करें।'
                   : 'Choose the district, tehsil and revenue village, then compare the latest Jamabandi for recorded owners, shares, khasra, area, land classification and mutation history. An online result is not a certified record or title opinion; verify important facts with the Patwari, Tehsil office and original documents.'}
               </p>
+              <Link href="/search" className="mt-2 inline-flex min-h-10 items-center font-semibold text-primary underline underline-offset-4">
+                {t('findJamabandi')}
+              </Link>
             </div>
             <div className="rounded-2xl border border-border bg-card p-5">
               <h3 className="text-lg font-semibold">

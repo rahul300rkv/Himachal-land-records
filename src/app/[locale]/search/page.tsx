@@ -1,6 +1,7 @@
 import { Link } from '@/i18n/navigation';
 import { CircleAlert, Info, SearchX, TestTube2 } from 'lucide-react';
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Filters } from '@/components/search/Filters';
 import { Pagination } from '@/components/search/Pagination';
@@ -30,7 +31,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   return pageMetadata({
     locale,
     path: '/search',
-    title: t('title'),
+    title: t('metaTitle'),
     description: t('subtitle'),
     noindex: Object.keys(raw).length > 0,
   });
@@ -138,24 +139,29 @@ export default async function SearchPage({ params, searchParams }: Props) {
         <SearchForm key={JSON.stringify(initialLocation)} initialLocation={initialLocation} />
       </section>
 
+      {parsed.status === 'idle' && (
+        <section className="mt-10 grid items-start gap-5 rounded-xl border bg-card p-5 sm:grid-cols-[1fr_20rem] sm:p-6" aria-labelledby="lookup-example-title">
+          <div>
+            <h2 id="lookup-example-title" className="text-2xl">{t('lookupExample.title')}</h2>
+            <ol className="mt-3 list-decimal space-y-2 pl-5 text-muted-foreground marker:font-semibold marker:text-primary">
+              <li>{t('lookupExample.location')}</li>
+              <li>{t('lookupExample.khasra')}</li>
+              <li>{t('lookupExample.result')}</li>
+            </ol>
+            <Link href="/blog/how-to-read-jamabandi-khewat-khatauni-khasra#jamabandi-fields" className="mt-3 inline-flex min-h-10 items-center text-sm font-semibold text-primary underline underline-offset-4">
+              {t('lookupExample.guide')}
+            </Link>
+          </div>
+          <figure className="max-w-xs overflow-hidden rounded-lg border bg-background">
+            <Image src="/images/jamabandi/parcels-and-area.webp" width={640} height={430} sizes="(max-width: 360px) 85vw, 320px" loading="lazy" alt={t('lookupExample.imageAlt')} className="h-auto w-full" />
+            <figcaption className="border-t px-3 py-2 text-sm text-muted-foreground">{t('lookupExample.caption')}</figcaption>
+          </figure>
+        </section>
+      )}
 
       <section className="mt-10" aria-live="polite">
         {parsed.status === 'idle' && (
-          <div className="rounded-lg bg-primary-soft p-6">
-            <h2 className="flex items-center gap-2 font-sans text-lg font-semibold tracking-normal">
-              <Info className="size-5 text-primary" aria-hidden="true" />
-              {t('results.idle.title')}
-            </h2>
-            <ol className="mt-4 list-decimal space-y-2 pl-5 marker:font-semibold marker:text-primary">
-              {(['a', 'b', 'c'] as const).map((key) => (
-                <li key={key}>{t(`results.idle.tips.${key}`)}</li>
-              ))}
-            </ol>
-          </div>
-        )}
-
-        {parsed.status === 'idle' && (
-          <section className="mt-8 rounded-xl border bg-card p-6" aria-labelledby="search-faq-title">
+          <section className="rounded-xl border bg-card p-6" aria-labelledby="search-faq-title">
             <h2 id="search-faq-title" className="text-2xl">{t('results.faq.title')}</h2>
             <div className="mt-4 divide-y">
               {(['a', 'b', 'c', 'd', 'e'] as const).map((key) => (
