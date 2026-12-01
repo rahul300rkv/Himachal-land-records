@@ -21,7 +21,9 @@ const STEPS = ['search', 'open', 'generate'] as const;
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale: locale as Locale, namespace: 'Report.page' });
-  return pageMetadata({ locale, path: '/reports', title: t('title'), description: t('metaDescription') });
+  // The page can expose a signed-in visitor's saved report history. Keep the
+  // workflow available by direct navigation while excluding it from search.
+  return pageMetadata({ locale, path: '/reports', title: t('title'), description: t('metaDescription'), noindex: true });
 }
 
 async function loadReports(userId: string): Promise<ReportListItem[] | null> {
