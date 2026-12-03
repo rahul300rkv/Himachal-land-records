@@ -70,8 +70,6 @@ export const BLOG_GUIDES: BlogGuide[] = [
       { label: 'Official HimBhoomi Jamabandi format', url: 'https://himbhoomilmk.nic.in/viewNakal.aspx' },
       { label: 'HimBhoomi public land records', url: 'https://himbhoomilmk.nic.in/viewlandrecords.aspx' },
       { label: 'Himachal Pradesh Revenue Department', url: 'https://himachal.nic.in/revenue' },
-      { label: 'eHimBhoomi Citizen Services', url: 'https://trainingehimbhoomi.hp.gov.in/citizen' },
-      { label: 'mHimBhoomi app information (NIC Himachal Pradesh)', url: 'https://mobileappshp.nic.in/assets/pdf/mobile-app-privacy-policy/mHimBhoomi.html' },
     ],
   },
   {
@@ -1117,6 +1115,8 @@ export const BLOG_GUIDES: BlogGuide[] = [
     },
     sources: [
       { label: 'Himachal Pradesh Revenue Department', url: 'https://himachal.nic.in/revenue' },
+      { label: 'eHimBhoomi Citizen Services', url: 'https://trainingehimbhoomi.hp.gov.in/citizen' },
+      { label: 'mHimBhoomi app information (NIC Himachal Pradesh)', url: 'https://mobileappshp.nic.in/assets/pdf/mobile-app-privacy-policy/mHimBhoomi.html' },
       { label: 'eHimBhoomi Citizen Services', url: 'https://rms.hp.gov.in/citizenservices.aspx' },
       { label: 'HimBhoomi public land records', url: 'https://himbhoomilmk.nic.in/viewlandrecords.aspx' },
       { label: 'BhuNaksha HP', url: 'https://bhunakshahp.nic.in/' },
