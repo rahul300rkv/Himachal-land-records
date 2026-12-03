@@ -80,9 +80,9 @@ export function NakalChecker() {
     : [];
 
   const checks = s ? [
-    { key: 'ownership', value: s.shareHolders > 0 ? 100 : 0, title: t('threeChecks.ownership.title'), body: t('threeChecks.ownership.body', { count: s.shareHolders }) },
-    { key: 'history', value: Math.min(100, s.mutationCount * 20), title: t('threeChecks.encumbrances.title'), body: t('threeChecks.encumbrances.body', { count: s.mutationCount }) },
-    { key: 'litigation', value: s.pendingCases > 0 ? 20 : 100, title: t('threeChecks.litigation.title'), body: t('threeChecks.litigation.body', { count: s.pendingCases }) },
+    { key: 'ownership', title: t('threeChecks.ownership.title'), body: t('threeChecks.ownership.body', { count: s.shareHolders }) },
+    { key: 'history', title: t('threeChecks.encumbrances.title'), body: t('threeChecks.encumbrances.body', { count: s.mutationCount }) },
+    { key: 'litigation', title: t('threeChecks.litigation.title'), body: t('threeChecks.litigation.body', { count: s.pendingCases }) },
   ] : [];
 
   return (
@@ -132,20 +132,18 @@ export function NakalChecker() {
               </div>
               <div className="min-w-[140px] flex-1 space-y-2"><Badge tone={BAND_TONE[result.band]}>{tx(`bands.${result.band}`)}</Badge><p className={`text-lg font-medium ${BAND_STYLE[result.band].label}`}>{t('scoreHelp')}</p><div className="h-2 overflow-hidden rounded-full bg-black/10"><div className={`h-full rounded-full ${BAND_STYLE[result.band].bar}`} style={{ width: `${result.score}%` }} /></div></div>
             </div>
-            <div className="mt-5 grid gap-3 sm:grid-cols-3">
-              {checks.map(({ key, value, title, body }) => (
-                <div key={key} className="rounded-lg bg-background/70 p-3">
-                  <div className="flex justify-between gap-2 text-sm font-medium">
-                    <span>{title}</span>
-                    <span className="shrink-0 tabular-nums text-muted-foreground">{value}%</span>
+            <Card className="mt-5 border-border/70 bg-background/60 p-4">
+              <h2 className="text-sm font-semibold">{t('threeChecks.title')}</h2>
+              <div className="mt-3 grid gap-3 sm:grid-cols-3">
+                {checks.map(({ key, title, body }) => (
+                  <div key={key} className="rounded-lg border border-border/70 bg-card p-3">
+                    <p className="text-sm font-semibold">{title}</p>
+                    <p className="mt-2 text-sm text-muted-foreground">{body}</p>
                   </div>
-                  <div className="mt-2 h-1.5 rounded-full bg-muted" aria-hidden="true">
-                    <div className={`h-full rounded-full ${key === 'litigation' && s.pendingCases > 0 ? 'bg-red-500' : 'bg-primary'}`} style={{ width: `${value}%` }} />
-                  </div>
-                  <p className="mt-2 text-xs text-muted-foreground">{body}</p>
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+              <p className="mt-3 text-xs leading-relaxed text-muted-foreground">{t('threeChecks.note')}</p>
+            </Card>
           </Card>
           {(!s.extractionComplete || s.lowConfidenceCount > 0) && (
             <Alert className="border-notice-border bg-notice text-notice-foreground">

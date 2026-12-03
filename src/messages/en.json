@@ -2346,16 +2346,16 @@
     "threeChecks": {
       "title": "The three checks at a glance",
       "ownership": {
-        "title": "Recorded ownership",
-        "body": "{count, plural, =0 {No owner was read} one {# recorded shareholder} other {# recorded shareholders}} in this nakal."
+        "title": "Owner entries read",
+        "body": "{count, plural, =0 {No owner entry could be read} one {# owner entry was read} other {# owner entries were read}} from this nakal. This is not an ownership verification."
       },
       "encumbrances": {
-        "title": "Registered history",
-        "body": "{count, plural, =0 {No mutation was read} one {# mutation entry} other {# mutation entries}} to verify against deeds and releases."
+        "title": "Mutation entries read",
+        "body": "{count, plural, =0 {No mutation entry could be read} one {# mutation entry was read} other {# mutation entries were read}}. Compare them with the original record and supporting deeds."
       },
       "litigation": {
-        "title": "Pending litigation",
-        "body": "{count, plural, =0 {No pending case was read from this document} one {# pending case was read} other {# pending cases were read}}."
+        "title": "Case references read",
+        "body": "{count, plural, =0 {No pending-case reference was read} one {# pending-case reference was read} other {# pending-case references were read}} from this document."
       },
       "note": "This reflects only what the uploaded document contains and what the reader extracted. It is not an independent search of registration or court databases."
     },
