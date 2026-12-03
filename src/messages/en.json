@@ -83,7 +83,7 @@
         "liability": "Limitation of liability",
         "grievance": "Grievance officer"
       },
-      "reports": "A pre-purchase check report summarises the entries we hold for a plot and highlights points you may want to verify. It is an informational aid. It is not a title search, a title opinion, or a guarantee that a plot is free of dispute, mortgage, encumbrance or litigation.",
+      "reports": "A pre-purchase check report uses automated extraction, including AI-assisted reading of an uploaded Jamabandi PDF, followed by local rules to organise fields and flag items for review. OCR or AI extraction can miss, misread or incorrectly associate names, numbers, dates and remarks. Compare every result with the original PDF and a current certified nakal. The report is an informational aid, not a title search, title opinion, court search or guarantee that a plot is free of dispute, mortgage, encumbrance or litigation.",
       "howToVerify": {
         "title": "How to verify a record",
         "steps": {
@@ -1279,7 +1279,7 @@
   },
   "Privacy": {
     "title": "Privacy policy",
-    "intro": "This policy explains what personal data HimLand Check collects, why we collect it and the choices you have. It applies to this website and the services offered on it. By using the service you agree to this policy.",
+    "intro": "This policy explains what personal data HimLand Check handles, why it is used, which service providers may process it and the choices available to you. It applies to this website and its features.",
     "sections": {
       "who": {
         "title": "Who we are",
@@ -1320,7 +1320,7 @@
       "consent": {
         "title": "Consent and lawful use",
         "body": [
-          "We process your personal data with your consent, or for other uses the law allows, such as complying with a legal obligation. You can withdraw consent at any time. This does not affect processing done before you withdrew it, and some features may stop working."
+          "We handle personal data where it is needed to provide a feature you request, maintain security, respond to you or meet a legal obligation, and use consent where applicable law requires it. You may withdraw consent for processing based on consent at any time. This does not affect processing already carried out or processing that has another lawful basis; some features may stop working if required data is unavailable."
         ]
       },
       "sharing": {
@@ -1476,9 +1476,9 @@
       "thirdParty": {
         "title": "Third-party services and links",
         "body": [
-          "The service links to official government portals — HimBhoomi, BhuNaksha, eCourts, MEGH — and to other external sites. We do not control those sites, cannot guarantee their availability, and are not responsible for their content or practices.",
-          "When you follow a link to an external site, you leave HimLand Check. Any data you submit at an external site, including CAPTCHAs and search inputs at HimBhoomi, is subject to that site's own terms and privacy policy.",
-          "AI processing for the nakal checker uses Google Gemini as the primary model. Where the NVIDIA fallback is enabled and needed, page images from the uploaded PDF are sent to NVIDIA's inference API. By using the checker you consent to this processing."
+          "The service links to or retrieves public information from official government services including HimBhoomi, BhuNaksha, eCourts and the MEGH document portal. We do not control those services, cannot guarantee their availability, and are not responsible for their content, records or privacy practices.",
+          "When a feature requests information from an external service, the selected revenue location, plot identifiers or document request may be transmitted as needed to retrieve the relevant information. If you open an external site, any data you submit there is subject to that site's own terms and privacy notice.",
+          "The Jamabandi checker sends the uploaded PDF, or locally rendered page images for some scanned files, to Google Gemini when configured. If Gemini is unavailable or fails and the NVIDIA fallback is configured, rendered page images may be sent to NVIDIA. The extracted result may be cached temporarily in application memory for up to six hours. Read the Privacy Policy for the processing details and provider considerations. Do not upload a record unless you are authorised to share it."
         ]
       },
       "warranty": {
