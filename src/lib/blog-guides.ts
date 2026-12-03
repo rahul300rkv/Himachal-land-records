@@ -1020,7 +1020,7 @@ export const BLOG_GUIDES: BlogGuide[] = [
     updatedAt: '2026-12-03T07:30:00+05:30',
     readTime: { en: '11 minute guide', hi: '11 मिनट की मार्गदर्शिका' },
     title: {
-      en: 'eHimBhoomi Himachal Pradesh: How to Check Jamabandi and Land Records Online',
+      en: 'eHimBhoomi Himachal Pradesh: Check Jamabandi Online',
       hi: 'eHimBhoomi हिमाचल भूमि रिकॉर्ड: आधिकारिक पोर्टल गाइड',
     },
     summary: {
