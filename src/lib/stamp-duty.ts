@@ -35,17 +35,17 @@ export function estimateStampDuty(input: {
 }
 
 /**
- * Registration fee for the deed types this calculator covers.
- * Sale (conveyance) and gift deeds: 2% of the higher of market value and
- * consideration, minimum Rs 100, rounded to the nearest Rs 10.
- * Miscellaneous documents (partition, release, settlement, exchange, transfer of
- * lease, mortgage without possession and similar) carry a separate 0.05% fee and
- * are not covered here. A fresh lease deed has no rate in the departmental
- * letter, so it returns null and the Sub-Registrar's quote must be entered.
+ * Registration fee under the Revenue Department notification dated 12 January 2012.
+ * Conveyance/sale, gift and immovable-property lease deeds: 2% of the value on
+ * which the fee is assessed, minimum Rs 100, rounded to the nearest Rs 10.
+ * The notification sets no maximum for this 2% category. Listed miscellaneous
+ * documents have a separate 0.05% rate (minimum Rs 100, maximum Rs 1,000) and
+ * are outside this calculator. For a qualifying cultivation lease exempt from
+ * stamp duty, leave the fee to the Sub-Registrar rather than estimating it here.
  */
 export const REGISTRATION_FEE_RATE = 2;
 
-export function estimateRegistrationFee(deed: Deed, value: number): number | null {
-  if (deed === 'lease') return null;
+export function estimateRegistrationFee(deed: Deed, value: number, exemptLease = false): number | null {
+  if (deed === 'lease' && exemptLease) return null;
   return Math.max(100, Math.round((value * REGISTRATION_FEE_RATE) / 100 / 10) * 10);
 }
