@@ -5,8 +5,8 @@ import { Link } from '@/i18n/navigation';
 
 const FEATURES = [
   { key: 'search', icon: FileSearch, href: '/search' },
-  { key: 'maps', icon: Map, href: null },
-  { key: 'reports', icon: ShieldCheck, href: '/reports' },
+  { key: 'maps', icon: Map, href: '/map' },
+  { key: 'reports', icon: ShieldCheck, href: '/check' },
   { key: 'marketplace', icon: Store, href: '/marketplace' },
 ] as const;
 
