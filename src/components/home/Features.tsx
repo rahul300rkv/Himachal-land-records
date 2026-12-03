@@ -39,7 +39,7 @@ export function Features() {
                 </p>
                 <span className="mt-5 inline-flex items-center justify-end text-primary">
                   <ArrowUpRight className="size-5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
-                </span>         </span>
+                </span>
               </Link>
             </Reveal>
           </li>
