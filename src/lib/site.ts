@@ -5,8 +5,8 @@
  * qualified advocate before relying on them in production.
  */
 export const SITE = {
-  name: 'HimachalLand Check',
-  companyName: 'Himland Check',
+  name: 'HimLand Check',
+  companyName: 'HimLand Check',
   contactEmail: 'himlandcheck@gmail.com',
   /** Public service address supplied for the local entity profile. */
   address: {
@@ -21,7 +21,7 @@ export const SITE = {
   /** TODO: confirm the place whose courts have jurisdiction (see Terms of use). */
   jurisdiction: 'Shimla, Himachal Pradesh',
   /** Update this date (YYYY-MM-DD) whenever the legal pages change. */
-  legalLastUpdated: '2026-11-17',
+  legalLastUpdated: '2026-12-03',
 } as const;
 
 /** Formats the "last updated" date for the visitor's language, e.g. "11 October 2026". */
