@@ -48,18 +48,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
     routing.locales.map((locale) => {
       const modified = lastModified(path);
       return {
-      url: absoluteUrl(`/${locale}${path}`),
-      ...(modified ? { lastModified: modified } : {}),
-      changeFrequency: path === '' || path === '/marketplace'
-        ? ('daily' as const)
-        : path === '/blog' ? ('weekly' as const) : ('monthly' as const),
-      priority: priority(path),
-      alternates: {
-        languages: {
-          ...Object.fromEntries(routing.locales.map((l) => [l, absoluteUrl(`/${l}${path}`)])),
-          'x-default': absoluteUrl(`/${routing.defaultLocale}${path}`),
+        url: absoluteUrl(`/${locale}${path}`),
+        ...(modified ? { lastModified: modified } : {}),
+        changeFrequency:
+          path === '' || path === '/marketplace'
+            ? ('daily' as const)
+            : path === '/blog'
+              ? ('weekly' as const)
+              : ('monthly' as const),
+        priority: priority(path),
+        alternates: {
+          languages: {
+            ...Object.fromEntries(routing.locales.map((l) => [l, absoluteUrl(`/${l}${path}`)])),
+            'x-default': absoluteUrl(`/${routing.defaultLocale}${path}`),
+          },
         },
-      },
-    };}),
+      };
+    }),
   );
 }
