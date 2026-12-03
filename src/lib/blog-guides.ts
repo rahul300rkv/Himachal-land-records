@@ -1084,7 +1084,7 @@ export const BLOG_GUIDES: BlogGuide[] = [
             'अंतिम सत्यापन: सक्षम कार्यालय या योग्य हिमाचली संपत्ति वकील से प्रमाणित दस्तावेज़ और कानूनी पात्रता जाँचें।',
           ],
         },
-        link: { href: '/en/blog/how-to-read-jamabandi-khewat-khatauni-khasra', label: { en: 'Read the illustrated Jamabandi field and share guide', hi: 'चित्रों से जमाबंदी के खाने और हिस्से समझें' } },
+        link: { href: '/en/check', label: { en: 'Review a Jamabandi PDF with the HimLand Check assessment tool', hi: 'HimLand Check से जमाबंदी PDF का आकलन करें' } },
       },
       {
         title: { en: 'Frequently asked questions', hi: 'अक्सर पूछे जाने वाले प्रश्न' },
