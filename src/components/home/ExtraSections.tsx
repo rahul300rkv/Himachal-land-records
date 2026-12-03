@@ -1,4 +1,4 @@
-import { ArrowUpRight, BookOpen, FileCheck2, FileSearch, MapPinned, Scale, ScrollText } from 'lucide-react';
+import { ArrowUpRight, FileCheck2, FileSearch, MapPinned, Scale, ScrollText } from 'lucide-react';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 
