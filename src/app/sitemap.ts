@@ -27,13 +27,13 @@ const PATHS = [
   '/privacy',
   '/terms',
 ];
-const CONTENT_UPDATED = new Date('2026-11-27T00:00:00+05:30');
-
-function lastModified(path: string) {
+function lastModified(path: string): Date | undefined {
   const guide = BLOG_GUIDES.find(({ slug }) => path === `/blog/${slug}`);
   if (guide) return new Date(guide.updatedAt ?? guide.publishedAt);
   if (path === '/blog/7-documents-before-buying-land') return new Date('2026-11-15T09:00:00+05:30');
-  return CONTENT_UPDATED;
+  // Do not claim that evergreen pages were modified on every build. Only
+  // publish lastModified where the content registry has a real editorial date.
+  return undefined;
 }
 
 function priority(path: string) {
@@ -45,19 +45,25 @@ function priority(path: string) {
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return PATHS.flatMap((path) =>
-    routing.locales.map((locale) => ({
-      url: absoluteUrl(`/${locale}${path}`),
-      lastModified: lastModified(path),
-      changeFrequency: path === '' || path === '/marketplace'
-        ? ('daily' as const)
-        : path === '/blog' ? ('weekly' as const) : ('monthly' as const),
-      priority: priority(path),
-      alternates: {
-        languages: {
-          ...Object.fromEntries(routing.locales.map((l) => [l, absoluteUrl(`/${l}${path}`)])),
-          'x-default': absoluteUrl(`/${routing.defaultLocale}${path}`),
+    routing.locales.map((locale) => {
+      const modified = lastModified(path);
+      return {
+        url: absoluteUrl(`/${locale}${path}`),
+        ...(modified ? { lastModified: modified } : {}),
+        changeFrequency:
+          path === '' || path === '/marketplace'
+            ? ('daily' as const)
+            : path === '/blog'
+              ? ('weekly' as const)
+              : ('monthly' as const),
+        priority: priority(path),
+        alternates: {
+          languages: {
+            ...Object.fromEntries(routing.locales.map((l) => [l, absoluteUrl(`/${l}${path}`)])),
+            'x-default': absoluteUrl(`/${routing.defaultLocale}${path}`),
+          },
         },
-      },
-    })),
+      };
+    }),
   );
 }

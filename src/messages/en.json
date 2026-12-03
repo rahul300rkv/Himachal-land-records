@@ -1249,7 +1249,7 @@
     },
     "whoRuns": {
       "title": "Who runs it",
-      "body": "Operated by {company} LLP, a limited liability partnership registered in India. The platform is built and maintained by a small team focused on making land due-diligence accessible before purchase decisions."
+      "body": "HimLand Check is an independently operated website maintained under the HimLand Check name. The website operator maintains the platform, reviews correction requests and updates published information. We are not a government department, law firm or certified revenue office."
     },
     "related": "Read more",
     "howItWorks": {
@@ -1284,7 +1284,7 @@
       "who": {
         "title": "Who we are",
         "body": [
-          "HimLand Check is operated by {company} LLP (“we”, “us”), a limited liability partnership registered in India. For the purposes of the Digital Personal Data Protection Act, 2023, we are the data fiduciary for the personal data described here.",
+          "HimLand Check is an independent website operated under the HimLand Check name (“we”, “us”). The operator responsible for this website determines how the personal data described in this policy is processed and can be contacted at {email}.",
           "Questions or requests about your data can be sent to {email}."
         ]
       },
@@ -1378,7 +1378,7 @@
       "grievance": {
         "title": "Grievance contact",
         "body": [
-          "For privacy questions, requests or complaints, contact {company} LLP at {email}. We will acknowledge your request promptly and aim to resolve it within a reasonable time."
+          "For privacy questions, requests or complaints, contact HimLand Check at {email}. We will acknowledge your request promptly and aim to resolve it within a reasonable time."
         ]
       },
       "changes": {
@@ -1396,7 +1396,7 @@
       "about": {
         "title": "About the service",
         "body": [
-          "HimLand Check is an independent private platform operated by {company} LLP. It lets you search and read land-record information, view maps, request pre-purchase check reports and browse or post land listings. It is not a government website and is not connected with the Government of Himachal Pradesh or any revenue department."
+          "HimLand Check is an independent private platform maintained under the HimLand Check name. It lets you search and read land-record information, view maps, request pre-purchase check reports and browse or post land listings. It is not a government website and is not connected with the Government of Himachal Pradesh or any revenue department."
         ]
       },
       "notOfficial": {
@@ -1474,7 +1474,7 @@
       "liability": {
         "title": "Limitation of liability",
         "body": [
-          "To the fullest extent permitted by law, {company} LLP and its partners, employees and affiliates are not liable for any indirect, incidental, special or consequential loss, or for loss of money, property, profit, data or opportunity, arising from your use of or reliance on the service or any listing or report.",
+          "To the fullest extent permitted by law, HimLand Check and the operator of the service are not liable for any indirect, incidental, special or consequential loss, or for loss of money, property, profit, data or opportunity, arising from your use of or reliance on the service or any listing or report.",
           "Where liability cannot be excluded, our total liability to you for any claim is limited to the amount you paid us for the service in the 12 months before the claim."
         ]
       },
@@ -1506,7 +1506,7 @@
       "contact": {
         "title": "Contact",
         "body": [
-          "Questions about these terms: {company} LLP, {email}."
+          "Questions about these terms: HimLand Check, {email}."
         ]
       }
     }
