@@ -14,6 +14,8 @@ const SECTION_KEYS = [
   'use',
   'consent',
   'sharing',
+  'aiProcessing',
+  'officialSources',
   'location',
   'cookies',
   'retention',

@@ -10,7 +10,6 @@ const PATHS = [
   '',
   '/search',
   '/check',
-  '/marketplace',
   '/converter',
   '/stamp-duty-calculator',
   '/circle-rate',
