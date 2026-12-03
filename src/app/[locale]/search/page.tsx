@@ -135,9 +135,48 @@ export default async function SearchPage({ params, searchParams }: Props) {
         </div>
       </header>
 
+      <section className="mt-8 rounded-xl border bg-muted/30 p-5 sm:p-6" aria-labelledby="search-prepare-title">
+        <h2 id="search-prepare-title" className="text-xl font-semibold">{t('prepareTitle')}</h2>
+        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">{t('prepareIntro')}</p>
+        <div className="mt-4 grid gap-3 sm:grid-cols-3">
+          {(['location', 'year', 'identifier'] as const).map((key, index) => (
+            <article key={key} className="rounded-lg border bg-card p-4">
+              <p className="text-xs font-semibold uppercase tracking-wide text-primary">{index + 1}</p>
+              <h3 className="mt-1 font-semibold">{t(`prepareItems.${key}.title`)}</h3>
+              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{t(`prepareItems.${key}.body`)}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
       <section className="mt-8 rounded-xl border bg-card p-5 shadow-sm sm:p-6" aria-label={t('title')}>
         <SearchForm key={JSON.stringify(initialLocation)} initialLocation={initialLocation} />
       </section>
+
+      {parsed.status === 'idle' && (
+        <section className="mt-8 grid gap-5 lg:grid-cols-2" aria-label={t('termsTitle')}>
+          <div className="rounded-xl border bg-card p-5 sm:p-6">
+            <h2 className="text-xl font-semibold">{t('termsTitle')}</h2>
+            <p className="mt-2 text-sm text-muted-foreground">{t('termsIntro')}</p>
+            <dl className="mt-4 space-y-3">
+              {(['khewat', 'khatauni', 'khasra'] as const).map((key) => (
+                <div key={key} className="border-t pt-3 first:border-0 first:pt-0">
+                  <dt className="font-semibold">{t(`terms.${key}.title`)}</dt>
+                  <dd className="mt-1 text-sm leading-relaxed text-muted-foreground">{t(`terms.${key}.body`)}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <div className="rounded-xl border border-primary/20 bg-primary/5 p-5 sm:p-6">
+            <h2 className="text-xl font-semibold">{t('helpTitle')}</h2>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t('captchaNote')}</p>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{t('helpBody')}</p>
+            <a href="https://himbhoomilmk.nic.in/viewlandrecords.aspx" target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-10 items-center font-semibold text-primary underline underline-offset-4">
+              {t('official.openOfficial')}
+            </a>
+          </div>
+        </section>
+      )}
 
       {parsed.status === 'idle' && (
         <section className="mt-10 grid items-start gap-5 rounded-xl border bg-card p-5 sm:grid-cols-[1fr_20rem] sm:p-6" aria-labelledby="lookup-example-title">
