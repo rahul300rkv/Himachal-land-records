@@ -16,7 +16,6 @@ export function Features() {
   return (
     <section className="container py-16 sm:py-20" aria-labelledby="home-tools-title">
       <Reveal className="mx-auto max-w-3xl text-center">
-        <p className="field-note justify-center text-leaf">{t('eyebrow')}</p>
         <h2 id="home-tools-title" className="mt-4 text-3xl sm:text-4xl lg:text-5xl">{t('title')}</h2>
         <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">{t('subtitle')}</p>
       </Reveal>
@@ -38,10 +37,9 @@ export function Features() {
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground sm:text-base">
                   {t(`items.${key}.description`)}
                 </p>
-                <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary">
-                  {t(`items.${key}.title`)}
-                  <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
-                </span>
+                <span className="mt-5 inline-flex items-center justify-end text-primary">
+                  <ArrowUpRight className="size-5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+                </span>         </span>
               </Link>
             </Reveal>
           </li>
