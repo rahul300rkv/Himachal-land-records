@@ -232,7 +232,9 @@ export default async function GuidePage({ params }: Props) {
   const modifiedAt = guide.updatedAt ?? guide.publishedAt;
   const relatedSlugs = showJamabandiWalkthrough
     ? ['ehimbhoomi-himachal-land-records-guide', 'himachal-land-mutation-intkal-guide', 'tatima-plot-map-boundary-access-check']
-    : BLOG_GUIDES.filter((item) => item.slug !== guide.slug).slice(0, 3).map((item) => item.slug);
+    : slug === 'ehimbhoomi-himachal-land-records-guide'
+      ? ['how-to-read-jamabandi-khewat-khatauni-khasra', 'himachal-land-mutation-intkal-guide', 'tatima-plot-map-boundary-access-check']
+      : BLOG_GUIDES.filter((item) => item.slug !== guide.slug).slice(0, 3).map((item) => item.slug);
   const relatedGuides = relatedSlugs.flatMap((relatedSlug) => {
     const related = getBlogGuide(relatedSlug);
     return related ? [related] : [];
