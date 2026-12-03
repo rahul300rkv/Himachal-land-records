@@ -28,7 +28,7 @@ export function StampDutyCalculator({ copy, locale }: { copy: StampDutyCopy; loc
     leaseYears: Number(years), indefinite, earlierValue: standardTransfer ? Number(earlierValue) : 0,
   }) : null;
   const duty = deed === 'lease' && exemptLease ? 0 : estimate?.duty;
-  const registration = estimate ? (fee === '' ? estimateRegistrationFee(deed, estimate.value) : Number(fee)) : null;
+  const registration = estimate ? (fee === '' ? estimateRegistrationFee(deed, estimate.value, deed === 'lease' && exemptLease) : Number(fee)) : null;
   const money = new Intl.NumberFormat(locale === 'hi' ? 'hi-IN' : 'en-IN', { style: 'currency', currency: 'INR' });
 
   return (

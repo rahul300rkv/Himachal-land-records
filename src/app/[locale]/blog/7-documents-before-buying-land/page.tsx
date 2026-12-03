@@ -9,7 +9,7 @@ import { pageMetadata } from '@/lib/seo';
 import { absoluteUrl } from '@/lib/utils';
 
 const PUBLISHED_AT = '2026-11-15T09:00:00+05:30';
-const UPDATED_AT = '2026-11-27T23:00:00+05:30';
+const UPDATED_AT = '2026-12-03T07:30:00+05:30';
 
 const DOCUMENTS = [
   { key: 'jamabandi', url: 'https://himbhoomilmk.nic.in/viewlandrecords.aspx' },
@@ -26,6 +26,7 @@ const SOURCES = [
   { label: 'BhuNaksha Himachal Pradesh', url: 'https://bhunakshahp.nic.in/' },
   { label: 'NGDRS Himachal Pradesh (registration)', url: 'https://ngdrshp.gov.in/NGDRS_HP_LIVE' },
   { label: 'Himachal Pradesh Revenue Department', url: 'https://himachal.nic.in/revenue' },
+  { label: 'Revenue Department notification amending the H.P. Land Records Manual, 9 January 2012', url: 'https://himachal.nic.in/WriteReadData/l892s/13_l892s/1661490343.pdf' },
 ];
 
 const SLUG = '7-documents-before-buying-land';
