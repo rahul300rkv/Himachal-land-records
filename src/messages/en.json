@@ -183,8 +183,8 @@
       }
     },
     "features": {
-      "title": "Everything you need to check a plot",
-      "subtitle": "From the original entry to the map, in one place.",
+      "title": "Tools to help review a land record",
+      "subtitle": "Search records, compare parcel maps and review a Jamabandi PDF. Official verification is still essential.",
       "items": {
         "search": {
           "title": "Search records",
@@ -196,7 +196,7 @@
         },
         "reports": {
           "title": "Pre-purchase reports",
-          "description": "A plain-language summary of ownership, mutations and points to check before you buy."
+          "description": "An AI-assisted reading of an uploaded Jamabandi PDF, with extracted entries and points that may need manual verification."
         },
         "marketplace": {
           "title": "Land marketplace",
@@ -234,7 +234,7 @@
     },
     "section118": {
       "title": "Section 118 and who can buy land",
-      "body": "Section 118 of the H.P. Tenancy and Land Reforms Act, 1972 restricts the purchase of agricultural land in Himachal Pradesh by non-agriculturists. If you are not an agriculturist as defined by the Act, you need prior permission from the state government before buying agricultural land. HimLand Check does not assess eligibility — confirm your status and the land's classification with a qualified advocate and the Revenue Department before entering into any agreement."
+      "body": "Section 118 of the H.P. Tenancy and Land Reforms Act, 1972 regulates transfers of land in Himachal Pradesh to persons who are not agriculturists, subject to the Act, applicable rules and statutory exceptions. Whether permission is required depends on the parties, land classification and circumstances of the proposed transfer. HimLand Check does not assess eligibility — confirm the current legal position, your status and the land's classification with a qualified advocate and the Revenue Department before signing an agreement or paying an advance."
     },
     "checklistTitle": "A careful pre-purchase check matters",
     "checklistBody": "A Jamabandi entry is one part of a land-purchase review. It may not show every dispute, mortgage, agreement, court proceeding or later change affecting a plot. Use the record checker to identify entries that deserve closer attention, then check the relevant registered deeds, mutation orders, mortgage releases and court records through the appropriate official sources. Some checks require you to open external portals, complete their CAPTCHA and obtain certified copies. A result with no detected flags means only that the uploaded document contained no issue identified by the checker’s rules; it does not establish clear title or prove that no unrecorded or later issue exists."
