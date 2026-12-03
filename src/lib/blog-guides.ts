@@ -392,7 +392,7 @@ export const BLOG_GUIDES: BlogGuide[] = [
     image: '/images/blog-land-research.webp',
     publishedAt: '2026-11-22T12:00:00+05:30',
     updatedAt: '2026-12-03T07:30:00+05:30',
-    readTime: { en: '7 minute guide', hi: '7 मिनट की मार्गदर्शिका' },
+    readTime: { en: '5 minute guide', hi: '5 मिनट की मार्गदर्शिका' },
     title: {
       en: 'Land Registry vs Mutation in Himachal Pradesh: Complete Guide for Property Buyers',
       hi: 'हिमाचल प्रदेश में भूमि रजिस्ट्री बनाम इंतकाल: संपत्ति खरीदारों के लिए संपूर्ण मार्गदर्शिका',
@@ -402,8 +402,8 @@ export const BLOG_GUIDES: BlogGuide[] = [
       hi: 'बिक्री विलेख का पंजीकरण और इंतकाल दो अलग प्रक्रियाएँ हैं। जानें कि हर एक क्या करती है, जमाबंदी ऑनलाइन कैसे जाँचें और इंतकाल लंबित हो तो क्या करें।',
     },
     intro: {
-      en: 'Buying land in Himachal Pradesh is a major financial decision, whether the plot is residential land in Solan, agricultural land in Kangra or property near Shimla. Two terms confuse buyers more than any others: land registry (registration of the sale deed) and mutation (Intkal). Many people assume that once the deed is registered, their name automatically appears in the latest Jamabandi. It does not. Registration and mutation are separate processes handled by different offices, and both need to be checked. This guide explains how each works, why both matter and what a buyer should verify after the purchase.',
-      hi: 'हिमाचल प्रदेश में भूमि खरीदना बड़ा वित्तीय निर्णय है, चाहे वह सोलन में आवासीय भूखंड हो, कांगड़ा में कृषि भूमि हो या शिमला के पास संपत्ति। दो शब्द खरीदारों को सबसे ज़्यादा भ्रमित करते हैं: भूमि रजिस्ट्री (बिक्री विलेख का पंजीकरण) और इंतकाल। बहुत से लोग मान लेते हैं कि डीड रजिस्टर होते ही उनका नाम नवीनतम जमाबंदी में अपने-आप आ जाएगा। ऐसा नहीं होता। रजिस्ट्री और इंतकाल अलग-अलग कार्यालयों द्वारा की जाने वाली अलग प्रक्रियाएँ हैं और दोनों की जाँच ज़रूरी है। यह मार्गदर्शिका बताती है कि हर प्रक्रिया कैसे काम करती है, दोनों क्यों ज़रूरी हैं और खरीद के बाद क्या जाँचना चाहिए।',
+      en: 'Buying land in Himachal Pradesh is a major financial decision, whether the plot is residential land in Solan, agricultural land in Kangra or property near Shimla. Two terms confuse buyers more than any others: land registry (registration of the sale deed) and mutation (Intkal). Many people assume that once the deed is registered, their name automatically appears in the latest Jamabandi. That is not guaranteed: the H.P. Land Records Manual allows parties to opt for a simultaneous mutation entry at registration, but if that option is not used, the revenue entry must be followed through separately. Registration and mutation serve different purposes, and buyers should check both. This guide explains how each works, why both matter and what a buyer should verify after the purchase.',
+      hi: 'हिमाचल प्रदेश में भूमि खरीदना बड़ा वित्तीय निर्णय है, चाहे वह सोलन में आवासीय भूखंड हो, कांगड़ा में कृषि भूमि हो या शिमला के पास संपत्ति। दो शब्द खरीदारों को सबसे ज़्यादा भ्रमित करते हैं: भूमि रजिस्ट्री (बिक्री विलेख का पंजीकरण) और इंतकाल। बहुत से लोग मान लेते हैं कि डीड रजिस्टर होते ही उनका नाम नवीनतम जमाबंदी में अपने-आप आ जाएगा। इसकी गारंटी नहीं है: हि.प्र. भूमि अभिलेख मैनुअल पक्षकारों को पंजीकरण के समय ही इंतकाल प्रविष्टि का विकल्प देता है, लेकिन यह विकल्प न लिया जाए तो राजस्व प्रविष्टि अलग से पूरी करानी होती है। रजिस्ट्री और इंतकाल के उद्देश्य अलग हैं, इसलिए खरीदार को दोनों जाँचने चाहिए। यह मार्गदर्शिका बताती है कि हर प्रक्रिया कैसे काम करती है, दोनों क्यों ज़रूरी हैं और खरीद के बाद क्या जाँचना चाहिए।',
     },
     sections: [
       {
@@ -437,11 +437,11 @@ export const BLOG_GUIDES: BlogGuide[] = [
         list: {
           en: [
             'Land registry: Registers a legal transfer document | Records the transaction and its parties | At the time of the transfer | Sub-Registrar | Does not by itself guarantee clear title',
-            'Mutation (Intkal): Updates revenue records | Reflects changes in recorded land rights | After the transfer or other change in rights | Revenue authorities (Patwari / Tehsil) | Does not independently confer title',
+            'Mutation (Intkal): Updates revenue records | Reflects changes in recorded land rights | At registration if parties opt for simultaneous entry, otherwise through the later revenue process | Revenue authorities (Patwari / Tehsil) | Does not independently confer title',
           ],
           hi: [
             'भूमि रजिस्ट्री: हस्तांतरण का कानूनी दस्तावेज़ पंजीकृत करती है | लेन-देन और उसके पक्षकारों को दर्ज करती है | हस्तांतरण के समय | उप-पंजीयक | अपने-आप साफ़ हक़ की गारंटी नहीं देती',
-            'इंतकाल: राजस्व अभिलेख अद्यतन करता है | दर्ज भूमि अधिकारों में बदलाव दर्शाता है | हस्तांतरण या अधिकारों में बदलाव के बाद | राजस्व अधिकारी (पटवारी / तहसील) | स्वतंत्र रूप से हक़ प्रदान नहीं करता',
+            'इंतकाल: राजस्व अभिलेख अद्यतन करता है | दर्ज भूमि अधिकारों में बदलाव दर्शाता है | पक्षकार चाहें तो पंजीकरण के समय, अन्यथा बाद की राजस्व प्रक्रिया से | राजस्व अधिकारी (पटवारी / तहसील) | स्वतंत्र रूप से हक़ प्रदान नहीं करता',
           ],
         },
       },
@@ -529,14 +529,14 @@ export const BLOG_GUIDES: BlogGuide[] = [
         list: {
           en: [
             'Is mutation compulsory after land registration? Where a transaction changes rights recorded in revenue records, the corresponding mutation should be processed under applicable law and procedure. The precise requirements depend on the transaction.',
-            'Can land registration be completed without mutation? Registration of a qualifying document and mutation of the revenue record are distinct processes, so the revenue record may not reflect the transfer immediately.',
+            'Can land registration be completed without mutation? Yes. Registration and mutation are distinct, and the Land Records Manual makes simultaneous mutation entry optional at the parties’ request. If it is not entered at registration, follow the revenue mutation process and check the resulting Jamabandi.',
             'Can I check Himachal Pradesh land records online? Yes. The Revenue Department provides online access to computerised land records for available areas.',
             'Is Jamabandi the same as a sale deed? No. Jamabandi is a revenue record, whereas a sale deed is a document relating to the transfer of property rights.',
             'Does mutation guarantee ownership? No. Mutation records changes for revenue purposes but does not independently create or conclusively establish legal title.',
           ],
           hi: [
             'क्या रजिस्ट्री के बाद इंतकाल अनिवार्य है? जहाँ लेन-देन से राजस्व अभिलेख में दर्ज अधिकार बदलते हैं, वहाँ संबंधित इंतकाल लागू कानून और प्रक्रिया के अनुसार होना चाहिए। सटीक आवश्यकताएँ लेन-देन पर निर्भर हैं।',
-            'क्या इंतकाल के बिना भूमि रजिस्ट्री पूरी हो सकती है? योग्य दस्तावेज़ का पंजीकरण और राजस्व अभिलेख का इंतकाल अलग प्रक्रियाएँ हैं, इसलिए राजस्व अभिलेख में हस्तांतरण तुरंत न दिखे, ऐसा हो सकता है।',
+            'क्या इंतकाल के बिना भूमि रजिस्ट्री पूरी हो सकती है? हाँ। पंजीकरण और इंतकाल अलग प्रक्रियाएँ हैं, और भूमि अभिलेख मैनुअल पक्षकारों के अनुरोध पर उसी समय इंतकाल प्रविष्टि को वैकल्पिक रखता है। यदि पंजीकरण के समय प्रविष्टि न हो, तो राजस्व इंतकाल प्रक्रिया पूरी करें और अद्यतन जमाबंदी जाँचें।',
             'क्या मैं हिमाचल प्रदेश के भूमि अभिलेख ऑनलाइन देख सकता हूँ? हाँ। राजस्व विभाग उपलब्ध क्षेत्रों के कंप्यूटरीकृत भूमि अभिलेखों तक ऑनलाइन पहुँच देता है।',
             'क्या जमाबंदी और बिक्री विलेख एक ही हैं? नहीं। जमाबंदी राजस्व अभिलेख है, जबकि बिक्री विलेख संपत्ति अधिकारों के हस्तांतरण का दस्तावेज़ है।',
             'क्या इंतकाल स्वामित्व की गारंटी देता है? नहीं। इंतकाल राजस्व प्रयोजन से बदलाव दर्ज करता है, पर स्वतंत्र रूप से कानूनी हक़ न बनाता है और न निर्णायक रूप से सिद्ध करता है।',
@@ -550,6 +550,7 @@ export const BLOG_GUIDES: BlogGuide[] = [
     },
     sources: [
       { label: 'Himachal Pradesh Revenue Department', url: 'https://himachal.nic.in/revenue' },
+      { label: 'Revenue Department notification amending the H.P. Land Records Manual, 9 January 2012 (mutation entry and documents)', url: 'https://himachal.nic.in/WriteReadData/l892s/13_l892s/1661490343.pdf' },
       { label: 'HimBhoomi public land records', url: 'https://himbhoomilmk.nic.in/viewlandrecords.aspx' },
       { label: 'Himachal Pradesh Revenue Management System', url: 'https://rms.hp.gov.in/' },
       { label: 'Himachal Pradesh e-District Services', url: 'https://himseva.hp.gov.in/pages/staticSite/edistrict.xhtml' },
