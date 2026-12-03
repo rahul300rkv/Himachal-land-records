@@ -25,11 +25,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   return (
     <>
       <Hero />
-      <DueDiligence />
-      <WhatWeDo />
       <Features />
+      <DueDiligence />
       <HowItWorks />
-<HomeExtraSections />   
+      <WhatWeDo />
+      <HomeExtraSections />
       <DisclaimerSection />
       <CTA />
     </>
