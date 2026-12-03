@@ -10,7 +10,7 @@ import { cn } from '@/lib/utils';
 import { NAV_ITEMS } from './nav-items';
 
 // Primary tasks live in the fixed mobile dock; the menu keeps secondary destinations.
-const MOBILE_MENU_ITEMS = NAV_ITEMS.filter((item) => item.href === '/guides' || item.href === '/marketplace');
+const MOBILE_MENU_ITEMS = NAV_ITEMS.filter((item) => item.href === '/guides');
 
 /**
  * Hamburger menu for screens below `lg`.
