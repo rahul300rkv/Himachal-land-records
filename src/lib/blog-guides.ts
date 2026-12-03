@@ -1016,7 +1016,7 @@ export const BLOG_GUIDES: BlogGuide[] = [
     },
     publishedAt: '2026-11-27T16:00:00+05:30',
     updatedAt: '2026-12-03T07:30:00+05:30',
-    readTime: { en: '11 minute guide', hi: '11 मिनट की मार्गदर्शिका' },
+    readTime: { en: '7 minute guide', hi: '7 मिनट की मार्गदर्शिका' },
     title: {
       en: 'eHimBhoomi Himachal Pradesh: Check Jamabandi Online',
       hi: 'eHimBhoomi हिमाचल भूमि रिकॉर्ड: आधिकारिक पोर्टल गाइड',
