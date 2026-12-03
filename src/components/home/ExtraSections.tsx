@@ -1,108 +1,141 @@
-import { BookOpen } from 'lucide-react';
+import { ArrowUpRight, FileCheck2, FileSearch, MapPinned, Scale, ScrollText } from 'lucide-react';
 import { getLocale, getTranslations } from 'next-intl/server';
-import { getLocalizedLandingPage } from '@/lib/seo/landing-pages';
 import { Link } from '@/i18n/navigation';
+
+const GUIDES = [
+  {
+    href: '/land-records/himachal-jamabandi-checker-online',
+    icon: FileSearch,
+    en: ['Jamabandi checker online', 'Find and understand recorded owners, shares, khasra details and mutation entries.'],
+    hi: ['ऑनलाइन जमाबंदी जाँच', 'दर्ज मालिकों, हिस्सों, खसरा विवरण और इंतकाल प्रविष्टियों को समझें।'],
+  },
+  {
+    href: '/land-records/himachal-bhunaksha-khasra-map',
+    icon: MapPinned,
+    en: ['BhuNaksha khasra map', 'Locate a parcel and compare its mapped boundaries with the revenue record.'],
+    hi: ['भू-नक्शा खसरा मैप', 'भूखंड का स्थान खोजें और नक्शे की सीमाओं को राजस्व रिकॉर्ड से मिलाएँ।'],
+  },
+  {
+    href: '/land-records/himachal-mutation-intkal-status',
+    icon: ScrollText,
+    en: ['Mutation / Intkal status', 'Understand mutation entries, their purpose and what they do not establish.'],
+    hi: ['इंतकाल की स्थिति', 'इंतकाल प्रविष्टियों का उद्देश्य और उनसे क्या सिद्ध नहीं होता, समझें।'],
+  },
+  {
+    href: '/land-records/documents-before-buying-land-himachal',
+    icon: FileCheck2,
+    en: ['Documents before buying land', 'Use a practical checklist of records and documents to request and verify.'],
+    hi: ['भूमि खरीदने से पहले दस्तावेज़', 'माँगे और सत्यापित किए जाने वाले रिकॉर्ड की व्यावहारिक सूची देखें।'],
+  },
+  {
+    href: '/land-records/section-118-land-purchase-himachal',
+    icon: Scale,
+    en: ['Section 118 and land purchase', 'Understand the permission framework, exceptions and checks to make before an agreement.'],
+    hi: ['धारा 118 और भूमि खरीद', 'समझौते से पहले अनुमति व्यवस्था, अपवाद और आवश्यक जाँच समझें।'],
+  },
+] as const;
 
 export async function HomeExtraSections() {
   const [t, locale] = await Promise.all([getTranslations('Home'), getLocale()]);
-  const landingSlugs = [
-    'himachal-jamabandi-checker-online',
-    'himachal-bhunaksha-khasra-map',
-    'documents-before-buying-land-himachal',
-    'himachal-mutation-intkal-status',
-    'section-118-land-purchase-himachal',
-  ];
-  const landingPages = landingSlugs
-    .map((slug) => getLocalizedLandingPage(slug, locale))
-    .filter((page): page is NonNullable<typeof page> => Boolean(page));
+  const isHindi = locale === 'hi';
 
   return (
     <>
+      <section className="border-y bg-[#f1f3f5]" aria-labelledby="home-guides-title">
+        <div className="container py-16 sm:py-20">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div className="max-w-2xl">
+              <p className="field-note text-leaf">{isHindi ? 'जानकारी और मार्गदर्शन' : 'Learn before you decide'}</p>
+              <h2 id="home-guides-title" className="mt-4 text-3xl sm:text-4xl">
+                {isHindi ? 'हिमाचल भूमि रिकॉर्ड मार्गदर्शिकाएँ' : 'Explore Himachal land record guides'}
+              </h2>
+              <p className="mt-3 leading-relaxed text-muted-foreground">
+                {isHindi
+                  ? 'आम भूमि-अभिलेख सवालों और खरीद से पहले की जाँच के लिए चरण-दर-चरण जानकारी।'
+                  : 'Step-by-step explanations for common land-record questions and checks to make before a purchase.'}
+              </p>
+            </div>
+            <Link href="/guides" className="inline-flex min-h-11 shrink-0 items-center gap-2 font-semibold text-primary underline underline-offset-4">
+              {isHindi ? 'सभी मार्गदर्शिकाएँ देखें' : 'Browse all guides'}
+              <ArrowUpRight className="size-4" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <ul className="mt-9 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {GUIDES.map(({ href, icon: Icon, en, hi }) => {
+              const [title, description] = isHindi ? hi : en;
+              return (
+                <li key={href}>
+                  <Link href={href} className="group flex h-full min-h-36 gap-4 rounded-xl border border-border bg-card p-5 transition-colors hover:border-primary/40 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
+                    <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary">
+                      <Icon className="size-5" aria-hidden="true" />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block font-semibold text-foreground group-hover:text-primary">{title}</span>
+                      <span className="mt-2 block text-sm leading-relaxed text-muted-foreground">{description}</span>
+                      <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-primary">
+                        {isHindi ? 'मार्गदर्शिका पढ़ें' : 'Read guide'}
+                        <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                      </span>
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
+
       <section className="border-t bg-background">
         <div className="container max-w-4xl py-12 sm:py-16">
-          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-leaf">
-            {locale === 'hi' ? 'सीधा उत्तर' : 'Direct answers'}
-          </p>
+          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-leaf">{isHindi ? 'सीधा उत्तर' : 'Direct answers'}</p>
           <h2 className="mt-3 text-2xl sm:text-3xl">
-            {locale === 'hi' ? 'हिमाचल भूमि रिकॉर्ड जाँच की शुरुआत कैसे करें?' : 'How should you start checking a Himachal land record?'}
+            {isHindi ? 'हिमाचल भूमि रिकॉर्ड जाँच की शुरुआत कैसे करें?' : 'How should you start checking a Himachal land record?'}
           </h2>
           <div className="mt-5 grid gap-4 md:grid-cols-2">
             <div className="rounded-2xl border border-border bg-card p-5">
-              <h3 className="text-lg font-semibold">
-                {locale === 'hi' ? 'जमाबंदी और इंतकाल' : 'Jamabandi and mutation'}
-              </h3>
+              <h3 className="text-lg font-semibold">{isHindi ? 'जमाबंदी और इंतकाल' : 'Jamabandi and mutation'}</h3>
               <p className="mt-3 leading-relaxed text-muted-foreground">
-                {locale === 'hi'
-                  ? 'जिला, तहसील और राजस्व गाँव चुनकर नवीनतम जमाबंदी में मालिकों, हिस्सों, खसरा, क्षेत्रफल, भूमि की किस्म और इंतकाल इतिहास मिलाएँ। ऑनलाइन निकला परिणाम प्रमाणित रिकॉर्ड या title opinion नहीं है; महत्वपूर्ण तथ्य पटवारी, तहसील कार्यालय और मूल दस्तावेज़ से सत्यापित करें।'
-                  : 'Choose the district, tehsil and revenue village, then compare the latest Jamabandi for recorded owners, shares, khasra, area, land classification and mutation history. An online result is not a certified record or title opinion; verify important facts with the Patwari, Tehsil office and original documents.'}
+                {isHindi
+                  ? 'जिला, तहसील और राजस्व गाँव चुनकर नवीनतम जमाबंदी में मालिकों, हिस्सों, खसरा, क्षेत्रफल, भूमि की किस्म और इंतकाल इतिहास मिलाएँ। ऑनलाइन परिणाम प्रमाणित नकल या टाइटल राय नहीं है; महत्वपूर्ण तथ्य पटवारी, तहसील कार्यालय और मूल दस्तावेज़ से सत्यापित करें।'
+                  : 'Choose the district, tehsil and revenue village, then compare the latest Jamabandi for recorded owners, shares, khasra, area, land classification and mutation history. An online result is not a certified copy or title opinion; verify important facts with the Patwari, Tehsil office and original documents.'}
               </p>
-              <Link href="/search" className="mt-2 inline-flex min-h-10 items-center font-semibold text-primary underline underline-offset-4">
+              <Link href="/search" className="mt-3 inline-flex min-h-10 items-center font-semibold text-primary underline underline-offset-4">
                 {t('findJamabandi')}
               </Link>
             </div>
             <div className="rounded-2xl border border-border bg-card p-5">
-              <h3 className="text-lg font-semibold">
-                {locale === 'hi' ? 'भू-नक्शा और प्लॉट' : 'BhuNaksha and the plot'}
-              </h3>
+              <h3 className="text-lg font-semibold">{isHindi ? 'भू-नक्शा और प्लॉट' : 'BhuNaksha and the plot'}</h3>
               <p className="mt-3 leading-relaxed text-muted-foreground">
-                {locale === 'hi'
+                {isHindi
                   ? 'भू-नक्शा में वही जिला, तहसील, गाँव और खसरा दर्ज करें जो जमाबंदी में है। नक्शा सीमाओं और पड़ोसी प्लॉटों का स्थान-सहायक है; यह अकेले स्वामित्व, कब्जे, रास्ते या वर्तमान कानूनी स्थिति का प्रमाण नहीं देता।'
-                  : 'Use the same district, tehsil, village and khasra shown in the Jamabandi when opening BhuNaksha. The map helps compare parcel boundaries and neighbouring plots; by itself it does not prove ownership, possession, access or current legal status.'}
+                  : 'Use the same district, tehsil, village and khasra shown in the Jamabandi when opening BhuNaksha. The map helps compare parcel boundaries and neighbouring plots; by itself it does not prove ownership, possession, legal access or current legal status.'}
               </p>
+              <Link href="/map" className="mt-3 inline-flex min-h-10 items-center font-semibold text-primary underline underline-offset-4">
+                {isHindi ? 'भू-नक्शा खोलें' : 'Open the plot map'}
+              </Link>
             </div>
           </div>
         </div>
       </section>
 
       <section className="border-t bg-background">
-        <div className="container max-w-4xl py-16 sm:py-20">
+        <div className="container max-w-4xl py-14 sm:py-16">
           <h2 className="text-2xl sm:text-3xl">{t('section118.title')}</h2>
           <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{t('section118.body')}</p>
-        </div>
-      </section>
-
-      <section className="border-t bg-muted/30">
-        <div className="container max-w-4xl py-16 sm:py-20">
-          <h2 className="text-2xl sm:text-3xl">{t('checklistTitle')}</h2>
-          <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{t('checklistBody')}</p>
-          <Link href="/verify" className="mt-6 inline-flex items-center gap-2 font-semibold text-primary underline-offset-4 hover:underline">
-            Open the verification checklist
+          <Link href="/blog/section-118-permission-himachal-land-buyers" className="mt-4 inline-flex min-h-10 items-center font-semibold text-primary underline underline-offset-4">
+            {isHindi ? 'धारा 118 की विस्तृत मार्गदर्शिका पढ़ें' : 'Read the detailed Section 118 guide'}
           </Link>
         </div>
       </section>
 
-      <section className="border-t bg-background">
-        <div className="container max-w-5xl py-16 sm:py-20">
-          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-leaf">
-            {locale === 'hi' ? 'लोकप्रिय भूमि रिकॉर्ड खोज' : 'Popular land-record searches'}
-          </p>
-          <h2 className="mt-3 text-2xl sm:text-3xl">
-            {locale === 'hi' ? 'अपनी जाँच के लिए सही मार्गदर्शिका चुनें' : 'Find the right guide for your land-record question'}
-          </h2>
-          <p className="mt-4 max-w-3xl text-lg leading-relaxed text-muted-foreground">
-            {locale === 'hi'
-              ? 'जमाबंदी, भू-नक्शा, इंतकाल और भूमि खरीद से जुड़े सामान्य प्रश्नों के लिए सीधे उत्तर और अगले कदम देखें।'
-              : 'Get direct answers and next steps for common questions about Jamabandi, BhuNaksha, mutations and buying land.'}
-          </p>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {landingPages.map((page) => (
-              <Link
-                key={page.slug}
-                href={`/land-records/${page.slug}`}
-                className="group relative flex min-h-52 flex-col rounded-2xl border-2 border-primary/20 bg-card p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-primary hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-              >
-                <span className="inline-flex w-fit items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-primary">
-                  <BookOpen className="size-3.5" aria-hidden="true" />
-                  {locale === 'hi' ? 'मार्गदर्शिका' : 'Guide'}
-                </span>
-                <h3 className="mt-4 text-lg font-semibold leading-snug text-foreground group-hover:text-primary">{page.h1}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{page.description}</p>
-                <span className="mt-auto pt-5 text-sm font-semibold text-primary underline decoration-primary/30 underline-offset-4 group-hover:decoration-primary">
-                  {locale === 'hi' ? 'मार्गदर्शिका पढ़ें' : 'Read this guide'}
-                </span>
-              </Link>
-            ))}
-          </div>
+      <section className="border-t bg-muted/30">
+        <div className="container max-w-4xl py-14 sm:py-16">
+          <h2 className="text-2xl sm:text-3xl">{t('checklistTitle')}</h2>
+          <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{t('checklistBody')}</p>
+          <Link href="/blog/7-documents-before-buying-land" className="mt-5 inline-flex min-h-10 items-center font-semibold text-primary underline underline-offset-4">
+            {isHindi ? 'भूमि खरीद से पहले दस्तावेज़ों की सूची पढ़ें' : 'Read the land-purchase document checklist'}
+          </Link>
         </div>
       </section>
     </>

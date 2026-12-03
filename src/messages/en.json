@@ -129,7 +129,7 @@
     "dueDiligence": {
       "eyebrow": "Before the money moves",
       "title": "Know what the records say about the plot",
-      "intro": "Before buying land in Himachal Pradesh, compare the current revenue entry with ownership, mutation history, mortgages and possible disputes. HimLand Check gives you a checklist and links to the right official portal for each check.",
+      "intro": "Before buying land in Himachal Pradesh, compare the current revenue entry with ownership shares and mutation history, then separately investigate registered deeds, mortgages and relevant court proceedings. HimLand Check explains what to review and where further checks may be needed; it does not perform every legal or registry search for you.",
       "checks": {
         "ownership": {
           "title": "Who owns it?",
@@ -143,7 +143,7 @@
         },
         "litigation": {
           "title": "Is the plot in a court case?",
-          "description": "Use every owner and predecessor named in the records to check relevant court filings. A name match is only a lead; identity and connection to the plot must be verified from the order.We show you where to search.",
+          "description": "Use the recorded owners’ names as leads when searching relevant court records. A name match is not proof that a case concerns this plot; verify the person’s identity, case details and connection to the land from the case papers. We explain where to search.",
           "evidence": "Review: case number, party identity, status and order copy"
         }
       },
@@ -153,7 +153,7 @@
     },
     "whatWeDo": {
       "title": "What we do",
-      "body": "We help people search Himachal Pradesh revenue records, understand Jamabandi and plot identifiers, explore village maps and prepare pre-purchase verification reports. The search covers every district, tehsil and village served by HimBhoomi. The map tool uses BhuNaksha parcel data. Circle-rate schedules come from the MEGH portal. Marketplace listings are separate third-party information — we do not own, inspect or verify listed plots.",
+      "body": "We help people search Himachal Pradesh revenue records, understand Jamabandi and plot identifiers, explore village maps and review uploaded Jamabandi PDFs. The search uses the locations available through HimBhoomi. The map tool displays BhuNaksha parcel data; circle-rate schedules are sourced from the MEGH portal. These tools help organise information but do not replace certified records or legal checks. Marketplace listings are separate third-party information — we do not own, inspect or verify listed plots.",
       "glossary": "The records we cover",
       "records": {
         "jamabandi": {
@@ -183,8 +183,8 @@
       }
     },
     "features": {
-      "title": "Everything you need to check a plot",
-      "subtitle": "From the original entry to the map, in one place.",
+      "title": "Tools to help review a land record",
+      "subtitle": "Search records, compare parcel maps and review a Jamabandi PDF. Official verification is still essential.",
       "items": {
         "search": {
           "title": "Search records",
@@ -195,12 +195,12 @@
           "description": "See where a khasra sits on the village map and how it borders other plots."
         },
         "reports": {
-          "title": "Pre-purchase reports",
-          "description": "A plain-language summary of ownership, mutations and points to check before you buy."
+          "title": "Jamabandi PDF review",
+          "description": "An AI-assisted reading of an uploaded Jamabandi PDF, with extracted entries and points that may need manual verification."
         },
         "marketplace": {
           "title": "Land marketplace",
-          "description": "Browse land listed by owners and agents, with the record details beside each listing."
+          "description": "Explore community land listings as owners and agents add them. Listings are third-party information and must be independently verified before you contact a seller or make a payment."
         }
       }
     },
@@ -234,10 +234,10 @@
     },
     "section118": {
       "title": "Section 118 and who can buy land",
-      "body": "Section 118 of the H.P. Tenancy and Land Reforms Act, 1972 restricts the purchase of agricultural land in Himachal Pradesh by non-agriculturists. If you are not an agriculturist as defined by the Act, you need prior permission from the state government before buying agricultural land. The restriction applies regardless of whether the land is currently being farmed. HimLand Check does not assess eligibility — confirm your status and the land's classification with a qualified advocate and the Revenue Department before entering into any agreement."
+      "body": "Section 118 of the H.P. Tenancy and Land Reforms Act, 1972 regulates transfers of land in Himachal Pradesh to persons who are not agriculturists, subject to the Act, applicable rules and statutory exceptions. Whether permission is required depends on the parties, land classification and circumstances of the proposed transfer. HimLand Check does not assess eligibility — confirm the current legal position, your status and the land's classification with a qualified advocate and the Revenue Department before signing an agreement or paying an advance."
     },
-    "checklistTitle": "A pre-purchase check is not optional",
-    "checklistBody": "Land disputes in Himachal Pradesh can remain unresolved for years. A plot may show a clear jamabandi entry and still have a pending civil suit, an unattested mutation, or a mortgage that was not released on the records. The only way to surface these issues before money changes hands is to check every relevant document and official portal in a consistent order. HimLand Check gives you the tools and the checklist; the checks themselves require you to open the official portals, complete the CAPTCHAs and retrieve certified copies. The nakal checker is a starting point, not a conclusion. Use it to identify the entries that need follow-up, then verify each one at the official source. A clean checker result means only that the uploaded document had no flags the rules detected — it does not mean the plot is free of issues that the document does not record."
+    "checklistTitle": "A careful pre-purchase check matters",
+    "checklistBody": "A Jamabandi entry is one part of a land-purchase review. It may not show every dispute, mortgage, agreement, court proceeding or later change affecting a plot. Use the record checker to identify entries that deserve closer attention, then check the relevant registered deeds, mutation orders, mortgage releases and court records through the appropriate official sources. Some checks require you to open external portals, complete their CAPTCHA and obtain certified copies. A result with no detected flags means only that the uploaded document contained no issue identified by the checker’s rules; it does not establish clear title or prove that no unrecorded or later issue exists."
   },
   "Verification": {
     "eyebrow": "Source-by-source verification",
@@ -1209,6 +1209,15 @@
         "body": "Read the record, compare its Khasra number with the BhuNaksha map, and follow up with the Tehsil or Patwari office before a transaction."
       }
     }
+  ,
+    "prepareTitle": "Before you start",
+    "prepareIntro": "A few details from an earlier Jamabandi or the property papers can make it easier to choose the right revenue record. You do not need to know every number before opening the search.",
+    "prepareItems": {"location":{"title":"Revenue location","body":"Note the district, tehsil or sub-tehsil, and the revenue village. Use the village name printed on the record, which may differ from a nearby town name."},"year":{"title":"Jamabandi year","body":"Choose a year offered after selecting the village. Availability varies by village; do not assume every village has the same record years."},"identifier":{"title":"Record identifier","body":"If available, keep the Khewat, Khatauni or full Khasra number from an older Nakal. A split number such as 128/2 must be matched in full."}},
+    "termsTitle": "Understand the record numbers",
+    "termsIntro": "These identifiers refer to different parts of the revenue record. They are not interchangeable.",
+    "terms": {"khewat":{"title":"Khewat","body":"The ownership account in which recorded owners and their shares are grouped."},"khatauni":{"title":"Khatauni","body":"The cultivation or holding account associated with the land entries within a revenue estate."},"khasra":{"title":"Khasra","body":"The identifier for an individual field or parcel. Match the complete number, including any slash or subdivision, with the map and certified record."}},
+    "helpTitle": "If the search does not proceed",
+    "helpBody": "If the village or year is not listed, the digital options may not be available for that location. If the record still cannot be retrieved, note the selected location and ask the Patwari or Tehsil office for the current certified Nakal. A portal error does not mean that the land has no record."
   },
   "LandTypes": {
     "irrigated": "Irrigated",
