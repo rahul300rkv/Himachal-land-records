@@ -22,7 +22,12 @@ type Props = {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale: locale as Locale, namespace: 'Marketplace' });
-  return pageMetadata({ locale, path: '/marketplace', title: t('title'), description: t('metaDescription') });
+  return {
+    ...pageMetadata({ locale, path: '/marketplace', title: t('title'), description: t('metaDescription') }),
+    // Keep the community marketplace accessible, but out of search until it has a
+    // sustained inventory of real, moderated listings.
+    robots: { index: false, follow: true },
+  };
 }
 
 export default async function MarketplacePage({ params, searchParams }: Props) {
