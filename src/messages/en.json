@@ -129,7 +129,7 @@
     "dueDiligence": {
       "eyebrow": "Before the money moves",
       "title": "Know what the records say about the plot",
-      "intro": "Before buying land in Himachal Pradesh, compare the current revenue entry with ownership, mutation history, mortgages and possible disputes. HimLand Check gives you a checklist and links to the right official portal for each check.",
+      "intro": "Before buying land in Himachal Pradesh, compare the current revenue entry with ownership shares and mutation history, then separately investigate registered deeds, mortgages and relevant court proceedings. HimLand Check explains what to review and where further checks may be needed; it does not perform every legal or registry search for you.",
       "checks": {
         "ownership": {
           "title": "Who owns it?",
@@ -153,7 +153,7 @@
     },
     "whatWeDo": {
       "title": "What we do",
-      "body": "We help people search Himachal Pradesh revenue records, understand Jamabandi and plot identifiers, explore village maps and prepare pre-purchase verification reports. The search covers every district, tehsil and village served by HimBhoomi. The map tool uses BhuNaksha parcel data. Circle-rate schedules come from the MEGH portal. Marketplace listings are separate third-party information — we do not own, inspect or verify listed plots.",
+      "body": "We help people search Himachal Pradesh revenue records, understand Jamabandi and plot identifiers, explore village maps and review uploaded Jamabandi PDFs. The search uses the locations available through HimBhoomi. The map tool displays BhuNaksha parcel data; circle-rate schedules are sourced from the MEGH portal. These tools help organise information but do not replace certified records or legal checks. Marketplace listings are separate third-party information — we do not own, inspect or verify listed plots.",
       "glossary": "The records we cover",
       "records": {
         "jamabandi": {
@@ -195,7 +195,7 @@
           "description": "See where a khasra sits on the village map and how it borders other plots."
         },
         "reports": {
-          "title": "Pre-purchase reports",
+          "title": "Jamabandi PDF review",
           "description": "An AI-assisted reading of an uploaded Jamabandi PDF, with extracted entries and points that may need manual verification."
         },
         "marketplace": {
