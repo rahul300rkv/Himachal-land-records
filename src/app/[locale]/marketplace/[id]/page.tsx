@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: listing.title,
     description,
     // Only live listings should be indexed.
-    noindex: listing.status !== 'active' || found.mode === 'demo',
+    noindex: true,
   });
 }
 
