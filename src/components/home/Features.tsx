@@ -39,7 +39,7 @@ export function Features() {
                   {t(`items.${key}.description`)}
                 </p>
                 <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary">
-                  {t(`items.${key}.title')}
+                  {t(`items.${key}.title`)}
                   <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
                 </span>
               </Link>
