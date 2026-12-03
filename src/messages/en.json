@@ -143,7 +143,7 @@
         },
         "litigation": {
           "title": "Is the plot in a court case?",
-          "description": "Use every owner and predecessor named in the records to check relevant court filings. A name match is only a lead; identity and connection to the plot must be verified from the order.We show you where to search.",
+          "description": "Use the recorded owners’ names as leads when searching relevant court records. A name match is not proof that a case concerns this plot; verify the person’s identity, case details and connection to the land from the case papers. We explain where to search.",
           "evidence": "Review: case number, party identity, status and order copy"
         }
       },
@@ -200,7 +200,7 @@
         },
         "marketplace": {
           "title": "Land marketplace",
-          "description": "Browse land listed by owners and agents, with the record details beside each listing."
+          "description": "Explore community land listings as owners and agents add them. Listings are third-party information and must be independently verified before you contact a seller or make a payment."
         }
       }
     },
@@ -234,10 +234,10 @@
     },
     "section118": {
       "title": "Section 118 and who can buy land",
-      "body": "Section 118 of the H.P. Tenancy and Land Reforms Act, 1972 restricts the purchase of agricultural land in Himachal Pradesh by non-agriculturists. If you are not an agriculturist as defined by the Act, you need prior permission from the state government before buying agricultural land. The restriction applies regardless of whether the land is currently being farmed. HimLand Check does not assess eligibility — confirm your status and the land's classification with a qualified advocate and the Revenue Department before entering into any agreement."
+      "body": "Section 118 of the H.P. Tenancy and Land Reforms Act, 1972 restricts the purchase of agricultural land in Himachal Pradesh by non-agriculturists. If you are not an agriculturist as defined by the Act, you need prior permission from the state government before buying agricultural land. HimLand Check does not assess eligibility — confirm your status and the land's classification with a qualified advocate and the Revenue Department before entering into any agreement."
     },
-    "checklistTitle": "A pre-purchase check is not optional",
-    "checklistBody": "Land disputes in Himachal Pradesh can remain unresolved for years. A plot may show a clear jamabandi entry and still have a pending civil suit, an unattested mutation, or a mortgage that was not released on the records. The only way to surface these issues before money changes hands is to check every relevant document and official portal in a consistent order. HimLand Check gives you the tools and the checklist; the checks themselves require you to open the official portals, complete the CAPTCHAs and retrieve certified copies. The nakal checker is a starting point, not a conclusion. Use it to identify the entries that need follow-up, then verify each one at the official source. A clean checker result means only that the uploaded document had no flags the rules detected — it does not mean the plot is free of issues that the document does not record."
+    "checklistTitle": "A careful pre-purchase check matters",
+    "checklistBody": "A Jamabandi entry is one part of a land-purchase review. It may not show every dispute, mortgage, agreement, court proceeding or later change affecting a plot. Use the record checker to identify entries that deserve closer attention, then check the relevant registered deeds, mutation orders, mortgage releases and court records through the appropriate official sources. Some checks require you to open external portals, complete their CAPTCHA and obtain certified copies. A result with no detected flags means only that the uploaded document contained no issue identified by the checker’s rules; it does not establish clear title or prove that no unrecorded or later issue exists."
   },
   "Verification": {
     "eyebrow": "Source-by-source verification",
