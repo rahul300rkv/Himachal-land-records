@@ -1254,7 +1254,7 @@
     "related": "Read more",
     "howItWorks": {
       "title": "How it works",
-      "body": "Records are sourced from HimBhoomi, the official Himachal Pradesh land records portal, through the public interface. The nakal checker uses an AI model — Google Gemini — to extract structured fields from the uploaded PDF, then applies a fixed set of rules to flag items for review. Circle-rate schedules are fetched directly from the MEGH document management portal and linked by district and Sub-Registrar office. BhuNaksha map reports are opened on the official government viewer; we do not store or copy map data. No data is sold and no advertising is shown."
+      "body": "Jamabandi search requests use the public HimBhoomi service and display the record choices and information returned for the selected revenue area. The map tool helps you locate and compare parcel information available through BhuNaksha alongside OpenStreetMap; map display is a location aid, not a certified boundary survey. Circle-rate documents are linked from the MEGH document portal. The Jamabandi checker sends the uploaded PDF, or locally rendered page images for some scanned files, to Google Gemini when configured. If Gemini is unavailable and the NVIDIA fallback is configured, page images may be sent to NVIDIA. The checker then applies local rules to the extracted fields. Read the Privacy Policy before uploading a record."
     },
     "whenToUse": {
       "title": "When to use HimLand Check",
@@ -1262,7 +1262,7 @@
     },
     "contact": {
       "title": "Questions and corrections",
-      "body": "If you have a question about how the platform works, want to report an error in the data shown, or have a request about personal information that appears in a land record, use the contact page or write to us at the address shown there. We will acknowledge the message and reply within a reasonable time."
+      "body": "For questions about the platform, corrections to published information or requests about personal data, use the contact page or email himlandcheck@gmail.com. We aim to acknowledge genuine enquiries within three working days. Do not send unredacted identity documents, bank details or complete private land-record files unless they are essential to a specific request."
     },
     "recordTypes": {
       "title": "Records the platform covers",
@@ -1385,6 +1385,22 @@
         "title": "Changes to this policy",
         "body": [
           "We may update this policy from time to time. The “last updated” date at the top shows when it last changed. If a change is significant we will tell you on the website or by email."
+        ]
+      },
+      "aiProcessing": {
+        "title": "Uploaded Jamabandi PDFs and AI processing",
+        "body": [
+          "When you submit a Jamabandi PDF to the checker, the file is processed on our application server and sent to Google Gemini when that provider is configured. For some scanned or difficult PDFs, the application may render page images locally and send those images to Gemini instead of the original PDF. If Gemini processing is unavailable or fails and the NVIDIA fallback is configured, rendered page images may be sent to the NVIDIA API for extraction.",
+          "The PDF and page images can contain names, ownership shares, khasra details, mutation remarks, case references and other personal or property information. Upload only a document you are authorised to share. Where practical, redact unrelated identity numbers, phone numbers, signatures and other details that are not needed for the check.",
+          "The analysis endpoint does not intentionally save the source PDF to permanent application file storage. It processes the file in server memory. The extracted assessment result may be held in a temporary in-memory server cache for up to six hours to avoid repeating the same AI request; the cache can disappear earlier when a server instance is restarted. The endpoint does not log PDF contents or owner names. This temporary application cache does not control how long Google or NVIDIA may retain or process a request under their own service terms and privacy policies.",
+          "Google AI Studio or Gemini free-tier terms may permit submitted content to be used to improve Google services. Review the current provider terms before uploading confidential or sensitive records. We do not control the independent providers' retention, security or processing practices."
+        ]
+      },
+      "officialSources": {
+        "title": "Government portals and external sources",
+        "body": [
+          "The search, map and circle-rate features may retrieve or link to information made available through HimBhoomi, BhuNaksha and the MEGH document portal. The selected district, tehsil, village, khasra or document request may be used to retrieve the relevant public record or map. These are external government services; their own systems, availability, records and privacy practices are outside our control.",
+          "Opening an external government portal takes you to a service governed by that portal's own terms and privacy notices. HimLand Check is not affiliated with those departments and does not make an external record current, certified or legally conclusive."
         ]
       }
     }
