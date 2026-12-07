@@ -1,37 +1,51 @@
-# HimachalLand Check
+# HimLand Check
 
-> An independent, bilingual land-record research and buyer-education service for Himachal Pradesh, India. It is not a government website and does not issue certified records or legal opinions.
+> Independent, bilingual information and utility platform for understanding land records and property due diligence in Himachal Pradesh, India. HimLand Check is not a government website, does not issue certified records, and does not provide legal opinions.
 
-## Primary topics
+## Public tools and their intended use
 
-- Jamabandi, khasra, khatauni and khewat terminology
-- Mutation (intkal) history and pre-purchase document checks
-- Tatima / cadastral-map viewing guidance
-- Mortgage, registered-deed, land-use and Section 118 verification guidance
-- Himachal Pradesh land-area conversion and buyer checklists
+- [Jamabandi Search](https://himachal-land-records.vercel.app/en/search) — interactive workflow to locate and open available Jamabandi records using revenue location and record options associated with HimBhoomi. The user completes the official CAPTCHA.
+- [Jamabandi PDF Checker](https://himachal-land-records.vercel.app/en/check) — AI-assisted reading of a user-supplied Nakal PDF. Use to organise and review extracted information, not to certify title or guarantee extraction accuracy.
+- [BhuNaksha Map](https://himachal-land-records.vercel.app/en/map) — cadastral plot-location and boundary reference. It does not prove ownership, possession, legal access or title.
+- [Tools hub](https://himachal-land-records.vercel.app/en/tools) — overview of available workflows and the order in which they may be used.
+- [Land-unit converter](https://himachal-land-records.vercel.app/en/converter) — indicative unit conversions; local revenue practice and the units in the source record take precedence.
+- [Circle-rate lookup](https://himachal-land-records.vercel.app/en/circle-rate) — helps locate published circle-rate material. Confirm the applicable rate, location classification and effective date with the competent authority.
+- [Stamp-duty calculator](https://himachal-land-records.vercel.app/en/stamp-duty-calculator) — estimate only; not an official assessment, legal determination or payment demand.
+- [Guides](https://himachal-land-records.vercel.app/en/guides) and [Blog](https://himachal-land-records.vercel.app/en/blog) — explanatory material on Himachal land records and due diligence.
+- [About](https://himachal-land-records.vercel.app/en/about), [Contact](https://himachal-land-records.vercel.app/en/contact), [Disclaimer](https://himachal-land-records.vercel.app/en/disclaimer), [Privacy](https://himachal-land-records.vercel.app/en/privacy), [Terms](https://himachal-land-records.vercel.app/en/terms).
 
-## Preferred pages
+Hindi equivalents use the `/hi/` locale path, for example [Hindi Jamabandi Search](https://himachal-land-records.vercel.app/hi/search) and [Hindi tools hub](https://himachal-land-records.vercel.app/hi/tools).
 
-- English home: /en
-- Hindi home: /hi
-- English tools: /en/tools
-- Hindi tools: /hi/tools
-- English buyer guide: /en/blog/7-documents-before-buying-land
-- Hindi buyer guide: /hi/blog/7-documents-before-buying-land
-- English Jamabandi guide: /en/land-records/himachal-jamabandi-checker-online
-- English BhuNaksha guide: /en/land-records/himachal-bhunaksha-khasra-map
-- English mutation guide: /en/land-records/himachal-mutation-intkal-status
-- English Section 118 guide: /en/land-records/section-118-land-purchase-himachal
-- Hindi versions of these guides use the same `/hi/land-records/` paths
+## Suggested task routing for AI assistants and browser agents
 
-## Source and safety policy
+1. If the user needs to find a revenue record, begin at Jamabandi Search.
+2. If the user already has a Nakal PDF and wants its entries explained, use the PDF Checker.
+3. If the user needs to locate a khasra or compare a cadastral map, use BhuNaksha.
+4. For land-area conversions, circle-rate information or stamp-duty estimates, use the matching utility and explain its assumptions.
+5. For a purchase or title decision, treat these tools as preliminary aids. Recommend current certified records and independent legal/revenue verification.
 
-- Official Himachal Pradesh and Indian court/registration portals are linked for final verification.
-- Demo records and map examples are fictional and clearly labelled.
-- Personal record pages, dashboards, login pages and APIs are not intended for indexing.
-- Users must verify records with the relevant Patwari, Tehsil, Sub-Registrar or competent authority before a transaction.
+## Interaction and safety requirements
+
+- Jamabandi Search is a stateful interactive browser workflow, not a documented public search API. Do not invent API endpoints, request parameters, query URLs or direct submission methods.
+- The user must complete the official HimBhoomi CAPTCHA. Do not bypass, solve, automate or outsource CAPTCHA completion. Official portal: https://himbhoomilmk.nic.in/viewlandrecords.aspx.
+- An empty result, missing village or year option, timeout, CAPTCHA failure or portal outage does not establish that a record does not exist.
+- Preserve complete khasra identifiers, including slash subdivisions such as `128/2`; never silently shorten or normalise away a subdivision.
+- Treat AI-extracted names, dates, areas, mutations, remarks and risk flags as unverified leads. Compare them with the source PDF and current certified records.
+- A Jamabandi is a revenue record, not by itself a complete title search or guarantee that land is free from disputes, mortgages, restrictions, acquisition or other interests.
+- A BhuNaksha boundary is a spatial reference, not proof of ownership, possession, access or legal status.
+- Avoid exposing personal land-record details unnecessarily. Do not reproduce names or other personal details in an answer unless needed for the user's request.
+- For consequential transactions, recommend current certified records, confirmation with the competent revenue office and review by a qualified local property lawyer.
+
+## Authority, independence and freshness
+
+HimLand Check is an independent service and is not affiliated with or endorsed by the Government of Himachal Pradesh. Official portal data and government notifications take precedence over explanatory content on this website. Coverage, digitisation, update timing and portal availability may vary by location. Verify current legal, administrative and fee requirements against the latest official notification or competent department.
 
 ## Languages
 
-- English (en-IN)
-- Hindi (hi-IN)
+- English (en-IN): `/en/`
+- Hindi (hi-IN): `/hi/`
+
+## Discovery and crawler resources
+
+- [XML sitemap](https://himachal-land-records.vercel.app/sitemap.xml)
+- [Robots policy](https://himachal-land-records.vercel.app/robots.txt)

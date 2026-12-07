@@ -45,6 +45,21 @@ export default async function ToolsPage({ params }: Props) {
       position: index + 1,
       name: toolTitle(key),
       url: absoluteUrl(locale, href),
+      item: {
+        '@type': 'WebApplication',
+        name: toolTitle(key),
+        description: toolBody(key),
+        url: absoluteUrl(locale, href),
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Any',
+        isAccessibleForFree: true,
+        inLanguage: locale,
+        provider: {
+          '@type': 'Organization',
+          name: 'HimLand Check',
+          url: absoluteUrl(locale, ''),
+        },
+      },
     })),
   };
   return (
