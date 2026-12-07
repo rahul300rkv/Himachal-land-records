@@ -96,6 +96,28 @@ export default async function SearchPage({ params, searchParams }: Props) {
   const structuredData: Record<string, unknown>[] = [
     {
       '@context': 'https://schema.org',
+      '@type': 'WebApplication',
+      name: locale === 'hi' ? 'हिमलैंड चेक — जमाबंदी खोज' : 'HimLand Check — Jamabandi Search',
+      url: `https://himachal-land-records.vercel.app/${locale}/search`,
+      applicationCategory: 'BusinessApplication',
+      operatingSystem: 'Any',
+      isAccessibleForFree: true,
+      inLanguage: locale,
+      description: locale === 'hi'
+        ? 'हिमाचल प्रदेश के राजस्व स्थान और जमाबंदी विकल्पों के माध्यम से हिमभूमि से जुड़ी इंटरैक्टिव खोज सुविधा। उपयोगकर्ता को आधिकारिक CAPTCHA स्वयं पूरा करना होता है।'
+        : 'An interactive HimBhoomi-linked workflow for choosing Himachal Pradesh revenue locations and Jamabandi record options. The user must complete the official CAPTCHA themselves.',
+      browserRequirements: 'JavaScript-enabled browser; interactive session and user-completed HimBhoomi CAPTCHA required.',
+      featureList: locale === 'hi'
+        ? ['जिला, तहसील और गाँव चुनना', 'उपलब्ध जमाबंदी वर्ष और अभिलेख विकल्प देखना', 'आधिकारिक CAPTCHA पूरा करके अभिलेख लोड करना']
+        : ['Select district, tehsil and revenue village', 'View available Jamabandi years and record options', 'Load a record after the user completes the official CAPTCHA'],
+      provider: {
+        '@type': 'Organization',
+        name: 'HimLand Check',
+        url: 'https://himachal-land-records.vercel.app/',
+      },
+    },
+    {
+      '@context': 'https://schema.org',
       '@type': 'HowTo',
       name: t('howTitle'),
       description: t('howBody'),
