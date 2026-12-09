@@ -360,7 +360,7 @@
   },
   "CircleRateTool": {
     "title": "Himachal Pradesh Circle Rates",
-    "intro": "Find and download official district-wise circle rates for land in Himachal Pradesh.",
+    "intro": "Find district-wise Himachal Pradesh circle-rate notices published through the MEGH registration portal. Choose the district and Sub-Registrar Office, then check the official PDF for the effective period, land category, location and rate unit that apply to your property.",
     "lookup": "Find the published rate",
     "lookupHelp": "Select a district and SRO to see available notices. Open the PDF and check its effective period, land category and unit.",
     "form": {
@@ -428,7 +428,9 @@
     "contextTitle": "What circle rates are used for",
     "contextBody": "Circle rates in Himachal Pradesh are set by the Registration and Stamps Department and published through the MEGH portal as district- and office-specific schedules. They serve as the minimum valuation floor for registration: the stamp duty on a transfer cannot be calculated on a value lower than the applicable circle rate for the land category and location. If the agreed sale price is higher than the circle rate, stamp duty is calculated on the sale price. If the agreed price is lower, the circle rate value is used instead. Understanding the applicable circle rate before negotiating a price helps you budget accurately for registration costs and avoids surprises at the Sub-Registrar office.",
     "categoryTitle": "Land category and road access",
-    "categoryBody": "Most circle-rate schedules in Himachal Pradesh separate land into categories — agricultural, orchard, residential, commercial — and may further subdivide by distance from a metalled road or by the revenue village or locality. A plot described as agricultural in the jamabandi may attract a different rate than the same plot after a land-use change has been approved. Read the category row that matches the current land-use entry in the official record, not what the seller describes it as. If the schedule lists a road-distance criterion, check the measurement against the actual access route."
+    "categoryBody": "Most circle-rate schedules in Himachal Pradesh separate land into categories — agricultural, orchard, residential, commercial — and may further subdivide by distance from a metalled road or by the revenue village or locality. A plot described as agricultural in the jamabandi may attract a different rate than the same plot after a land-use change has been approved. Read the category row that matches the current land-use entry in the official record, not what the seller describes it as. If the schedule lists a road-distance criterion, check the measurement against the actual access route.",
+    "metaTitle": "Himachal Pradesh Circle Rates: District-wise Official PDF Notices",
+    "metaDescription": "Find Himachal Pradesh circle-rate notices by district and Sub-Registrar Office. Download the official PDF and check its effective date, land category, road access and rate unit."
   },
   "MapExplorer": {
     "plotCard": {
@@ -1208,14 +1210,39 @@
         "title": "Cross-check the plot",
         "body": "Read the record, compare its Khasra number with the BhuNaksha map, and follow up with the Tehsil or Patwari office before a transaction."
       }
-    }
-  ,
+    },
     "prepareTitle": "Before you start",
     "prepareIntro": "A few details from an earlier Jamabandi or the property papers can make it easier to choose the right revenue record. You do not need to know every number before opening the search.",
-    "prepareItems": {"location":{"title":"Revenue location","body":"Note the district, tehsil or sub-tehsil, and the revenue village. Use the village name printed on the record, which may differ from a nearby town name."},"year":{"title":"Jamabandi year","body":"Choose a year offered after selecting the village. Availability varies by village; do not assume every village has the same record years."},"identifier":{"title":"Record identifier","body":"If available, keep the Khewat, Khatauni or full Khasra number from an older Nakal. A split number such as 128/2 must be matched in full."}},
+    "prepareItems": {
+      "location": {
+        "title": "Revenue location",
+        "body": "Note the district, tehsil or sub-tehsil, and the revenue village. Use the village name printed on the record, which may differ from a nearby town name."
+      },
+      "year": {
+        "title": "Jamabandi year",
+        "body": "Choose a year offered after selecting the village. Availability varies by village; do not assume every village has the same record years."
+      },
+      "identifier": {
+        "title": "Record identifier",
+        "body": "If available, keep the Khewat, Khatauni or full Khasra number from an older Nakal. A split number such as 128/2 must be matched in full."
+      }
+    },
     "termsTitle": "Understand the record numbers",
     "termsIntro": "These identifiers refer to different parts of the revenue record. They are not interchangeable.",
-    "terms": {"khewat":{"title":"Khewat","body":"The ownership account in which recorded owners and their shares are grouped."},"khatauni":{"title":"Khatauni","body":"The cultivation or holding account associated with the land entries within a revenue estate."},"khasra":{"title":"Khasra","body":"The identifier for an individual field or parcel. Match the complete number, including any slash or subdivision, with the map and certified record."}},
+    "terms": {
+      "khewat": {
+        "title": "Khewat",
+        "body": "The ownership account in which recorded owners and their shares are grouped."
+      },
+      "khatauni": {
+        "title": "Khatauni",
+        "body": "The cultivation or holding account associated with the land entries within a revenue estate."
+      },
+      "khasra": {
+        "title": "Khasra",
+        "body": "The identifier for an individual field or parcel. Match the complete number, including any slash or subdivision, with the map and certified record."
+      }
+    },
     "helpTitle": "If the search does not proceed",
     "helpBody": "If the village or year is not listed, the digital options may not be available for that location. If the record still cannot be retrieved, note the selected location and ask the Patwari or Tehsil office for the current certified Nakal. A portal error does not mean that the land has no record."
   },
