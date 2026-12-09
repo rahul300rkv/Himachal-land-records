@@ -1017,9 +1017,9 @@
     }
   },
   "Search": {
-    "title": "Himachal Land Records Online: Jamabandi & Bhulekh Search",
-    "metaTitle": "HP Land Records: Jamabandi Nakal Search",
-    "subtitle": "Find your Himachal Jamabandi Nakal using HimBhoomi. Choose the district, tehsil, revenue village and year, then search by Khewat, Khatauni or Khasra.",
+    "title": "Himachal Pradesh Jamabandi Search: Bhulekh Nakal Online",
+    "metaTitle": "Himachal Jamabandi Search | Bhulekh Nakal Online",
+    "subtitle": "Search Himachal Pradesh Jamabandi (Bhulekh/Nakal) records through HimBhoomi. Select the district, tehsil, revenue village and year, then use the available Khewat, Khatauni, Khasra or owner-name options.",
     "lookupExample": {
       "title": "Example: Find a Jamabandi by Khasra number",
       "location": "Use the district, tehsil and revenue village printed at the top of an older Nakal. Then pick the Jamabandi year you want to check from the available years.",
@@ -2378,8 +2378,8 @@
       "contextTitle": "What the checker reads and what it cannot",
       "contextBody": "The checker extracts text from the uploaded PDF and applies a fixed set of rules: it looks for owner entries and shares, mutation status codes, case-reference patterns and remarks that match known mortgage or charge formats. It does not search external databases — it reads only what is in the document you uploaded. If the PDF was scanned at low resolution, or if the Patwari's handwriting in the remarks column was not captured clearly, the extraction may miss entries that are present on the paper copy. Always compare the checker's output with the original PDF before drawing any conclusions."
     },
-    "title": "Himachal Jamabandi Checker: Check Bhulekh Nakal PDF",
-    "intro": "Upload a Bhulekh or HimBhoomi Jamabandi nakal PDF. We read it, run rule-based checks and show a score with the reasons. This is a preliminary reading aid—always compare it with the original and certified record.",
+    "title": "Himachal Jamabandi PDF Checker: Review Bhulekh Nakal",
+    "intro": "Upload a HimBhoomi Jamabandi nakal PDF (up to 4 MB) to review readable owner shares, mutation entries, case references and possible mortgage remarks. The rule-based score is a preliminary document review, not a title check or a search of external court, registry or lender databases.",
     "choose": "Choose a PDF (up to 4 MB)",
     "analyze": "Check this record",
     "analyzing": "Reading the record… this can take up to a minute.",
@@ -2481,6 +2481,7 @@
       "filedOn": "Filed on",
       "status": "Status",
       "notRecorded": "Not read"
-    }
+    },
+    "metaTitle": "Himachal Jamabandi PDF Checker | Review Bhulekh Nakal"
   }
 }
