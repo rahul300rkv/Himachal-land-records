@@ -943,7 +943,7 @@
   "Blog": {
     "eyebrow": "Land due-diligence library",
     "title": "Himachal Land Record Guides: Jamabandi, Bhulekh & BhuNaksha",
-    "intro": "Practical guides to Himachal Jamabandi, Bhulekh, eHimBhoomi and BhuNaksha—plus the checks that help buyers understand a property before they pay.",
+    "intro": "Practical Himachal Pradesh guides to reading Jamabandi and Bhulekh records, using eHimBhoomi and BhuNaksha, and checking mutations, plot maps, land use and Section 118 before a land purchase.",
     "read": "Read the guide",
     "article": {
       "readTime": "10 minute guide",
@@ -1013,6 +1013,26 @@
       "final": {
         "title": "The seven documents must agree",
         "body": "Names, shares, khasra numbers, area, boundaries, transaction dates, mortgage releases, land use and any applicable permission conditions should form one consistent chain. Any mismatch should pause the transaction until it is resolved in writing by the competent authority."
+      }
+    },
+    "tools": {
+      "title": "Use the guides with the right record tools",
+      "intro": "A guide explains what to look for; the tools help you inspect available records. Start with the official revenue entry, compare the parcel map where digitised, and treat an automated PDF review as a checklist—not a title search.",
+      "search": {
+        "title": "Search Jamabandi records",
+        "description": "Find available Himachal revenue records by district, tehsil and village."
+      },
+      "map": {
+        "title": "Explore the BhuNaksha plot map",
+        "description": "Locate a Khasra on the available village map and compare parcel context."
+      },
+      "check": {
+        "title": "Review a Jamabandi PDF",
+        "description": "Organise extracted entries and possible issues for manual verification."
+      },
+      "circleRates": {
+        "title": "Check Himachal circle rates",
+        "description": "Understand the published rate category and location before estimating value."
       }
     }
   },
