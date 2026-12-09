@@ -234,7 +234,9 @@ export default async function GuidePage({ params }: Props) {
     ? ['ehimbhoomi-himachal-land-records-guide', 'himachal-land-mutation-intkal-guide', 'tatima-plot-map-boundary-access-check']
     : slug === 'ehimbhoomi-himachal-land-records-guide'
       ? ['how-to-read-jamabandi-khewat-khatauni-khasra', 'himachal-land-mutation-intkal-guide', 'tatima-plot-map-boundary-access-check']
-      : BLOG_GUIDES.filter((item) => item.slug !== guide.slug).slice(0, 3).map((item) => item.slug);
+      : slug === 'land-demarcation-nishandehi-himachal-pradesh'
+        ? ['how-to-read-jamabandi-khewat-khatauni-khasra', 'tatima-plot-map-boundary-access-check', '7-documents-before-buying-land']
+        : BLOG_GUIDES.filter((item) => item.slug !== guide.slug).slice(0, 3).map((item) => item.slug);
   const relatedGuides = relatedSlugs.flatMap((relatedSlug) => {
     const related = getBlogGuide(relatedSlug);
     return related ? [related] : [];
@@ -328,6 +330,17 @@ export default async function GuidePage({ params }: Props) {
           </p>
         )}
         <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{guide.intro[language]}</p>
+        {slug === 'land-demarcation-nishandehi-himachal-pradesh' && (
+          <a
+            href="https://ehimbhoomi.nic.in/Demarcation/frmOnlineDemReq.aspx"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90"
+          >
+            {language === 'hi' ? 'आधिकारिक ई-हिमभूमि निशानदेही अनुरोध खोलें' : 'Open the official eHimbhoomi demarcation request'}
+            <ExternalLink className="size-4" aria-hidden="true" />
+          </a>
+        )}
         {slug === 'ehimbhoomi-himachal-land-records-guide' && (
           <a href="https://himbhoomilmk.nic.in/viewlandrecords.aspx" className="mt-3 inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-primary underline underline-offset-4">
             {language === 'hi' ? 'आधिकारिक हिमभूमि जमाबंदी खोज खोलें' : 'Open the official HimBhoomi Jamabandi search'}
