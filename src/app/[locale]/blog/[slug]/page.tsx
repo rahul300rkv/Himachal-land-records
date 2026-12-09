@@ -364,6 +364,24 @@ export default async function GuidePage({ params }: Props) {
         </ol>
       </nav>
 
+      {guide.relatedTools && guide.relatedTools.length > 0 && (
+        <section className="mt-8 rounded-xl border bg-muted/40 p-5 sm:p-6" aria-labelledby="related-tools-title">
+          <h2 id="related-tools-title" className="text-xl font-serif text-foreground">
+            {language === 'hi' ? 'इस प्रक्रिया के लिए उपयोगी भूमि रिकॉर्ड टूल' : 'Useful land-record tools for this process'}
+          </h2>
+          <div className="mt-4 grid gap-3 sm:grid-cols-3">
+            {guide.relatedTools.map((tool) => {
+              const href = localizeHref(tool.href, locale);
+              return (
+                <a key={tool.href} href={href} className="rounded-lg border bg-card p-4 text-sm font-semibold text-primary hover:underline">
+                  {tool.label[language]} <span aria-hidden="true">→</span>
+                </a>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
       {guide.secondaryImage && (
         <figure className="relative mt-8 aspect-[4/3] overflow-hidden rounded-3xl border bg-muted shadow-[8px_9px_0_rgba(42,16,45,0.08)] sm:aspect-[16/8]">
           <Image
