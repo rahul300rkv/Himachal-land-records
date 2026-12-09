@@ -29,6 +29,23 @@ export default async function BlogPage({ params }: Props) {
     <article className="container max-w-5xl py-10 sm:py-14">
       <Breadcrumbs trail={breadcrumbTrail} className="mb-6" />
       <header className="max-w-3xl"><p className="text-sm font-semibold uppercase tracking-[0.18em] text-leaf">{t('eyebrow')}</p><h1 className="mt-3 text-4xl sm:text-5xl">{t('title')}</h1><p className="mt-4 text-lg text-muted-foreground">{t('intro')}</p></header>
+      <section aria-labelledby="blog-tools-heading" className="mt-8 rounded-2xl border bg-muted/30 p-5 sm:p-6">
+        <h2 id="blog-tools-heading" className="text-xl font-semibold">{t('tools.title')}</h2>
+        <p className="mt-2 max-w-3xl leading-relaxed text-muted-foreground">{t('tools.intro')}</p>
+        <nav aria-label={t('tools.title')} className="mt-4 grid gap-3 sm:grid-cols-2">
+          {[
+            { href: '/search', title: t('tools.search.title'), description: t('tools.search.description') },
+            { href: '/map', title: t('tools.map.title'), description: t('tools.map.description') },
+            { href: '/check', title: t('tools.check.title'), description: t('tools.check.description') },
+            { href: '/circle-rate', title: t('tools.circleRates.title'), description: t('tools.circleRates.description') },
+          ].map((item) => (
+            <Link key={item.href} href={item.href} className="group rounded-xl border bg-card p-4 transition hover:border-primary/40">
+              <span className="font-semibold text-primary group-hover:underline">{item.title}</span>
+              <span className="mt-1 block text-sm leading-relaxed text-muted-foreground">{item.description}</span>
+            </Link>
+          ))}
+        </nav>
+      </section>
       <Link href="/blog/7-documents-before-buying-land" className="concept-card group mt-10 grid overflow-hidden rounded-3xl border bg-card shadow-[8px_9px_0_rgba(42,16,45,0.08)] transition hover:-translate-y-1 hover:border-primary/40 lg:grid-cols-[1.15fr_1fr]">
         <div className="relative min-h-64 overflow-hidden lg:min-h-[28rem]">
           <Image src="/images/blog-land-research.webp" alt={t('article.title')} fill sizes="(min-width: 1024px) 52vw, 100vw" className="object-cover transition duration-700 group-hover:scale-[1.03]" />
