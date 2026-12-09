@@ -27,6 +27,8 @@ export type BlogGuide = {
   }>;
   takeaway: Localized;
   sources: Array<{ label: string; url: string }>;
+  /** Contextual tool links shown on guides where they directly support the workflow. */
+  relatedTools?: Array<{ href: string; label: Localized }>;
 };
 export const BLOG_GUIDES: BlogGuide[] = [
   {
@@ -560,18 +562,19 @@ export const BLOG_GUIDES: BlogGuide[] = [
     slug: 'land-demarcation-nishandehi-himachal-pradesh',
     image: '/images/himachal-valley.jpg',
     publishedAt: '2026-11-22T14:00:00+05:30',
+    updatedAt: '2026-12-09T00:00:00+05:30',
     readTime: { en: '9 minute guide', hi: '9 मिनट की मार्गदर्शिका' },
     title: {
-      en: 'Land Demarcation (Nishandehi) in Himachal Pradesh 2026: How to Apply Online, Fees, Documents and Status',
-      hi: 'हिमाचल प्रदेश में भूमि निशानदेही 2026: ऑनलाइन आवेदन, शुल्क, दस्तावेज़ और स्थिति कैसे जाँचें',
+      en: 'Nishandehi in Himachal Pradesh: Online Land Demarcation Guide',
+      hi: 'हिमाचल प्रदेश में निशानदेही: ऑनलाइन आवेदन और प्रक्रिया',
     },
     summary: {
-      en: 'Who can apply for Nishandehi, the documents to prepare, how to submit the online MEGH-Demarcation request, what happens at the field visit, the fee position and how to track your application.',
-      hi: 'निशानदेही के लिए कौन आवेदन कर सकता है, कौन-से दस्तावेज़ तैयार रखें, ऑनलाइन मेघ-निशानदेही अनुरोध कैसे करें, मौके पर क्या होता है, शुल्क की स्थिति और आवेदन की ट्रैकिंग कैसे करें।',
+      en: 'Learn who can request official land demarcation (Nishandehi) in Himachal Pradesh, which Jamabandi and map records to prepare, how the eHimbhoomi MEGH request works, and how to follow up on fees, the field visit and application status. Confirm current requirements with your Tehsil.',
+      hi: 'जानें कि हिमाचल प्रदेश में आधिकारिक भूमि निशानदेही के लिए कौन आवेदन कर सकता है, कौन-सी जमाबंदी और नक्शा प्रतियाँ तैयार रखें, ई-हिमभूमि मेघ अनुरोध कैसे करें और शुल्क, मौका निरीक्षण व आवेदन की स्थिति के लिए कहाँ संपर्क करें। वर्तमान आवश्यकताएँ अपनी तहसील से पुष्ट करें।',
     },
     intro: {
-      en: 'Are you unsure where your land ends and a neighbour’s begins? Are you buying a plot in Shimla, Solan, Kangra, Mandi or elsewhere in Himachal Pradesh and want the boundary measured officially? In these situations you may need land demarcation, commonly called Nishandehi. This guide explains who may apply, which records to prepare, how to submit an online request through the Revenue Department’s MEGH-Demarcation service, what happens during the field visit and how to follow up. The online application is a Government of Himachal Pradesh service on eHimbhoomi, not a HimLand Check service.',
-      hi: 'क्या आप निश्चित नहीं कि आपकी ज़मीन कहाँ खत्म होती है और पड़ोसी की कहाँ शुरू? क्या आप शिमला, सोलन, कांगड़ा, मंडी या हिमाचल के किसी और हिस्से में भूखंड खरीद रहे हैं और सीमा की आधिकारिक माप चाहते हैं? ऐसी स्थितियों में भूमि निशानदेही की ज़रूरत पड़ सकती है। यह मार्गदर्शिका बताती है कि आवेदन कौन कर सकता है, कौन-से अभिलेख तैयार रखें, राजस्व विभाग की मेघ-निशानदेही सेवा से ऑनलाइन अनुरोध कैसे करें, मौके पर क्या होता है और आगे कैसे पूछताछ करें। ऑनलाइन आवेदन हिमाचल प्रदेश सरकार की ई-हिमभूमि सेवा है, हिमलैंड चेक की नहीं।',
+      en: 'Nishandehi is the Revenue Department’s formal field process for identifying and marking a land parcel’s boundary using recognised revenue maps and records. In Himachal Pradesh, the online request starts through the eHimbhoomi MEGH-Demarcation service; applicants should also confirm which supporting papers must be submitted to the concerned Tehsil or Sub-Tehsil. This guide explains who may apply, which Jamabandi and map records to prepare, what happens during the field visit, how fees are described in the published procedure and how to follow up. The application is a Government of Himachal Pradesh service, not a HimLand Check service.',
+      hi: 'निशानदेही राजस्व विभाग की औपचारिक मौका प्रक्रिया है, जिसमें मान्य राजस्व नक्शों और अभिलेखों के आधार पर भूमि की सीमा पहचानी और चिह्नित की जाती है। हिमाचल प्रदेश में ऑनलाइन अनुरोध ई-हिमभूमि की मेघ-निशानदेही सेवा से शुरू होता है; साथ ही संबंधित तहसील या उप-तहसील में जमा किए जाने वाले सहायक दस्तावेज़ों की पुष्टि करें। इस मार्गदर्शिका में आवेदन की पात्रता, जमाबंदी व नक्शे, मौका निरीक्षण, प्रकाशित प्रक्रिया में बताए शुल्क और आवेदन की स्थिति जानने के तरीके समझाए गए हैं। ऑनलाइन आवेदन हिमाचल प्रदेश सरकार की सेवा है, हिमलैंड चेक की नहीं।',
     },
     sections: [
       {
@@ -763,6 +766,11 @@ export const BLOG_GUIDES: BlogGuide[] = [
       en: 'Before building a fence, paying for a disputed plot or assuming a map screenshot settles a boundary, compare the latest Jamabandi and settlement map and consider formal Nishandehi where needed. The online service lets you start and track the process, but field verification and the revenue authority’s order are what count. For the map side, see our <a href="/en/blog/tatima-plot-map-boundary-access-check" class="takeaway-link">Tatima and plot boundary guide</a>.',
       hi: 'बाड़ लगाने, विवादित भूखंड का भुगतान करने या नक्शे के स्क्रीनशॉट को सीमा का प्रमाण मानने से पहले नवीनतम जमाबंदी और बंदोबस्त नक्शा मिलाएँ और ज़रूरत हो तो औपचारिक निशानदेही पर विचार करें। ऑनलाइन सेवा प्रक्रिया शुरू करने और ट्रैक करने देती है, पर मौका सत्यापन और राजस्व अधिकारी का आदेश ही निर्णायक हैं। नक्शे के पक्ष के लिए हमारी <a href="/hi/blog/tatima-plot-map-boundary-access-check" class="takeaway-link">ततीमा और भूखंड सीमा मार्गदर्शिका</a> देखें।',
     },
+    relatedTools: [
+      { href: '/en/search', label: { en: 'Find the latest Jamabandi for your Khasra', hi: 'अपने खसरे की नवीनतम जमाबंदी खोजें' } },
+      { href: '/en/map', label: { en: 'View the available BhuNaksha parcel map', hi: 'उपलब्ध भू-नक्शा भूखंड मानचित्र देखें' } },
+      { href: '/en/check', label: { en: 'Review a downloaded Jamabandi PDF', hi: 'डाउनलोड की गई जमाबंदी PDF की जाँच करें' } },
+    ],
     sources: [
       { label: 'eHimbhoomi online demarcation request', url: 'https://ehimbhoomi.nic.in/Demarcation/frmOnlineDemReq.aspx' },
       { label: 'District Una: Apply for demarcation of land', url: 'https://hpuna.nic.in/service/apply-for-demarcation-of-land/' },
