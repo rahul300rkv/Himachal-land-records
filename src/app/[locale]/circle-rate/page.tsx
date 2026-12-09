@@ -9,14 +9,14 @@ import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { RelatedTools } from '@/components/seo/RelatedTools';
 import { PageIntro } from '@/components/layout/PageIntro';
 
-const topics = ['lookup', 'meaning', 'variation', 'date', 'unit', 'valuation', 'missing'] as const;
+const topics = ['lookup', 'meaning', 'variation', 'date', 'unit', 'valuation', 'missing', 'update', 'convert'] as const;
 const lookupKeys = ['district', 'office', 'choose', 'submit', 'loading', 'failed', 'empty', 'file', 'uploaded', 'download'] as const;
 type Props = { params: Promise<{ locale: Locale }> };
 
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'CircleRateTool' });
-  return pageMetadata({ locale, path: '/circle-rate', title: t('title'), description: t('intro') });
+  return pageMetadata({ locale, path: '/circle-rate', title: t('metaTitle'), description: t('metaDescription') });
 }
 
 export default async function CircleRatePage({ params }: Props) {
@@ -70,6 +70,12 @@ export default async function CircleRatePage({ params }: Props) {
             </details>
           ))}
         </div>
+      </section>
+      <section aria-labelledby="circle-rate-context" className="mt-10 max-w-3xl">
+        <h2 id="circle-rate-context" className="text-2xl">{t('contextTitle')}</h2>
+        <p className="mt-3 leading-relaxed text-muted-foreground">{t('contextBody')}</p>
+        <h3 className="mt-6 text-xl">{t('categoryTitle')}</h3>
+        <p className="mt-3 leading-relaxed text-muted-foreground">{t('categoryBody')}</p>
       </section>
       <RelatedTools current="circleRate" />
     </article>
