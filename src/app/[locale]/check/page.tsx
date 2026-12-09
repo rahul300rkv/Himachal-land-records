@@ -8,23 +8,38 @@ import { NakalChecker } from '@/components/nakal/NakalChecker';
 import { DisclaimerPanel } from '@/components/layout/DisclaimerPanel';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { RelatedTools } from '@/components/seo/RelatedTools';
+import { JsonLd } from '@/components/seo/JsonLd';
 
 type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale: locale as Locale, namespace: 'NakalCheck' });
-  return pageMetadata({ locale, path: '/check', title: t('title'), description: t('intro') });
+  return pageMetadata({ locale, path: '/check', title: t('metaTitle'), description: t('intro') });
 }
 
 export default async function CheckPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale as Locale);
   const t = await getTranslations('NakalCheck');
+  const faqKeys = ['file', 'score', 'mortgage', 'cases', 'privacy'] as const;
+  const faqStructuredData = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqKeys.map((key) => ({
+      '@type': 'Question',
+      name: t(`guide.faq.${key}.q`),
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: t(`guide.faq.${key}.a`),
+      },
+    })),
+  };
 
   return (
     <article className="container max-w-4xl space-y-6 py-8 sm:py-12">
       <Breadcrumbs current="nakal" />
+      <JsonLd data={faqStructuredData} />
       <header className="max-w-2xl">
         <h1 className="text-3xl leading-tight sm:text-4xl">{t('title')}</h1>
         <p className="mt-2 leading-relaxed text-muted-foreground">{t('intro')}</p>
@@ -50,7 +65,7 @@ export default async function CheckPage({ params }: Props) {
       <section className="space-y-4 border-t border-border pt-8" aria-labelledby="nakal-faq">
         <h2 id="nakal-faq" className="text-2xl sm:text-3xl">{t('guide.faqTitle')}</h2>
         <div className="divide-y divide-border rounded-xl border border-border bg-card">
-          {(['file', 'score', 'mortgage', 'cases', 'privacy'] as const).map((key) => (
+          {faqKeys.map((key) => (
             <details key={key} className="px-4 py-1 sm:px-5">
               <summary className="cursor-pointer py-3 font-medium">{t(`guide.faq.${key}.q`)}</summary>
               <p className="pb-4 leading-relaxed text-muted-foreground">{t(`guide.faq.${key}.a`)}</p>
