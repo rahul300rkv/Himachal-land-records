@@ -46,6 +46,22 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               ? 'हिमाचल प्रदेश में भूमि अभिलेख देखने के लिए HimBhoomi / eHimBhoomi राजस्व विभाग का आधिकारिक ऑनलाइन माध्यम है। जिला, तहसील और राजस्व गाँव चुनकर उपलब्ध जमाबंदी (अधिकार अभिलेख) तथा शजरा-नस्ब देखें। उपलब्धता और अद्यतन स्थिति गाँव तथा अभिलेख के अनुसार अलग हो सकती है। HimLand Check एक स्वतंत्र सहायता मंच है—यह सरकारी पोर्टल नहीं है और न ही सरकारी अभिलेख जारी करता है।'
               : 'HimBhoomi / eHimBhoomi is the Himachal Pradesh Revenue Department’s official online route for viewing available land records. Select the district, tehsil and revenue village to look for the Jamabandi (Record of Rights) and Shajra Nasb. Availability and update status can vary by village and record. HimLand Check is an independent assistance platform, not a government portal, and it does not issue government records.'}
           </p>
+          <div className="mt-5 rounded-xl border border-primary/20 bg-primary/5 p-4 sm:p-5">
+            <h3 className="font-semibold">{locale === 'hi' ? 'आधिकारिक स्रोत क्या बताते हैं?' : 'What the official sources establish'}</h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+              {locale === 'hi'
+                ? 'राजस्व विभाग के अनुसार जमाबंदी और शजरा-नस्ब ऑनलाइन केवल उन गाँवों के लिए उपलब्ध हैं जहाँ डिजिटलीकरण पूरा है; कुछ क्षेत्रों में सेटलमेंट कार्य या डेटा आयात की तारीख के कारण रिकॉर्ड अनुपलब्ध या पुराना हो सकता है। 5 सितंबर 2025 की राजपत्र अधिसूचना e-District से प्राप्त अद्यतन जमाबंदी प्रति को सभी प्रयोजनों के लिए वैध बताती है।'
+                : 'The Revenue Department makes Jamabandi and Shajra Nasb views available online for villages where digitisation is complete; settlement operations or the date of data import can affect availability and freshness. A Gazette notification dated 5 September 2025 states that updated Jamabandi copies obtained through e-District are legally valid for all purposes.'}
+            </p>
+            <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
+              <a href="https://himachal.nic.in/en-IN/RevenueDepartment" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
+                {locale === 'hi' ? 'राजस्व विभाग: रिकॉर्ड और डिजिटलीकरण' : 'Revenue Department: records and digitisation'}
+              </a>
+              <a href="https://rajpatrahimachal.nic.in/OPENFILE1.aspx?ID=39%2FGAZETTE%2F2025-23%2F05%2F2025+&etype=SPECIAL" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
+                {locale === 'hi' ? '5 सितंबर 2025 की राजपत्र अधिसूचना' : 'Gazette notification: 5 September 2025'}
+              </a>
+            </div>
+          </div>
           <div className="mt-5 grid gap-4 md:grid-cols-3">
             <article className="rounded-xl border p-4">
               <h3 className="font-semibold">{locale === 'hi' ? 'जमाबंदी / अधिकार अभिलेख' : 'Jamabandi / Record of Rights'}</h3>
