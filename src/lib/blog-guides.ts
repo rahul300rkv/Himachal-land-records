@@ -78,7 +78,7 @@ export const BLOG_GUIDES: BlogGuide[] = [
     slug: 'section-118-permission-himachal-land-buyers',
     image: '/images/himachal-valley.jpg',
     publishedAt: '2026-11-17T10:30:00+05:30',
-    updatedAt: '2026-12-03T07:30:00+05:30',
+    updatedAt: '2026-12-11T00:00:00+05:30',
     readTime: { en: '13 minute guide', hi: '13 मिनट की मार्गदर्शिका' },
     title: {
       en: 'Section 118 in Himachal Pradesh: a due-diligence guide for land buyers',
@@ -89,8 +89,8 @@ export const BLOG_GUIDES: BlogGuide[] = [
       hi: 'कृषक कौन है, धारा 118 किन हस्तांतरणों और अपवादों पर लागू होती है, फॉर्म LR-XIV से अनुमति कैसे मिलती है और उपयोग की समय-सीमा चूकने पर भूमि राज्य सरकार में कैसे निहित हो सकती है।',
     },
     intro: {
-      en: 'Section 118 of the H.P. Tenancy and Land Reforms Act is frequently reduced to an unsafe slogan: outsiders cannot buy land in Himachal Pradesh. The law is more precise. The outcome depends on the statutory definition of agriculturist, the kind of transfer, the exceptions in sub-section (2), the property and the purpose for which permission is sought. The section bars a transfer of land in favour of a non-agriculturist, but it also contains exclusions and a permission route. Neither a broker’s reassurance nor a buyer’s residence certificate alone decides the question. This guide cites the Act and the Revenue Department’s compendium, which reproduces the section and Rules as amended up to 2012. An amendment Bill was pending at the last report we could find, so confirm the current text, and have a Himachal property lawyer review it together with the buyer’s evidence, before structuring the transaction.',
-      hi: 'धारा 118 को अक्सर “बाहरी व्यक्ति हिमाचल में भूमि नहीं खरीद सकता” जैसे अधूरे वाक्य में समझाया जाता है। कानून इससे अधिक सटीक है। परिणाम कृषक की कानूनी परिभाषा, हस्तांतरण के प्रकार, उप-धारा (2) के अपवाद, संपत्ति और अनुमत उद्देश्य पर निर्भर करता है। धारा गैर-कृषक के पक्ष में भूमि हस्तांतरण पर रोक लगाती है, पर उसमें अपवाद और अनुमति का मार्ग भी है। दलाल का आश्वासन या केवल निवास प्रमाण पात्रता तय नहीं करता। यह मार्गदर्शिका अधिनियम और राजस्व विभाग के संकलन (2012 तक संशोधित धारा व नियम) पर आधारित है। हमारी जानकारी के अनुसार एक संशोधन विधेयक लंबित था, इसलिए लेन-देन तय करने से पहले वर्तमान पाठ की पुष्टि करें और खरीदार के दस्तावेज़ों के साथ किसी हिमाचली संपत्ति वकील से जाँच कराएँ।',
+      en: 'Section 118 of the H.P. Tenancy and Land Reforms Act is frequently reduced to an unsafe slogan: outsiders cannot buy land in Himachal Pradesh. The law is more precise. The outcome depends on the statutory definition of agriculturist, the kind of transfer, the exceptions in sub-section (2), the property and the purpose for which permission is sought. The section bars a transfer of land in favour of a non-agriculturist, but it also contains exclusions and a permission route. Neither a broker’s reassurance nor a buyer’s residence certificate alone decides the question. This guide distinguishes the Act from the Revenue Department’s compendium, which compiles the section, Rules and instructions up to 2012 and may not reflect later changes. The source list also links the Act text on India Code, the Department’s 2 November 2023 permission guidelines, and the 2025 amendment Bill and legislative proceedings. A Bill is not itself an enacted amendment: verify its current legislative status and any later notifications before relying on a provision. Have a Himachal property lawyer review the current law together with the buyer’s evidence before structuring the transaction.',
+      hi: 'धारा 118 को अक्सर “बाहरी व्यक्ति हिमाचल में भूमि नहीं खरीद सकता” जैसे अधूरे वाक्य में समझाया जाता है। कानून इससे अधिक सटीक है। परिणाम कृषक की कानूनी परिभाषा, हस्तांतरण के प्रकार, उप-धारा (2) के अपवाद, संपत्ति और अनुमत उद्देश्य पर निर्भर करता है। धारा गैर-कृषक के पक्ष में भूमि हस्तांतरण पर रोक लगाती है, पर उसमें अपवाद और अनुमति का मार्ग भी है। दलाल का आश्वासन या केवल निवास प्रमाण पात्रता तय नहीं करता। यह मार्गदर्शिका अधिनियम और राजस्व विभाग के संकलन में अंतर स्पष्ट करती है। संकलन में धारा, नियम और निर्देश 2012 तक शामिल हैं; इसलिए उसमें बाद के बदलाव होना आवश्यक नहीं है। स्रोत सूची में India Code पर अधिनियम का पाठ, विभाग के 2 नवंबर 2023 के अनुमति संबंधी दिशा-निर्देश और 2025 का संशोधन विधेयक तथा विधानसभा कार्यवाही भी दी गई है। विधेयक अपने-आप लागू संशोधन नहीं होता: किसी प्रावधान पर भरोसा करने से पहले उसकी वर्तमान विधायी स्थिति और बाद की अधिसूचनाएँ जाँचें। लेन-देन की संरचना तय करने से पहले खरीदार के दस्तावेज़ों सहित वर्तमान कानून की जाँच हिमाचल के संपत्ति-वकील से कराएँ।',
     },
     sections: [
       {
@@ -131,8 +131,8 @@ export const BLOG_GUIDES: BlogGuide[] = [
           hi: 'धारा 118(2)(a) से (h) और उसके परंतुक; संशोधन अधिनियम संख्या 6 सन् 1988 की धारा 5 (व्यावृत्ति)',
         },
         body: {
-          en: 'Section 118(2) lists the people and bodies in whose favour a transfer is not prohibited. The list below follows the Revenue Department’s compendium of the section as amended up to 2012, so check it against the current text. An exception is a legal route, not a substitute for paperwork: ask for the document that proves you fit it.',
-          hi: 'धारा 118(2) उन व्यक्तियों और निकायों की सूची देती है जिनके पक्ष में हस्तांतरण निषिद्ध नहीं है। नीचे की सूची राजस्व विभाग के संकलन (2012 तक संशोधित धारा) पर आधारित है, इसलिए वर्तमान पाठ से मिलान करें। अपवाद एक कानूनी मार्ग है, कागज़ी कार्रवाई का विकल्प नहीं: उस श्रेणी में आने का प्रमाण-दस्तावेज़ माँगें।',
+          en: 'Section 118(2) lists the people and bodies in whose favour a transfer is not prohibited. The list below follows the Revenue Department’s compendium, which compiles the section and instructions up to 2012. Check each clause against the current statutory text, later amendments and notifications before relying on it. An exception is a legal route, not a substitute for paperwork: obtain the document that proves the buyer qualifies.',
+          hi: 'धारा 118(2) उन व्यक्तियों और निकायों की सूची देती है जिनके पक्ष में हस्तांतरण निषिद्ध नहीं है। नीचे की सूची राजस्व विभाग के संकलन पर आधारित है, जिसमें धारा और निर्देश 2012 तक संकलित हैं। किसी अपवाद पर भरोसा करने से पहले उसे वर्तमान वैधानिक पाठ, बाद के संशोधनों और अधिसूचनाओं से मिलाएँ। अपवाद कानूनी मार्ग है, कागज़ी कार्रवाई का विकल्प नहीं: खरीदार की पात्रता सिद्ध करने वाला दस्तावेज़ लें।',
         },
         list: {
           en: [
@@ -324,8 +324,9 @@ export const BLOG_GUIDES: BlogGuide[] = [
       hi: 'धारा 118 को सामान्य चेकबॉक्स नहीं, बल्कि विशेष लेन-देन की कानूनी शर्त मानें। तय करें कि खरीदार कृषक है या नहीं, हस्तांतरण का वर्गीकरण करें, उसे वैधानिक अपवादों पर परखें, कोई अपवाद लागू न हो तो फॉर्म LR-XIV पर आवेदन करें, आदेश को भूमि और उद्देश्य से मिलाएँ, और एक वर्ष की पंजीकरण अवधि तथा दो वर्ष की उपयोग-समय सीमा डायरी में दर्ज करें। 2025 का संशोधन विधेयक प्रवर समिति को भेजा गया था; 3 दिसंबर 2026 तक जाँचे गए आधिकारिक रिकॉर्ड में बाद की समिति रिपोर्ट या लागू संशोधन अधिनियम नहीं मिला। किसी प्रस्तावित बदलाव पर भरोसा करने से पहले राजपत्र और लेन-देन से जुड़ी कानूनी स्थिति की पुष्टि करें।',
     },
     sources: [
-      { label: 'H.P. Tenancy and Land Reforms Act, 1972', url: 'https://emerginghimachal.hp.gov.in/themes/backend/uploads/landreformAct1972.pdf' },
+      { label: 'Himachal Pradesh Tenancy and Land Reforms Act, 1972 — India Code text', url: 'https://www.indiacode.nic.in/bitstream/123456789/5723/1/the_himachal_pradesh_tenancy_and_land_reforms_act%2C_1972.pdf' },
       { label: 'Government Section 118 compendium (section, Rules and instructions up to 2012)', url: 'https://himachal.nic.in/WriteReadData/l892s/13_l892s/3618435Section118-Compendium.pdf' },
+      { label: 'Government guidelines for Section 118 permission cases, dated 2 November 2023', url: 'https://dms.hp.gov.in/ViewPDF.aspx?fn=ubJmqS1dbV0hHH8eeIo%2FckLS8oVDu%2BotbRHB%2BTniNDISxMEgoMctWzzeF%2BWWRhRy&ot=2LiD6ggCMIp9mzvYCQJmrg%3D%3D' },
       { label: 'H.P. Tenancy and Land Reforms (Amendment) Bill, 2025 (official Gazette copy)', url: 'https://rajpatrahimachal.nic.in/OPENFILE1.aspx?ID=192%2FGAZETTE%2F2025-04%2F12%2F2025+&etype=SPECIAL' },
       { label: 'Himachal Pradesh Vidhan Sabha proceedings and bill status (Winter Session 2025)', url: 'https://cms.neva.gov.in/NeVA/HPVS/FileStructures/Notices/a0767087-defd-469f-a74d-572b88468f7a.pdf' },
       { label: 'Himachal Pradesh Single Window portal', url: 'https://emerginghimachal.hp.gov.in/' },
