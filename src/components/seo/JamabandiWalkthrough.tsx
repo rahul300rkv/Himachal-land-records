@@ -28,7 +28,8 @@ const copy = {
   en: {
     fields: 'Part 1 · Find the fields on a Jamabandi',
     units: 'Part 2 · Calculate the area represented by a share',
-    intro: 'These fictional excerpts follow the field names used on HimBhoomi. The position of a field can vary between older and newer copies. Match the field label on your own nakal.',
+    intro: 'These are fictional teaching examples, not extracts from a real owner’s record. Himachal Pradesh notified a Jamabandi format in May 2025 with Khata, Khatauni, owner, cultivator/occupant, irrigation, Khasra with ULPIN, area/classification and remarks. Older copies may use different labels or column positions. Always match the headings printed on your own nakal.',
+    gazette: 'Read the 2025 Gazette notification for the notified Jamabandi format',
     source: 'View the official HimBhoomi nakal layout',
     metric: 'With hectares, ares and centiares, multiply the first number by 10,000, the second by 100, and add the third. For Khasra 128/2, 00–06–40 means 640 m². Khasra 129 adds 360 m².',
     share: 'If the original 3/8 and 5/8 shares apply to both parcels, multiply each parcel area by the fraction and then add across parcels.',
@@ -45,7 +46,8 @@ const copy = {
   hi: {
     fields: 'भाग 1 · जमाबंदी में ज़रूरी खाने पहचानें',
     units: 'भाग 2 · दर्ज हिस्से का क्षेत्रफल निकालें',
-    intro: 'इन काल्पनिक नमूनों में हिमभूमि के फ़ील्ड नाम दिखाए गए हैं। पुरानी और नई नकल में खाने अलग जगह हो सकते हैं। अपनी नकल में खाने का नाम मिलाएँ।',
+    intro: 'ये वास्तविक मालिक के रिकॉर्ड से लिए गए अंश नहीं, केवल समझाने के लिए काल्पनिक उदाहरण हैं। हिमाचल प्रदेश ने मई 2025 में खाता, खतौनी, मालिक, काश्तकार/कब्जाधारक, सिंचाई, ULPIN सहित खसरा, क्षेत्रफल/भूमि की किस्म और टिप्पणी वाला प्रारूप अधिसूचित किया। पुरानी नकल में नाम या कॉलम क्रम अलग हो सकता है। अपनी नकल के शीर्षक ही मिलाएँ।',
+    gazette: 'जमाबंदी के अधिसूचित प्रारूप की 2025 राजपत्र अधिसूचना पढ़ें',
     source: 'हिमभूमि पर नकल का आधिकारिक प्रारूप देखें',
     metric: 'हेक्टेयर, आर और सेंटिआर में पहले अंक को 10,000 से और दूसरे को 100 से गुणा करें, फिर तीसरा अंक जोड़ें। खसरा 128/2 का 00–06–40 यानी 640 वर्ग मीटर है। खसरा 129 का रकबा 360 वर्ग मीटर है।',
     share: 'यदि मूल 3/8 और 5/8 हिस्से दोनों खसरों पर लागू हों, तो हर खसरे का क्षेत्रफल उस अंश से गुणा करें और फिर जोड़ें।',
@@ -70,7 +72,7 @@ export function JamabandiWalkthrough({ language }: { language: 'en' | 'hi' }) {
       <section id="jamabandi-fields" className="scroll-mt-24" aria-labelledby="jamabandi-fields-title">
         <h2 id="jamabandi-fields-title" className="text-2xl sm:text-3xl">{t.fields}</h2>
         <p className="mt-3 leading-relaxed text-muted-foreground">{t.intro}</p>
-        <a className="mt-2 inline-block text-sm font-semibold text-primary underline underline-offset-4" href="https://himbhoomilmk.nic.in/viewNakal.aspx">{t.source}</a>
+        <div className="mt-2 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold"><a className="text-primary underline underline-offset-4" href="https://himbhoomilmk.nic.in/viewNakal.aspx">{t.source}</a><a className="text-primary underline underline-offset-4" href="https://rajpatrahimachal.nic.in/OPENFILE1.aspx?ID=39%2FGAZETTE%2F2025-23%2F05%2F2025+&etype=SPECIAL">{t.gazette}</a></div>
         <div className="mt-5 grid gap-5 sm:grid-cols-2">
           {examples.map(({ file, [language]: [title, caption] }) => (
             <figure key={file} className="overflow-hidden rounded-xl border bg-card">
