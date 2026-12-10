@@ -1038,8 +1038,8 @@
   },
   "Search": {
     "title": "Himachal Pradesh Jamabandi Search: Bhulekh Nakal Online",
-    "metaTitle": "Himachal Jamabandi Search | Bhulekh Nakal Online",
-    "subtitle": "Search Himachal Pradesh Jamabandi (Bhulekh/Nakal) records through HimBhoomi. Select the district, tehsil, revenue village and year, then use the available Khewat, Khatauni, Khasra or owner-name options.",
+    "metaTitle": "Himachal Pradesh Jamabandi Search | Bhulekh Nakal & Land Records",
+    "subtitle": "Search Himachal Pradesh Jamabandi (Bhulekh/Nakal) records through the HimBhoomi-linked workflow. Select the district, tehsil, revenue village and available year, then use the record option offered for that village: Khata/Khewat, Khatauni, Khasra or owner name.",
     "lookupExample": {
       "title": "Example: Find a Jamabandi by Khasra number",
       "location": "Use the district, tehsil and revenue village printed at the top of an older Nakal. Then pick the Jamabandi year you want to check from the available years.",
@@ -1203,9 +1203,9 @@
       "page": "Page {page}"
     },
     "howTitle": "How to find a Himachal Jamabandi Nakal online",
-    "howBody": "Select the revenue location and Jamabandi year, then use the record options HimBhoomi supplies for that village. Keep the receipt number so you can identify the copy you viewed.",
+    "howBody": "Select the district, tehsil or sub-tehsil, revenue village and a Jamabandi year offered for that village. Then choose the record type and identifier supplied by HimBhoomi, complete its CAPTCHA and load the Nakal. Keep the receipt number and note the displayed data-update date. This search helps you view a record; it does not by itself issue a certified copy.",
     "whatTitle": "What to look for in the record",
-    "whatBody": "Once the jamabandi loads, check four things. First, confirm the owner entries: the name, share and basis of ownership for every khata. Second, trace the mutation chain: each intkal entry records a change — sale, inheritance, gift, court order — with a date and status. A pending or rejected mutation needs follow-up at the Tehsil. Third, check the khasra area and land-use classification against what the seller stated. Fourth, read the remarks column: entries about mortgages, court stays or other charges appear there and are easy to miss when reading quickly. Use the nakal checker to scan these fields automatically and flag items that need attention.",
+    "whatBody": "Read the whole RoR, not just the seller’s name. Confirm the village, Hadbast number, Jamabandi year and area unit; compare every recorded owner and fractional share; read the cultivator/occupant entry separately; match the full Khasra number (including subdivisions and any ULPIN shown), area, land classification and irrigation details; then retrieve every mutation or other order mentioned in the remarks. Check whether a mutation is pending, attested, rejected or superseded. A mutation is a revenue entry and does not by itself cure a defective deed or settle every title dispute. For a legally valid updated copy, the Revenue Department’s 5 September 2025 Gazette notification permits obtaining Jamabandi through the e-District portal. The notified charge is ₹50 per application for one Khata; the Lok Mitra Kendra charge is ₹20 per page. Check current service availability and obtain professional advice for a transaction.",
     "captchaNote": "The CAPTCHA is controlled by HimBhoomi and cannot be bypassed or automated. If the CAPTCHA image does not load or the code is not accepted, use the New code button to request a fresh one. If HimBhoomi is temporarily unavailable, the search will show an error — this is a condition of the official portal and is outside our control.",
     "trust": {
       "title": "Why use this search",
@@ -1232,7 +1232,7 @@
       }
     },
     "prepareTitle": "Before you start",
-    "prepareIntro": "A few details from an earlier Jamabandi or the property papers can make it easier to choose the right revenue record. You do not need to know every number before opening the search.",
+    "prepareIntro": "Use an older Jamabandi, deed or property paper to identify the correct revenue estate. The 2025 notified format includes the village’s Hadbast number and LGD code, area unit and Jamabandi year, so match the record header before comparing entries.",
     "prepareItems": {
       "location": {
         "title": "Revenue location",
@@ -1244,23 +1244,23 @@
       },
       "identifier": {
         "title": "Record identifier",
-        "body": "If available, keep the Khewat, Khatauni or full Khasra number from an older Nakal. A split number such as 128/2 must be matched in full."
+        "body": "Keep the Khata/Khewat or Khatauni number, full Khasra number and owner name if available. A split number such as 128/2 must be matched in full; use any ULPIN printed on the current format as an additional identifier, not as a replacement for the Khasra."
       }
     },
     "termsTitle": "Understand the record numbers",
-    "termsIntro": "These identifiers refer to different parts of the revenue record. They are not interchangeable.",
+    "termsIntro": "The 2025 notified format uses Khata and Khatauni labels and includes Khasra numbers with ULPIN. Older Jamabandis may show Khewat terminology or a different column order. Read the labels on the actual copy; these identifiers are not interchangeable.",
     "terms": {
       "khewat": {
         "title": "Khewat",
-        "body": "The ownership account in which recorded owners and their shares are grouped."
+        "body": "An ownership-account term used on many older Jamabandis. The newer notified layout labels the holding account as Khata; check the actual heading on your copy."
       },
       "khatauni": {
         "title": "Khatauni",
-        "body": "The cultivation or holding account associated with the land entries within a revenue estate."
+        "body": "The account that links the holding to the recorded cultivator/tenant and related rent details. Compare it with the owner entry rather than assuming both names are the same."
       },
       "khasra": {
         "title": "Khasra",
-        "body": "The identifier for an individual field or parcel. Match the complete number, including any slash or subdivision, with the map and certified record."
+        "body": "The identifier for an individual field or parcel. Match the complete number, including any slash or subdivision; the 2025 format also provides a ULPIN field."
       }
     },
     "helpTitle": "If the search does not proceed",
