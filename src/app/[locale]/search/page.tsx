@@ -16,6 +16,7 @@ import { getCurrentUser } from '@/lib/auth';
 import { parseSearchParams, searchLandRecords } from '@/lib/search';
 import { pageMetadata } from '@/lib/seo';
 import { isSupabaseConfigured } from '@/lib/supabase/config';
+import { absoluteUrl } from '@/lib/utils';
 import type { Locale } from '@/i18n/routing';
 
 type Props = {
@@ -98,7 +99,8 @@ export default async function SearchPage({ params, searchParams }: Props) {
       '@context': 'https://schema.org',
       '@type': 'WebApplication',
       name: locale === 'hi' ? 'हिमलैंड चेक — जमाबंदी खोज' : 'HimLand Check — Jamabandi Search',
-      url: `https://himachal-land-records.vercel.app/${locale}/search`,
+      '@id': `${absoluteUrl(`/${locale}/search`)}#webapplication`,
+      url: absoluteUrl(`/${locale}/search`),
       applicationCategory: 'BusinessApplication',
       operatingSystem: 'Any',
       isAccessibleForFree: true,
@@ -110,39 +112,10 @@ export default async function SearchPage({ params, searchParams }: Props) {
       featureList: locale === 'hi'
         ? ['जिला, तहसील और गाँव चुनना', 'उपलब्ध जमाबंदी वर्ष और अभिलेख विकल्प देखना', 'आधिकारिक CAPTCHA पूरा करके अभिलेख लोड करना']
         : ['Select district, tehsil and revenue village', 'View available Jamabandi years and record options', 'Load a record after the user completes the official CAPTCHA'],
-      provider: {
-        '@type': 'Organization',
-        name: 'HimLand Check',
-        url: 'https://himachal-land-records.vercel.app/',
-      },
-    },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'HowTo',
-      name: t('howTitle'),
-      description: t('howBody'),
-      step: (['one', 'two', 'three'] as const).map((key) => ({
-        '@type': 'HowToStep',
-        name: t(`steps.${key}.title`),
-        text: t(`steps.${key}.body`),
-      })),
+      isPartOf: { '@id': `${absoluteUrl('/')}#website` },
+      provider: { '@id': `${absoluteUrl('/')}#organization` },
     },
   ];
-
-  if (parsed.status === 'idle') {
-    structuredData.push({
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: (['a', 'b', 'c', 'd', 'e'] as const).map((key) => ({
-        '@type': 'Question',
-        name: t(`results.faq.${key}.q`),
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: t(`results.faq.${key}.a`),
-        },
-      })),
-    });
-  }
 
   return (
     <div className="container py-10 sm:py-14">
