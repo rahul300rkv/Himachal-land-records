@@ -1039,7 +1039,7 @@ export const BLOG_GUIDES: BlogGuide[] = [
       hi: 'हिमाचल प्रदेश के खसरा भूखंड और ततीमा शैली का चित्रित नक्शा',
     },
     publishedAt: '2026-11-27T16:00:00+05:30',
-    updatedAt: '2026-12-11T00:00:00+05:30',
+    updatedAt: '2026-12-11T01:05:00+05:30',
     readTime: { en: '7 minute guide', hi: '7 मिनट की मार्गदर्शिका' },
     title: {
       en: 'eHimBhoomi Himachal Pradesh: Official Jamabandi & Land Records Guide',
@@ -1085,6 +1085,14 @@ export const BLOG_GUIDES: BlogGuide[] = [
           hi: 'BhuNaksha या डिजिटाइज़ प्लॉट नक्शा खसरा का स्थान, पड़ोसी भूखंड और ततीमा/मौके से मोटा मिलान समझने में मदद कर सकता है। राजस्व विभाग के अनुसार नक्शा वहीं उपलब्ध होता है जहाँ डिजिटलीकरण पूरा है। नक्शा अकेले स्वामित्व, कानूनी रास्ता, कब्जा, निर्माण-योग्यता या दलाल द्वारा दिखाई गई सीमा सिद्ध नहीं करता। नक्शा न मिले या असंगत हो तो आधिकारिक ततीमा, निशानदेही या राजस्व कार्यालय से स्पष्टीकरण लें।',
         },
         link: { href: '/en/map', label: { en: 'Explore the HimLand Check Khasra map view', hi: 'HimLand Check खसरा नक्शा देखें' } },
+      },
+      {
+        title: { en: 'If a village, year or updated entry is missing', hi: 'गाँव, वर्ष या नई प्रविष्टि न मिले तो क्या करें' },
+        body: {
+          en: 'Do not treat an empty dropdown or an old online entry as proof that a parcel has no revenue record. Compare the location with an earlier Jamabandi, registered deed or revenue receipt: use the revenue-village name, tehsil/sub-tehsil and Hadbast number where shown, rather than relying only on a nearby town or postal address. Confirm the year actually offered by the portal. Public availability varies: some villages may be under settlement operations, digitisation may be incomplete, and the central service can display the last date and time data was imported from a tehsil computer centre. Save the receipt/reference number for an earlier request and note the displayed data/import date. If a later mutation or Jamabandi is missing, contact the concerned Patwari or Tehsil Revenue Office and ask which current record or order has been entered. If online viewing is unavailable, ask how to obtain the current issued copy through the prescribed e-District or Lok Mitra Kendra service. Keep the receipt and written response. Do not infer absence of ownership, mutation or title from a portal error or missing village option.',
+          hi: 'ड्रॉपडाउन में गाँव न दिखना या ऑनलाइन पुरानी प्रविष्टि मिलना इस बात का प्रमाण नहीं है कि भूखंड का राजस्व रिकॉर्ड मौजूद नहीं है। पहले पुरानी जमाबंदी, पंजीकृत विलेख या राजस्व रसीद से स्थान मिलाएँ: केवल पास के कस्बे या डाक पते के बजाय राजस्व गाँव, तहसील/उप-तहसील और जहाँ दर्ज हो वहाँ हदबस्त नंबर देखें। सही गाँव और पोर्टल पर उपलब्ध वर्ष चुनें। सार्वजनिक उपलब्धता अलग-अलग हो सकती है: कुछ गाँव बंदोबस्त कार्य के अधीन हो सकते हैं, डिजिटलीकरण अधूरा हो सकता है और केंद्रीय सेवा तहसील कंप्यूटर केंद्र से डेटा आयात की अंतिम तिथि/समय दिखा सकती है। पुराने अनुरोध की रसीद/संदर्भ संख्या और प्रदर्शित डेटा/इम्पोर्ट तिथि सुरक्षित रखें। नई प्रविष्टि या इंतकाल न दिखे तो संबंधित पटवारी या तहसील राजस्व कार्यालय से पूछें कि नवीनतम जमाबंदी या आदेश दर्ज हुआ है या नहीं। ऑनलाइन दृश्य उपलब्ध न हो तो निर्धारित e-District या लोकमित्र केंद्र सेवा से वर्तमान जारी प्रति लेने की प्रक्रिया पूछें। आवेदन की रसीद और लिखित जवाब रखें। पोर्टल त्रुटि या गाँव का विकल्प न दिखने से स्वामित्व, इंतकाल या टाइटल का अभाव निष्कर्षित न करें।',
+        },
+        link: { href: 'https://himachal.nic.in/revenue', label: { en: 'Check the Revenue Department land-record and digitisation information', hi: 'राजस्व विभाग की भूमि रिकॉर्ड और डिजिटलीकरण जानकारी देखें' } },
       },
       {
         title: { en: 'What HimLand Check adds', hi: 'HimLand Check क्या अतिरिक्त सहायता देता है' },
