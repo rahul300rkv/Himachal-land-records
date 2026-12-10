@@ -1039,7 +1039,7 @@ export const BLOG_GUIDES: BlogGuide[] = [
       hi: 'हिमाचल प्रदेश के खसरा भूखंड और ततीमा शैली का चित्रित नक्शा',
     },
     publishedAt: '2026-11-27T16:00:00+05:30',
-    updatedAt: '2026-12-09T12:00:00+05:30',
+    updatedAt: '2026-12-11T00:00:00+05:30',
     readTime: { en: '7 minute guide', hi: '7 मिनट की मार्गदर्शिका' },
     title: {
       en: 'eHimBhoomi Himachal Pradesh: Official Jamabandi & Land Records Guide',
@@ -1069,6 +1069,14 @@ export const BLOG_GUIDES: BlogGuide[] = [
           hi: 'सिर्फ विक्रेता के नाम से शुरुआत न करें। जिला, तहसील/उप-तहसील, राजस्व गाँव, जहाँ दिखे वहाँ हदबस्त नंबर और संबंधित जमाबंदी वर्ष चुनें। प्रस्ताव से जुड़े सभी खेवट, खतौनी और खसरा नंबर लिखें। रसीद/संदर्भ नंबर और प्रदर्शित डेटा तिथि सुरक्षित रखें। नाम का मिलान केवल एक संकेत है—हिस्सा, क्षेत्रफल, भूमि वर्ग, टिप्पणियाँ, इंतकाल संदर्भ और पंजीकृत दस्तावेज़ों की कड़ी भी मिलाएँ।',
         },
         link: { href: 'https://himbhoomilmk.nic.in/viewlandrecords.aspx', label: { en: 'Open the official HimBhoomi record search', hi: 'आधिकारिक HimBhoomi रिकॉर्ड खोज खोलें' } },
+      },
+      {
+        title: { en: 'Online viewing versus a legally valid copy', hi: 'ऑनलाइन दृश्य और कानूनी रूप से मान्य नकल में अंतर' },
+        body: {
+          en: 'A record displayed for a quick online lookup is useful for research, but do not assume every screen view or downloaded image is the same as a formally issued copy. Himachal Pradesh notified in the Gazette on 5 September 2025 that copies of updated Jamabandi obtained through the e-District Portal are legally valid for all intents and purposes. The notified service charge is ₹50 per application, with one Khata per application. Copies obtained directly through a Lok Mitra Kendra carry a notified service charge of ₹20 per page. Check the current portal or centre instructions before applying, keep the receipt and issued copy, and confirm that the copy covers the correct Khata, village and latest available record year. If you need a certified copy for a transaction or proceeding, use the prescribed issue channel rather than relying only on a browser screenshot.',
+          hi: 'त्वरित ऑनलाइन खोज में दिखाई देने वाला रिकॉर्ड प्रारंभिक जाँच के लिए उपयोगी है, लेकिन हर स्क्रीन दृश्य या डाउनलोड की गई छवि को विधिवत जारी नकल न मानें। हिमाचल प्रदेश की 5 सितंबर 2025 की राजपत्र अधिसूचना के अनुसार e-District Portal से प्राप्त अद्यतन जमाबंदी की प्रतियाँ सभी प्रयोजनों के लिए कानूनी रूप से मान्य हैं। अधिसूचित सेवा शुल्क ₹50 प्रति आवेदन है और एक आवेदन एक खाता (Khata) तक सीमित है। लोकमित्र केंद्र से सीधे प्राप्त प्रति का अधिसूचित सेवा शुल्क ₹20 प्रति पृष्ठ है। आवेदन से पहले वर्तमान पोर्टल/केंद्र निर्देश देखें, रसीद और जारी प्रति सुरक्षित रखें तथा सही खाता, गाँव और उपलब्ध नवीनतम जमाबंदी वर्ष की पुष्टि करें। लेन-देन या कार्यवाही के लिए प्रमाणित नकल चाहिए तो केवल ब्राउज़र स्क्रीनशॉट पर निर्भर न रहें; निर्धारित जारी करने की प्रक्रिया अपनाएँ।'
+        },
+        link: { href: 'https://rajpatrahimachal.nic.in/OPENFILE1.aspx?ID=124%2FGAZETTE%2F2025-09%2F09%2F2025+&etype=SPECIAL', label: { en: 'Read the 5 September 2025 Revenue Department Gazette notification', hi: '5 सितंबर 2025 की राजस्व विभाग राजपत्र अधिसूचना पढ़ें' } },
       },
       {
         title: { en: 'What BhuNaksha adds—and what it cannot prove', hi: 'BhuNaksha क्या जोड़ता है और क्या सिद्ध नहीं करता' },
@@ -1117,7 +1125,7 @@ export const BLOG_GUIDES: BlogGuide[] = [
             'Does BhuNaksha prove ownership? No. It is a map reference and must be read with the Jamabandi, title documents and, when needed, Tatima or demarcation.',
             'Can I rely on a downloaded Jamabandi PDF for a purchase? Use it for preliminary checking, then obtain the current certified copy and verify the document chain before committing money.',
             'Why is a Khasra map unavailable? The village or tehsil may not yet have completed map digitisation, or the service may not have that map stage available. Ask the revenue office about the official map or demarcation.',
-            'Is an online Jamabandi the same as a certified copy? No. An online view is useful for preliminary research. For a certified Record of Rights, follow the Revenue Department process and obtain the signed copy through an authorised LokMitra Kendra or the Tehsil Centre.',
+            'Is an online Jamabandi the same as a legally valid issued copy? Not necessarily. The 5 September 2025 Gazette says updated Jamabandi copies obtained through the e-District Portal are legally valid for all purposes; the notified charge is ₹50 per application for one Khata. A copy obtained directly through a Lok Mitra Kendra carries a notified charge of ₹20 per page. Check current instructions and retain the issued copy and receipt.',
             'What should I do if the portal shows old data? Note the displayed import or data date and contact the concerned Patwari or Tehsil Revenue Office to confirm the latest entry and whether a mutation or other update has been incorporated.',
             'Can I search Jamabandi using an owner name? Search options vary by service and location. The mHimBhoomi mobile app describes lookup by Khewat, Khatauni, Khasra and, where these are not known, owner name. Confirm the returned village and parcel details before treating a result as the correct property.',
           ],
@@ -1126,7 +1134,7 @@ export const BLOG_GUIDES: BlogGuide[] = [
             'क्या BhuNaksha स्वामित्व सिद्ध करता है? नहीं। यह नक्शा संदर्भ है; इसे जमाबंदी, टाइटल दस्तावेज़ और जरूरत पर ततीमा/निशानदेही से मिलाएँ।',
             'क्या डाउनलोड की गई जमाबंदी PDF पर खरीद के लिए भरोसा कर सकते हैं? प्रारंभिक जाँच के लिए उपयोग करें, फिर वर्तमान प्रमाणित प्रति और दस्तावेज़ों की कड़ी सत्यापित करें।',
             'खसरा नक्शा उपलब्ध क्यों नहीं है? गाँव/तहसील का नक्शा डिजिटलीकरण पूरा न हुआ हो सकता है या उस चरण का नक्शा उपलब्ध न हो। राजस्व कार्यालय से आधिकारिक नक्शा/निशानदेही पूछें।',
-            'क्या ऑनलाइन जमाबंदी प्रमाणित प्रति के समान है? नहीं। ऑनलाइन दृश्य प्रारंभिक जाँच के लिए उपयोगी है। प्रमाणित अधिकार अभिलेख के लिए राजस्व विभाग की प्रक्रिया के अनुसार अधिकृत लोकमित्र केंद्र या तहसील केंद्र से हस्ताक्षरित प्रति लें।',
+            'क्या ऑनलाइन जमाबंदी कानूनी रूप से मान्य जारी प्रति के समान है? हर स्क्रीन दृश्य नहीं। 5 सितंबर 2025 के राजपत्र के अनुसार e-District Portal से प्राप्त अद्यतन जमाबंदी की प्रतियाँ सभी प्रयोजनों के लिए कानूनी रूप से मान्य हैं; शुल्क ₹50 प्रति आवेदन (एक खाता) है। लोकमित्र केंद्र से सीधे प्रति का अधिसूचित शुल्क ₹20 प्रति पृष्ठ है। वर्तमान निर्देश देखें और जारी प्रति व रसीद सुरक्षित रखें।',
             'यदि पोर्टल पर पुराना डेटा दिखे तो क्या करें? प्रदर्शित डेटा/इम्पोर्ट तिथि नोट करें और संबंधित पटवारी या तहसील राजस्व कार्यालय से नवीनतम प्रविष्टि तथा इंतकाल अपडेट की पुष्टि करें।',
             'क्या मालिक के नाम से जमाबंदी खोज सकते हैं? खोज विकल्प सेवा और स्थान के अनुसार बदलते हैं। mHimBhoomi ऐप Khewat, Khatauni, Khasra और इनके ज्ञात न होने पर मालिक के नाम से खोज की सुविधा बताता है। परिणाम को सही मानने से पहले गाँव और भूखंड विवरण मिलाएँ।',
           ],
@@ -1143,7 +1151,8 @@ export const BLOG_GUIDES: BlogGuide[] = [
       { href: '/check', label: { en: 'Review a Jamabandi PDF', hi: 'जमाबंदी PDF की समीक्षा करें' } },
     ],
     sources: [
-      { label: 'Himachal Pradesh Revenue Department', url: 'https://himachal.nic.in/revenue' },
+      { label: 'Himachal Pradesh Revenue Department: land records, receipt lookup and digitisation status', url: 'https://himachal.nic.in/revenue' },
+      { label: 'Himachal Pradesh Gazette, 5 September 2025: legal validity and service charges for Jamabandi copies', url: 'https://rajpatrahimachal.nic.in/OPENFILE1.aspx?ID=124%2FGAZETTE%2F2025-09%2F09%2F2025+&etype=SPECIAL' },
       { label: 'eHimBhoomi Citizen Services', url: 'https://trainingehimbhoomi.hp.gov.in/citizen' },
       { label: 'mHimBhoomi app information (NIC Himachal Pradesh)', url: 'https://mobileappshp.nic.in/assets/pdf/mobile-app-privacy-policy/mHimBhoomi.html' },
       { label: 'eHimBhoomi Citizen Services', url: 'https://rms.hp.gov.in/citizenservices.aspx' },
