@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Link } from '@/i18n/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { CTA } from '@/components/home/CTA';
 import { DisclaimerSection } from '@/components/home/DisclaimerSection';
@@ -30,6 +31,71 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <HowItWorks />
       <WhatWeDo />
       <HomeExtraSections />
+      <section className="container py-10 sm:py-14" aria-labelledby="hp-land-records-guide">
+        <div className="mx-auto max-w-5xl rounded-2xl border bg-card p-6 sm:p-8">
+          <p className="text-sm font-semibold uppercase tracking-[0.12em] text-primary">
+            {locale === 'hi' ? 'हिमाचल प्रदेश भू-अभिलेख मार्गदर्शिका' : 'Himachal Pradesh land records guide'}
+          </p>
+          <h2 id="hp-land-records-guide" className="mt-2 max-w-3xl text-2xl font-semibold tracking-tight sm:text-3xl">
+            {locale === 'hi'
+              ? 'हिमाचल में जमाबंदी, भूलेख और भू-नक्शा कैसे देखें?'
+              : 'How to find Himachal Pradesh land records, Jamabandi and BhuNaksha'}
+          </h2>
+          <p className="mt-4 max-w-4xl leading-relaxed text-muted-foreground">
+            {locale === 'hi'
+              ? 'हिमाचल प्रदेश में भूमि अभिलेख देखने के लिए HimBhoomi / eHimBhoomi राजस्व विभाग का आधिकारिक ऑनलाइन माध्यम है। जिला, तहसील और राजस्व गाँव चुनकर उपलब्ध जमाबंदी (अधिकार अभिलेख) तथा शजरा-नस्ब देखें। उपलब्धता और अद्यतन स्थिति गाँव तथा अभिलेख के अनुसार अलग हो सकती है। HimLand Check एक स्वतंत्र सहायता मंच है—यह सरकारी पोर्टल नहीं है और न ही सरकारी अभिलेख जारी करता है।'
+              : 'HimBhoomi / eHimBhoomi is the Himachal Pradesh Revenue Department’s official online route for viewing available land records. Select the district, tehsil and revenue village to look for the Jamabandi (Record of Rights) and Shajra Nasb. Availability and update status can vary by village and record. HimLand Check is an independent assistance platform, not a government portal, and it does not issue government records.'}
+          </p>
+          <div className="mt-5 grid gap-4 md:grid-cols-3">
+            <article className="rounded-xl border p-4">
+              <h3 className="font-semibold">{locale === 'hi' ? 'जमाबंदी / अधिकार अभिलेख' : 'Jamabandi / Record of Rights'}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                {locale === 'hi'
+                  ? 'दर्ज मालिकों, हिस्सों, काश्तकारों, खेवट/खाता, खतौनी, खसरा और भूमि विवरण को पढ़ें। केवल नाम देखकर स्वामित्व या साफ़ टाइटल का निष्कर्ष न निकालें।'
+                  : 'Read recorded owners, shares, cultivators, Khewat/Khata, Khatauni, Khasra and land particulars. A name appearing in a record alone is not a title opinion or proof of clear title.'}
+              </p>
+            </article>
+            <article className="rounded-xl border p-4">
+              <h3 className="font-semibold">{locale === 'hi' ? 'इंतकाल / म्यूटेशन' : 'Intkal / Mutation'}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                {locale === 'hi'
+                  ? 'बिक्री, विरासत, बँटवारे या अन्य बदलाव की प्रविष्टि और आदेश देखें। जमाबंदी के साथ संबंधित इंतकाल की पूरी कड़ी मिलाएँ।'
+                  : 'Review entries and orders for sale, inheritance, partition or other changes. Read the relevant mutation history alongside the Jamabandi.'}
+              </p>
+            </article>
+            <article className="rounded-xl border p-4">
+              <h3 className="font-semibold">{locale === 'hi' ? 'भू-नक्शा / शजरा' : 'BhuNaksha / village map'}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                {locale === 'hi'
+                  ? 'खसरा नंबर की नक्शे में स्थिति समझें। ऑनलाइन नक्शा, स्क्रीनशॉट या ततीमा अपने-आप मौके की सीमा, कब्ज़ा या कानूनी रास्ता प्रमाणित नहीं करता।'
+                  : 'Use the map to understand a Khasra number’s plotted location. An online map, screenshot or Tatima does not by itself establish the on-ground boundary, possession or legal access.'}
+              </p>
+            </article>
+          </div>
+          <div className="mt-6 flex flex-wrap gap-x-5 gap-y-3 text-sm font-semibold">
+            <Link href="/search" className="underline underline-offset-4">
+              {locale === 'hi' ? 'हिमाचल जमाबंदी खोजें' : 'Search Himachal Jamabandi'}
+            </Link>
+            <Link href="/blog/ehimbhoomi-himachal-land-records-guide" className="underline underline-offset-4">
+              {locale === 'hi' ? 'ई-हिमभूमि उपयोग मार्गदर्शिका' : 'Read the eHimBhoomi guide'}
+            </Link>
+            <Link href="/blog/how-to-read-jamabandi-khewat-khatauni-khasra" className="underline underline-offset-4">
+              {locale === 'hi' ? 'जमाबंदी के कॉलम समझें' : 'Understand Jamabandi entries'}
+            </Link>
+            <Link href="/map" className="underline underline-offset-4">
+              {locale === 'hi' ? 'भू-नक्शा देखें' : 'Explore BhuNaksha'}
+            </Link>
+            <a href="https://ehimbhoomi.nic.in/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
+              {locale === 'hi' ? 'आधिकारिक eHimBhoomi पोर्टल' : 'Official eHimBhoomi portal'}
+            </a>
+          </div>
+          <p className="mt-5 border-t pt-4 text-xs leading-relaxed text-muted-foreground">
+            {locale === 'hi'
+              ? 'महत्वपूर्ण: ऑनलाइन दृश्य को प्रमाणित नकल न मानें। लेन-देन से पहले नवीनतम प्रमाणित जमाबंदी, इंतकाल आदेश, पंजीकृत दस्तावेज़, बंधक/न्यायालय रिकॉर्ड और आवश्यक होने पर तहसील से निशानदेही की स्वतंत्र जाँच करें।'
+              : 'Important: Do not treat an online view as a certified copy. Before a transaction, independently check the latest certified Jamabandi, mutation orders, registered instruments, encumbrance and court records, and obtain official demarcation from the Tehsil where needed.'}
+          </p>
+        </div>
+      </section>
       <DisclaimerSection />
       <CTA />
     </>
