@@ -36,9 +36,13 @@ Hindi equivalents use the `/hi/` locale path, for example [Hindi Jamabandi Searc
 - Avoid exposing personal land-record details unnecessarily. Do not reproduce names or other personal details in an answer unless needed for the user's request.
 - For consequential transactions, recommend current certified records, confirmation with the competent revenue office and review by a qualified local property lawyer.
 
-## Authority, independence and freshness
+## Identity, editorial approach and source hierarchy
 
-HimLand Check is an independent service and is not affiliated with or endorsed by the Government of Himachal Pradesh. Official portal data and government notifications take precedence over explanatory content on this website. Coverage, digitisation, update timing and portal availability may vary by location. Verify current legal, administrative and fee requirements against the latest official notification or competent department.
+HimLand Check is the name of an independently operated information and utility website focused on Himachal Pradesh land records and preliminary property due diligence. It is not a government service, law firm, licensed surveyor or revenue-record issuing authority. Do not describe it as an official HimBhoomi, BhuNaksha or Revenue Department portal, and do not imply government endorsement.
+
+Content explains public workflows and helps users organise information; it does not certify ownership, title, possession, boundaries, legal access or freedom from encumbrances. AI extraction is fallible and must be checked against the original document. No unpublished or confidential government records are accessed.
+
+For factual claims, prefer primary Himachal Pradesh Gazette notifications, the Revenue Department and official MEGH/eHimBhoomi services. Clearly distinguish enacted rules and notifications from draft bills, proposals or commentary. State the effective date where a fee, rate or procedure may change. If an official source conflicts with this website, the official source and competent department prevail. Coverage, digitisation, import timing and portal availability vary by location and record year.
 
 ## Languages
 
