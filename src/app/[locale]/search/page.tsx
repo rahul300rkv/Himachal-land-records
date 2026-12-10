@@ -131,6 +131,24 @@ export default async function SearchPage({ params, searchParams }: Props) {
         </div>
       </header>
 
+      <section className="mt-6 rounded-xl border border-primary/20 bg-primary/5 p-5 sm:p-6" aria-labelledby="search-official-answer">
+        <h2 id="search-official-answer" className="text-lg font-semibold">{locale === 'hi' ? 'हिमाचल जमाबंदी ऑनलाइन: आधिकारिक स्थिति' : 'Himachal Jamabandi online: the official position'}</h2>
+        <p className="mt-2 max-w-4xl text-sm leading-relaxed text-muted-foreground">
+          {locale === 'hi'
+            ? 'राजस्व विभाग का ऑनलाइन दृश्य उपलब्धता और रिकॉर्ड खोजने में मदद करता है, लेकिन हर गाँव या हर वर्ष का डेटा उपलब्ध होना सुनिश्चित नहीं है। विभाग सेटलमेंट कार्य, डिजिटलीकरण की स्थिति और केंद्रीय सर्वर पर अंतिम डेटा आयात की तारीख देखने की सलाह देता है। ऑनलाइन दृश्य को प्रमाणित प्रति न मानें: 5 सितंबर 2025 की राजपत्र अधिसूचना के अनुसार e-District से प्राप्त अद्यतन जमाबंदी प्रति सभी प्रयोजनों के लिए वैध है।'
+            : 'The Revenue Department’s online view helps locate available records, but it does not guarantee that every village or year is online. The Department advises users to consider settlement operations, village digitisation status and the last data-import date shown for the central server. Do not treat an ordinary online view as a certified copy: under the Gazette notification dated 5 September 2025, an updated Jamabandi copy obtained through e-District is legally valid for all purposes.'}
+        </p>
+        <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+          {locale === 'hi'
+            ? 'स्रोत: हिमाचल प्रदेश राजस्व विभाग की नागरिक सेवाएँ और 5 सितंबर 2025 की राजपत्र अधिसूचना। शुल्क/उपलब्धता बदल सकती है; आवेदन से पहले आधिकारिक पोर्टल पर पुष्टि करें।'
+            : 'Sources: Himachal Pradesh Revenue Department citizen services and the Gazette notification dated 5 September 2025. Fees and service availability may change; confirm them on the official portal before applying.'}
+        </p>
+        <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
+          <a href="https://ehimbhoomi.nic.in/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{locale === 'hi' ? 'आधिकारिक eHimBhoomi' : 'Official eHimBhoomi'}</a>
+          <a href="https://rajpatrahimachal.nic.in/OPENFILE1.aspx?ID=39%2FGAZETTE%2F2025-23%2F05%2F2025+&etype=SPECIAL" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{locale === 'hi' ? 'राजपत्र अधिसूचना' : 'Gazette notification'}</a>
+        </div>
+      </section>
+
       <section className="mt-8 rounded-xl border bg-muted/30 p-5 sm:p-6" aria-labelledby="search-prepare-title">
         <h2 id="search-prepare-title" className="text-xl font-semibold">{t('prepareTitle')}</h2>
         <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">{t('prepareIntro')}</p>
