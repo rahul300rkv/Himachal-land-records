@@ -1154,7 +1154,7 @@
       "demoNotice": "Demo mode: the database is not connected, so you are seeing fictional sample records.",
       "empty": {
         "title": "No records found",
-        "body": "Check the spelling, try fewer details, or search by tehsil or village only. Records may not be available for every village yet."
+        "body": "Check the revenue-village name and spelling against the document, keep split Khasra numbers complete (for example, 128/2), and try a broader location-only search. Some villages or record years may not yet be available online; a no-result response is not proof that no land record exists."
       },
       "invalid": {
         "title": "Add one more detail",
@@ -1268,7 +1268,7 @@
       }
     },
     "helpTitle": "If the search does not proceed",
-    "helpBody": "If the village or year is not listed, the digital options may not be available for that location. If the record still cannot be retrieved, note the selected location and ask the Patwari or Tehsil office for the current certified Nakal. A portal error does not mean that the land has no record."
+    "helpBody": "If the village or year is missing, check the revenue-village name and Hadbast number on an older Jamabandi or deed; a nearby town name may not be the revenue estate name. Availability can also be affected by settlement operations, incomplete digitisation or delays importing data from the tehsil server. If a year is listed but the record is old, note the displayed data/import date and receipt number, then ask the concerned Patwari or Tehsil Revenue Office whether a later Jamabandi or mutation has been entered. For an official copy, use the prescribed e-District or Lok Mitra Kendra route. A missing option, stale entry or portal error does not mean the land has no record or ownership."
   },
   "LandTypes": {
     "irrigated": "Irrigated",
