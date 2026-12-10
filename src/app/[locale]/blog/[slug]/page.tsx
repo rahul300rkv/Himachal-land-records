@@ -273,20 +273,6 @@ export default async function GuidePage({ params }: Props) {
     },
   ];
 
-  if (faqItems.length > 0) {
-    jsonLd.push({
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      '@id': `${articleUrl}#faq`,
-      inLanguage: language === 'hi' ? 'hi-IN' : 'en-IN',
-      mainEntity: faqItems.map((f) => ({
-        '@type': 'Question',
-        name: f.question,
-        acceptedAnswer: { '@type': 'Answer', text: f.answer },
-      })),
-    });
-  }
-
   const takeawayHtml = guide.takeaway[language]
     .replace(/\/(en|hi)\//g, `/${locale}/`)
     .replace(
