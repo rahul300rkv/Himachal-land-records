@@ -153,6 +153,7 @@ export default async function SearchPage({ params, searchParams }: Props) {
         <p className="mt-3 text-lg text-muted-foreground">{t('subtitle')}</p>
         <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm font-semibold text-primary">
           <a href="https://himbhoomilmk.nic.in/viewlandrecords.aspx" className="inline-flex min-h-10 items-center underline underline-offset-4">{locale === 'hi' ? 'आधिकारिक हिमभूमि खोलें' : 'Open official HimBhoomi'}</a>
+          <a href="https://rajpatrahimachal.nic.in/OPENFILE1.aspx?ID=39%2FGAZETTE%2F2025-23%2F05%2F2025+&etype=SPECIAL" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center underline underline-offset-4">{locale === 'hi' ? '2025 का अधिसूचित जमाबंदी प्रारूप' : '2025 notified Jamabandi format'}</a>
           <Link href="/check" className="inline-flex min-h-10 items-center underline underline-offset-4">{locale === 'hi' ? 'नकल PDF है? उसे जाँचें' : 'Already have a Nakal PDF? Check it'}</Link>
         </div>
       </header>
