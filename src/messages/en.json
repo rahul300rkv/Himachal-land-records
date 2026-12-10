@@ -505,7 +505,7 @@
       },
       "ownership": {
         "question": "What is the difference between BhuNaksha, Jamabandi and Tatima?",
-        "answer": "BhuNaksha is a digital parcel map showing location and boundaries. Jamabandi is the revenue record used to check recorded ownership, shares, area and mutations. Tatima is a plot-specific field sketch prepared by the revenue staff. Compare all three when a plot, subdivision or boundary is important."
+        "answer": "BhuNaksha displays available digitised cadastral parcel maps. Jamabandi records the revenue rights, shares, area and mutations. A Tatima is a plot-specific revenue map or sketch for a Khasra or subdivision; check its issuing office and purpose. Nishandehi is the formal field-demarcation process in which the competent Revenue Officer considers the report and objections before passing a final order. A digital screenshot alone does not establish a legal boundary or possession."
       },
       "boundary": {
         "question": "Does BhuNaksha prove ownership or show Section 118 eligibility?",
@@ -518,6 +518,10 @@
       "section118map": {
         "question": "Does the map show Section 118 restrictions?",
         "answer": "No. BhuNaksha shows parcel boundaries, not legal restrictions on transfer. Section 118 of the H.P. Tenancy and Land Reforms Act, 1972 restricts agricultural land transfers to non-agriculturists. That restriction must be checked separately — through the Tehsil office and with a qualified advocate — before entering into any agreement."
+      },
+      "demarcation": {
+        "question": "Does BhuNaksha or a Tatima legally fix my boundary?",
+        "answer": "No. BhuNaksha and a Tatima are revenue-map references. If a boundary is unclear or disputed, request official Nishandehi through MEGH. Save the acknowledgement number, submit the required papers to the Tehsil and obtain the competent Revenue Officer’s final order after the field report."
       }
     },
     "notice": "Always compare the online outline with the official shajra, field book and demarcation on the ground.",
@@ -525,7 +529,7 @@
     "contextBody": "BhuNaksha is Himachal Pradesh's online parcel mapping system. It publishes the cadastral boundaries — the mapped outlines — of khasra plots as they were drawn at the last revenue settlement. The map shows each parcel's shape, its khasra number, and its relationship to neighbouring plots and to the revenue village boundary. It does not show current ownership, pending mutations, encumbrances or court orders; those are recorded in the jamabandi and are available through HimBhoomi. BhuNaksha coverage is not uniform across the state — some tehsils have fully digitised parcel maps while others have partial or no published data. If the map does not load for a plot, the parcel may not yet be in the digital BhuNaksha layer for that village. Where parcel data is not yet published for a tehsil, the BhuNaksha viewer will return an empty result or show no parcel for the entered khasra number. In that case, ask the Patwari for a manual tatima sketch and use it alongside the revenue record to understand the plot's boundaries.",
     "tatima": {
       "title": "BhuNaksha and the Tatima",
-      "body": "A tatima is the official field sketch prepared by the Patwari for a specific khasra or sub-division. It shows the plot's boundaries in relation to neighbouring parcels, roads, water channels and landmarks. A tatima is different from BhuNaksha: BhuNaksha is the digital cadastral map for the whole revenue village, while a tatima is a Patwari-certified sketch for a specific plot. If a seller provides a tatima, compare it against the BhuNaksha outline for the same khasra number. Discrepancies in shape, area or boundary points should be verified with the Patwari before you proceed."
+      "body": "A Tatima is a plot-specific revenue map or sketch for a particular Khasra or subdivision. Check who issued it, when and for what purpose: not every Tatima is a final demarcation order or proof of possession. BhuNaksha displays available digitised cadastral maps; a Tatima may be a separate map extract for a particular parcel or subdivision. If shape, area or boundary points differ, reconcile the records with the concerned Patwari or Tehsil before proceeding."
     },
     "forSale": "Land for sale in this area",
     "forSaleBody": "See marketplace listings in the area you selected.",
