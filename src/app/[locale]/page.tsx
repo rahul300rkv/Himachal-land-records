@@ -50,8 +50,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             <h3 className="font-semibold">{locale === 'hi' ? 'आधिकारिक स्रोत क्या बताते हैं?' : 'What the official sources establish'}</h3>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
               {locale === 'hi'
-                ? 'राजस्व विभाग के अनुसार जमाबंदी और शजरा-नस्ब ऑनलाइन केवल उन गाँवों के लिए उपलब्ध हैं जहाँ डिजिटलीकरण पूरा है; कुछ क्षेत्रों में सेटलमेंट कार्य या डेटा आयात की तारीख के कारण रिकॉर्ड अनुपलब्ध या पुराना हो सकता है। 5 सितंबर 2025 की राजपत्र अधिसूचना e-District से प्राप्त अद्यतन जमाबंदी प्रति को सभी प्रयोजनों के लिए वैध बताती है।'
-                : 'The Revenue Department makes Jamabandi and Shajra Nasb views available online for villages where digitisation is complete; settlement operations or the date of data import can affect availability and freshness. A Gazette notification dated 5 September 2025 states that updated Jamabandi copies obtained through e-District are legally valid for all purposes.'}
+                ? 'राजस्व विभाग के अनुसार चल रहे सेटलमेंट कार्य वाले गाँवों को छोड़कर जमाबंदी और शजरा-नस्ब के ऑनलाइन दृश्य उपलब्ध हैं; नक्शे की उपलब्धता डिजिटलीकरण पर निर्भर करती है और डेटा आयात की तारीख से रिकॉर्ड की नवीनता प्रभावित हो सकती है। 5 सितंबर 2025 की राजपत्र अधिसूचना e-District से प्राप्त अद्यतन जमाबंदी प्रति को सभी प्रयोजनों के लिए वैध बताती है।'
+                : 'The Revenue Department provides online Jamabandi and Shajra Nasb views for villages outside ongoing settlement operations; map availability depends on digitisation, and the date of data import can affect record freshness. A Gazette notification dated 5 September 2025 states that updated Jamabandi copies obtained through e-District are legally valid for all purposes.'}
             </p>
             <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
               <a href="https://himachal.nic.in/en-IN/RevenueDepartment" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
