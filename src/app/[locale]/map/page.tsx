@@ -10,7 +10,7 @@ import { pageMetadata } from '@/lib/seo';
 
 type Props = { params: Promise<{ locale: string }> };
 
-const faqTopics = ['plotNumber', 'openReport', 'missingReport', 'ownership', 'boundary', 'subdivision', 'section118map'] as const;
+const faqTopics = ['plotNumber', 'openReport', 'missingReport', 'ownership', 'boundary', 'subdivision', 'section118map', 'demarcation'] as const;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
@@ -66,6 +66,24 @@ export default async function MapPage({ params }: Props) {
         <div className="mt-6 rounded-xl border border-border bg-card p-5 sm:p-6">
           <h3 className="text-xl">{t('tatima.title')}</h3>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{t('tatima.body')}</p>
+        </div>
+      </section>
+      <section aria-labelledby="map-demarcation" className="mt-10 max-w-3xl rounded-2xl border bg-card p-5 sm:p-6">
+        <h2 id="map-demarcation" className="text-2xl sm:text-3xl">
+          {locale === 'hi' ? 'नक्शे और मौके की सीमा में अंतर हो तो क्या करें?' : 'What if the map and the boundary on the ground do not match?'}
+        </h2>
+        <p className="mt-3 leading-relaxed text-muted-foreground">
+          {locale === 'hi'
+            ? 'BhuNaksha या ततीमा को अंतिम सीमा आदेश न मानें। नवीनतम जमाबंदी, उप-विभाजन का इंतकाल और वर्तमान मुसावी मिलाएँ। सीमा अस्पष्ट या विवादित हो तो MEGH की आधिकारिक निशानदेही सेवा से अनुरोध करें। पावती संख्या सुरक्षित रखें और संबंधित तहसील के दस्तावेज़ व प्रक्रिया की पुष्टि करें।'
+            : 'Do not treat BhuNaksha or a Tatima as the final boundary order. Compare the latest Jamabandi, the mutation sheet for any subdivision and the current Musavi. If the boundary is unclear or disputed, request official Nishandehi through MEGH. Keep the acknowledgement number and confirm the required documents and process with the concerned Tehsil.'}
+        </p>
+        <div className="mt-4 flex flex-wrap gap-4 text-sm font-semibold">
+          <Link href="/blog/land-demarcation-nishandehi-himachal-pradesh" className="underline underline-offset-4">
+            {locale === 'hi' ? 'निशानदेही की चरण-दर-चरण मार्गदर्शिका' : 'Read the step-by-step Nishandehi guide'}
+          </Link>
+          <a href="https://ehimbhoomi.nic.in/Demarcation/frmOnlineDemReq.aspx" target="_blank" rel="noreferrer" className="underline underline-offset-4">
+            {locale === 'hi' ? 'सरकारी निशानदेही अनुरोध खोलें' : 'Open the official demarcation request'}
+          </a>
         </div>
       </section>
       <section aria-labelledby="map-faq" className="mt-10 max-w-3xl">
