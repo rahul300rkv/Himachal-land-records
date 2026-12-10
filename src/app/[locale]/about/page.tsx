@@ -68,8 +68,8 @@ export default async function AboutPage({ params }: Props) {
         <h2 className="text-2xl">{locale === 'hi' ? 'स्रोत और जाँच की पद्धति' : 'Sources and review method'}</h2>
         <p className="mt-3 text-lg leading-relaxed">
           {locale === 'hi'
-            ? 'HimLand Check सार्वजनिक हिमाचल भूमि-रिकॉर्ड workflows, उपलब्ध Jamabandi और BhuNaksha जानकारी तथा उपयोगकर्ता द्वारा दिए दस्तावेज़ों को व्यवस्थित करने में सहायता करता है। AI से निकली जानकारी को मूल PDF, प्रमाणित नकल, mutation register, registered deed और संबंधित राजस्व कार्यालय से मिलाना आवश्यक है।'
-            : 'HimLand Check organises public Himachal land-record workflows, available Jamabandi and BhuNaksha information, and documents supplied by users. Information extracted with AI must be compared with the original PDF, certified nakal, mutation register, registered deed and the relevant revenue office.'}
+            ? 'हम सामग्री तैयार करते समय उपलब्ध सरकारी राजपत्रों, हिमाचल राजस्व विभाग और MEGH/eHimBhoomi जैसे आधिकारिक पोर्टलों को प्राथमिक स्रोत मानते हैं। कानून, शुल्क या प्रक्रिया से जुड़े दावों में जहाँ संभव हो, संबंधित अधिसूचना या आधिकारिक दस्तावेज़ का संदर्भ दिया जाता है। आधिकारिक स्रोत और सक्षम विभाग की नवीनतम सूचना इस वेबसाइट की सामग्री से ऊपर हैं। AI से निकली जानकारी को मूल PDF और प्रमाणित अभिलेख से मिलाना आवश्यक है।'
+            : 'Our editorial approach prioritises available government Gazettes, the Himachal Pradesh Revenue Department and official portals such as MEGH/eHimBhoomi. Where practical, statements about laws, fees or procedures refer to the relevant notification or official document. Current official sources and competent departments take precedence over this website. AI-extracted information must be checked against the original PDF and certified records.'}
         </p>
       </section>
 
