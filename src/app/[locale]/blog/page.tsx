@@ -25,6 +25,8 @@ export default async function BlogPage({ params }: Props) {
     { name: tSeo('breadcrumb.home'), href: '/' },
     { name: tSeo('breadcrumb.blog'), href: '/blog' },
   ];
+  const language = locale === 'hi' ? 'hi' : 'en';
+  const featuredGuide = BLOG_GUIDES.find((guide) => guide.slug === 'land-demarcation-nishandehi-himachal-pradesh') ?? BLOG_GUIDES[0];
   return (
     <article className="container max-w-5xl py-10 sm:py-14">
       <Breadcrumbs trail={breadcrumbTrail} className="mb-6" />
@@ -46,21 +48,20 @@ export default async function BlogPage({ params }: Props) {
           ))}
         </nav>
       </section>
-      <Link href="/blog/7-documents-before-buying-land" className="concept-card group mt-10 grid overflow-hidden rounded-3xl border bg-card shadow-[8px_9px_0_rgba(42,16,45,0.08)] transition hover:-translate-y-1 hover:border-primary/40 lg:grid-cols-[1.15fr_1fr]">
+      <Link href={`/blog/${featuredGuide.slug}`} className="concept-card group mt-10 grid overflow-hidden rounded-3xl border bg-card shadow-[8px_9px_0_rgba(42,16,45,0.08)] transition hover:-translate-y-1 hover:border-primary/40 lg:grid-cols-[1.15fr_1fr]">
         <div className="relative min-h-64 overflow-hidden lg:min-h-[28rem]">
-          <Image src="/images/blog-land-research.webp" alt={t('article.title')} fill sizes="(min-width: 1024px) 52vw, 100vw" className="object-cover transition duration-700 group-hover:scale-[1.03]" />
+          <Image src={featuredGuide.image} alt={featuredGuide.title[language]} fill sizes="(min-width: 1024px) 52vw, 100vw" className="object-cover transition duration-700 group-hover:scale-[1.03]" />
         </div>
         <div className="flex flex-col justify-center p-6 sm:p-9">
           <span className="flex size-12 items-center justify-center rounded-lg bg-primary-soft text-primary"><FileCheck2 className="size-6" aria-hidden="true" /></span>
-          <p className="mt-5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t('article.readTime')}</p>
-          <h2 className="mt-2 text-3xl sm:text-4xl">{t('article.title')}</h2>
-          <p className="mt-3 leading-relaxed text-muted-foreground">{t('article.summary')}</p>
+          <p className="mt-5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">{featuredGuide.readTime[language]}</p>
+          <h2 className="mt-2 text-3xl sm:text-4xl">{featuredGuide.title[language]}</h2>
+          <p className="mt-3 leading-relaxed text-muted-foreground">{featuredGuide.summary[language]}</p>
           <span className="mt-5 inline-flex items-center gap-2 font-semibold text-primary">{t('read')} <ArrowRight className="size-4 transition group-hover:translate-x-1" aria-hidden="true" /></span>
         </div>
       </Link>
       <div className="mt-8 grid gap-6 md:grid-cols-2">
         {BLOG_GUIDES.map((guide) => {
-          const language = locale === 'hi' ? 'hi' : 'en';
           return <Link key={guide.slug} href={`/blog/${guide.slug}`} className="concept-card group overflow-hidden rounded-3xl border bg-card shadow-[6px_7px_0_rgba(42,16,45,0.07)] transition hover:-translate-y-1 hover:border-primary/40">
             <div className="relative aspect-[16/9] overflow-hidden"><Image src={guide.image} alt={guide.title[language]} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover transition duration-700 group-hover:scale-[1.03]" /></div>
             <div className="p-6"><p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{guide.readTime[language]}</p><h2 className="mt-2 text-2xl">{guide.title[language]}</h2><p className="mt-3 leading-relaxed text-muted-foreground">{guide.summary[language]}</p><span className="mt-5 inline-flex items-center gap-2 font-semibold text-primary">{t('read')} <ArrowRight className="size-4 transition group-hover:translate-x-1" aria-hidden="true" /></span></div>
