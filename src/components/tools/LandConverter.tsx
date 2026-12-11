@@ -22,6 +22,14 @@ const SQ_M_PER_UNIT = {
 type Unit = keyof typeof SQ_M_PER_UNIT;
 const UNITS: Unit[] = ['marla', 'kanal', 'karam', 'sq_karam', 'biswansi', 'biswa', 'bigha', 'ghumao', 'sq_m', 'sq_ft'];
 
+function parseHectareAreCentiare(input: string): number | null {
+  const parts = input.trim().split(/[-–—]/).map((part) => part.trim());
+  if (parts.length !== 3 || parts.some((part) => !/^\\d+$/.test(part))) return null;
+  const [hectares, ares, centiares] = parts.map(Number);
+  if (ares >= 100 || centiares >= 100) return null;
+  return hectares * 10000 + ares * 100 + centiares;
+}
+
 export function LandConverter() {
   const t = useTranslations('Converter');
   const u = useTranslations('Units');
@@ -29,6 +37,9 @@ export function LandConverter() {
   const [value, setValue] = useState('1');
   const [from, setFrom] = useState<Unit>('kanal');
   const [to, setTo] = useState<Unit>('marla');
+  const [hac, setHac] = useState('0-08-09');
+  const hacSqM = useMemo(() => parseHectareAreCentiare(hac), [hac]);
+  const hacSqFt = hacSqM === null ? null : hacSqM / SQ_M_PER_UNIT.sq_ft;
   const fmt = (n: number) => new Intl.NumberFormat(locale === 'hi' ? 'hi-IN' : 'en-IN', {
     maximumFractionDigits: 4,
   }).format(n);
@@ -82,6 +93,52 @@ export function LandConverter() {
           </>
         )}
       </div>
+
+      <section aria-labelledby="converter-hac-heading" className="space-y-4 rounded-xl border border-primary/25 bg-primary/5 p-5 sm:p-6">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-wide text-primary">eHimBhoomi Jamabandi helper</p>
+          <h3 id="converter-hac-heading" className="mt-2 text-xl font-semibold">
+            {locale === 'hi' ? 'हेक्टेयर–आर–सेंटीआर (H-A-C) कन्वर्टर' : 'Hectare–Are–Centiare (H-A-C) converter'}
+          </h3>
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+            {locale === 'hi'
+              ? 'जमाबंदी में दिया गया तीन भागों वाला क्षेत्रफल यहाँ दर्ज करें। उदाहरण: 0-08-09 = 0 हेक्टेयर + 8 आर + 9 सेंटीआर = 809 वर्ग मीटर।'
+              : 'Enter the three-part area exactly as it appears in the Jamabandi. Example: 0-08-09 = 0 hectares + 8 ares + 9 centiares = 809 square metres.'}
+          </p>
+        </div>
+        <div>
+          <Label htmlFor="conv-hac">{locale === 'hi' ? 'जमाबंदी क्षेत्रफल (H-A-C)' : 'Jamabandi area (H-A-C)'}</Label>
+          <Input id="conv-hac" type="text" inputMode="numeric" value={hac} onChange={(e) => setHac(e.target.value)}
+            placeholder="0-08-09" className="mt-2 h-12 font-mono text-lg" aria-describedby="conv-hac-help" />
+          <p id="conv-hac-help" className="mt-2 text-xs text-muted-foreground">
+            {locale === 'hi' ? 'प्रारूप: हेक्टेयर-आर-सेंटीआर। आर और सेंटीआर 00 से 99 तक होने चाहिए।' : 'Format: hectares-ares-centiares. Ares and centiares must each be between 00 and 99.'}
+          </p>
+        </div>
+        {hacSqFt === null ? (
+          <p role="alert" className="text-sm text-destructive">
+            {locale === 'hi' ? 'मान सही प्रारूप में दर्ज करें, जैसे 0-08-09।' : 'Enter a valid value, for example 0-08-09.'}
+          </p>
+        ) : (
+          <div className="grid gap-3 sm:grid-cols-2">
+            {[
+              [locale === 'hi' ? 'वर्ग मीटर' : 'Square metres', new Intl.NumberFormat(locale === 'hi' ? 'hi-IN' : 'en-IN', { maximumFractionDigits: 4 }).format(hacSqM!) + ' m²'],
+              [locale === 'hi' ? 'वर्ग फुट' : 'Square feet', new Intl.NumberFormat(locale === 'hi' ? 'hi-IN' : 'en-IN', { maximumFractionDigits: 4 }).format(hacSqFt) + ' sq ft'],
+              [locale === 'hi' ? 'बीघा (संदर्भ)' : 'Bigha (reference)', new Intl.NumberFormat(locale === 'hi' ? 'hi-IN' : 'en-IN', { maximumFractionDigits: 4 }).format(hacSqM! / SQ_M_PER_UNIT.bigha)],
+              [locale === 'hi' ? 'कनाल (संदर्भ)' : 'Kanal (reference)', new Intl.NumberFormat(locale === 'hi' ? 'hi-IN' : 'en-IN', { maximumFractionDigits: 4 }).format(hacSqM! / SQ_M_PER_UNIT.kanal)],
+            ].map(([label, result]) => (
+              <div key={label} className="rounded-lg border border-border bg-background p-3">
+                <p className="text-xs text-muted-foreground">{label}</p>
+                <p className="mt-1 break-all text-lg font-semibold tabular-nums">{result}</p>
+              </div>
+            ))}
+          </div>
+        )}
+        <p className="text-xs leading-relaxed text-muted-foreground">
+          {locale === 'hi'
+            ? 'यह केवल गणितीय रूपांतरण है। बीघा/कनाल की स्थानीय माप अलग हो सकती है; प्रमाणित जमाबंदी और पटवारी/तहसील से पुष्टि करें।'
+            : 'This is a mathematical conversion only. Local Bigha/Kanal conventions may differ; verify against the certified Jamabandi and with the Patwari/Tehsil office.'}
+        </p>
+      </section>
     </section>
   );
 }
