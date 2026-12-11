@@ -11,7 +11,6 @@ type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale: locale as Locale, namespace: 'Converter' });
   const title = locale === 'hi'
     ? 'हिमाचल भूमि क्षेत्र कन्वर्टर: बीघा, बिस्वा, कनाल और मरला | HimLand Check'
     : 'HP Land Area Converter: Bigha, Biswa, Kanal & Marla to Sq Ft | HimLand Check';
