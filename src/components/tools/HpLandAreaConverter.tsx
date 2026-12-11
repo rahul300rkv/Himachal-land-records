@@ -6,9 +6,9 @@ const SQFT: Record<string, number> = {
   bigha: 8712,
   biswa: 435.6,
   biswansi: 21.78,
-  kanal: 5445,
-  marla: 272.25,
-  sarsahi: 30.25,
+  kanal: 4132.8125,
+  marla: 206.640625,
+  sarsahi: 22.9600694444,
   sqft: 1,
   sqm: 10.7639104167,
   hectare: 107639.104167,
@@ -131,7 +131,7 @@ export function HpLandAreaConverter() {
       </section>
 
       <aside className="rounded-xl border border-border p-4 text-sm leading-relaxed text-muted-foreground">
-        <strong className="text-foreground">Important regional note:</strong> Bigha, Biswa, Kanal, Marla and Sarsahi values can follow different local or record-specific conventions. This calculator uses the reference factors published on this page (1 Bigha = 8,712 sq ft; 1 Kanal = 5,445 sq ft). Do not use the result to establish title, boundary, possession or the legally recorded area.
+        <strong className="text-foreground">Important regional note:</strong> Bigha, Biswa, Kanal, Marla and Sarsahi values can follow different local or record-specific conventions. This calculator uses the reference factors published on this page (1 Bigha ≈ 8,712 sq ft; 1 Kanal ≈ 4,132.8 sq ft (20 Marla)). Do not use the result to establish title, boundary, possession or the legally recorded area.
       </aside>
     </div>
   );
