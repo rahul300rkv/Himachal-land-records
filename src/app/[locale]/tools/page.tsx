@@ -82,6 +82,20 @@ export default async function ToolsPage({ params }: Props) {
           </li>
         ))}
       </ul>
+      <section className="mt-6 rounded-xl border border-primary/30 bg-primary/5 p-6" aria-labelledby="hp-land-converter-card">
+        <h2 id="hp-land-converter-card" className="text-xl font-semibold">
+          {locale === 'hi' ? 'हिमाचल भूमि क्षेत्र कन्वर्टर' : 'HP Land Area Converter'}
+        </h2>
+        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+          {locale === 'hi'
+            ? 'बीघा, बिस्वा, कनाल, मरला और वर्ग फुट बदलें। जमाबंदी के 0-08-09 हेक्टेयर–आर–सेंटीआर प्रारूप को भी कन्वर्ट करें।'
+            : 'Convert Bigha, Biswa, Kanal, Marla and square feet. Includes a dedicated converter for the 0-08-09 Hectare–Are–Centiare format found in Jamabandi records.'}
+        </p>
+        <Link href="/tools/hp-land-area-converter" className="mt-4 inline-flex min-h-11 items-center rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">
+          {locale === 'hi' ? 'कन्वर्टर खोलें' : 'Open land area converter'} <ArrowRight className="ml-2 size-4" aria-hidden="true" />
+        </Link>
+      </section>
+
       <section className="mt-14 max-w-4xl border-t border-border pt-8" aria-labelledby="tool-workflow-title">
         <h2 id="tool-workflow-title" className="text-2xl sm:text-3xl">
           {locale === 'hi' ? 'हिमाचल भूमि रिकॉर्ड जाँच का सही क्रम' : 'A practical order for checking Himachal land records'}
