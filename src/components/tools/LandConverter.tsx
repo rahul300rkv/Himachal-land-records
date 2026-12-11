@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { ArrowRight } from 'lucide-react';
+import { ArrowLeftRight } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 
@@ -55,30 +55,51 @@ export function LandConverter() {
 
   return (
     <section aria-label={t('title')} className="space-y-5">
-      <div>
-        <Label className="text-base font-medium" htmlFor="conv-value">{t('value')}</Label>
-        <Input id="conv-value" type="number" inputMode="decimal" min={0} step="any"
-          className="h-14 text-2xl shadow-none" value={value}
-          onChange={(e) => setValue(e.target.value)} />
+      <div className="rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-6">
+        <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] sm:items-end">
+          <div className="min-w-0">
+            <Label className="text-sm font-semibold" htmlFor="conv-from">{t('from')}</Label>
+            <div className="mt-2 rounded-xl border border-border bg-background p-3">
+              <select id="conv-from" aria-label={t('from')} className={selectClass + ' border-0 bg-transparent px-0 shadow-none focus-visible:ring-0'} value={from} onChange={(e) => setFrom(e.target.value as Unit)}>
+                {UNITS.map((unit) => <option key={unit} value={unit}>{u(unit)}</option>)}
+              </select>
+              <Label className="mt-3 block text-xs font-normal text-muted-foreground" htmlFor="conv-value">{t('value')}</Label>
+              <Input id="conv-value" type="number" inputMode="decimal" min={0} step="any"
+                className="mt-1 h-11 border-0 bg-transparent px-0 text-2xl font-semibold shadow-none focus-visible:ring-0"
+                value={value} onChange={(e) => setValue(e.target.value)} />
+            </div>
+          </div>
+          <button type="button" aria-label={locale === 'hi' ? 'इकाइयाँ बदलें' : 'Swap units'}
+            onClick={() => { setFrom(to); setTo(from); }}
+            className="mx-auto flex h-11 w-11 items-center justify-center rounded-full border border-border bg-background text-muted-foreground transition hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:mb-5">
+            <ArrowLeftRight aria-hidden="true" className="h-5 w-5" />
+          </button>
+          <div className="min-w-0">
+            <Label className="text-sm font-semibold" htmlFor="conv-to">{t('to')}</Label>
+            <div className="mt-2 rounded-xl border border-primary/30 bg-primary/[0.04] p-3">
+              <select id="conv-to" aria-label={t('to')} className={selectClass + ' border-0 bg-transparent px-0 shadow-none focus-visible:ring-0'} value={to} onChange={(e) => setTo(e.target.value as Unit)}>
+                {UNITS.map((unit) => <option key={unit} value={unit}>{u(unit)}</option>)}
+              </select>
+              <p className="mt-3 text-xs text-muted-foreground">{locale === 'hi' ? 'परिवर्तित क्षेत्रफल' : 'Converted area'}</p>
+              <p role="status" aria-live="polite" aria-atomic="true" className="mt-1 min-h-11 break-all text-2xl font-bold leading-tight tabular-nums text-primary">
+                {result === null ? '—' : fmt(result)}
+                <span className="ml-2 text-sm font-semibold">{u(to)}</span>
+              </p>
+            </div>
+          </div>
+        </div>
+        {from === 'kanal' && to === 'marla' && (
+          <p className="mt-4 rounded-lg bg-muted/60 px-3 py-2 text-sm text-muted-foreground">
+            {locale === 'hi' ? 'मानक: 1 कनाल = 20 मरला' : 'Standard reference: 1 kanal = 20 marla'}
+          </p>
+        )}
       </div>
 
-      <div className="grid grid-cols-[minmax(0,1fr)_24px_minmax(0,1fr)] items-end gap-3">
-        <div className="min-w-0">
-          <Label className="text-base font-medium" htmlFor="conv-from">{t('from')}</Label>
-          <select id="conv-from" className={selectClass} value={from} onChange={(e) => setFrom(e.target.value as Unit)}>
-            {UNITS.map((unit) => <option key={unit} value={unit}>{u(unit)}</option>)}
-          </select>
-        </div>
-        <ArrowRight aria-hidden="true" className="mb-3 h-6 w-6 text-muted-foreground" />
-        <div className="min-w-0">
-          <Label className="text-base font-medium" htmlFor="conv-to">{t('to')}</Label>
-          <select id="conv-to" className={selectClass} value={to} onChange={(e) => setTo(e.target.value as Unit)}>
-            {UNITS.map((unit) => <option key={unit} value={unit}>{u(unit)}</option>)}
-          </select>
-        </div>
+      <div className="sr-only" aria-live="polite" aria-atomic="true">
+        {result === null ? t('enterValue') : t('result', { value: fmt(Number(value)), from: u(from), result: fmt(result), to: u(to) })}
       </div>
 
-      <div role="status" aria-live="polite" aria-atomic="true" className="border-y border-border bg-muted/20 py-8">
+      {false && <div role="status" aria-live="polite" aria-atomic="true" className="border-y border-border bg-muted/20 py-8">
         {result === null ? (
           <p className="text-sm text-muted-foreground">{t('enterValue')}</p>
         ) : (
@@ -92,7 +113,7 @@ export function LandConverter() {
             </p>
           </>
         )}
-      </div>
+      </div>}
 
       <section aria-labelledby="converter-hac-heading" className="space-y-4 rounded-xl border border-primary/25 bg-primary/5 p-5 sm:p-6">
         <div>
