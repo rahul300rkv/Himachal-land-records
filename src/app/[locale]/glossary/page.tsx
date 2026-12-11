@@ -117,7 +117,7 @@ export default async function GlossaryPage({ params }: Props) {
     '@type': 'DefinedTerm',
     name: term.term,
     description: term.meaning,
-    inDefinedTermSet: absoluteUrl(locale, '/glossary'),
+    inDefinedTermSet: absoluteUrl('/glossary'),
   }));
   const faqJsonLd = {
     '@context': 'https://schema.org',
@@ -131,7 +131,7 @@ export default async function GlossaryPage({ params }: Props) {
 
   return (
     <article className="container max-w-5xl py-10 sm:py-14">
-      <JsonLd data={{ '@context': 'https://schema.org', '@type': 'DefinedTermSet', name: copy.title, description: copy.description, url: absoluteUrl(locale, '/glossary'), hasDefinedTerm: definedTerms }} />
+      <JsonLd data={{ '@context': 'https://schema.org', '@type': 'DefinedTermSet', name: copy.title, description: copy.description, url: absoluteUrl('/glossary'), hasDefinedTerm: definedTerms }} />
       <JsonLd data={faqJsonLd} />
       <Breadcrumbs trail={[
         { name: lang === 'hi' ? 'होम' : 'Home', href: '/' },
