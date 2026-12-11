@@ -341,7 +341,7 @@ export const BLOG_GUIDES: BlogGuide[] = [
     slug: 'tatima-plot-map-boundary-access-check',
     image: '/images/himachal-concept-hero.webp',
     publishedAt: '2026-11-17T11:00:00+05:30',
-    updatedAt: '2026-12-11T22:30:00+05:30',
+    updatedAt: '2026-12-11T16:45:00+05:30',
     readTime: { en: '8 minute guide', hi: '8 मिनट की मार्गदर्शिका' },
     title: { en: 'Tatima and plot maps: how to verify boundary, area and legal access', hi: 'ततीमा और प्लॉट नक्शा: सीमा, क्षेत्रफल और कानूनी रास्ता कैसे जाँचें' },
     summary: { en: 'A map-to-ground workflow for checking whether the land shown by a seller is the same parcel described in the revenue record.', hi: 'विक्रेता द्वारा दिखाई भूमि और राजस्व रिकॉर्ड के भूखंड को मिलाने की नक्शा-से-मौका जाँच प्रक्रिया।' },
@@ -643,6 +643,37 @@ export const BLOG_GUIDES: BlogGuide[] = [
         },
       },
       {
+        title: { en: 'Common reasons a MEGH request may be returned or rejected', hi: 'मेघ आवेदन लौटने या अस्वीकार होने के सामान्य कारण' },
+        body: {
+          en: 'The published MEGH workflow says the Tehsil/Sub-Tehsil scrutinises the request and may turn it down with reasons if there is an objection; it does not publish a universal list of rejection codes. The following are practical examples of issues to check before submission, not an official exhaustive list:',
+          hi: 'प्रकाशित मेघ कार्यप्रवाह के अनुसार तहसील/उप-तहसील आवेदन की जाँच करती है और आपत्ति होने पर कारण सहित लौटा या अस्वीकार कर सकती है। विभाग ने अस्वीकृति कोड की कोई सार्वभौमिक सूची प्रकाशित नहीं की है। नीचे दिए बिंदु आवेदन से पहले जाँचने योग्य व्यावहारिक उदाहरण हैं, आधिकारिक संपूर्ण सूची नहीं:',
+        },
+        list: {
+          en: [
+            'Wrong district, tehsil, revenue village, Hadbast or Khasra selected in the portal.',
+            'Khasra subdivision is not explained or the relevant mutation sheet is missing.',
+            'Latest Jamabandi or current settlement Musavi is missing, illegible or relates to a different parcel/year.',
+            'The acknowledgement number is missing from the paper application or the required annexures have not reached the concerned Tehsil/Sub-Tehsil.',
+            'Applicant’s interest in the land is unclear, or ownership/possession details do not match the revenue record.',
+            'The request does not identify the disputed parcel or adjoining Khasra details sufficiently for scrutiny.',
+            'A pending court/revenue order or an existing demarcation proceeding affects the request; disclose it and ask the Revenue Officer how it should be handled.',
+          ],
+          hi: [
+            'पोर्टल में गलत जिला, तहसील, राजस्व गाँव, हदबस्त या खसरा चुनना।',
+            'खसरे का उप-विभाजन स्पष्ट न होना या संबंधित इंतकाल शीट न लगाना।',
+            'नवीनतम जमाबंदी या वर्तमान बंदोबस्त मुसावी न होना, अस्पष्ट होना या दूसरे भूखंड/वर्ष का होना।',
+            'कागज़ी आवेदन पर पावती संख्या न लिखना या आवश्यक संलग्नक संबंधित तहसील/उप-तहसील तक न पहुँचाना।',
+            'भूमि में आवेदक का हित स्पष्ट न होना या स्वामित्व/कब्जे का विवरण राजस्व रिकॉर्ड से मेल न खाना।',
+            'विवादित भूखंड या सटे खसरे की जानकारी जाँच के लिए पर्याप्त न देना।',
+            'लंबित न्यायालय/राजस्व आदेश या पहले से चल रही निशानदेही कार्यवाही का प्रभाव होना; इसे छिपाएँ नहीं, राजस्व अधिकारी से उचित प्रक्रिया पूछें।',
+          ],
+        },
+        note: {
+          en: 'If the request is returned, obtain the written reason, correct the specific deficiency and resubmit or seek clarification from the Tehsil. Do not create a duplicate application until the office confirms what to do with the existing acknowledgement number.',
+          hi: 'आवेदन लौटे तो लिखित कारण लें, बताई गई कमी ठीक करें और तहसील से स्पष्टीकरण लेकर पुनः जमा करें। मौजूदा पावती संख्या के बारे में कार्यालय की सलाह लिए बिना दूसरा आवेदन न बनाएँ।',
+        },
+      },
+      {
         title: { en: 'What happens during the field inspection?', hi: 'मौका निरीक्षण के दौरान क्या होता है?' },
         body: {
           en: 'On the scheduled date the authorised officer or Field Kanungo measures the land by reference to the relevant settlement Musavi and recognised fixed points. Chapter 10 of the 2012 amended Land Records Manual permits conventional tape measurement or electronic survey equipment and requires a detailed report explaining the method, starting points, measured fields, parties present or absent and objections. A Tatima is to be prepared for the land or part found under dispute, showing existing possession. The Revenue Officer considers the report and objections; the process is not complete merely because a field visit occurred. Retain the final reasoned order.',
@@ -666,12 +697,12 @@ export const BLOG_GUIDES: BlogGuide[] = [
       {
         title: { en: 'Nishandehi fees in Himachal Pradesh', hi: 'हिमाचल प्रदेश में निशानदेही शुल्क' },
         body: {
-          en: 'The Revenue Department’s published MEGH procedure refers to a ₹6 court fee for a specified class of applications under a cited notification, and separately lists a process fee as prescribed under the rules. These are not necessarily the only charges payable in every situation.',
-          hi: 'राजस्व विभाग की प्रकाशित मेघ प्रक्रिया में एक उद्धृत अधिसूचना के अंतर्गत आवेदनों की निर्दिष्ट श्रेणी के लिए ₹6 कोर्ट फीस का उल्लेख है और अलग से नियमों के अनुसार निर्धारित प्रोसेस फीस बताई गई है। हर स्थिति में केवल यही शुल्क देय हों, यह ज़रूरी नहीं।',
+          en: 'The Revenue Department’s MEGH checklist cites a ₹6 court fee under the notification dated 21 December 2004 for the specified class of revenue applications. It separately requires a process fee “as prescribed in the rules” but does not state a current rupee amount. Treat ₹6 as the cited court-fee component only—not as the total cost or a confirmation that the amount has not since changed. Ask the concerned Tehsil/Sub-Tehsil for the current court fee, process fee, payment method and receipt before submitting.',
+          hi: 'राजस्व विभाग की मेघ चेकलिस्ट 21 दिसंबर 2004 की अधिसूचना के तहत निर्धारित श्रेणी के राजस्व आवेदनों के लिए ₹6 कोर्ट फीस का उल्लेख करती है। इसके अलावा नियमों के अनुसार “निर्धारित प्रोसेस फीस” भी देय है, लेकिन चेकलिस्ट उसकी वर्तमान रुपये में राशि नहीं बताती। ₹6 को केवल उल्लिखित कोर्ट फीस का घटक समझें—कुल खर्च या आज भी वही राशि लागू होने की पुष्टि नहीं। आवेदन से पहले संबंधित तहसील/उप-तहसील से वर्तमान कोर्ट फीस, प्रोसेस फीस, भुगतान का तरीका और रसीद की पुष्टि करें।',
         },
         note: {
-          en: 'Before paying, verify the current court fee, process fee and any case-specific requirements with your Tehsil or Sub-Tehsil or the live government portal. Do not rely on any blog, including this one, that presents ₹6 as a universal all-inclusive demarcation fee.',
-          hi: 'भुगतान से पहले वर्तमान कोर्ट फीस, प्रोसेस फीस और मामले की विशेष आवश्यकताएँ अपनी तहसील/उप-तहसील या सक्रिय सरकारी पोर्टल से पुष्ट करें। किसी भी ब्लॉग, इस सहित, पर भरोसा न करें जो ₹6 को निशानदेही का सार्वभौमिक और संपूर्ण शुल्क बताता हो।',
+          en: 'The ₹6 figure comes from the older notification cited in the Department checklist. The checklist does not publish the current process-fee amount. Confirm both components with the Tehsil/Sub-Tehsil and obtain an official receipt; do not pay an unofficial intermediary.',
+          hi: '₹6 की राशि विभागीय चेकलिस्ट में उद्धृत पुरानी अधिसूचना से आती है। चेकलिस्ट वर्तमान प्रोसेस फीस की राशि प्रकाशित नहीं करती। तहसील/उप-तहसील से दोनों शुल्कों की पुष्टि करें और सरकारी रसीद लें; किसी अनधिकृत बिचौलिए को भुगतान न करें।',
         },
       },
       {
@@ -684,8 +715,8 @@ export const BLOG_GUIDES: BlogGuide[] = [
       {
         title: { en: 'How long does land demarcation take?', hi: 'निशानदेही में कितना समय लगता है?' },
         body: {
-          en: 'Check time limits against the current rules that apply to your case. An older MEGH checklist quotes a three-month period for the Field Kanungo under the earlier Land Records Manual procedure, while more recent state reporting describes a two-month target for Nishandehi cases. Because published documents and reported service targets differ, ask the concerned revenue office which current deadline governs your application. Neither figure guarantees a completion date for an individual case.',
-          hi: 'समय-सीमा अपने मामले पर लागू वर्तमान नियमों से जाँचें। पुरानी मेघ चेकलिस्ट में पूर्व भूमि अभिलेख नियमावली प्रक्रिया के अंतर्गत फील्ड कानूनगो के लिए तीन माह बताए गए हैं, जबकि हाल की राज्य रिपोर्टिंग में निशानदेही मामलों के लिए दो माह का लक्ष्य बताया गया है। प्रकाशित दस्तावेज़ों और बताए गए सेवा लक्ष्यों में अंतर है, इसलिए संबंधित राजस्व कार्यालय से पूछें कि आपके आवेदन पर कौन-सी वर्तमान समय-सीमा लागू है। कोई भी आँकड़ा किसी व्यक्तिगत मामले की पूर्ति तिथि की गारंटी नहीं देता।',
+          en: 'The current statutory rule is in Section 107(4) of the Himachal Pradesh Land Revenue Act, 1954, inserted by the Himachal Pradesh Land Revenue (Amendment) Act, 2023: the Revenue Officer must decide the boundary-demarcation proceedings within two months from the date the application is filed. The period may be extended by one month only for reasons recorded in writing. This is the statutory decision period; it is not a promise that every field visit will happen on a fixed date. The older MEGH checklist reproduces the earlier Land Records Manual workflow and mentions three-month stages for the Field Kanungo and Revenue Officer. Read that older checklist alongside—not instead of—the later statutory amendment. If your case exceeds the statutory period, ask the Tehsil for the written extension/reason and the status of the file; Section 107(5) also provides for a delay report to the controlling officer. Keep the acknowledgement number and dated submission receipt.',
+          hi: 'वर्तमान वैधानिक नियम हिमाचल प्रदेश भू-राजस्व अधिनियम, 1954 की धारा 107(4) में है, जिसे हिमाचल प्रदेश भू-राजस्व (संशोधन) अधिनियम, 2023 ने जोड़ा: राजस्व अधिकारी को सीमा-निशानदेही की कार्यवाही आवेदन दाखिल होने की तारीख से दो महीने के भीतर तय करनी है। कारण लिखित रूप में दर्ज करके अवधि एक महीने बढ़ाई जा सकती है। यह वैधानिक निर्णय अवधि है; इसका अर्थ यह गारंटी नहीं कि हर मामले में मौका निरीक्षण किसी निश्चित दिन होगा। पुरानी मेघ चेकलिस्ट पूर्व भूमि अभिलेख नियमावली की प्रक्रिया के तीन-महीने वाले चरण बताती है। उसे बाद के वैधानिक संशोधन के साथ पढ़ें, उसके स्थान पर नहीं। अवधि से अधिक देरी हो तो तहसील से लिखित विस्तार/कारण और फाइल की स्थिति पूछें; धारा 107(5) में विलंब रिपोर्ट नियंत्रक अधिकारी को देने का प्रावधान भी है। पावती संख्या और तारीख वाली जमा रसीद सुरक्षित रखें।',
         },
       },
       {
@@ -789,6 +820,7 @@ export const BLOG_GUIDES: BlogGuide[] = [
       { label: 'Revenue Department instructions dated 5 November 2020: online MEGH demarcation tracking and acknowledgement number', url: 'https://dms.hp.gov.in/ViewPDF.aspx?fn=WbpfMTkuAyAY4kyXzlgAS2Cv3kri33mcaBqUf4iDbm936E7LP5LoqfSupWIb9sAE&ot=2LiD6ggCMIp9mzvYCQJmrg%3D%3D' },
       { label: 'MEGH citizen services homepage: Demarcation, Jamabandi, BhuNaksha and map digitisation status', url: 'https://ehimbhoomi.nic.in/' },
       { label: 'H.P. Land Records Manual: demarcation chapter notification (PDF)', url: 'https://rajpatrahimachal.nic.in/openFile.aspx?etype=Notice&id=13687' },
+      { label: 'Himachal Pradesh Land Revenue (Amendment) Act, 2023: Section 107 boundary-demarcation timeline (official Gazette)', url: 'https://rajpatrahimachal.nic.in/OPENFILE1.aspx?ID=191%2FGAZETTE%2F2023-15%2F12%2F2023+&etype=SPECIAL' },
       { label: 'Himachal Pradesh Revenue Department', url: 'https://himachal.nic.in/revenue' },
     ],
   },
