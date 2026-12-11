@@ -224,6 +224,16 @@ export default async function GlossaryPage({ params }: Props) {
         </div>
       </section>
 
+      <section className="mt-12 rounded-2xl border p-5 sm:p-7" aria-labelledby="glossary-sources-title">
+        <h2 id="glossary-sources-title" className="text-2xl font-semibold">{lang === 'hi' ? 'हिमाचल के आधिकारिक संदर्भ' : 'Himachal reference sources'}</h2>
+        <p className="mt-2 max-w-3xl leading-relaxed text-muted-foreground">{lang === 'hi' ? 'शब्दों और रिकॉर्ड के नामों की पुष्टि के लिए हिमाचल राजस्व विभाग तथा जिला प्रशासन के प्रकाशित संदर्भ देखें। किसी विशेष जमीन के मामले में संबंधित तहसील से नवीनतम प्रमाणित रिकॉर्ड लें।' : 'For record names and terminology, consult published references from the Himachal Revenue Department and district administration. For a specific parcel, obtain the latest certified records from the relevant Tehsil.'}</p>
+        <ul className="mt-4 list-disc space-y-2 pl-5 text-sm">
+          <li><a className="font-medium text-primary underline underline-offset-4" href="https://himachal.nic.in/revenue/Content/MenuContent?qs=%2BWcLOPiE4QBLh0NRiMqmqQ%3D%3D" target="_blank" rel="noreferrer">{lang === 'hi' ? 'हिमाचल राजस्व विभाग — बंदोबस्त और राजस्व रिकॉर्ड की सूची' : 'Himachal Revenue Department — settlement and revenue record catalogue'}</a></li>
+          <li><a className="font-medium text-primary underline underline-offset-4" href="https://hpkinnaur.nic.in/service/land-records/" target="_blank" rel="noreferrer">{lang === 'hi' ? 'जिला किन्नौर प्रशासन — हिमभूमि और भूमि रिकॉर्ड का परिचय' : 'District Kinnaur — Himbhoomi and land-record overview'}</a></li>
+          <li><a className="font-medium text-primary underline underline-offset-4" href="https://himachal.nic.in/WriteReadData/l892s/13_l892s/3618435Section118-Compendium.pdf" target="_blank" rel="noreferrer">{lang === 'hi' ? 'हिमाचल सरकार — धारा 118 का संकलन' : 'Government of Himachal Pradesh — Section 118 compendium'}</a></li>
+        </ul>
+      </section>
+
       <section className="mt-12" aria-labelledby="glossary-faq-title">
         <h2 id="glossary-faq-title" className="text-2xl font-semibold">{copy.faqTitle}</h2>
         <div className="mt-4 space-y-3">
