@@ -99,22 +99,6 @@ export function LandConverter() {
         {result === null ? t('enterValue') : t('result', { value: fmt(Number(value)), from: u(from), result: fmt(result), to: u(to) })}
       </div>
 
-      {false && <div role="status" aria-live="polite" aria-atomic="true" className="border-y border-border bg-muted/20 py-8">
-        {result === null ? (
-          <p className="text-sm text-muted-foreground">{t('enterValue')}</p>
-        ) : (
-          <>
-            <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-primary">
-              <span className="min-w-0 break-all text-4xl font-semibold leading-tight tabular-nums sm:text-5xl">{fmt(result)}</span>
-              <span className="text-lg font-medium">{u(to)}</span>
-            </p>
-            <p className="mt-2 break-words text-sm text-muted-foreground">
-              {t('result', { value: fmt(Number(value)), from: u(from), result: fmt(result), to: u(to) })}
-            </p>
-          </>
-        )}
-      </div>}
-
       <section aria-labelledby="converter-hac-heading" className="space-y-4 rounded-xl border border-primary/25 bg-primary/5 p-5 sm:p-6">
         <div>
           <p className="text-xs font-semibold uppercase tracking-wide text-primary">eHimBhoomi Jamabandi helper</p>
