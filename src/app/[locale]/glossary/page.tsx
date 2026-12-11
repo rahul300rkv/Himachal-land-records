@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { BookOpenText, ArrowRight, Search, FileSearch, MapPinned } from 'lucide-react';
+import { ArrowRight, Search, FileSearch, MapPinned } from 'lucide-react';
 import { setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
