@@ -16,6 +16,7 @@ const PATHS = [
   '/map',
   '/tools',
   '/guides',
+  '/glossary',
   '/blog',
   '/blog/7-documents-before-buying-land',
   ...BLOG_GUIDES.map(({ slug }) => `/blog/${slug}`),
