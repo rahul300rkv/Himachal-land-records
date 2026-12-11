@@ -24,7 +24,7 @@ const UNITS: Unit[] = ['marla', 'kanal', 'karam', 'sq_karam', 'biswansi', 'biswa
 
 function parseHectareAreCentiare(input: string): number | null {
   const parts = input.trim().split(/[-–—]/).map((part) => part.trim());
-  if (parts.length !== 3 || parts.some((part) => !/^\\d+$/.test(part))) return null;
+  if (parts.length !== 3 || parts.some((part) => !/^\d+$/.test(part))) return null;
   const [hectares, ares, centiares] = parts.map(Number);
   if (ares >= 100 || centiares >= 100) return null;
   return hectares * 10000 + ares * 100 + centiares;
