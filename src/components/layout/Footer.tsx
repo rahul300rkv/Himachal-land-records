@@ -76,6 +76,7 @@ export async function Footer() {
             </h2>
             <ul className="mt-3 text-base">
               <li><Link href="/search" className={linkClass}>{t('findJamabandi')}</Link></li>
+              <li><Link href="/glossary" className={linkClass}>{locale === 'hi' ? 'भूमि रिकॉर्ड शब्दावली' : 'Land records glossary'}</Link></li>
               {landingPages.map((page) => (
                 <li key={page.slug}>
                   <Link href={`/land-records/${page.slug}`} className={linkClass}>
