@@ -11,7 +11,6 @@ const PATHS = [
   '/search',
   '/check',
   '/converter',
-  '/tools/hp-land-area-converter',
   '/stamp-duty-calculator',
   '/circle-rate',
   '/map',
