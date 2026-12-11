@@ -573,7 +573,7 @@ export const BLOG_GUIDES: BlogGuide[] = [
     slug: 'land-demarcation-nishandehi-himachal-pradesh',
     image: '/images/himachal-valley.jpg',
     publishedAt: '2026-11-22T14:00:00+05:30',
-    updatedAt: '2026-12-11T22:30:00+05:30',
+    updatedAt: '2026-12-11T16:45:00+05:30',
     readTime: { en: '9 minute guide', hi: '9 मिनट की मार्गदर्शिका' },
     title: {
       en: 'Nishandehi in Himachal Pradesh: Online Land Demarcation Guide',
