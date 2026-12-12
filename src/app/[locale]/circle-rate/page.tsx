@@ -9,7 +9,7 @@ import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { RelatedTools } from '@/components/seo/RelatedTools';
 import { PageIntro } from '@/components/layout/PageIntro';
 
-const topics = ['lookup', 'meaning', 'variation', 'date', 'unit', 'valuation', 'missing', 'update', 'convert'] as const;
+const topics = ['lookup', 'meaning', 'variation', 'date', 'unit', 'valuation', 'missing', 'update', 'convert', 'road', 'jurisdiction', 'upload'] as const;
 const lookupKeys = ['district', 'office', 'choose', 'submit', 'loading', 'failed', 'empty', 'file', 'uploaded', 'download'] as const;
 type Props = { params: Promise<{ locale: Locale }> };
 
@@ -76,6 +76,9 @@ export default async function CircleRatePage({ params }: Props) {
         <p className="mt-3 leading-relaxed text-muted-foreground">{t('contextBody')}</p>
         <h3 className="mt-6 text-xl">{t('categoryTitle')}</h3>
         <p className="mt-3 leading-relaxed text-muted-foreground">{t('categoryBody')}</p>
+        <h3 className="mt-6 text-xl">{t('verificationTitle')}</h3>
+        <p className="mt-3 leading-relaxed text-muted-foreground">{t('verificationBody')}</p>
+        <a href="https://ngdrshp.gov.in/NGDRS_HP_LIVE/" target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-12 items-center font-medium text-primary underline">{t('officialPortal')}</a>
       </section>
       <RelatedTools current="circleRate" />
     </article>
