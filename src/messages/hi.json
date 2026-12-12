@@ -129,7 +129,10 @@
       "retry": "दोबारा लोड करें",
       "loadingDistricts": "जिले लोड हो रहे हैं…",
       "loadingTehsils": "तहसील लोड हो रही हैं…",
-      "loadingVillages": "राजस्व गाँव लोड हो रहे हैं…"
+      "loadingVillages": "राजस्व गाँव लोड हो रहे हैं…",
+      "emptyDistricts": "जिले उपलब्ध नहीं हैं",
+      "emptyTehsils": "इस जिले के लिए तहसील उपलब्ध नहीं हैं",
+      "emptyVillages": "इस तहसील के लिए राजस्व गाँव उपलब्ध नहीं हैं"
     },
     "dueDiligence": {
       "eyebrow": "पैसा देने से पहले",
