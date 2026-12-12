@@ -467,8 +467,8 @@
       "share": "Share plot"
     },
     "eyebrow": "Map tool",
-    "title": "Himachal Pradesh BhuNaksha Map: Find a Khasra Plot",
-    "intro": "Find a Himachal Pradesh Khasra plot by district, tehsil and village. View the BhuNaksha parcel map, keep full plot numbers such as 128/2, and compare the location with Jamabandi and Tatima records.",
+    "title": "Himachal Pradesh BhuNaksha Online – Search Khasra Map",
+    "intro": "Find your Himachal Pradesh land parcel by district, tehsil, revenue village and Khasra number. Start with the search below to view available BhuNaksha map data and open the official plot report.",
     "formTitle": "Locate your plot",
     "formIntro": "Choose the official BhuNaksha location in order. The report opens directly for the selected plot.",
     "districtLabel": "District",
