@@ -116,7 +116,7 @@
     "hero": {
       "title": "Search Himachal Pradesh Land Records & Jamabandi",
       "subtitle": "Find available Himachal Bhulekh and Jamabandi records by district, tehsil and revenue village. Then compare the BhuNaksha plot map or review a Jamabandi PDF before you make decisions.",
-      "searchTitle": "Search official land revenue records",
+      "searchTitle": "Find Jamabandi by district, tehsil and village",
       "searchHint": "",
       "submit": "Continue to search",
       "chooseLocation": "Find my Jamabandi",
@@ -214,15 +214,18 @@
       "steps": {
         "search": {
           "title": "Search",
-          "description": "Choose the official district, tehsil or sub-tehsil and village, then select the Jamabandi year and record type."
+          "description": "Choose the official district, tehsil or sub-tehsil and village, then select the Jamabandi year and record type.",
+          "action": "Search Jamabandi"
         },
         "review": {
           "title": "Review",
-          "description": "Read the record, its mutation history and the map."
+          "description": "Read the record, its mutation history and the map.",
+          "action": "Open BhuNaksha map"
         },
         "verify": {
           "title": "Verify",
-          "description": "Confirm the details with the Patwari or Tehsil office and get a certified copy before any transaction."
+          "description": "Confirm the details with the Patwari or Tehsil office and get a certified copy before any transaction.",
+          "action": "Open verification checklist"
         }
       }
     },
