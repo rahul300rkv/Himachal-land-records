@@ -193,19 +193,6 @@ export function PlotMapLookup() {
 
   return (
     <div className="mt-8 space-y-6">
-      {viewerOpen && districtId && tehsilId && villageId && (
-        <div id="plot-map-viewer" className="scroll-mt-20 lg:col-span-2">
-          <BhunakshaViewer
-            key={shareLink || (districtId + tehsilId + villageId + '-' + plot.trim())}
-            gisCode={districtId + tehsilId + villageId}
-            plot={plot.trim()}
-            attribution={reference}
-            onStateChange={setViewerStatus}
-            onShare={districtId && tehsilId && villageId ? shareCurrentView : undefined}
-          />
-        </div>
-      )}
-
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(18rem,.75fr)]">
       <section className="rounded-2xl border bg-card p-5 shadow-sm sm:p-7" aria-labelledby="plot-map-form-title">
         <div className="flex items-start gap-3 border-b border-border/70 pb-5">
@@ -310,6 +297,20 @@ export function PlotMapLookup() {
       </aside>
 
       </div>
+
+      {viewerOpen && districtId && tehsilId && villageId && (
+        <div id="plot-map-viewer" className="scroll-mt-20">
+          <BhunakshaViewer
+            key={shareLink || (districtId + tehsilId + villageId + '-' + plot.trim())}
+            gisCode={districtId + tehsilId + villageId}
+            plot={plot.trim()}
+            attribution={reference}
+            onStateChange={setViewerStatus}
+            onShare={districtId && tehsilId && villageId ? shareCurrentView : undefined}
+          />
+        </div>
+      )}
     </div>
   );
 }
+
