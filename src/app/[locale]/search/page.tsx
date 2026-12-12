@@ -131,6 +131,10 @@ export default async function SearchPage({ params, searchParams }: Props) {
         </div>
       </header>
 
+      <section className="mt-8 rounded-xl border bg-card p-5 shadow-sm sm:p-6" aria-label={t('title')}>
+        <SearchForm key={JSON.stringify(initialLocation)} initialLocation={initialLocation} />
+      </section>
+
       <section className="mt-6 rounded-xl border border-primary/20 bg-primary/5 p-5 sm:p-6" aria-labelledby="search-official-answer">
         <h2 id="search-official-answer" className="text-lg font-semibold">{locale === 'hi' ? 'हिमाचल जमाबंदी ऑनलाइन: आधिकारिक स्थिति' : 'Himachal Jamabandi online: the official position'}</h2>
         <p className="mt-2 max-w-4xl text-sm leading-relaxed text-muted-foreground">
@@ -161,10 +165,6 @@ export default async function SearchPage({ params, searchParams }: Props) {
             </article>
           ))}
         </div>
-      </section>
-
-      <section className="mt-8 rounded-xl border bg-card p-5 shadow-sm sm:p-6" aria-label={t('title')}>
-        <SearchForm key={JSON.stringify(initialLocation)} initialLocation={initialLocation} />
       </section>
 
       <section className="mt-6 rounded-xl border border-primary/20 bg-primary/5 p-5 sm:p-6" aria-labelledby="search-name-title">
