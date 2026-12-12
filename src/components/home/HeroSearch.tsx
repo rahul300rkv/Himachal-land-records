@@ -20,17 +20,22 @@ export function HeroSearch() {
   const [tehsils, setTehsils] = useState<Option[]>([]);
   const [villages, setVillages] = useState<Option[]>([]);
   const [error, setError] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [retryCount, setRetryCount] = useState(0);
   const { district, tehsil, village } = location;
 
   useEffect(() => {
     let active = true;
     const level = !district ? 'districts' : !tehsil ? 'tehsils' : 'villages';
     const setOptions = { districts: setDistricts, tehsils: setTehsils, villages: setVillages }[level];
+    setLoading(true);
+    setError(false);
     void loadOfficialLocations(level, district, tehsil)
       .then((options) => { if (active) setOptions(options); })
-      .catch(() => { if (active) setError(true); });
+      .catch(() => { if (active) setError(true); })
+      .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
-  }, [district, tehsil]);
+  }, [district, tehsil, retryCount]);
 
   function onSubmit(event: React.FormEvent) {
     event.preventDefault();
@@ -58,10 +63,10 @@ export function HeroSearch() {
 
       <div className="mt-8 grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_auto]">
         {([
-          { key: 'district', value: district, options: districts, placeholder: 'districtPlaceholder' },
-          { key: 'tehsil', value: tehsil, options: tehsils, placeholder: 'tehsilPlaceholder' },
-          { key: 'village', value: village, options: villages, placeholder: 'villagePlaceholder' },
-        ] as const).map(({ key, value, options, placeholder }) => (
+          { key: 'district', value: district, options: districts, placeholder: 'districtPlaceholder', loadingText: 'loadingDistricts' },
+          { key: 'tehsil', value: tehsil, options: tehsils, placeholder: 'tehsilPlaceholder', loadingText: 'loadingTehsils' },
+          { key: 'village', value: village, options: villages, placeholder: 'villagePlaceholder', loadingText: 'loadingVillages' },
+        ] as const).map(({ key, value, options, placeholder, loadingText }) => (
           <div className="min-w-0" key={key}>
             <Label htmlFor={`hero-${key}`}>{labels(key)}</Label>
             <Select id={`hero-${key}`} value={value} disabled={isPending || !options.length} onChange={(event) => {
@@ -78,7 +83,7 @@ export function HeroSearch() {
                 setLocation({ district, tehsil, village: next });
               }
             }}>
-              <option value="">{labels(placeholder)}</option>
+              <option value="">{loading && ((key === 'district' && !district) || (key === 'tehsil' && !!district && !tehsil) || (key === 'village' && !!tehsil)) ? t(loadingText) : labels(placeholder)}</option>
               {options.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
             </Select>
           </div>
@@ -91,7 +96,7 @@ export function HeroSearch() {
           </Button>
         </div>
       </div>
-      {error && <p role="alert" className="mt-3 text-sm text-destructive">{labels('unavailable')}</p>}
+      {error && <div role="alert" className="mt-4 flex flex-wrap items-center gap-3 text-sm text-destructive"><span>{labels('unavailable')}</span><Button type="button" variant="outline" size="sm" onClick={() => setRetryCount((count) => count + 1)}>{t('retry')}</Button></div>}
     </form>
   );
 }
