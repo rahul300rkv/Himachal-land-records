@@ -651,7 +651,7 @@
               "items": {
                 "jamabandi": "Jamabandi: confirm the seller is the recorded owner, the land is private (not government or forest) and the area matches.",
                 "girdawari": "Khasra girdawari: confirm how the land is actually being used and that it matches what the seller says.",
-                "mutation": "Mutation (intkal): confirm the seller’s own purchase or inheritance has been mutated in their name. A pending mutation means title has not fully moved.",
+                "mutation": "Mutation (intkal): check the relevant mutation proceedings and revenue entries for the seller’s purchase, inheritance or other acquisition. A pending mutation means the revenue record may not yet reflect the transaction; it does not, by itself, decide whether the underlying title passed under a registered deed. Review the deed, mutation file and current record with a Himachal property lawyer.",
                 "govtBank": "Government land bank: confirm the plot is not listed as government land, which cannot be sold privately.",
                 "circle": "Circle rate: find the road-proximity category for the khasra, because it sets the value on which duty is charged.",
                 "encumbrance": "Encumbrance: look for any mortgage, charge or earlier unresolved sale against the property.",
