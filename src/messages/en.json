@@ -129,7 +129,10 @@
       "retry": "Retry loading",
       "loadingDistricts": "Loading districts…",
       "loadingTehsils": "Loading tehsils…",
-      "loadingVillages": "Loading revenue villages…"
+      "loadingVillages": "Loading revenue villages…",
+      "emptyDistricts": "No districts available",
+      "emptyTehsils": "No tehsils available for this district",
+      "emptyVillages": "No revenue villages available for this tehsil"
     },
     "dueDiligence": {
       "eyebrow": "Before the money moves",
