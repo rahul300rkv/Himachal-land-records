@@ -442,7 +442,10 @@
     "categoryTitle": "Land category, road access and location",
     "categoryBody": "Himachal schedules may distinguish agricultural land, orchard, residential or commercial use and may further vary rates by revenue estate, locality or distance from a metalled road. Read the current Jamabandi classification and the exact wording and notes in the notified schedule together. Physical access, road frontage and distance bands can affect which row is relevant; do not estimate a road-distance category from a map screenshot alone. If the land-use entry, actual use and proposed transaction do not align, seek written clarification from the SRO before relying on a figure.",
     "metaTitle": "Himachal Pradesh Land Circle Rates | District & SRO-wise Official PDFs",
-    "metaDescription": "Find Himachal Pradesh land circle rates by district and Sub-Registrar Office. Check the official MEGH PDF for revenue village, land category, road-distance band, effective date and rate unit."
+    "metaDescription": "Find Himachal Pradesh land circle rates by district and Sub-Registrar Office. Check the official MEGH PDF for revenue village, land category, road-distance band, effective date and rate unit.",
+    "verificationTitle": "Checks before relying on a circle-rate figure",
+    "verificationBody": "Keep the notice PDF with your transaction papers. Record the SRO, revenue village, land category, rate unit and effective period you used. Compare the location and land classification with the current Jamabandi and ask the SRO to resolve any mismatch, missing village or unclear road-distance condition. A circle-rate lookup does not verify ownership, title, possession, legal access, land-use permission or the seller's authority to transfer the property.",
+    "officialPortal": "Open the official MEGH registration portal"
   },
   "MapExplorer": {
     "plotCard": {
