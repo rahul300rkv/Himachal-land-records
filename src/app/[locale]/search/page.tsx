@@ -167,6 +167,11 @@ export default async function SearchPage({ params, searchParams }: Props) {
         <SearchForm key={JSON.stringify(initialLocation)} initialLocation={initialLocation} />
       </section>
 
+      <section className="mt-6 rounded-xl border border-primary/20 bg-primary/5 p-5 sm:p-6" aria-labelledby="search-name-title">
+        <h2 id="search-name-title" className="text-xl font-semibold">{t('nameSearchTitle')}</h2>
+        <p className="mt-2 max-w-4xl text-sm leading-relaxed text-muted-foreground">{t('nameSearchBody')}</p>
+      </section>
+
       {parsed.status === 'idle' && (
         <section className="mt-8 grid gap-5 lg:grid-cols-2" aria-label={t('termsTitle')}>
           <div className="rounded-xl border bg-card p-5 sm:p-6">
