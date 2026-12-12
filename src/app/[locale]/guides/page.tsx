@@ -48,7 +48,7 @@ const RELATED_READING: Record<(typeof GUIDES)[number]['key'], Array<{ href: stri
 
 const COPY: Record<
   Lang,
-  { jump: string; keyPoint: string; inGuide: string; note: string; questions: (n: number) => string; faq: string; next: string }
+  { jump: string; keyPoint: string; inGuide: string; note: string; questions: (n: number) => string; faq: string; next: string; related: string }
 > = {
   en: {
     jump: 'Jump to guide',
