@@ -19,7 +19,7 @@ const GUIDES = [
 
 /** Where each guide hands the reader next (tool or related article). */
 const NEXT_STEP: Record<(typeof GUIDES)[number]['key'], { href: string; label: Record<Lang, string> }> = {
-  buyLand: { href: '/check', label: { en: 'Jamabandi checker', hi: 'जमाबंदी जाँच' } },
+  buyLand: { href: '/verify', label: { en: 'Verify a plot', hi: 'भूखंड सत्यापित करें' } },
   legalHeir: {
     href: '/blog/himachal-land-mutation-intkal-guide',
     label: { en: 'Land mutation (Intkal) guide', hi: 'भूमि इंतकाल (म्यूटेशन) मार्गदर्शिका' },
@@ -295,7 +295,13 @@ function GuideDetails({
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale: locale as Locale, namespace: 'Guides' });
-  return pageMetadata({ locale, path: '/guides', title: t('title'), description: t('intro') });
+  const buyerGuide = (t.raw as (key: string) => unknown)('items.buyLand') as { metaTitle?: string; metaDescription?: string };
+  return pageMetadata({
+    locale,
+    path: '/guides',
+    title: buyerGuide.metaTitle ?? t('title'),
+    description: buyerGuide.metaDescription ?? t('intro'),
+  });
 }
 
 /* ─── Page ────────────────────────────────────────────────────────────── */
