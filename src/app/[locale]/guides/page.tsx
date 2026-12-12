@@ -27,6 +27,25 @@ const NEXT_STEP: Record<(typeof GUIDES)[number]['key'], { href: string; label: R
   forestLand: { href: '/map', label: { en: 'Plot map lookup', hi: 'प्लॉट नक्शा खोज' } },
 };
 
+/** Existing, closely related resources that deepen each guide without creating new URLs. */
+const RELATED_READING: Record<(typeof GUIDES)[number]['key'], Array<{ href: string; label: Record<Lang, string> }>> = {
+  buyLand: [
+    { href: '/blog/section-118-permission-himachal-land-buyers', label: { en: 'Section 118: eligibility and permission', hi: 'धारा 118: पात्रता और अनुमति' } },
+    { href: '/blog/how-to-read-jamabandi-khewat-khatauni-khasra', label: { en: 'Read a Jamabandi correctly', hi: 'जमाबंदी सही तरह पढ़ें' } },
+    { href: '/blog/tatima-plot-map-boundary-access-check', label: { en: 'Tatima, boundaries and legal access', hi: 'ततीमा, सीमाएँ और कानूनी रास्ता' } },
+    { href: '/blog/stamp-duty-registration-charges-himachal-pradesh-2026', label: { en: 'Stamp duty and registration costs', hi: 'स्टांप ड्यूटी और रजिस्ट्री खर्च' } },
+    { href: '/blog/land-registry-vs-mutation-himachal-pradesh', label: { en: 'Registry vs mutation', hi: 'रजिस्ट्री बनाम इंतकाल' } },
+  ],
+  legalHeir: [
+    { href: '/blog/himachal-land-mutation-intkal-guide', label: { en: 'Mutation (Intkal) process', hi: 'इंतकाल की प्रक्रिया' } },
+    { href: '/blog/how-to-read-jamabandi-khewat-khatauni-khasra', label: { en: 'Read ownership and shares in Jamabandi', hi: 'जमाबंदी में मालिक और हिस्से पढ़ें' } },
+  ],
+  forestLand: [
+    { href: '/blog/tatima-plot-map-boundary-access-check', label: { en: 'Tatima, boundaries and access', hi: 'ततीमा, सीमाएँ और रास्ता' } },
+    { href: '/blog/section-118-permission-himachal-land-buyers', label: { en: 'Section 118 and land restrictions', hi: 'धारा 118 और भूमि प्रतिबंध' } },
+  ],
+};
+
 const COPY: Record<
   Lang,
   { jump: string; keyPoint: string; inGuide: string; note: string; questions: (n: number) => string; faq: string; next: string }
@@ -39,6 +58,7 @@ const COPY: Record<
     questions: (n) => `${n} ${n === 1 ? 'question' : 'questions'}`,
     faq: 'Frequently asked questions',
     next: 'Next step',
+    related: 'Related reading',
   },
   hi: {
     jump: 'गाइड पर जाएँ',
@@ -48,6 +68,7 @@ const COPY: Record<
     questions: (n) => `${n} प्रश्न`,
     faq: 'अक्सर पूछे जाने वाले प्रश्न',
     next: 'अगला कदम',
+    related: 'संबंधित मार्गदर्शिकाएँ',
   },
 };
 
@@ -268,6 +289,19 @@ function GuideDetails({
 
       <Faq guideKey={guideKey} title={page.faq?.title} items={faqItems} copy={copy} />
 
+      <nav aria-label={copy.related} className="mt-10 rounded-xl border border-border/70 bg-muted/30 p-5">
+        <h3 className="font-semibold">{copy.related}</h3>
+        <ul className="mt-3 grid gap-2 text-sm sm:grid-cols-2">
+          {RELATED_READING[guideKey].map((item) => (
+            <li key={item.href}>
+              <Link href={item.href} className="text-primary underline-offset-4 hover:underline">
+                {item.label[lang]}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
       {/* Next step: solid block, clearly an action */}
       {(page.cta || next) && (
         <div className="mt-12 flex flex-col gap-4 rounded-xl bg-primary p-6 text-primary-foreground sm:flex-row sm:items-center sm:justify-between sm:p-7">
@@ -295,12 +329,13 @@ function GuideDetails({
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale: locale as Locale, namespace: 'Guides' });
-  const buyerGuide = (t.raw as (key: string) => unknown)('items.buyLand') as { metaTitle?: string; metaDescription?: string };
+  // /guides is a collection of three guides; keep its metadata aligned with
+  // the visible collection H1 and CollectionPage structured data.
   return pageMetadata({
     locale,
     path: '/guides',
-    title: buyerGuide.metaTitle ?? t('title'),
-    description: buyerGuide.metaDescription ?? t('intro'),
+    title: t('title'),
+    description: t('intro'),
   });
 }
 
