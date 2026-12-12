@@ -31,6 +31,17 @@ export default async function BlogPage({ params }: Props) {
     <article className="container max-w-5xl py-10 sm:py-14">
       <Breadcrumbs trail={breadcrumbTrail} className="mb-6" />
       <header className="max-w-3xl"><p className="text-sm font-semibold uppercase tracking-[0.18em] text-leaf">{t('eyebrow')}</p><h1 className="mt-3 text-4xl sm:text-5xl">{t('title')}</h1><p className="mt-4 text-lg text-muted-foreground">{t('intro')}</p></header>
+      <section aria-labelledby="buying-guide-heading" className="mt-7 rounded-2xl border border-primary/20 bg-primary/[0.04] p-5 sm:p-6">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="max-w-3xl">
+            <h2 id="buying-guide-heading" className="text-lg font-semibold">{language === 'hi' ? 'हिमाचल में जमीन खरीदने की पूरी प्रक्रिया समझें' : 'Planning to buy land in Himachal Pradesh?'}</h2>
+            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{language === 'hi' ? 'धारा 118, जमाबंदी, स्वामित्व जाँच, ततीमा, रास्ता, खर्च और रजिस्ट्री को एक क्रम में समझने के लिए मौजूदा खरीदार मार्गदर्शिका पढ़ें।' : 'Follow the existing buyer guide for a practical sequence covering Section 118, Jamabandi, title checks, Tatima, access, costs and registration.'}</p>
+          </div>
+          <Link href="/guides#buyLand" className="inline-flex min-h-10 shrink-0 items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90">
+            {language === 'hi' ? 'जमीन खरीदने की गाइड' : 'Read the buying guide'} <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
+        </div>
+      </section>
       <section aria-labelledby="blog-tools-heading" className="mt-8 rounded-2xl border bg-muted/30 p-5 sm:p-6">
         <h2 id="blog-tools-heading" className="text-xl font-semibold">{t('tools.title')}</h2>
         <p className="mt-2 max-w-3xl leading-relaxed text-muted-foreground">{t('tools.intro')}</p>
