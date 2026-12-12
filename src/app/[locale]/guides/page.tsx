@@ -396,7 +396,7 @@ export default async function GuidesPage({ params }: Props) {
         <div className="concept-card relative aspect-[16/10] overflow-hidden rounded-3xl border bg-muted shadow-[8px_9px_0_rgba(42,16,45,0.08)]">
           <Image
             src="/images/land-record-guides.webp"
-            alt=""
+            alt={t('title')}
             fill
             priority
             sizes="(min-width: 1024px) 52vw, 100vw"
