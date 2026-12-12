@@ -34,7 +34,7 @@ export function HowItWorks() {
                   <h3 className="text-2xl text-white">{t(`steps.${key}.title`)}</h3>
                   <p className="mt-2 leading-relaxed text-white/65">{t(`steps.${key}.description`)}</p>
                   <Link href={href} className="mt-4 inline-flex min-h-9 items-center gap-2 text-sm font-semibold text-white underline decoration-white/40 underline-offset-4 transition hover:decoration-white">
-                    {t("steps." + key + ".action")} <ArrowUpRight className="size-4" aria-hidden="true" />
+                    {t(`steps.${key}.action`)} <ArrowUpRight className="size-4" aria-hidden="true" />
                   </Link>
                 </div>
               </Reveal>
