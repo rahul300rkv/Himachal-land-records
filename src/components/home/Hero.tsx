@@ -1,4 +1,5 @@
-import { ArrowDown, ShieldCheck } from 'lucide-react';
+import { ArrowDown, FileCheck2, ShieldCheck } from 'lucide-react';
+import { Link } from '@/i18n/navigation';
 import Image from 'next/image';
 import { getTranslations } from 'next-intl/server';
 import { HeroSearch } from './HeroSearch';
@@ -26,9 +27,14 @@ export async function Hero() {
           </p>
           <h1 className="font-display animate-fade-rise sketch-underline mt-6 max-w-5xl text-4xl font-normal leading-[1.02] tracking-[-1.5px] text-[#2a102d] sm:text-5xl md:text-6xl lg:text-7xl">{t('title')}</h1>
           <p className="animate-fade-rise-delay mt-6 max-w-xl text-base leading-relaxed text-[#69566b] sm:text-lg">{t('subtitle')}</p>
-          <a href="#land-search" className="animate-fade-rise-delay-2 mt-8 inline-flex min-h-12 items-center gap-3 rounded-md bg-[#2a102d] px-7 py-3 text-base font-medium text-white shadow-sm transition-colors hover:bg-[#3a2140] focus-visible:ring-[#f2b134] sm:mt-10">
-            {t('chooseLocation')} <ArrowDown className="size-4" aria-hidden="true" />
-          </a>
+          <div className="animate-fade-rise-delay-2 mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row">
+            <a href="#land-search" className="inline-flex min-h-12 items-center justify-center gap-3 rounded-md bg-[#2a102d] px-7 py-3 text-base font-semibold text-white shadow-sm transition-colors hover:bg-[#3a2140] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f2b134]">
+              {t('chooseLocation')} <ArrowDown className="size-4" aria-hidden="true" />
+            </a>
+            <Link href="/check" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md border border-[#2a102d]/25 bg-white/75 px-6 py-3 text-sm font-semibold text-[#2a102d] transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f2b134]">
+              <FileCheck2 className="size-4" aria-hidden="true" /> {t('pdfAction')}
+            </Link>
+          </div>
         </div>
       </section>
       <section id="land-search" className="concept-grid scroll-mt-24 border-b bg-[#e9eef1]/92 backdrop-blur-xl">
