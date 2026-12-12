@@ -63,10 +63,10 @@ export function HeroSearch() {
 
       <div className="mt-8 grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_auto]">
         {([
-          { key: 'district', value: district, options: districts, placeholder: 'districtPlaceholder', loadingText: 'loadingDistricts' },
-          { key: 'tehsil', value: tehsil, options: tehsils, placeholder: 'tehsilPlaceholder', loadingText: 'loadingTehsils' },
-          { key: 'village', value: village, options: villages, placeholder: 'villagePlaceholder', loadingText: 'loadingVillages' },
-        ] as const).map(({ key, value, options, placeholder, loadingText }) => (
+          { key: 'district', value: district, options: districts, placeholder: 'districtPlaceholder', loadingText: 'loadingDistricts', emptyText: 'emptyDistricts' },
+          { key: 'tehsil', value: tehsil, options: tehsils, placeholder: 'tehsilPlaceholder', loadingText: 'loadingTehsils', emptyText: 'emptyTehsils' },
+          { key: 'village', value: village, options: villages, placeholder: 'villagePlaceholder', loadingText: 'loadingVillages', emptyText: 'emptyVillages' },
+        ] as const).map(({ key, value, options, placeholder, loadingText, emptyText }) => (
           <div className="min-w-0" key={key}>
             <Label htmlFor={`hero-${key}`}>{labels(key)}</Label>
             <Select id={`hero-${key}`} value={value} disabled={isPending || !options.length} onChange={(event) => {
@@ -83,7 +83,7 @@ export function HeroSearch() {
                 setLocation({ district, tehsil, village: next });
               }
             }}>
-              <option value="">{loading && ((key === 'district' && !district) || (key === 'tehsil' && !!district && !tehsil) || (key === 'village' && !!tehsil)) ? t(loadingText) : labels(placeholder)}</option>
+              <option value="">{loading && ((key === 'district' && !district) || (key === 'tehsil' && !!district && !tehsil) || (key === 'village' && !!tehsil)) ? t(loadingText) : !loading && options.length === 0 ? t(emptyText) : labels(placeholder)}</option>
               {options.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
             </Select>
           </div>
