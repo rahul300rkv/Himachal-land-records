@@ -581,7 +581,7 @@
         "metaTitle": "How to Buy Land in Himachal Pradesh: Section 118, Stamp Duty and Buyer Checklist",
         "metaDescription": "A buyer’s guide to Himachal Pradesh land: who needs Section 118 permission, stamp duty, HimBhoomi checks, registration steps, NRI routes and red flags.",
         "page": {
-          "intro": "Himachal Pradesh is one of the most sought-after and most tightly regulated land markets in India. The rules depend on who you are, what kind of land you are buying and where it sits. This guide follows the order a careful buyer should work in: eligibility first, then the record, the cost, the registration and the steps after it.",
+          "intro": "Buying land in Himachal Pradesh needs more than checking the seller’s Jamabandi. The buyer must establish that the proposed transfer is legally permitted, trace the seller’s title, match the revenue record to the exact parcel on the village map, inspect the land and its access on site, check restrictions and charges, and complete registration followed by mutation. Use this as a due-diligence sequence—not as a substitute for a certified record, written permissions or advice on the specific property.",
           "sections": {
             "overview": {
               "title": "Why Himachal is different",
@@ -688,6 +688,59 @@
                 "g": "A claim that an exemption applies, with no written confirmation from a lawyer.",
                 "h": "A budget that ignores non-resident stamp duty, or a deed on physical stamp paper after April 2024."
               }
+            },
+            "beforeToken": {
+              "title": "Before paying a token or signing an agreement",
+              "intro": "Do not treat a broker’s statement, an old photocopy or a map screenshot as proof. First identify the exact property and the people who can legally transfer it.",
+              "items": {
+                "identity": "Write down the district, tehsil, revenue village, hadbast number (if available), Khewat, Khatauni and every Khasra number. Record the total area and the share actually being sold.",
+                "seller": "Match each seller’s name and identity details with the latest available revenue record and the documents through which they acquired their interest.",
+                "coowners": "If the land is jointly owned or inherited, identify every co-sharer and establish who is signing. A co-owner cannot ordinarily promise exclusive title to the whole parcel merely by showing a family understanding.",
+                "permission": "Resolve Section 118 and any other transfer restriction before paying a non-refundable amount. Obtain the actual written order or authoritative confirmation of the claimed exemption and check its conditions.",
+                "records": "Obtain a recent Jamabandi and relevant mutation entries from the official source; arrange a certified copy where the transaction requires authoritative evidence.",
+                "map": "Locate each Khasra on the official cadastral map and compare the Tatima/shajra and area details where applicable. A map view helps locate a parcel; it does not establish ownership or legal boundary on the ground.",
+                "site": "Visit the land with the seller and, where needed, a local revenue professional. Check occupation, cultivation, structures, access, slope, water channels, retaining walls and whether fences or paths cross neighbouring land.",
+                "written": "Keep copies of the documents reviewed and record unresolved questions in writing. Do not pay a large or non-refundable advance while title, permission, parcel identity or access remains unclear."
+              },
+              "note": "If the seller refuses to provide the Khasra numbers, current records, title documents or access for inspection, pause the transaction. Have a Himachal property lawyer review the papers before signing or paying."
+            },
+            "titleChain": {
+              "title": "Trace the title chain and check for competing claims",
+              "body": [
+                "Start with the seller’s acquisition document—such as a registered sale deed, partition deed, gift deed, succession or inheritance record—and follow the relevant mutation entries into the current Jamabandi. The names, shares, Khasra numbers and area should reconcile. A mutation entry is a revenue record update; it is not, by itself, a guarantee that the underlying title is valid.",
+                "Ask the local Sub-Registrar or a property lawyer to search the relevant registration records for prior deeds, mortgages, releases, partition instruments and other registered dealings for an appropriate period. Also check for pending civil or revenue proceedings, acquisition notices, attachment orders, tenancy or possession disputes and claims by co-sharers. A Jamabandi search alone may not reveal every charge, agreement or court dispute.",
+                "Where the seller relies on inheritance, inspect the supporting family and succession documents and confirm that all legal heirs and co-sharers have been accounted for. Where a power of attorney is used, verify that it is valid, subsisting, properly authenticated and sufficiently specific for the proposed transaction."
+              ],
+              "note": "The exact title-search period and documents depend on the property and its history. Ask a local property lawyer to document the search and explain any gap or mismatch rather than assuming that an online record is a complete title search."
+            },
+            "siteInspection": {
+              "title": "Match the map with the land on the ground",
+              "body": [
+                "Compare the Khasra number and area in the Jamabandi with the village cadastral map and any available Tatima. Confirm which portion is being sold, whether it is a whole Khasra or an undivided share, and whether the proposed boundaries match the documents. If the parcel is only a share in joint land, do not assume that a particular corner or fenced section is legally partitioned to the seller.",
+                "Inspect the approach road and the route used to reach the plot. Ask whether access is recorded, public, private or based only on informal permission. Check for seasonal streams, drains, retaining walls, steep slopes, landslide exposure, encroachments and visible disputes. If the boundary is uncertain, seek formal demarcation (Nishandehi) through the competent Revenue authority before treating a fence or GPS pin as the legal boundary.",
+                "Check the applicable land-use and planning controls with the competent local authority before assuming that a plot can be used for a house, homestay, shop or subdivision. Depending on location, forest status, town planning, municipal, cantonment, road, environmental, heritage or other restrictions may apply."
+              ],
+              "note": "HimLand Check’s map and record tools are preliminary reference aids. They do not certify title, possession, legal access, land-use permission or boundary demarcation."
+            },
+            "agreement": {
+              "title": "Put the exact property and conditions in the agreement",
+              "items": {
+                "schedule": "Describe the district, tehsil, village, Khasra numbers, area, Khewat/Khatauni references and the seller’s share precisely. Attach an appropriately identified map or schedule where advised.",
+                "parties": "Name every seller and buyer correctly. Confirm authority and signatures for co-owners, heirs, companies or authorised representatives.",
+                "conditions": "State that completion is conditional on satisfactory title review, required Section 118 permission or verified exemption, and any other necessary approvals.",
+                "disclosures": "Record known mortgages, litigation, tenancy, possession, access arrangements, acquisition notices, restrictions and third-party claims.",
+                "payment": "Use traceable banking channels, set out milestones and refund consequences, and avoid cash or a large advance before conditions are satisfied.",
+                "possession": "Specify when possession will be handed over and what exactly is included. Do not rely on an informal promise to transfer a different parcel later."
+              },
+              "note": "Have the agreement drafted or reviewed by a Himachal property lawyer. An agreement to sell is not the same as a registered conveyance and does not cure a defective title or missing statutory permission."
+            },
+            "afterRegistration": {
+              "title": "After registration: follow through to the revenue record",
+              "body": [
+                "Collect the registered deed and preserve the registration receipt, e-stamp details, payment trail, identity and permission documents, and the final property schedule. Check the registered document for typing errors in names, Khasra numbers, area and shares as soon as it is available.",
+                "Apply for mutation (Intkal) through the applicable Revenue Department process and follow the case until the order and corresponding revenue entry are made. Review the next available Jamabandi to confirm that the entry reflects the registered transaction accurately. If an objection is raised or the entry differs from the deed, obtain the order and seek correction through the competent authority.",
+                "Keep the registered deed, mutation order, certified revenue record, map/Tatima, tax or fee receipts and all permission/approval orders together. Update utility, local-body or other records where applicable; those updates do not replace the revenue mutation."
+              ]
             }
           },
           "faq": {
@@ -712,12 +765,28 @@
               "mutation": {
                 "q": "Why does mutation after registration matter?",
                 "a": "Registration creates the sale deed, but the revenue record changes only through mutation. Without it, the jamabandi keeps showing the old owner, which causes problems later when you sell, borrow against the land or pass it on."
+              },
+              "nameOnly": {
+                "q": "Can I verify a Himachal land purchase using only the seller’s name?",
+                "a": "No. A name can help locate a possible record, but names may repeat and the record must be tied to the correct district, tehsil, village, Khewat/Khatauni and Khasra. Verify the seller’s title documents and the exact parcel, not just a matching name."
+              },
+              "mapProof": {
+                "q": "Does the BhuNaksha map prove ownership or the exact boundary?",
+                "a": "No. It is a cadastral location reference. Ownership must be examined through the title documents and revenue records; disputed or uncertain boundaries may require formal demarcation by the Revenue authority."
+              },
+              "token": {
+                "q": "Should I pay a token amount before checking Section 118?",
+                "a": "Avoid a non-refundable payment until the buyer’s eligibility, required permission or exemption, seller’s title and exact parcel are verified. If a token is unavoidable, have a lawyer draft clear written conditions and refund terms."
+              },
+              "access": {
+                "q": "Is a visible path enough to prove legal access to the plot?",
+                "a": "No. A visible track or neighbour’s permission may not create a legally enforceable right of way. Verify the recorded or legally established access and obtain legal advice if access depends on an easement or private arrangement."
               }
             }
           },
           "cta": {
-            "title": "Before you pay a token amount",
-            "body": "Pull a fresh nakal, locate the khasra on the village map, and ask a Himachal property lawyer to review the permission position and the chain of title."
+            "title": "Use the records as a starting point—not the final clearance",
+            "body": "Check the Jamabandi, locate the Khasra on the map, review the source documents and resolve permission, title, access and boundary questions before committing money."
           }
         }
       },
