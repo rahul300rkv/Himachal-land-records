@@ -1125,9 +1125,9 @@
     }
   },
   "Search": {
-    "title": "Himachal Pradesh Land Records & Jamabandi Search",
-    "metaTitle": "Himachal Pradesh Jamabandi Search | Bhulekh Nakal & Land Records",
-    "subtitle": "Search Himachal Pradesh Jamabandi (Bhulekh/Nakal) records through the HimBhoomi-linked workflow. Select the district, tehsil, revenue village and available year, then use the record option offered for that village: Khata/Khewat, Khatauni, Khasra or owner name.",
+    "title": "Himachal Pradesh Jamabandi Search Online | Bhulekh Land Records",
+    "metaTitle": "Himachal Jamabandi Online Search | Bhulekh & Land Records",
+    "subtitle": "Find Himachal Pradesh Jamabandi (Bhulekh/Nakal) records through the HimBhoomi-linked workflow. Select the district, tehsil, revenue village and available year, then choose the record type and identifier offered for that village. A name field may appear under Shajra Nasab; Jamabandi lookup generally uses the listed Khewat, Khatauni or Khasra options.",
     "lookupExample": {
       "title": "Example: Find a Jamabandi by Khasra number",
       "location": "Use the district, tehsil and revenue village printed at the top of an older Nakal. Then pick the Jamabandi year you want to check from the available years.",
@@ -1170,7 +1170,7 @@
       "loadingSearch": "Fetching the record from HimBhoomi…",
       "loadingShort": "Loading…",
       "openOfficial": "Open official HimBhoomi",
-      "recordChooserBody": "Choose Jamabandi or Shajra Nasab. For Jamabandi, choose Khewat, Khatauni or Khasra and then its HimBhoomi-populated number. For Shajra Nasab, enter the name.",
+      "recordChooserBody": "Choose Jamabandi or Shajra Nasab. For Jamabandi, choose Khewat, Khatauni or Khasra and then its HimBhoomi-populated number. For Shajra Nasab, enter a name if the official form provides that field.",
       "choose": "Select an option",
       "loadRecord": "Load official record",
       "nakalReady": "Official Nakal record",
@@ -1256,7 +1256,7 @@
         },
         "b": {
           "q": "Can I search for a Himachal Jamabandi by owner name?",
-          "a": "After choosing the district, tehsil, revenue village and Jamabandi year, use the owner-name option if HimBhoomi offers it. Match the name against the recorded particulars. If the option is absent, use a Khewat, Khatauni or Khasra number."
+          "a": "A name-entry field may be available after you choose Shajra Nasab. That is not a universal owner-name search across Jamabandi records. For a Jamabandi, select the district, tehsil, revenue village and year, then use the Khewat, Khatauni or Khasra option offered by HimBhoomi. Confirm any name match against the full record; names alone may be shared or spelled differently."
         },
         "c": {
           "q": "Why does the Jamabandi year list change by village?",
@@ -1291,7 +1291,7 @@
       "page": "Page {page}"
     },
     "howTitle": "How to find a Himachal Jamabandi Nakal online",
-    "howBody": "Select the district, tehsil or sub-tehsil, revenue village and a Jamabandi year offered for that village. Then choose the record type and identifier supplied by HimBhoomi, complete its CAPTCHA and load the Nakal. Keep the receipt number and note the displayed data-update date. This search helps you view a record; it does not by itself issue a certified copy.",
+    "howBody": "Select the district, tehsil or sub-tehsil, revenue village and a Jamabandi year offered for that village. Then choose the record type and identifier supplied by HimBhoomi, complete its CAPTCHA and load the record. If you choose Shajra Nasab and a name field is provided, enter the name there; this is not a guaranteed owner-name search across all Jamabandis. Keep the receipt number and note the displayed data-update date. This search helps you view a record; it does not by itself issue a certified copy.",
     "whatTitle": "What to look for in the record",
     "whatBody": "Read the whole RoR, not just the seller’s name. Confirm the village, Hadbast number, Jamabandi year and area unit; compare every recorded owner and fractional share; read the cultivator/occupant entry separately; match the full Khasra number (including subdivisions and any ULPIN shown), area, land classification and irrigation details; then retrieve every mutation or other order mentioned in the remarks. Check whether a mutation is pending, attested, rejected or superseded. A mutation is a revenue entry and does not by itself cure a defective deed or settle every title dispute. For a legally valid updated copy, the Revenue Department’s 5 September 2025 Gazette notification permits obtaining Jamabandi through the e-District portal. The notified charge is ₹50 per application for one Khata; the Lok Mitra Kendra charge is ₹20 per page. Check current service availability and obtain professional advice for a transaction.",
     "captchaNote": "The CAPTCHA is controlled by HimBhoomi and cannot be bypassed or automated. If the CAPTCHA image does not load or the code is not accepted, use the New code button to request a fresh one. If HimBhoomi is temporarily unavailable, the search will show an error — this is a condition of the official portal and is outside our control.",
@@ -1311,7 +1311,7 @@
       "two": {
         "label": "Step 2",
         "title": "Load the official record",
-        "body": "Choose the Jamabandi record and its available search option. Enter the Khewat, Khatauni or Khasra number when requested, then complete the HimBhoomi CAPTCHA."
+        "body": "Choose Jamabandi or Shajra Nasab from the official options. For Jamabandi, enter the Khewat, Khatauni or Khasra identifier offered for that village; for Shajra Nasab, enter a name only if the official form displays that field. Then complete the HimBhoomi CAPTCHA."
       },
       "three": {
         "label": "Step 3",
@@ -1352,7 +1352,9 @@
       }
     },
     "helpTitle": "If the search does not proceed",
-    "helpBody": "If the village or year is missing, check the revenue-village name and Hadbast number on an older Jamabandi or deed; a nearby town name may not be the revenue estate name. Availability can also be affected by settlement operations, incomplete digitisation or delays importing data from the tehsil server. If a year is listed but the record is old, note the displayed data/import date and receipt number, then ask the concerned Patwari or Tehsil Revenue Office whether a later Jamabandi or mutation has been entered. For an official copy, use the prescribed e-District or Lok Mitra Kendra route. A missing option, stale entry or portal error does not mean the land has no record or ownership."
+    "helpBody": "If the village or year is missing, check the revenue-village name and Hadbast number on an older Jamabandi or deed; a nearby town name may not be the revenue estate name. Availability can also be affected by settlement operations, incomplete digitisation or delays importing data from the tehsil server. If a year is listed but the record is old, note the displayed data/import date and receipt number, then ask the concerned Patwari or Tehsil Revenue Office whether a later Jamabandi or mutation has been entered. For an official copy, use the prescribed e-District or Lok Mitra Kendra route. A missing option, stale entry or portal error does not mean the land has no record or ownership.",
+    "nameSearchTitle": "Can you search Himachal land records online by owner name?",
+    "nameSearchBody": "HimBhoomi may show a name-entry field when you choose Shajra Nasab. This is a genealogy/lineage record option, not a guaranteed owner-name search across every Jamabandi. For a Jamabandi, first identify the correct district, tehsil and revenue village, then use the Khewat, Khatauni or Khasra option actually supplied for that village. If you only have a person’s name, use it as a lead and confirm the village, parentage and parcel details against the current Jamabandi or a certified copy. A missing name option or no result does not prove that the person owns no land."
   },
   "LandTypes": {
     "irrigated": "Irrigated",
