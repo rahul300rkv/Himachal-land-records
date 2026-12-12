@@ -410,7 +410,7 @@
       },
       "valuation": {
         "q": "How does the circle rate help estimate stamp duty?",
-        "a": "Use the notice to estimate the assessed value of the property. Then enter that value and the agreed price in the stamp duty calculator for a sale-deed estimate."
+        "a": "A circle-rate notice helps identify a notified valuation reference for the location and category. The value used for registration can depend on the consideration stated in the deed and the market value determined under applicable rules. Use the stamp-duty calculator only as an estimate, and confirm the current rate and valuation treatment with the Sub-Registrar before execution."
       },
       "missing": {
         "q": "What if the PDF does not list my village?",
@@ -418,11 +418,11 @@
       },
       "update": {
         "q": "How often are circle rates updated?",
-        "a": "Circle rates in Himachal Pradesh are revised periodically by the state government. The effective period is printed in the official schedule PDF. Download the most recent notice for your Sub-Registrar office and verify its effective date before using it for a transaction. Rates in force at the date of registration are the ones that apply."
+        "a": "Circle-rate schedules are issued or revised by the competent authorities from time to time. There is no safe assumption that every district or SRO changes on the same date. Check the effective period printed in the notice for the relevant office and transaction date; the upload date in the result list is not the effective date."
       },
       "convert": {
         "q": "How do I apply the rate to a plot in kanal?",
-        "a": "If the circle-rate schedule states a rate per square metre, convert the recorded area to square metres first using the Himachal converter. Multiply the converted area by the rate to get the circle-rate value. Then compare that value with the agreed sale price to determine which is higher — the higher figure is the base for stamp duty."
+        "a": "First convert the land area into the exact unit printed beside the rate in the official schedule. Multiply only after confirming the matching revenue estate, category and effective period. This gives an indicative calculation, not a final government valuation or stamp-duty assessment; the SRO must confirm the applicable entry and rules."
       },
       "road": {
         "q": "Does road distance affect circle rates in Himachal Pradesh?",
@@ -442,10 +442,7 @@
     "categoryTitle": "Land category, road access and location",
     "categoryBody": "Himachal schedules may distinguish agricultural land, orchard, residential or commercial use and may further vary rates by revenue estate, locality or distance from a metalled road. Read the current Jamabandi classification and the exact wording and notes in the notified schedule together. Physical access, road frontage and distance bands can affect which row is relevant; do not estimate a road-distance category from a map screenshot alone. If the land-use entry, actual use and proposed transaction do not align, seek written clarification from the SRO before relying on a figure.",
     "metaTitle": "Himachal Pradesh Land Circle Rates | District & SRO-wise Official PDFs",
-    "metaDescription": "Find Himachal Pradesh land circle rates by district and Sub-Registrar Office. Check the official MEGH PDF for revenue village, land category, road-distance band, effective date and rate unit.",
-    "questions.valuation.a": "A circle-rate notice helps identify a notified valuation reference for the location and category. The value used for registration can depend on the consideration stated in the deed and the market value determined under applicable rules. Use the stamp-duty calculator only as an estimate, and confirm the current rate and valuation treatment with the Sub-Registrar before execution.",
-    "questions.convert.a": "First convert the land area into the exact unit printed beside the rate in the official schedule. Multiply only after confirming the matching revenue estate, category and effective period. This gives an indicative calculation, not a final government valuation or stamp-duty assessment; the SRO must confirm the applicable entry and rules.",
-    "questions.update.a": "Circle-rate schedules are issued or revised by the competent authorities from time to time. There is no safe assumption that every district or SRO changes on the same date. Check the effective period printed in the notice for the relevant office and transaction date; the upload date in the result list is not the effective date."
+    "metaDescription": "Find Himachal Pradesh land circle rates by district and Sub-Registrar Office. Check the official MEGH PDF for revenue village, land category, road-distance band, effective date and rate unit."
   },
   "MapExplorer": {
     "plotCard": {
