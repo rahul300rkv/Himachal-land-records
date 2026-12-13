@@ -426,7 +426,7 @@ export default async function GuidePage({ params }: Props) {
       {/* Sections */}
       <div className="mt-10 space-y-8">
         {guide.sections.map((section, index) => (
-          <>
+          <div key={section.title.en} className="contents">
           <section
             key={section.title.en}
             id={`section-${index + 1}`}
@@ -450,7 +450,7 @@ export default async function GuidePage({ params }: Props) {
               />
             </figure>
           )}
-          </>
+          </div>
         ))}
       </div>
 
