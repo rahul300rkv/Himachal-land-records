@@ -1114,19 +1114,19 @@ export const BLOG_GUIDES: BlogGuide[] = [
       hi: 'हिमाचल प्रदेश के खसरा भूखंड और ततीमा शैली का चित्रित नक्शा',
     },
     publishedAt: '2026-11-27T16:00:00+05:30',
-    updatedAt: '2026-12-11T01:05:00+05:30',
+    updatedAt: '2026-12-14T12:00:00+05:30',
     readTime: { en: '7 minute guide', hi: '7 मिनट की मार्गदर्शिका' },
     title: {
-      en: 'eHimBhoomi Himachal Pradesh: Official Jamabandi & Land Records Guide',
-      hi: 'eHimBhoomi हिमाचल प्रदेश: आधिकारिक जमाबंदी और भूमि रिकॉर्ड गाइड',
+      en: 'eHimBhoomi Himachal Pradesh: How to Check Jamabandi Online',
+      hi: 'eHimBhoomi हिमाचल प्रदेश: ऑनलाइन जमाबंदी कैसे देखें',
     },
     summary: {
-      en: 'Learn how to use eHimBhoomi in Himachal Pradesh to find Jamabandi (Record of Rights), choose the correct district, tehsil and revenue village, read Khasra and mutation entries, check available BhuNaksha maps, and obtain a certified copy when an online view is not enough.',
-      hi: 'हिमाचल प्रदेश में eHimBhoomi से जमाबंदी (अधिकार अभिलेख) कैसे खोजें, सही जिला-तहसील और राजस्व गाँव कैसे चुनें, खसरा व इंतकाल प्रविष्टियाँ कैसे पढ़ें, उपलब्ध BhuNaksha नक्शा कैसे देखें और प्रमाणित नकल कब लें—यह जानें।',
+      en: 'Find the official eHimBhoomi Himachal Pradesh land-record service and learn how to check Jamabandi online. Follow the district, tehsil and village search steps, understand Khasra and mutation entries, check available BhuNaksha maps, and know when to obtain a legally valid copy.',
+      hi: 'हिमाचल प्रदेश के आधिकारिक eHimBhoomi सेवा पर जमाबंदी ऑनलाइन कैसे देखें, सही जिला, तहसील और राजस्व गाँव कैसे चुनें, खसरा व इंतकाल प्रविष्टियाँ कैसे समझें और प्रमाणित नकल कब लें—यह चरण-दर-चरण जानें।',
     },
     intro: {
-      en: 'eHimBhoomi is the Himachal Pradesh Revenue Department’s citizen-services route for accessing available land-record services. If you are searching for eHimBhoomi Himachal Pradesh, online Jamabandi, HimBhoomi or HP Bhulekh, this guide walks through the official starting points and the information you should have ready. A typical Jamabandi lookup uses the district, tehsil or sub-tehsil, revenue village and record year; available options depend on the location and digitisation status. You will also learn how to interpret Record of Rights (RoR), Khewat, Khatauni, Khasra and mutation references, and how BhuNaksha fits into the check. HimLand Check is an independent information and preliminary-assessment platform—not a government portal. It does not issue certified records, determine title or replace a registered deed, official demarcation or professional advice.',
-      hi: 'eHimBhoomi हिमाचल प्रदेश राजस्व विभाग की नागरिक सेवा व्यवस्था है, जहाँ उपलब्ध भूमि रिकॉर्ड सेवाओं तक पहुँचा जा सकता है। यदि आप eHimBhoomi, ऑनलाइन जमाबंदी, HimBhoomi या HP Bhulekh खोज रहे हैं, तो यह गाइड आधिकारिक शुरुआत और आवश्यक विवरण समझाती है। सामान्य जमाबंदी खोज में जिला, तहसील/उप-तहसील, राजस्व गाँव और रिकॉर्ड वर्ष चुनना होता है; विकल्प स्थान और डिजिटलीकरण की स्थिति के अनुसार बदल सकते हैं। इसमें RoR, खेवट, खतौनी, खसरा, इंतकाल और BhuNaksha की भूमिका भी समझाई गई है। HimLand Check स्वतंत्र सूचना और प्रारंभिक आकलन प्लेटफ़ॉर्म है—सरकारी पोर्टल नहीं; यह प्रमाणित नकल जारी या स्वामित्व निर्धारित नहीं करता।'
+      en: 'Looking for eHimBhoomi in Himachal Pradesh? Start with the official Revenue Department service to view available Jamabandi (Record of Rights) and related land records. This guide shows how to reach the correct service, select the district, tehsil or sub-tehsil, revenue village and record year, and understand the entries you find. It also explains Khewat, Khatauni, Khasra, mutation references and the role of BhuNaksha, including what an online view can and cannot establish. Availability depends on the village and digitisation status. HimLand Check is an independent information and preliminary-assessment platform—not a government portal. It does not issue certified records, determine title or replace a registered deed, official demarcation or professional advice.',
+      hi: 'हिमाचल प्रदेश में ऑनलाइन जमाबंदी देखने के लिए आधिकारिक eHimBhoomi सेवा से शुरुआत करें। यह गाइड सही सेवा तक पहुँचने, जिला, तहसील/उप-तहसील, राजस्व गाँव और रिकॉर्ड वर्ष चुनने तथा उपलब्ध प्रविष्टियाँ समझने के चरण बताती है। इसमें RoR, खेवट, खतौनी, खसरा, इंतकाल और BhuNaksha की भूमिका भी समझाई गई है। रिकॉर्ड की उपलब्धता गाँव और डिजिटलीकरण की स्थिति पर निर्भर करती है। HimLand Check स्वतंत्र सूचना और प्रारंभिक आकलन प्लेटफ़ॉर्म है—सरकारी पोर्टल नहीं; यह प्रमाणित नकल जारी या स्वामित्व निर्धारित नहीं करता।'
     },
     sections: [
       {
