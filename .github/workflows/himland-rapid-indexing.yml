@@ -1,0 +1,116 @@
+name: HimLand Rapid Indexing
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "public/**"
+      - "messages/**"
+      - "next.config.ts"
+  schedule:
+    - cron: "17 */6 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: himland-rapid-indexing
+  cancel-in-progress: true
+
+jobs:
+  submit-sitemap:
+    name: Validate sitemap and notify Google
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SITEMAP_URL: https://himachal-land-records.vercel.app/sitemap.xml
+      GSC_SITE_URL: ${{ secrets.GSC_SITE_URL }}
+      GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+    steps:
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install API client
+        run: python -m pip install --disable-pip-version-check requests google-auth
+
+      - name: Validate sitemap and submit it to Search Console
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import sys
+          from urllib.parse import quote
+          import requests
+          import xml.etree.ElementTree as ET
+
+          sitemap_url = os.environ["SITEMAP_URL"]
+          timeout = 25
+          session = requests.Session()
+          session.headers.update({"User-Agent": "HimLandRapidIndexer/1.0 (+https://himachal-land-records.vercel.app)"})
+          visited = set()
+          page_urls = set()
+
+          def read_sitemap(url):
+              if url in visited:
+                  return
+              visited.add(url)
+              response = session.get(url, timeout=timeout)
+              response.raise_for_status()
+              root = ET.fromstring(response.content)
+              kind = root.tag.rsplit("}", 1)[-1]
+              locs = [node.text.strip() for node in root.findall(".//{*}loc") if node.text]
+              if kind == "sitemapindex":
+                  for child in locs:
+                      read_sitemap(child)
+              elif kind == "urlset":
+                  page_urls.update(locs)
+              else:
+                  raise RuntimeError(f"Unsupported sitemap root element: {kind}")
+
+          print(f"Checking sitemap: {sitemap_url}")
+          read_sitemap(sitemap_url)
+          if not page_urls:
+              raise RuntimeError("The sitemap loaded but contained no page URLs.")
+          print(f"PASS: {len(visited)} sitemap file(s), {len(page_urls)} unique page URL(s).")
+
+          bad = []
+          for url in sorted(page_urls):
+              if not url.startswith("https://"):
+                  bad.append((url, "not HTTPS"))
+          if bad:
+              for url, reason in bad[:20]:
+                  print(f"WARNING: {reason}: {url}")
+              print(f"WARNING: {len(bad)} URL(s) need review.")
+
+          service_account_json = os.environ.get("GSC_SERVICE_ACCOUNT_JSON", "").strip()
+          site_url = os.environ.get("GSC_SITE_URL", "").strip()
+          if not service_account_json or not site_url:
+              print("Google submission skipped: add GSC_SERVICE_ACCOUNT_JSON and GSC_SITE_URL repository secrets.")
+              print("The sitemap was still validated. This workflow does not claim that Google indexed these URLs.")
+              sys.exit(0)
+
+          from google.oauth2 import service_account
+          from google.auth.transport.requests import AuthorizedSession
+
+          info = json.loads(service_account_json)
+          credentials = service_account.Credentials.from_service_account_info(
+              info,
+              scopes=["https://www.googleapis.com/auth/webmasters"],
+          )
+          authed = AuthorizedSession(credentials)
+          endpoint = (
+              "https://www.googleapis.com/webmasters/v3/sites/"
+              + quote(site_url, safe="")
+              + "/sitemaps/"
+              + quote(sitemap_url, safe="")
+          )
+          result = authed.put(endpoint, timeout=timeout)
+          if result.status_code not in (200, 204):
+              raise RuntimeError(f"Search Console sitemap submission failed ({result.status_code}): {result.text[:1000]}")
+          print(f"SUCCESS: submitted sitemap to Google Search Console for property {site_url}.")
+          print("Sitemap submission requests discovery; it does not guarantee crawling or indexing.")
+          PY
