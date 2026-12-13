@@ -12,8 +12,8 @@ type Props = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const title = locale === 'hi'
-    ? 'हिमाचल भूमि क्षेत्र कन्वर्टर: बीघा, बिस्वा, कनाल और मरला | HimLand Check'
-    : 'HP Land Area Converter: Bigha, Biswa, Kanal & Marla to Sq Ft | HimLand Check';
+    ? 'हिमाचल भूमि माप कन्वर्टर: बीघा, बिस्वा, कनाल और मरला | HimLand Check'
+    : 'Himachal Land Measurement Converter: Bigha, Biswa, Kanal & Marla | HimLand Check';
   const description = locale === 'hi'
     ? 'हिमाचल प्रदेश की भूमि माप इकाइयों को बदलें। बीघा, बिस्वा, कनाल, मरला और ई-हिमभूमि के हेक्टेयर–आर–सेंटीआर प्रारूप जैसे 0-08-09 की गणना करें।'
     : 'Convert Himachal Pradesh land units accurately. Instant Bigha to Sq Ft (8,712 sq ft), Biswa, Kanal, Marla, and eHimBhoomi Hectare calculator for all 12 HP districts.';

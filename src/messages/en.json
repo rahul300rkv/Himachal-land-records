@@ -1,8 +1,8 @@
 {
   "Metadata": {
     "siteName": "HimLand Check",
-    "title": "Himachal Land Records, Jamabandi & BhuNaksha | HimLand Check",
-    "description": "Search Himachal Bhulekh and Jamabandi records through eHimBhoomi. Check BhuNaksha plot maps and circle rates before you buy. Independent site, not a government portal."
+    "title": "Himachal Land Records – Check Jamabandi and BhuNaksha | HimLand Check",
+    "description": "Explore Himachal Pradesh land records, search Jamabandi and Bhulekh details, compare Khasra parcels on BhuNaksha, review mutations and check land before you buy. Independent platform, not a government portal."
   },
   "Navigation": {
     "circleRates": "Circle rates",
@@ -114,8 +114,8 @@
   "Home": {
     "findJamabandi": "Find your Himachal Jamabandi Nakal",
     "hero": {
-      "title": "Search Himachal Pradesh Land Records & Jamabandi",
-      "subtitle": "Find available Himachal Bhulekh and Jamabandi records by district, tehsil and revenue village. Then compare the BhuNaksha plot map or review a Jamabandi PDF before you make decisions.",
+      "title": "Himachal Pradesh Land Records – Check Jamabandi, Ownership & BhuNaksha Online",
+      "subtitle": "Search available Himachal land records by district, tehsil and revenue village. Read Jamabandi and mutation entries, compare Khasra parcels on BhuNaksha, and review key documents before making a land decision.",
       "searchTitle": "Find Jamabandi by district, tehsil and village",
       "searchHint": "",
       "submit": "Continue to search",
@@ -316,7 +316,7 @@
   "Tools": {
     "eyebrow": "Himachal land toolkit",
     "title": "Himachal Land Record Tools",
-    "intro": "Search Bhulekh records through eHimBhoomi, check Jamabandi nakal, open BhuNaksha plot maps, compare circle rates and calculate land costs in one place.",
+    "intro": "Explore Himachal Pradesh land records in one place: search Jamabandi and Bhulekh through eHimBhoomi, review ownership and mutation entries, open BhuNaksha Khasra maps, convert local land measurements and check circle rates before a purchase.",
     "open": "Open tool",
     "items": {
       "verify": {
@@ -1137,7 +1137,7 @@
   },
   "Search": {
     "title": "Himachal Pradesh Jamabandi Search Online | Bhulekh Land Records",
-    "metaTitle": "Himachal Jamabandi Online Search | Bhulekh & Land Records",
+    "metaTitle": "Himachal Land Records – Search Jamabandi, Bhulekh & Khasra Online",
     "subtitle": "Choose your district, tehsil, revenue village and available Jamabandi year. Then select the record type and identifier offered for that village. Start with the form below; a name field may appear under Shajra Nasab, but Jamabandi lookup generally uses Khewat, Khatauni or Khasra.",
     "lookupExample": {
       "title": "Example: Find a Jamabandi by Khasra number",
@@ -1804,8 +1804,8 @@
   },
   "Marketplace": {
     "title": "Land for Sale in Himachal Pradesh",
-    "subtitle": "Himachal Pradesh land for sale, where listings can be checked against the official records. Give a khasra number and your plot is placed on the official BhuNaksha map.",
-    "metaDescription": "Browse land for sale in Himachal Pradesh and use Jamabandi, Bhulekh and BhuNaksha tools to decide what needs verification. Independent platform, not a government website.",
+    "subtitle": "Explore community-submitted land listings in Himachal Pradesh. Where a seller provides a Khasra number, use the linked BhuNaksha map and Jamabandi tools to investigate the parcel. Listings are not proof of ownership or legal eligibility.",
+    "metaDescription": "Explore land for sale in Himachal Pradesh and use Jamabandi, Bhulekh and BhuNaksha tools to check parcel details before contacting a seller. Community listings may vary; independently verify ownership and Section 118 eligibility. Independent platform, not a government website.",
     "listLand": "List your land",
     "demoNotice": "Demo mode: showing fictional sample listings.",
     "notice": "Listings are posted by third parties. We do not own or inspect the land. Verify the land record and the seller yourself before you pay any money.",
