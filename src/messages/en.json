@@ -1136,9 +1136,9 @@
     }
   },
   "Search": {
-    "title": "Himachal Pradesh Jamabandi Search Online | Bhulekh Land Records",
-    "metaTitle": "Himachal Land Records – Search Jamabandi, Bhulekh & Khasra Online",
-    "subtitle": "Choose your district, tehsil, revenue village and available Jamabandi year. Then select the record type and identifier offered for that village. Start with the form below; a name field may appear under Shajra Nasab, but Jamabandi lookup generally uses Khewat, Khatauni or Khasra.",
+    "title": "Himachal Jamabandi Online – Search Jamabandi Nakal",
+    "metaTitle": "Himachal Jamabandi Online – Search Jamabandi Nakal | HimLand Check",
+    "subtitle": "Search Himachal Pradesh Jamabandi records online. Select your district, tehsil and revenue village, then choose an available Jamabandi year and the Khewat, Khatauni or Khasra identifier offered by HimBhoomi. A name field may appear for Shajra Nasab, but owner-name search is not available for every Jamabandi.",
     "lookupExample": {
       "title": "Example: Find a Jamabandi by Khasra number",
       "location": "Use the district, tehsil and revenue village printed at the top of an older Nakal. Then pick the Jamabandi year you want to check from the available years.",
