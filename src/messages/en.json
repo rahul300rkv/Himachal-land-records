@@ -478,8 +478,8 @@
       "share": "Share plot"
     },
     "eyebrow": "Map tool",
-    "title": "Himachal Pradesh BhuNaksha Online – Search Khasra Map",
-    "intro": "Find your Himachal Pradesh land parcel by district, tehsil, revenue village and Khasra number. Start with the search below to view available BhuNaksha map data and open the official plot report.",
+    "title": "BhuNaksha HP Map – View Himachal Land Maps Online",
+    "intro": "Use the BhuNaksha HP map to find an available land parcel in Himachal Pradesh. Select the district, tehsil or sub-tehsil and revenue village, then enter the complete Khasra number to check the mapped plot and open its official BhuNaksha report. Map coverage varies by village.",
     "formTitle": "Locate your plot",
     "formIntro": "Choose the official BhuNaksha location in order. The report opens directly for the selected plot.",
     "districtLabel": "District",
@@ -510,20 +510,20 @@
       "mapAlt": "Sample Himachal Pradesh BhuNaksha report with a parcel map and plot details."
     },
     "overview": {
-      "title": "Himachal Pradesh BhuNaksha overview",
-      "body": "Select the district, tehsil or sub-tehsil and revenue village recorded in your Jamabandi. Enter the complete Khasra number to view the parcel on the map and open its official BhuNaksha plot report. Map availability depends on the village's published digital cadastral data.",
-      "identify": "Start with the exact revenue location and Khasra or subdivision number.",
-      "compare": "Use the map result as a location reference before checking the records and the plot position on the ground."
+      "title": "How to use the BhuNaksha HP map",
+      "body": "The BhuNaksha HP map helps you locate a Khasra parcel in the available digital cadastral map for a Himachal Pradesh revenue village. Match the district, tehsil or sub-tehsil and village with your Jamabandi, then enter the full Khasra number, including any subdivision. Where digital parcel data has been published, you can view the mapped plot and open its official report. Coverage and detail vary by village.",
+      "identify": "Use the exact district, tehsil, revenue village and complete Khasra number shown in your Jamabandi.",
+      "compare": "Treat the map as a location reference. Cross-check the Jamabandi, Tatima and field position separately; the map alone does not establish ownership or a legally settled boundary."
     },
     "faq": {
       "title": "Frequently asked questions",
       "plotNumber": {
-        "question": "How can I check a Khasra map online in Himachal Pradesh?",
-        "answer": "Choose the district, tehsil or sub-tehsil and village in the map tool, then enter the Khasra number exactly as written in the Jamabandi, including a slash such as 128/2. The map is available only where the village has digitised BhuNaksha data."
+        "question": "How can I view the BhuNaksha HP map online?",
+        "answer": "Open the map tool, select the district, tehsil or sub-tehsil and revenue village, then enter the complete Khasra number exactly as it appears in the Jamabandi, including a subdivision such as 128/2. If digital cadastral data is available for that village, you can view the parcel and open its official BhuNaksha plot report."
       },
       "openReport": {
         "question": "Where do I find the Khasra number and open its plot map?",
-        "answer": "The Khasra number is normally printed in the current Jamabandi or other revenue record. Select the same district, tehsil and village here, enter the number, and choose Open map report. The official viewer may open in a new tab; use the browser print option only after it loads successfully."
+        "answer": "Find the Khasra number in the current Jamabandi or another revenue record. Select the same district, tehsil and revenue village in the BhuNaksha HP map, enter the complete number and choose Open map report. The official viewer may open in a new tab; use its print option only after the report loads successfully."
       },
       "missingReport": {
         "question": "Why is my Khasra not showing on BhuNaksha?",
