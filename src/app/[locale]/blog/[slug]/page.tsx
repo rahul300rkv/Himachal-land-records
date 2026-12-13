@@ -328,10 +328,38 @@ export default async function GuidePage({ params }: Props) {
           </a>
         )}
         {slug === 'ehimbhoomi-himachal-land-records-guide' && (
-          <a href="https://himbhoomilmk.nic.in/viewlandrecords.aspx" className="mt-3 inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-primary underline underline-offset-4">
-            {language === 'hi' ? 'आधिकारिक हिमभूमि जमाबंदी खोज खोलें' : 'Open the official HimBhoomi Jamabandi search'}
-            <ExternalLink className="size-4" aria-hidden="true" />
-          </a>
+          <section className="mt-6 rounded-2xl border border-primary/20 bg-muted/40 p-5 sm:p-6" aria-label={language === 'hi' ? 'जमाबंदी खोज शुरू करें' : 'Start your Jamabandi lookup'}>
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <div className="max-w-xl">
+                <h2 className="text-lg font-semibold text-foreground">
+                  {language === 'hi' ? 'जमाबंदी देखने का सबसे सीधा रास्ता' : 'The quickest way to view a Jamabandi'}
+                </h2>
+                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                  {language === 'hi'
+                    ? 'आधिकारिक रिकॉर्ड के लिए पहले सरकारी खोज खोलें। रिकॉर्ड समझने या आगे की जाँच व्यवस्थित करने के लिए HimLand Check का उपयोग अलग से करें।'
+                    : 'Open the government search first for the source record. Use HimLand Check separately when you need help exploring or understanding the information.'}
+                </p>
+              </div>
+              <div className="flex shrink-0 flex-col gap-2 sm:min-w-52">
+                <a href="https://himbhoomilmk.nic.in/viewlandrecords.aspx" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90">
+                  {language === 'hi' ? 'आधिकारिक जमाबंदी खोजें' : 'Official Jamabandi search'}
+                  <ExternalLink className="size-4" aria-hidden="true" />
+                </a>
+                <a href={`/${locale}/search`} className="inline-flex min-h-11 items-center justify-center rounded-lg border bg-background px-4 py-2 text-sm font-semibold text-foreground hover:bg-muted">
+                  {language === 'hi' ? 'HimLand Check पर खोजें' : 'Search with HimLand Check'}
+                  <ArrowRight className="size-4" aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+            <ol className="mt-5 grid gap-3 border-t pt-4 text-sm sm:grid-cols-3">
+              <li className="flex gap-2"><span className="font-semibold text-primary">1.</span><span className="text-muted-foreground">{language === 'hi' ? 'जिला और तहसील/उप-तहसील चुनें।' : 'Choose the district and tehsil/sub-tehsil.'}</span></li>
+              <li className="flex gap-2"><span className="font-semibold text-primary">2.</span><span className="text-muted-foreground">{language === 'hi' ? 'राजस्व गाँव और उपलब्ध जमाबंदी वर्ष चुनें।' : 'Select the revenue village and available Jamabandi year.'}</span></li>
+              <li className="flex gap-2"><span className="font-semibold text-primary">3.</span><span className="text-muted-foreground">{language === 'hi' ? 'खाता/खेवट, खसरा और डेटा तिथि नोट करें।' : 'Note the Khata/Khewat, Khasra and displayed data date.'}</span></li>
+            </ol>
+            <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+              {language === 'hi' ? 'गाँव और रिकॉर्ड वर्ष के अनुसार विकल्प अलग हो सकते हैं। HimLand Check सरकारी पोर्टल नहीं है।' : 'Available options can vary by village and record year. HimLand Check is not a government portal.'}
+            </p>
+          </section>
         )}
       </header>
 
@@ -363,7 +391,7 @@ export default async function GuidePage({ params }: Props) {
         </ol>
       </nav>
 
-      {guide.relatedTools && guide.relatedTools.length > 0 && (
+      {guide.relatedTools && guide.relatedTools.length > 0 && slug !== 'ehimbhoomi-himachal-land-records-guide' && (
         <section className="mt-8 rounded-xl border bg-muted/40 p-5 sm:p-6" aria-labelledby="related-tools-title">
           <h2 id="related-tools-title" className="text-xl font-serif text-foreground">
             {language === 'hi' ? 'इस प्रक्रिया के लिए उपयोगी भूमि रिकॉर्ड टूल' : 'Useful land-record tools for this process'}
@@ -381,7 +409,7 @@ export default async function GuidePage({ params }: Props) {
         </section>
       )}
 
-      {guide.secondaryImage && (
+      {guide.secondaryImage && slug !== 'ehimbhoomi-himachal-land-records-guide' && (
         <figure className="relative mt-8 aspect-[4/3] overflow-hidden rounded-3xl border bg-muted shadow-[8px_9px_0_rgba(42,16,45,0.08)] sm:aspect-[16/8]">
           <Image
             src={guide.secondaryImage}
@@ -410,6 +438,17 @@ export default async function GuidePage({ params }: Props) {
               <div className="min-w-0 flex-1">{renderSectionContent(language, locale, section)}</div>
             </div>
           </section>
+          {slug === 'ehimbhoomi-himachal-land-records-guide' && index === 3 && guide.secondaryImage && (
+            <figure className="relative mt-8 aspect-[4/3] overflow-hidden rounded-3xl border bg-muted shadow-[8px_9px_0_rgba(42,16,45,0.08)] sm:aspect-[16/8]">
+              <Image
+                src={guide.secondaryImage}
+                alt={guide.secondaryImageAlt?.[language] ?? guide.title[language]}
+                fill
+                sizes="(min-width: 1024px) 896px, 100vw"
+                className="object-cover"
+              />
+            </figure>
+          )}
         ))}
       </div>
 
