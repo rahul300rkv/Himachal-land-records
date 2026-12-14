@@ -255,12 +255,7 @@ export default async function GuidePage({ params }: Props) {
       dateModified: modifiedAt,
       inLanguage: language === 'hi' ? 'hi-IN' : 'en-IN',
       mainEntityOfPage: articleUrl,
-      author: {
-        '@type': 'Organization',
-        name: 'HimLand Check',
-        url: absoluteUrl('/'),
-        knowsAbout: ['Himachal Pradesh land records', 'Jamabandi', 'BhuNaksha', 'mutation and intkal', 'land purchase due diligence'],
-      },
+      author: { '@id': `${absoluteUrl('/')}#organization` },
       publisher: { '@id': `${absoluteUrl('/')}#organization` },
     },
     {
