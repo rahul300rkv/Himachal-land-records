@@ -30,9 +30,9 @@ export function ResultCard({ record }: { record: LandRecord }) {
   ].join(', ');
 
   return (
-    <article className="flex flex-col rounded-lg border bg-card p-5 shadow-sm transition-shadow hover:shadow-md">
+    <article className="flex min-w-0 flex-col rounded-lg border bg-card p-4 shadow-sm transition-shadow hover:shadow-md sm:p-5">
       <header>
-        <h3 className="font-sans text-lg font-semibold leading-snug tracking-normal">{record.owner_name}</h3>
+        <h3 className="break-words font-sans text-lg font-semibold leading-snug tracking-normal [overflow-wrap:anywhere]">{record.owner_name}</h3>
         {record.father_name && (
           <p className="mt-0.5 text-sm text-muted-foreground">
             {t('fatherName')}: {record.father_name}

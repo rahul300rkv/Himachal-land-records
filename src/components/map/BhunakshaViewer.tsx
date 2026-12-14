@@ -61,14 +61,28 @@ export function BhunakshaViewer({ gisCode, plot, attribution, onShare, onStateCh
   const [state,        setState]        = useState<'loading' | 'ready' | 'error'>('loading');
   const [satellite,    setSatellite]    = useState(false);
   const [cadastralOpacity, setCadastralOpacity] = useState(80);
-  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [nativeFullscreen, setNativeFullscreen] = useState(false);
+  const [fallbackFullscreen, setFallbackFullscreen] = useState(false);
+  const isFullscreen = nativeFullscreen || fallbackFullscreen;
 
   /* ─── fullscreen API ─────────────────────────────────────────────── */
   function enterFullscreen() {
     const el = wrapperRef.current as WebkitEl | null;
     if (!el) return;
-    if (el.requestFullscreen)            void el.requestFullscreen();
-    else if (el.webkitRequestFullscreen) void el.webkitRequestFullscreen();
+    if (el.requestFullscreen) {
+      void el.requestFullscreen().catch(() => setFallbackFullscreen(true));
+    } else if (el.webkitRequestFullscreen) {
+      try {
+        const result = el.webkitRequestFullscreen();
+        if (result && typeof (result as Promise<void>).catch === 'function') {
+          void (result as Promise<void>).catch(() => setFallbackFullscreen(true));
+        }
+      } catch {
+        setFallbackFullscreen(true);
+      }
+    } else {
+      setFallbackFullscreen(true);
+    }
   }
   function exitFullscreen() {
     const doc = document as WebkitDoc;
@@ -81,7 +95,7 @@ export function BhunakshaViewer({ gisCode, plot, attribution, onShare, onStateCh
     function onFsChange() {
       const doc  = document as WebkitDoc;
       const fsEl = doc.fullscreenElement ?? doc.webkitFullscreenElement;
-      setIsFullscreen(fsEl === wrapperRef.current);
+      setNativeFullscreen(fsEl === wrapperRef.current);
     }
     document.addEventListener('fullscreenchange', onFsChange);
     document.addEventListener('webkitfullscreenchange', onFsChange);
@@ -90,6 +104,20 @@ export function BhunakshaViewer({ gisCode, plot, attribution, onShare, onStateCh
       document.removeEventListener('webkitfullscreenchange', onFsChange);
     };
   }, []);
+
+  useEffect(() => {
+    if (!fallbackFullscreen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') setFallbackFullscreen(false);
+    }
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [fallbackFullscreen]);
 
   /* ─── keyboard shortcut F ────────────────────────────────────────── */
   useEffect(() => {
@@ -409,11 +437,12 @@ export function BhunakshaViewer({ gisCode, plot, attribution, onShare, onStateCh
   return (
     <div
       ref={wrapperRef}
-      className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm"
-      style={isFullscreen ? { display: 'flex', flexDirection: 'column', borderRadius: 0, border: 'none' } : undefined}
+      className={isFullscreen
+        ? 'fixed inset-0 z-[1000] flex h-[100dvh] flex-col overflow-hidden bg-card'
+        : 'overflow-hidden rounded-2xl border border-border bg-card shadow-sm'}
     >
       {/* top map panel */}
-      <div className="flex shrink-0 items-center justify-between gap-3 border-b border-border/70 bg-card px-4 py-3 text-sm">
+      <div className="flex shrink-0 flex-col gap-3 border-b border-border/70 bg-card px-3 py-3 text-sm sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:px-4">
         <div className="flex min-w-0 items-center gap-2">
           <MapPinned className="size-4 shrink-0 text-primary" />
           <div className="min-w-0">
@@ -426,14 +455,14 @@ export function BhunakshaViewer({ gisCode, plot, attribution, onShare, onStateCh
           </div>
         </div>
 
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex w-full shrink-0 items-center justify-between gap-2 sm:w-auto sm:justify-end">
           {onShare && (
             <button
               type="button"
               onClick={() => void onShare()}
               aria-label={t('shareLink')}
               title={t('shareLink')}
-              className="inline-flex min-h-9 w-9 items-center justify-center rounded-full border bg-background transition-colors hover:bg-muted"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border bg-background transition-colors hover:bg-muted"
             >
               <Share2 className="size-4" aria-hidden="true" />
             </button>
@@ -442,7 +471,7 @@ export function BhunakshaViewer({ gisCode, plot, attribution, onShare, onStateCh
             type="button"
             onClick={() => setSatellite((v) => !v)}
             aria-pressed={satellite}
-            className="inline-flex min-h-9 items-center gap-1.5 rounded-full border bg-background px-3 text-sm font-semibold transition-colors hover:bg-muted"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-full border bg-background px-3 text-sm font-semibold transition-colors hover:bg-muted"
           >
             <Layers className="size-4" aria-hidden="true" />
             {satellite ? t('viewer.mapOnly') : t('viewer.satellite')}
