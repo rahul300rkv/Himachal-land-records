@@ -54,11 +54,7 @@ export default async function ToolsPage({ params }: Props) {
         operatingSystem: 'Any',
         isAccessibleForFree: true,
         inLanguage: locale,
-        provider: {
-          '@type': 'Organization',
-          name: 'HimLand Check',
-          url: absoluteUrl(locale, ''),
-        },
+        provider: { '@id': `${absoluteUrl('/')}#organization` },
       },
     })),
   };
