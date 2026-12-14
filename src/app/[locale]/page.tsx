@@ -26,8 +26,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   return (
     <main className="home-landing-page">
       <Hero />
-      <DueDiligence />
       <Features />
+      <DueDiligence />
       <HowItWorks />
       <WhatWeDo />
       <HomeExtraSections />

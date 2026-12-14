@@ -271,3 +271,141 @@
   .home-landing-page .due-diligence__card { transition: none; }
   .home-landing-page .due-diligence__card:hover { transform: none; }
 }
+
+
+/* Homepage visual hierarchy: preserve existing copy, theme tokens and hero artwork. */
+.home-landing-page {
+  isolation: isolate;
+}
+
+/* Let the existing location search sit across the lower edge of the unchanged hero. */
+.home-landing-page #land-search {
+  position: relative;
+  z-index: 5;
+  margin-top: -3.5rem;
+  border: 0;
+  background: transparent;
+  scroll-margin-top: 6rem;
+}
+.home-landing-page #land-search > .container {
+  padding-top: 0;
+  padding-bottom: 2.5rem;
+}
+.home-landing-page #land-search .land-search {
+  width: min(100%, 76rem);
+  margin-inline: auto;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  border-radius: 1.5rem;
+  border-color: hsl(var(--border) / .75);
+  background: hsl(var(--card) / .97);
+  box-shadow: 0 22px 60px hsl(var(--shadow-color) / .14);
+}
+
+/* Clear separation and consistent rhythm between the primary tool cards. */
+.home-landing-page section[aria-labelledby="home-tools-title"] {
+  padding-top: clamp(2.75rem, 5vw, 4.5rem);
+  padding-bottom: clamp(2.5rem, 4vw, 3.5rem);
+}
+.home-landing-page section[aria-labelledby="home-tools-title"] ul {
+  gap: 1.15rem;
+}
+.home-landing-page section[aria-labelledby="home-tools-title"] ul a {
+  min-height: 15rem;
+  border-radius: 1.35rem;
+  padding: clamp(1.25rem, 2.2vw, 1.8rem);
+  box-shadow: 0 10px 28px hsl(var(--shadow-color) / .055);
+}
+.home-landing-page section[aria-labelledby="home-tools-title"] ul a > span:first-child {
+  border-radius: 1rem;
+}
+
+/* Make the due-diligence checks read as one coherent decision sequence. */
+.home-landing-page .due-diligence {
+  padding-block: clamp(.5rem, 1.5vw, 1.25rem);
+}
+.home-landing-page .due-diligence .container {
+  padding-top: clamp(2.5rem, 5vw, 4rem);
+  padding-bottom: clamp(3rem, 5vw, 4.5rem);
+}
+.home-landing-page .due-diligence ol {
+  gap: 1rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+.home-landing-page .due-diligence__card {
+  min-height: 100%;
+  padding: clamp(1.35rem, 2.5vw, 2rem);
+  border-radius: 1.35rem;
+  box-shadow: 0 12px 32px hsl(var(--shadow-color) / .07);
+}
+.home-landing-page .due-diligence ol > li:nth-child(2) {
+  transform: none;
+}
+
+/* Keep the existing dark blueprint treatment, but connect the steps visually. */
+.home-landing-page .blueprint-grid {
+  padding-block: clamp(.5rem, 1.5vw, 1.25rem);
+}
+.home-landing-page .blueprint-grid .container {
+  padding-top: clamp(3rem, 5vw, 4.5rem);
+  padding-bottom: clamp(3rem, 5vw, 4.5rem);
+}
+.home-landing-page .blueprint-grid ol {
+  gap: 1rem;
+}
+.home-landing-page .blueprint-grid .concept-card {
+  min-height: 100%;
+  border-style: solid;
+  border-radius: 1.35rem;
+  background: hsl(var(--card) / .055);
+  box-shadow: inset 0 1px hsl(var(--primary-foreground) / .06);
+}
+
+/* Give the records glossary and guide library a calmer editorial rhythm. */
+.home-landing-page section.concept-grid:not(.blueprint-grid) {
+  background-color: hsl(var(--secondary) / .55);
+}
+.home-landing-page section[aria-labelledby="home-guides-title"] {
+  background: hsl(var(--background));
+}
+.home-landing-page section[aria-labelledby="home-guides-title"] ul a {
+  min-height: 100%;
+  border-radius: 1.1rem;
+  box-shadow: 0 8px 24px hsl(var(--shadow-color) / .045);
+}
+.home-landing-page section[aria-labelledby="home-guides-title"] ul a:hover {
+  box-shadow: 0 14px 32px hsl(var(--shadow-color) / .085);
+}
+.home-landing-page section[aria-labelledby="hp-land-records-guide"] {
+  padding-top: clamp(2rem, 4vw, 3.5rem);
+  padding-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+.home-landing-page section[aria-labelledby="hp-land-records-guide"] > div {
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+/* Keep the final legal notice and search action distinct and easy to scan. */
+.home-landing-page .container > .rounded-xl.border.border-notice-border {
+  box-shadow: 0 12px 32px hsl(var(--shadow-color) / .055);
+}
+.home-landing-page > section:last-child .concept-card {
+  border-radius: 1.5rem;
+  box-shadow: 0 12px 30px hsl(var(--shadow-color) / .1);
+}
+
+@media (max-width: 767px) {
+  .home-landing-page #land-search {
+    margin-top: -2rem;
+  }
+  .home-landing-page #land-search > .container {
+    padding-bottom: 1.5rem;
+  }
+  .home-landing-page section[aria-labelledby="home-tools-title"] ul a {
+    min-height: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-landing-page section[aria-labelledby="home-tools-title"] ul a,
+  .home-landing-page section[aria-labelledby="home-guides-title"] ul a {
+    transition: none;
+  }
+}
