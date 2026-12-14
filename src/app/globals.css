@@ -629,3 +629,222 @@
     padding-top: 1rem;
   }
 }
+
+
+/* Product-preview artwork used by the three homepage tool cards. */
+.home-landing-page .product-preview {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  min-height: 10.5rem;
+  overflow: hidden;
+  border: 1px solid rgba(42, 16, 45, .12);
+  border-radius: 1.05rem;
+  background: #eeeae3;
+}
+.home-landing-page .product-preview--record {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-content: start;
+  padding: 1rem 1.1rem;
+  background:
+    radial-gradient(ellipse at 90% 10%, rgba(229,165,42,.18), transparent 42%),
+    linear-gradient(135deg, #e9e4da, #f8f6f0);
+}
+.home-landing-page .preview-toolbar {
+  display: flex;
+  align-items: center;
+  gap: .3rem;
+  height: 1.15rem;
+  margin: -.15rem -.1rem .65rem;
+  border-bottom: 1px solid rgba(42,16,45,.12);
+}
+.home-landing-page .preview-toolbar span {
+  width: .35rem;
+  height: .35rem;
+  border-radius: 50%;
+  background: #b9b0a7;
+}
+.home-landing-page .preview-paper {
+  position: relative;
+  width: 78%;
+  min-height: 7.2rem;
+  margin-inline: auto;
+  padding: .8rem 1rem;
+  border: 1px solid rgba(42,16,45,.13);
+  border-radius: .25rem;
+  background: #fffefa;
+  box-shadow: 0 8px 20px rgba(42,16,45,.10);
+}
+.home-landing-page .preview-paper > i,
+.home-landing-page .preview-paper > b {
+  display: block;
+  height: .28rem;
+  margin-bottom: .42rem;
+  border-radius: 1rem;
+  background: #d8d1c7;
+}
+.home-landing-page .preview-paper > i { width: 42%; height: .42rem; background: #5b435d; }
+.home-landing-page .preview-paper > b:nth-of-type(1) { width: 88%; }
+.home-landing-page .preview-paper > b:nth-of-type(2) { width: 68%; }
+.home-landing-page .preview-paper > b:nth-of-type(3) { width: 78%; }
+.home-landing-page .preview-table {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: .25rem;
+  margin-top: .65rem;
+}
+.home-landing-page .preview-table span {
+  height: .72rem;
+  border: 1px solid #d9d3ca;
+  background: #f1eee8;
+}
+.home-landing-page .preview-stamp {
+  position: absolute;
+  right: 1rem;
+  bottom: .8rem;
+  padding: .22rem .45rem;
+  border: 1px solid rgba(47,102,91,.45);
+  color: #2f665b;
+  font-size: .55rem;
+  font-weight: 800;
+  letter-spacing: .13em;
+  transform: rotate(-8deg);
+}
+.home-landing-page .product-preview--map {
+  background:
+    linear-gradient(30deg, transparent 47%, rgba(255,255,255,.85) 48% 51%, transparent 52%),
+    linear-gradient(145deg, #dce7dc, #c9d9cd 58%, #e9e4d7);
+}
+.home-landing-page .map-parcel {
+  position: absolute;
+  border: 2px solid rgba(47,102,91,.72);
+  background: rgba(255,255,255,.27);
+  transform: rotate(-13deg) skewY(5deg);
+}
+.home-landing-page .parcel-a { left: 8%; top: 13%; width: 28%; height: 42%; }
+.home-landing-page .parcel-b { left: 37%; top: 7%; width: 28%; height: 46%; border-color: #a97726; background: rgba(242,193,92,.32); }
+.home-landing-page .parcel-c { left: 66%; top: 18%; width: 25%; height: 37%; }
+.home-landing-page .parcel-d { left: 24%; top: 57%; width: 43%; height: 31%; }
+.home-landing-page .map-road {
+  position: absolute;
+  z-index: 1;
+  width: 140%;
+  height: .7rem;
+  left: -15%;
+  background: rgba(255,255,255,.88);
+  border-block: 1px solid rgba(130,125,111,.22);
+}
+.home-landing-page .map-road--one { top: 48%; transform: rotate(-18deg); }
+.home-landing-page .map-road--two { top: 34%; transform: rotate(34deg); }
+.home-landing-page .map-pin {
+  position: absolute;
+  z-index: 2;
+  left: 49%;
+  top: 36%;
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  color: #fff;
+  background: #2a102d;
+  box-shadow: 0 4px 12px rgba(42,16,45,.25);
+  font-size: 1.2rem;
+}
+.home-landing-page .map-scale {
+  position: absolute;
+  right: .8rem;
+  bottom: .7rem;
+  z-index: 2;
+  padding: .25rem .45rem;
+  border-radius: .25rem;
+  color: #2a102d;
+  background: rgba(255,255,255,.88);
+  font-size: .55rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+.home-landing-page .product-preview--report {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse at 80% 18%, rgba(229,165,42,.2), transparent 38%),
+    linear-gradient(135deg, #e8e1d7, #f6f3ec);
+}
+.home-landing-page .report-sheet {
+  position: relative;
+  width: 56%;
+  min-height: 8.5rem;
+  padding: .9rem;
+  border: 1px solid rgba(42,16,45,.12);
+  border-radius: .35rem;
+  background: #fffefa;
+  box-shadow: 0 10px 24px rgba(42,16,45,.12);
+  transform: rotate(-3deg);
+}
+.home-landing-page .report-heading {
+  width: 62%;
+  height: .42rem;
+  margin-bottom: .75rem;
+  border-radius: 1rem;
+  background: #5b435d;
+}
+.home-landing-page .report-score {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  padding: .45rem;
+  border: 1px solid #e8e1d7;
+  background: #f7f4ed;
+}
+.home-landing-page .report-score strong {
+  display: grid;
+  width: 1.8rem;
+  height: 1.8rem;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: #2f665b;
+  font-size: .65rem;
+}
+.home-landing-page .report-score span {
+  width: .35rem;
+  height: .35rem;
+  border-radius: 50%;
+  background: #d6a33e;
+}
+.home-landing-page .report-lines { margin-top: .7rem; }
+.home-landing-page .report-lines i {
+  display: block;
+  width: 100%;
+  height: .22rem;
+  margin-top: .35rem;
+  border-radius: 1rem;
+  background: #ddd7ce;
+}
+.home-landing-page .report-lines i:nth-child(2) { width: 82%; }
+.home-landing-page .report-lines i:nth-child(3) { width: 91%; }
+.home-landing-page .report-lines i:nth-child(4) { width: 66%; }
+.home-landing-page .report-check {
+  position: absolute;
+  right: 18%;
+  bottom: 17%;
+  display: grid;
+  width: 2.8rem;
+  height: 2.8rem;
+  place-items: center;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  color: #fff;
+  background: #2f665b;
+  box-shadow: 0 6px 16px rgba(42,16,45,.2);
+}
+@media (max-width: 480px) {
+  .home-landing-page .product-preview { min-height: 9rem; }
+  .home-landing-page .preview-paper { width: 84%; }
+  .home-landing-page .report-sheet { width: 62%; }
+}
