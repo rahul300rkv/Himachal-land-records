@@ -1142,8 +1142,8 @@
   },
   "Search": {
     "title": "Bhulekh Himachal Pradesh – Search Jamabandi Nakal Online",
-    "metaTitle": "Bhulekh Himachal Pradesh – Jamabandi Nakal Online | HimLand Check",
-    "subtitle": "Access Himachal Pradesh Bhulekh land records through HimLand Check. Search available Jamabandi records by district, tehsil and revenue village, then use the Khewat, Khatauni or Khasra option supplied by HimBhoomi to view a Jamabandi Nakal. Available years and record options vary by village. This is an independent search service, not an official government portal.",
+    "metaTitle": "Himachal Pradesh Land Records Search | Jamabandi & Bhulekh | HimLand Check",
+    "subtitle": "Search available Himachal Pradesh Jamabandi and Bhulekh records through HimLand Check. Choose a district, tehsil and revenue village, then use the Khewat, Khatauni or Khasra option supplied by HimBhoomi to view the available Jamabandi Nakal. Years and record options vary by village. Independent lookup assistance, not an official government portal.",
     "lookupExample": {
       "title": "Example: Find a Jamabandi by Khasra number",
       "location": "Use the district, tehsil and revenue village printed at the top of an older Nakal. Then pick the Jamabandi year you want to check from the available years.",
@@ -1398,9 +1398,9 @@
     "ghumao": "ghumao"
   },
   "About": {
-    "title": "About HimLand Check",
+    "title": "About HimLand Check | Sources, Scope & Limitations",
     "lastUpdated": "Last updated {date}",
-    "intro": "HimLand Check is an independent information and utility platform for people researching land records and property due diligence in Himachal Pradesh. It provides guided access to selected public HimBhoomi record workflows, map references, document-reading assistance and explanatory tools. It is not a government portal and does not issue or certify revenue records.",
+    "intro": "HimLand Check is an independent information and utility platform explaining its methods, data sources and limitations for people researching property in Himachal Pradesh. It provides guided access to selected public HimBhoomi workflows, map references, document-reading assistance and explanatory tools. It is not a government portal and does not issue or certify revenue records.",
     "whatWeDo": {
       "title": "What we do",
       "body": "We provide a guided Jamabandi search workflow connected to options made available through HimBhoomi, a BhuNaksha map reference for locations represented in the available map data, an AI-assisted reader for user-uploaded Jamabandi PDFs, and explanatory utilities for land units, circle rates and stamp-duty estimates. Availability varies by village, year and digitisation status; we do not claim complete coverage of every parcel or record. PDF extraction can miss or misread text, especially handwriting and poor scans, so users should compare every important finding with the original document. Third-party marketplace listings, where available, are separate from government revenue data and are not verified title records."
