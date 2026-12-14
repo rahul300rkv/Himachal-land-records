@@ -129,8 +129,9 @@ export function BhunakshaViewer({ gisCode, plot, attribution, onShare, onStateCh
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
       if (e.key !== 'f' && e.key !== 'F') return;
-      const tag = (document.activeElement?.tagName ?? '').toLowerCase();
-      if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      const active = document.activeElement;
+      if (active?.closest('input, textarea, select, button, a, [contenteditable="true"], [role="textbox"]')) return;
       e.preventDefault();
       isFullscreen ? exitFullscreen() : enterFullscreen();
     }
@@ -510,6 +511,7 @@ export function BhunakshaViewer({ gisCode, plot, attribution, onShare, onStateCh
             type="button"
             onClick={toggleFullscreen}
             aria-label={isFullscreen ? t('viewer.exitFullscreen') : t('viewer.fullscreen')}
+            aria-keyshortcuts="F"
             title={isFullscreen ? t('viewer.exitFullscreenHint') : t('viewer.fullscreenHint')}
             className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border bg-background transition-colors hover:bg-muted"
           >
@@ -546,7 +548,7 @@ export function BhunakshaViewer({ gisCode, plot, attribution, onShare, onStateCh
       </div>
 
       {/* controls below the map */}
-      <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-border/70 bg-card px-3 py-2.5 text-[11px] text-muted-foreground" aria-label="Map layer controls">
+      <div role="group" aria-label={t('viewer.mapLayerControls')} className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-border/70 bg-card px-3 py-2.5 text-[11px] text-muted-foreground">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
           <span className="inline-flex items-center gap-1.5">
             <span className="h-0.5 w-5 rounded-full bg-[#7b3f78]" aria-hidden="true" />
@@ -556,7 +558,7 @@ export function BhunakshaViewer({ gisCode, plot, attribution, onShare, onStateCh
             <span className="h-0.5 w-5 rounded-full bg-[#4aaec4]" aria-hidden="true" />
             Other boundaries
           </span>
-          <label className="inline-flex items-center gap-2 border-l border-border/70 pl-3 font-semibold">
+          <label className="inline-flex min-h-11 items-center gap-2 border-l border-border/70 pl-3 font-semibold">
             <span>{t('viewer.opacity')}</span>
             <input
               type="range"
@@ -566,7 +568,7 @@ export function BhunakshaViewer({ gisCode, plot, attribution, onShare, onStateCh
               value={cadastralOpacity}
               onChange={(event) => setCadastralOpacity(Number(event.target.value))}
               aria-label={t('viewer.opacity')}
-              className="h-1.5 w-20 accent-primary"
+              className="h-8 w-24 touch-manipulation accent-primary"
             />
             <output>{cadastralOpacity}%</output>
           </label>
