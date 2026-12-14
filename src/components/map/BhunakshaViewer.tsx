@@ -85,6 +85,10 @@ export function BhunakshaViewer({ gisCode, plot, attribution, onShare, onStateCh
     }
   }
   function exitFullscreen() {
+    if (fallbackFullscreen) {
+      setFallbackFullscreen(false);
+      return;
+    }
     const doc = document as WebkitDoc;
     if (doc.exitFullscreen)              void doc.exitFullscreen();
     else if (doc.webkitExitFullscreen)   doc.webkitExitFullscreen();
@@ -482,7 +486,7 @@ export function BhunakshaViewer({ gisCode, plot, attribution, onShare, onStateCh
             onClick={toggleFullscreen}
             aria-label={isFullscreen ? t('viewer.exitFullscreen') : t('viewer.fullscreen')}
             title={isFullscreen ? t('viewer.exitFullscreenHint') : t('viewer.fullscreenHint')}
-            className="inline-flex min-h-9 w-9 items-center justify-center rounded-full border bg-background transition-colors hover:bg-muted"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border bg-background transition-colors hover:bg-muted"
           >
             {isFullscreen
               ? <Minimize2 className="size-4" aria-hidden="true" />
