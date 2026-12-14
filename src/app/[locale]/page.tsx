@@ -24,10 +24,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   setRequestLocale(locale as Locale);
 
   return (
-    <>
+    <main className="home-landing-page">
       <Hero />
-      <Features />
       <DueDiligence />
+      <Features />
       <HowItWorks />
       <WhatWeDo />
       <HomeExtraSections />
@@ -114,6 +114,64 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       </section>
       <DisclaimerSection />
       <CTA />
-    </>
+      <style jsx global>{`
+        .home-landing-page {
+          overflow: clip;
+          background: #fbfaf8;
+        }
+        .home-landing-page .due-diligence {
+          position: relative;
+          isolation: isolate;
+          background:
+            radial-gradient(ellipse at 8% 12%, rgba(216, 228, 216, .62), transparent 42%),
+            linear-gradient(180deg, #f4f5f0 0%, #fbfaf8 100%);
+          border-block: 1px solid rgba(42, 16, 45, .08);
+        }
+        .home-landing-page .due-diligence__card {
+          height: 100%;
+          border: 1px solid rgba(42, 16, 45, .12);
+          border-radius: 1.35rem;
+          background: rgba(255, 255, 255, .88);
+          box-shadow: 0 14px 36px rgba(42, 16, 45, .055);
+          transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+        }
+        .home-landing-page .due-diligence__card:hover {
+          transform: translateY(-3px);
+          border-color: rgba(42, 16, 45, .24);
+          box-shadow: 0 20px 42px rgba(42, 16, 45, .09);
+        }
+        .home-landing-page #home-tools-title {
+          text-wrap: balance;
+        }
+        .home-landing-page #home-tools-title + p {
+          text-wrap: pretty;
+        }
+        .home-landing-page #hp-land-records-guide {
+          scroll-margin-top: 6rem;
+        }
+        .home-landing-page section[aria-labelledby="hp-land-records-guide"] > div {
+          border-color: rgba(42, 16, 45, .12);
+          border-radius: 1.5rem;
+          background: linear-gradient(145deg, #fff 0%, #f7f8f5 100%);
+          box-shadow: 0 18px 48px rgba(42, 16, 45, .055);
+        }
+        .home-landing-page .blueprint-grid {
+          position: relative;
+          isolation: isolate;
+        }
+        .home-landing-page .blueprint-grid .concept-card {
+          border-radius: 1.35rem;
+          backdrop-filter: blur(8px);
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .home-landing-page .due-diligence__card {
+            transition: none;
+          }
+          .home-landing-page .due-diligence__card:hover {
+            transform: none;
+          }
+        }
+      `}</style>
+    </main>
   );
 }
