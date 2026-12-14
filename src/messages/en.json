@@ -480,11 +480,11 @@
       "verification": "Verification checklist",
       "share": "Share plot"
     },
-    "eyebrow": "Map tool",
-    "title": "BhuNaksha HP Map – View Himachal Land Maps Online",
-    "intro": "Use the BhuNaksha HP map to find an available land parcel in Himachal Pradesh. Select the district, tehsil or sub-tehsil and revenue village, then enter the complete Khasra number to check the mapped plot and open its official BhuNaksha report. Map coverage varies by village.",
+    "eyebrow": "Himachal Pradesh BhuNaksha map",
+    "title": "BhuNaksha Himachal Pradesh (HP) Map | Khasra Plot Search",
+    "intro": "Looking for the Himachal Pradesh BhuNaksha or HP Bhu Naksha map? Use HimLand Check to select a district, tehsil or sub-tehsil, and revenue village, then enter the complete Khasra number. The tool checks the available village parcel data and can open the corresponding plot report on the official Himachal BhuNaksha portal. Coverage and returned parcel details vary by village. HimLand Check is an independent guide, not a government website.",
     "formTitle": "Locate your plot",
-    "formIntro": "Choose the official BhuNaksha location in order. The report opens directly for the selected plot.",
+    "formIntro": "Choose the district, tehsil or sub-tehsil and revenue village exactly as recorded in your Jamabandi. Then enter the full Khasra number to check available map data or open the official plot report.",
     "districtLabel": "District",
     "tehsilLabel": "Tehsil / Sub-tehsil",
     "villageLabel": "Village",
@@ -500,7 +500,7 @@
     "requiredVillage": "Select a village",
     "requiredPlot": "Enter a plot or Khasra number",
     "openOfficial": "Open map report",
-    "officialEyebrow": "Himachal Pradesh BhuNaksha",
+    "officialEyebrow": "Official Himachal Pradesh BhuNaksha",
     "officialTitle": "How to open your plot map",
     "step1": "Select the district, tehsil or sub-tehsil, and village.",
     "step2": "Enter the Plot / Khasra No. from your land record.",
@@ -513,16 +513,16 @@
       "mapAlt": "Sample Himachal Pradesh BhuNaksha report with a parcel map and plot details."
     },
     "overview": {
-      "title": "How to use the BhuNaksha HP map",
-      "body": "The BhuNaksha HP map helps you locate a Khasra parcel in the available digital cadastral map for a Himachal Pradesh revenue village. Match the district, tehsil or sub-tehsil and village with your Jamabandi, then enter the full Khasra number, including any subdivision. Where digital parcel data has been published, you can view the mapped plot and open its official report. Coverage and detail vary by village.",
+      "title": "How to use the Himachal Pradesh BhuNaksha (HP) map",
+      "body": "The HP BhuNaksha map is a digital cadastral reference for revenue villages where parcel data is available. Match the district, tehsil or sub-tehsil and village to your Jamabandi, then enter the complete Khasra number, including any subdivision. Depending on the data returned for that village, you may be able to view the mapped parcel and open its official plot report. Availability and detail can vary by village.",
       "identify": "Use the exact district, tehsil, revenue village and complete Khasra number shown in your Jamabandi.",
       "compare": "Treat the map as a location reference. Cross-check the Jamabandi, Tatima and field position separately; the map alone does not establish ownership or a legally settled boundary."
     },
     "faq": {
       "title": "Frequently asked questions",
       "plotNumber": {
-        "question": "How can I view the BhuNaksha HP map online?",
-        "answer": "Open the map tool, select the district, tehsil or sub-tehsil and revenue village, then enter the complete Khasra number exactly as it appears in the Jamabandi, including a subdivision such as 128/2. If digital cadastral data is available for that village, you can view the parcel and open its official BhuNaksha plot report."
+        "question": "How do I view the Himachal Pradesh BhuNaksha map online?",
+        "answer": "Open the HimLand Check map tool, select the district, tehsil or sub-tehsil and revenue village shown in your Jamabandi, then enter the complete Khasra number, including a subdivision such as 128/2. The tool checks the available village parcel data and can open the corresponding report on the official Himachal Pradesh BhuNaksha portal. If no parcel is returned, confirm the location and map availability with the Patwari or Tehsil office."
       },
       "openReport": {
         "question": "Where do I find the Khasra number and open its plot map?",
@@ -554,8 +554,8 @@
       }
     },
     "notice": "Always compare the online outline with the official shajra, field book and demarcation on the ground.",
-    "contextTitle": "What BhuNaksha shows and what it does not",
-    "contextBody": "BhuNaksha is Himachal Pradesh's online parcel mapping system. It publishes the cadastral boundaries — the mapped outlines — of khasra plots as they were drawn at the last revenue settlement. The map shows each parcel's shape, its khasra number, and its relationship to neighbouring plots and to the revenue village boundary. It does not show current ownership, pending mutations, encumbrances or court orders; those are recorded in the jamabandi and are available through HimBhoomi. BhuNaksha coverage is not uniform across the state — some tehsils have fully digitised parcel maps while others have partial or no published data. If the map does not load for a plot, the parcel may not yet be in the digital BhuNaksha layer for that village. Where parcel data is not yet published for a tehsil, the BhuNaksha viewer will return an empty result or show no parcel for the entered khasra number. In that case, ask the Patwari for a manual tatima sketch and use it alongside the revenue record to understand the plot's boundaries.",
+    "contextTitle": "What the Himachal BhuNaksha map shows—and what it cannot confirm",
+    "contextBody": "The BhuNaksha viewer displays digital cadastral parcel information made available for revenue villages in Himachal Pradesh. Depending on the data returned, it may show mapped parcel outlines, Khasra identifiers and neighbouring parcels. The viewer does not establish current ownership, mutation status, encumbrances, court orders, legal access or the exact boundary on the ground. Check those matters separately against current revenue records and, where relevant, registered documents and official proceedings. Availability and detail can vary by village; an empty result may mean parcel data is not available in the viewer or the service is temporarily unavailable. Confirm with the Patwari or Tehsil office and request the current shajra or Tatima where needed.",
     "tatima": {
       "title": "BhuNaksha and the Tatima",
       "body": "A Tatima is a plot-specific revenue map or sketch for a particular Khasra or subdivision. Check who issued it, when and for what purpose: not every Tatima is a final demarcation order or proof of possession. BhuNaksha displays available digitised cadastral maps; a Tatima may be a separate map extract for a particular parcel or subdivision. If shape, area or boundary points differ, reconcile the records with the concerned Patwari or Tehsil before proceeding."
