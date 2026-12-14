@@ -373,15 +373,15 @@
     }
   },
   "CircleRateTool": {
-    "title": "Himachal Pradesh Land Circle Rates: District-wise Official Notices",
-    "intro": "Look up notified circle rates of land in Himachal Pradesh using district-wise and Sub-Registrar Office-wise notices published through the MEGH registration portal. Select the office that covers your revenue village, download its PDF, and verify the effective period, land category, locality, road-distance condition and rate unit before estimating a property's value.",
-    "lookup": "Find the published rate",
-    "lookupHelp": "Choose the district and Sub-Registrar Office (SRO) for the property's revenue village. The result list shows available notices; the PDF—not its upload date or file name—is the source for the applicable rate and effective period.",
+    "title": "Himachal Pradesh Circle Rates: Find Official District-wise PDFs",
+    "intro": "Find Himachal Pradesh land circle-rate notices published on the official MEGH registration portal. Choose the district and Sub-Registrar Office (SRO) for the property's revenue village, then open the PDF to check the applicable locality, land category, rate unit and effective period. This lookup finds notices; it does not extract a rate or calculate a property valuation.",
+    "lookup": "Find official circle-rate notices",
+    "lookupHelp": "Select the district and SRO that covers the property's revenue village. Results are downloadable notices, not extracted rate figures. Open the PDF and use its printed effective period—not the file upload date—to identify the schedule for your transaction.",
     "form": {
       "district": "District",
       "office": "Sub-Registrar Office",
       "choose": "Select",
-      "submit": "Find reports",
+      "submit": "Find official PDFs",
       "loading": "Loading from MEGH…",
       "failed": "MEGH could not return results. Try searching again or reselect the district.",
       "empty": "MEGH returned no downloadable reports for this office.",
@@ -455,8 +455,8 @@
     "contextBody": "The MEGH portal publishes circle-rate reports for districts and Sub-Registrar Offices in Himachal Pradesh. A report may contain several revenue estates, land categories and location-based rates. Start with the notice covering the property's revenue village and transaction date. The upload date displayed by the lookup is only a file-upload detail; it is not a substitute for the effective date printed in the notice. If a notice is missing, unclear or appears inconsistent with the location, ask the concerned Sub-Registrar which notified schedule and entry should be applied. Do not treat a search result, sample PDF or indicative multiplication as an official valuation or a guarantee of the stamp duty payable.",
     "categoryTitle": "Land category, road access and location",
     "categoryBody": "Himachal schedules may distinguish agricultural land, orchard, residential or commercial use and may further vary rates by revenue estate, locality or distance from a metalled road. Read the current Jamabandi classification and the exact wording and notes in the notified schedule together. Physical access, road frontage and distance bands can affect which row is relevant; do not estimate a road-distance category from a map screenshot alone. If the land-use entry, actual use and proposed transaction do not align, seek written clarification from the SRO before relying on a figure.",
-    "metaTitle": "Himachal Pradesh Land Circle Rates | District & SRO-wise Official PDFs",
-    "metaDescription": "Find Himachal Pradesh land circle rates by district and Sub-Registrar Office. Check the official MEGH PDF for revenue village, land category, road-distance band, effective date and rate unit.",
+    "metaTitle": "Himachal Pradesh Circle Rate | Official District & SRO PDFs",
+    "metaDescription": "Find official Himachal Pradesh circle-rate PDFs by district and Sub-Registrar Office. Check the revenue village, land category, road-distance band, rate unit and effective period in the notice.",
     "verificationTitle": "Checks before relying on a circle-rate figure",
     "verificationBody": "Keep the notice PDF with your transaction papers. Record the SRO, revenue village, land category, rate unit and effective period you used. Compare the location and land classification with the current Jamabandi and ask the SRO to resolve any mismatch, missing village or unclear road-distance condition. A circle-rate lookup does not verify ownership, title, possession, legal access, land-use permission or the seller's authority to transfer the property.",
     "officialPortal": "Open the official MEGH registration portal"
