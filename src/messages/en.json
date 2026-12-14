@@ -542,11 +542,11 @@
       },
       "subdivision": {
         "question": "What if a khasra number has been sub-divided?",
-        "answer": "Sub-divisions are recorded as mutations in the jamabandi and are reflected in the BhuNaksha map once the digital cadastre is updated. If the revenue record shows a sub-divided khasra (for example, 128/1 and 128/2) and the map only shows the original parcel, ask the Patwari to confirm the boundary of the specific sub-plot. The jamabandi entry remains the controlling record for area and ownership."
+        "answer": "Sub-divisions are recorded as mutations in the jamabandi and are reflected in the BhuNaksha map once the digital cadastre is updated. If the revenue record shows a sub-divided khasra (for example, 128/1 and 128/2) and the map only shows the original parcel, ask the Patwari to confirm the boundary of the specific sub-plot. The current Jamabandi is an important revenue record. Under Section 45 of the Himachal Pradesh Land Revenue Act, entries in records of rights carry a presumption of truth until the contrary is proved or a new entry is lawfully substituted; this is not an absolute guarantee of title. Reconcile it with registered documents and relevant orders where applicable."
       },
       "section118map": {
         "question": "Does the map show Section 118 restrictions?",
-        "answer": "No. BhuNaksha shows parcel boundaries, not legal restrictions on transfer. Section 118 of the H.P. Tenancy and Land Reforms Act, 1972 restricts agricultural land transfers to non-agriculturists. That restriction must be checked separately — through the Tehsil office and with a qualified advocate — before entering into any agreement."
+        "answer": "No. BhuNaksha shows parcel boundaries, not legal restrictions on transfer. Section 118 of the H.P. Tenancy and Land Reforms Act, 1972 generally bars transfers of land in favour of non-agriculturists, subject to the statutory exceptions and State Government permission routes set out in the Act. Whether it applies depends on the person, land and proposed transaction. The map cannot determine this; verify the specific case with the Tehsil or Revenue Department and a qualified advocate before entering into an agreement."
       },
       "demarcation": {
         "question": "Does BhuNaksha or a Tatima legally fix my boundary?",
