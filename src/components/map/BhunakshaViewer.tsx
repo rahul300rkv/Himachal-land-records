@@ -336,6 +336,7 @@ export function BhunakshaViewer({ gisCode, plot, attribution, onShare, onStateCh
             tileSize: 282,
             opacity,
             updateWhenZooming: false,
+            updateWhenIdle: true,
             keepBuffer: 2,
             pane: paneName,
           });
