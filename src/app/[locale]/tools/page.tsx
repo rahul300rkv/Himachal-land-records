@@ -3,6 +3,7 @@ import { ArrowRight, Calculator, FileSearch, Map, Search, ShieldCheck } from 'lu
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { JsonLd, absoluteUrl } from '@/components/seo/JsonLd';
+import { absoluteUrl as siteAbsoluteUrl } from '@/lib/utils';
 import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
 import { pageMetadata } from '@/lib/seo';
@@ -54,7 +55,7 @@ export default async function ToolsPage({ params }: Props) {
         operatingSystem: 'Any',
         isAccessibleForFree: true,
         inLanguage: locale,
-        provider: { '@id': `${absoluteUrl('/')}#organization` },
+        provider: { '@id': `${siteAbsoluteUrl('/')}#organization` },
       },
     })),
   };
