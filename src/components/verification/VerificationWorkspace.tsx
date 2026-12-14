@@ -25,16 +25,38 @@ export function VerificationWorkspace() {
   const [villages, setVillages] = useState<Option[]>([]);
   const [years, setYears] = useState<Option[]>([]);
   const [loading, setLoading] = useState(false);
+  const [loadError, setLoadError] = useState(false);
+  const [retryLevel, setRetryLevel] = useState<'districts' | 'tehsils' | 'villages' | 'years'>('districts');
 
-  useEffect(() => { void loadOfficialLocations('districts').then(setDistricts).catch(() => setDistricts([])); }, []);
-  async function loadLevel(level: 'tehsils' | 'villages' | 'years', districtValue = district, tehsilValue = tehsil, villageValue = village) {
+  useEffect(() => {
+    let active = true;
     setLoading(true);
+    void loadOfficialLocations('districts')
+      .then((options) => { if (active) setDistricts(options); })
+      .catch(() => { if (active) setLoadError(true); })
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
+  }, []);
+
+  async function loadLevel(level: 'districts' | 'tehsils' | 'villages' | 'years', districtValue = district, tehsilValue = tehsil, villageValue = village) {
+    setLoading(true);
+    setLoadError(false);
+    setRetryLevel(level);
     try {
       const options = await loadOfficialLocations(level, districtValue, tehsilValue, villageValue);
+      if (level === 'districts') setDistricts(options);
       if (level === 'tehsils') setTehsils(options);
       if (level === 'villages') setVillages(options);
       if (level === 'years') setYears(options);
-    } finally { setLoading(false); }
+    } catch {
+      setLoadError(true);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  function retryLoad() {
+    void loadLevel(retryLevel, district, tehsil, village);
   }
 
   function optionLabel(options: Option[], value: string) { return options.find((option) => option.value === value)?.label || value; }
@@ -63,6 +85,14 @@ export function VerificationWorkspace() {
       <section className="rounded-xl border bg-card p-5 shadow-sm sm:p-7">
         <h2 className="text-2xl">{t('brief.title')}</h2>
         <p className="mt-2 text-sm text-muted-foreground">{t('brief.body')}</p>
+        {loadError && (
+          <div role="alert" className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-sm">
+            <p className="text-destructive">{t('loadError')}</p>
+            <button type="button" onClick={retryLoad} disabled={loading} className="min-h-10 rounded-md border border-border bg-background px-4 font-semibold text-foreground underline-offset-4 hover:underline disabled:opacity-60">
+              {loading ? t('loading') : t('retry')}
+            </button>
+          </div>
+        )}
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <label className="space-y-1.5 text-sm font-medium"><span>{t('fields.owner')}</span><input value={owner} onChange={(event) => setOwner(event.target.value)} className="h-10 w-full rounded-md border border-input bg-background px-3 font-normal" autoComplete="off" /></label>
           {[['district', district, districts, setDistrict], ['tehsil', tehsil, tehsils, setTehsil], ['village', village, villages, setVillage], ['year', year, years, setYear]].map(([field, value, options, setter]) => {
