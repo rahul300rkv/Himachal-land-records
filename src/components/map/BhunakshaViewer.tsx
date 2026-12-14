@@ -59,6 +59,8 @@ export function BhunakshaViewer({ gisCode, plot, attribution, onShare, onStateCh
   const LRef          = useRef<typeof import('leaflet') | null>(null);
 
   const [state,        setState]        = useState<'loading' | 'ready' | 'error'>('loading');
+  const [layerWarning, setLayerWarning] = useState(false);
+  const [retryKey, setRetryKey] = useState(0);
   const [satellite,    setSatellite]    = useState(false);
   const [cadastralOpacity, setCadastralOpacity] = useState(80);
   const [nativeFullscreen, setNativeFullscreen] = useState(false);
@@ -205,6 +207,8 @@ export function BhunakshaViewer({ gisCode, plot, attribution, onShare, onStateCh
 
     (async () => {
       onStateChange?.('loading');
+      setLayerWarning(false);
+      setState('loading');
       try {
         const [response, mod] = await Promise.all([
           fetch(bhunakshaCanvasUrl(gisCode, plot)),
@@ -345,6 +349,7 @@ export function BhunakshaViewer({ gisCode, plot, attribution, onShare, onStateCh
           attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
         });
         baseLayerRef.current = baseLayer;
+        baseLayer.on('tileerror', () => { if (!cancelled) setLayerWarning(true); });
 
         const villageLayer = createWmsGrid(
           'VILLAGE_MAP',
@@ -365,6 +370,8 @@ export function BhunakshaViewer({ gisCode, plot, attribution, onShare, onStateCh
 
         villageLayerRef.current = villageLayer;
         selectedLayerRef.current = selectedLayer;
+        villageLayer.on('tileerror', () => { if (!cancelled) setLayerWarning(true); });
+        selectedLayer?.on('tileerror', () => { if (!cancelled) setLayerWarning(true); });
         const validPoint = ([lat, lng]: [number, number]) =>
           Number.isFinite(lat) && Number.isFinite(lng) &&
           lat >= 30 && lat <= 34 && lng >= 74 && lng <= 80;
@@ -404,10 +411,28 @@ export function BhunakshaViewer({ gisCode, plot, attribution, onShare, onStateCh
         });
         // Re-add satellite if it was already enabled
         if (satellite) {
+          let errorCount = 0;
+          let switchedToFallback = false;
           const satL = L.tileLayer(
             'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
             { maxNativeZoom: 18, maxZoom: 21, zIndex: 1 },
-          ).addTo(map);
+          );
+          satL.on('tileerror', () => {
+            if (switchedToFallback) return;
+            errorCount += 1;
+            if (errorCount >= 3) {
+              switchedToFallback = true;
+              if (map.hasLayer(satL)) map.removeLayer(satL);
+              const fallback = L.tileLayer(
+                'https://bhuvan-ras2.nrsc.gov.in/tilecache/tilecache.py/1.0.0/bhuvan_imagery2/{z}/{x}/{y}.jpg',
+                { maxZoom: 22, zIndex: 1 },
+              );
+              fallback.on('tileerror', () => { if (!cancelled) setLayerWarning(true); });
+              fallback.addTo(map);
+              satLayerRef.current = fallback;
+            }
+          });
+          satL.addTo(map);
           satLayerRef.current = satL;
         }
 
@@ -435,7 +460,7 @@ export function BhunakshaViewer({ gisCode, plot, attribution, onShare, onStateCh
       LRef.current = null;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [gisCode, plot]);
+  }, [gisCode, plot, retryKey]);
 
   /* ─── render ─────────────────────────────────────────────────────── */
   return (
@@ -503,13 +528,19 @@ export function BhunakshaViewer({ gisCode, plot, attribution, onShare, onStateCh
           aria-label={t('viewer.mapLabel')}
           className="absolute inset-0 bg-muted/30"
         />
-        <div role="status" className="pointer-events-none absolute inset-x-3 top-3 z-[1000] flex justify-center text-center text-sm">
+        <div className="absolute inset-x-3 top-3 z-[1000] flex flex-col items-center gap-2 text-center text-sm">
           {state !== 'ready' && (
-            <span className="inline-flex items-center gap-2 rounded-lg border bg-card px-3 py-2 text-muted-foreground shadow-sm">
+            <div role="status" className="inline-flex max-w-full flex-wrap items-center justify-center gap-2 rounded-lg border bg-card px-3 py-2 text-muted-foreground shadow-sm">
               {state === 'loading'
                 ? <><LoaderCircle className="size-4 shrink-0 animate-spin" aria-hidden="true" /> {t('viewer.loading')}</>
-                : t('viewer.error')}
-            </span>
+                : <><span>{t('viewer.error')}</span><button type="button" onClick={() => setRetryKey((value) => value + 1)} className="rounded-md border px-3 py-1.5 font-semibold text-foreground hover:bg-muted">{t('viewer.retry')}</button></>}
+            </div>
+          )}
+          {state === 'ready' && layerWarning && (
+            <div role="status" className="inline-flex max-w-full flex-wrap items-center justify-center gap-2 rounded-lg border bg-card/95 px-3 py-2 text-muted-foreground shadow-sm">
+              <span>{t('viewer.layerWarning')}</span>
+              <button type="button" onClick={() => setRetryKey((value) => value + 1)} className="rounded-md border px-3 py-1.5 font-semibold text-foreground hover:bg-muted">{t('viewer.retry')}</button>
+            </div>
           )}
         </div>
       </div>

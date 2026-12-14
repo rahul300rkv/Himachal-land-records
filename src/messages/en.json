@@ -586,7 +586,9 @@
       "exitFullscreenHint": "Exit full screen (F)",
       "mapLabel": "BhuNaksha village map",
       "loading": "Loading official BhuNaksha map…",
-      "error": "The official map could not be loaded. Check the location and Khasra number, or use the official map report."
+      "error": "The official map could not be loaded. Check the location and Khasra number, or use the official map report.",
+      "retry": "Retry",
+      "layerWarning": "Some map tiles could not be loaded. The map may be incomplete."
     }
   },
   "Guides": {
