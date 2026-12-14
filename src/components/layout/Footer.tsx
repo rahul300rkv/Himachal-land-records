@@ -32,7 +32,7 @@ export async function Footer() {
     .filter((page): page is NonNullable<typeof page> => Boolean(page));
 
   return (
-    <footer className="mt-12 border-t bg-muted/50 pb-20 lg:pb-24">
+    <footer className="mt-12 border-t bg-muted/50 pb-[calc(5rem+env(safe-area-inset-bottom))] lg:pb-24">
       <div className="container py-10">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
           <div className="max-w-sm space-y-4 sm:col-span-2 lg:col-span-1">
