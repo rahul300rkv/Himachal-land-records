@@ -619,8 +619,8 @@ export const BLOG_GUIDES: BlogGuide[] = [
     updatedAt: '2026-12-15T14:00:00+05:30',
     readTime: { en: '9 minute guide', hi: '9 मिनट की मार्गदर्शिका' },
     title: {
-      en: 'Nishandehi (Land Demarcation) in Himachal Pradesh: Apply Online',
-      hi: 'हिमाचल प्रदेश में निशानदेही: ऑनलाइन आवेदन और प्रक्रिया',
+      en: 'Land Demarcation (Nishandehi) in Himachal Pradesh 2026: How to Apply Online, Fees, Documents and Status',
+      hi: 'हिमाचल प्रदेश में भूमि निशानदेही 2026: ऑनलाइन आवेदन, शुल्क, दस्तावेज़ और स्थिति कैसे जाँचें',
     },
     summary: {
       en: 'How to request official land demarcation in Himachal Pradesh: eligibility, Jamabandi and Musavi documents, MEGH application steps, fees, field inspection and status follow-up. Confirm current requirements with your Tehsil.',
