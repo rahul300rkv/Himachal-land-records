@@ -51,6 +51,7 @@ export function HeroSearch() {
       onSubmit={onSubmit}
       noValidate
       aria-label={t('searchTitle')}
+      aria-busy={loading || isPending}
       className="land-search concept-card p-6 sm:p-9 lg:p-10"
     >
       <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
