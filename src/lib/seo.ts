@@ -51,7 +51,7 @@ export function pageMetadata({
       locale: locale === 'hi' ? 'hi_IN' : 'en_IN',
       alternateLocale: locale === 'hi' ? ['en_IN'] : ['hi_IN'],
       images: [{ url: image, width: 1600, height: 900, alt: title }],
-      ...(type === 'article' ? { publishedTime, modifiedTime, authors: ['HimLand Check'] } : {}),
+      ...(type === 'article' ? { publishedTime, modifiedTime, authors: ['HimachalLand Check'] } : {}),
     },
     twitter: {
       card: 'summary_large_image',

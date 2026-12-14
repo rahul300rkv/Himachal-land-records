@@ -18,7 +18,8 @@ type Section = BlogGuide['sections'][number];
 /* ---------- helpers ---------- */
 
 function isFaqSection(section: Section) {
-  return /^frequently asked questions/i.test(section.title.en);
+  return /^(?:frequently asked questions|अक्सर पूछे जाने वाले प्रश्न)/i.test(section.title.en) ||
+    /^(?:frequently asked questions|अक्सर पूछे जाने वाले प्रश्न)/i.test(section.title.hi);
 }
 
 /** Splits "Question? Answer." strings at the first "? ". */
