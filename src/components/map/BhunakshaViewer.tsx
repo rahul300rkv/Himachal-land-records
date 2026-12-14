@@ -549,7 +549,7 @@ export function BhunakshaViewer({ gisCode, plot, attribution, onShare, onStateCh
       </div>
 
       {/* controls below the map */}
-      <div role="group" aria-label={t('viewer.mapLayerControls')} className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-border/70 bg-card px-3 py-2.5 text-[11px] text-muted-foreground">
+      <div role="group" aria-label="Map layer controls" className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-border/70 bg-card px-3 py-2.5 text-[11px] text-muted-foreground">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
           <span className="inline-flex items-center gap-1.5">
             <span className="h-0.5 w-5 rounded-full bg-[#7b3f78]" aria-hidden="true" />
