@@ -29,8 +29,17 @@ export function pageMetadata({
   publishedTime,
   modifiedTime,
 }: PageMetadataInput): Metadata {
-  const languages = Object.fromEntries(routing.locales.map((l) => [l, `/${l}${path}`]));
-  const url = `/${locale}${path}`;
+  // Normalize inputs before building URLs so every locale emits its own canonical,
+  // even if a caller accidentally supplies an already-localized path.
+  const safeLocale = routing.locales.includes(locale as (typeof routing.locales)[number])
+    ? locale
+    : routing.defaultLocale;
+  const normalizedPath = (path === '/' ? '' : path.replace(/\/+$/, ''))
+    .replace(/^\/(?:en|hi)(?=\/|$)/, '');
+  const url = absoluteUrl(`/${safeLocale}${normalizedPath}`);
+  const languages = Object.fromEntries(
+    routing.locales.map((language) => [language, absoluteUrl(`/${language}${normalizedPath}`)]),
+  );
   const image = absoluteUrl('/images/himachal-concept-hero.webp');
   return {
     title,
@@ -40,16 +49,16 @@ export function pageMetadata({
     publisher: 'HimLand Check',
     formatDetection: { telephone: false },
     alternates: {
-      canonical: `/${locale}${path}`,
-      languages: { ...languages, 'x-default': `/${routing.defaultLocale}${path}` },
+      canonical: url,
+      languages: { ...languages, 'x-default': absoluteUrl(`/${routing.defaultLocale}${normalizedPath}`) },
     },
     openGraph: {
       type,
       title,
       description,
       url,
-      locale: locale === 'hi' ? 'hi_IN' : 'en_IN',
-      alternateLocale: locale === 'hi' ? ['en_IN'] : ['hi_IN'],
+      locale: safeLocale === 'hi' ? 'hi_IN' : 'en_IN',
+      alternateLocale: safeLocale === 'hi' ? ['en_IN'] : ['hi_IN'],
       images: [{ url: image, width: 1600, height: 900, alt: title }],
       ...(type === 'article' ? { publishedTime, modifiedTime, authors: ['HimLand Check'] } : {}),
     },
