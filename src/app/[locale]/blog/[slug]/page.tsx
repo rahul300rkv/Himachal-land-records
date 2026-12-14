@@ -274,6 +274,22 @@ export default async function GuidePage({ params }: Props) {
     },
   ];
 
+
+  // Keep FAQ structured data limited to questions and answers visibly rendered on this article.
+  if (faqItems.length > 0) {
+    jsonLd.push({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      '@id': `${articleUrl}#faq`,
+      inLanguage: language === 'hi' ? 'hi-IN' : 'en-IN',
+      mainEntity: faqItems.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: { '@type': 'Answer', text: item.answer },
+      })),
+    });
+  }
+
   const takeawayHtml = guide.takeaway[language]
     .replace(/\/(en|hi)\//g, `/${locale}/`)
     .replace(
