@@ -616,15 +616,15 @@ export const BLOG_GUIDES: BlogGuide[] = [
     slug: 'land-demarcation-nishandehi-himachal-pradesh',
     image: '/images/himachal-valley.jpg',
     publishedAt: '2026-11-22T14:00:00+05:30',
-    updatedAt: '2026-12-11T16:45:00+05:30',
+    updatedAt: '2026-12-15T14:00:00+05:30',
     readTime: { en: '9 minute guide', hi: '9 मिनट की मार्गदर्शिका' },
     title: {
-      en: 'Land Demarcation (Nishandehi) in Himachal Pradesh 2026: How to Apply Online, Fees, Documents and Status',
-      hi: 'हिमाचल प्रदेश में भूमि निशानदेही 2026: ऑनलाइन आवेदन, शुल्क, दस्तावेज़ और स्थिति कैसे जाँचें',
+      en: 'Nishandehi (Land Demarcation) in Himachal Pradesh: Apply Online',
+      hi: 'हिमाचल प्रदेश में निशानदेही: ऑनलाइन आवेदन और प्रक्रिया',
     },
     summary: {
-      en: 'Learn who can request official land demarcation (Nishandehi) in Himachal Pradesh, which Jamabandi and map records to prepare, how the eHimbhoomi MEGH request works, and how to follow up on fees, the field visit and application status. Confirm current requirements with your Tehsil.',
-      hi: 'जानें कि हिमाचल प्रदेश में आधिकारिक भूमि निशानदेही के लिए कौन आवेदन कर सकता है, कौन-सी जमाबंदी और नक्शा प्रतियाँ तैयार रखें, ई-हिमभूमि मेघ अनुरोध कैसे करें और शुल्क, मौका निरीक्षण व आवेदन की स्थिति के लिए कहाँ संपर्क करें। वर्तमान आवश्यकताएँ अपनी तहसील से पुष्ट करें।',
+      en: 'How to request official land demarcation in Himachal Pradesh: eligibility, Jamabandi and Musavi documents, MEGH application steps, fees, field inspection and status follow-up. Confirm current requirements with your Tehsil.',
+      hi: 'हिमाचल प्रदेश में आधिकारिक निशानदेही के लिए पात्रता, जमाबंदी व मुसावी दस्तावेज़, मेघ आवेदन, शुल्क, मौका निरीक्षण और स्थिति की जानकारी जानें। वर्तमान आवश्यकताएँ अपनी तहसील से पुष्ट करें।',
     },
     intro: {
       en: 'Nishandehi is the Revenue Department’s formal field process for identifying and marking a land parcel’s boundary using recognised revenue maps and records. In Himachal Pradesh, the online request starts through the eHimbhoomi MEGH-Demarcation service; applicants should also confirm which supporting papers must be submitted to the concerned Tehsil or Sub-Tehsil. This guide explains who may apply, which Jamabandi and map records to prepare, what happens during the field visit, how fees are described in the published procedure and how to follow up. The MEGH citizen-services homepage currently lists Demarcation as an online citizen service. The request page may be reached through the direct application link or by opening the official MEGH homepage and choosing Demarcation. The application and decision are Government of Himachal Pradesh services, not HimLand Check services.',
@@ -765,8 +765,8 @@ export const BLOG_GUIDES: BlogGuide[] = [
       {
         title: { en: 'What if your neighbour disagrees?', hi: 'पड़ोसी असहमत हो तो क्या होगा?' },
         body: {
-          en: 'Demarcation is a formal revenue proceeding, not simply a private measurement. The competent revenue officer may consider the objections of adjoining owners and co-sharers before accepting a report. If an objection is sustainable, the manual provides for re-demarcation and a reasoned decision. Where title, possession or wider legal rights are contested, a separate legal remedy may be necessary.',
-          hi: 'निशानदेही औपचारिक राजस्व कार्यवाही है, केवल निजी माप नहीं। सक्षम राजस्व अधिकारी रिपोर्ट स्वीकार करने से पहले पड़ोसी मालिकों और सह-हिस्सेदारों की आपत्तियों पर विचार कर सकता है। आपत्ति टिकने योग्य हो तो नियमावली में पुनः निशानदेही और तर्कसंगत निर्णय का प्रावधान है। जहाँ हक़, कब्जा या व्यापक कानूनी अधिकार विवादित हों, वहाँ अलग कानूनी उपचार आवश्यक हो सकता है।',
+          en: 'Demarcation is a formal revenue proceeding, not simply a private measurement. The competent Revenue Officer considers the field report and objections before passing the final order. If an objection is sustainable, the Land Records Manual provides for re-demarcation and a reasoned decision. Section 107(7) of the Himachal Pradesh Land Revenue Act, 1954, as amended in 2023, says no appeal lies against an order under section 107(1) where all interested parties agree to the marked boundaries and no party raises an objection during the proceedings. This is a specific condition, not a blanket bar on appeals in contested cases. Where title, possession or wider legal rights are contested, obtain advice on the appropriate legal remedy.',
+          hi: 'निशानदेही औपचारिक राजस्व कार्यवाही है, केवल निजी माप नहीं। सक्षम राजस्व अधिकारी अंतिम आदेश देने से पहले मौका रिपोर्ट और आपत्तियों पर विचार करता है। आपत्ति उचित हो तो भूमि अभिलेख नियमावली में पुनः निशानदेही और कारणयुक्त निर्णय का प्रावधान है। 2023 में संशोधित हिमाचल प्रदेश भू-राजस्व अधिनियम, 1954 की धारा 107(7) के अनुसार, यदि सभी हितबद्ध पक्ष मौके पर चिह्नित सीमाओं से सहमत हों और कार्यवाही के दौरान कोई आपत्ति न उठाए, तो धारा 107(1) के तहत अधिकारी के आदेश के विरुद्ध अपील नहीं होगी। यह एक विशिष्ट शर्त है, विवादित मामलों में अपील पर सामान्य रोक नहीं। स्वामित्व, कब्जे या व्यापक कानूनी अधिकारों पर विवाद हो तो उचित कानूनी उपाय के लिए सलाह लें।',
         },
       },
       {
