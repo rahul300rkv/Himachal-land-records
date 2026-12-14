@@ -14,7 +14,7 @@ export function DueDiligence() {
 
   return (
     <section className="due-diligence" aria-labelledby="due-diligence-title">
-      <div className="container py-20 sm:py-28">
+      <div className="container pt-8 pb-20 sm:pt-10 sm:pb-28">
         <Reveal className="max-w-4xl">
           <p className="field-note text-leaf">{t('eyebrow')}</p>
           <h2 id="due-diligence-title" className="mt-4 text-3xl leading-tight sm:text-4xl lg:text-6xl">

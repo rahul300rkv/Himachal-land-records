@@ -13,7 +13,7 @@ export function Features() {
   const t = useTranslations('Home.features');
 
   return (
-    <section className="container py-16 sm:py-20" aria-labelledby="home-tools-title">
+    <section className="container pt-16 pb-8 sm:pt-20 sm:pb-10" aria-labelledby="home-tools-title">
       <Reveal className="mx-auto max-w-3xl text-center">
         <h2 id="home-tools-title" className="mt-4 text-3xl sm:text-4xl lg:text-5xl">{t('title')}</h2>
         <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">{t('subtitle')}</p>
