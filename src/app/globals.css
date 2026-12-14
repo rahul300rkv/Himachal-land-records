@@ -609,3 +609,23 @@
   .home-landing-page section[aria-labelledby="home-tools-title"] ul a:hover,
   .home-landing-page section[aria-labelledby="home-guides-title"] ul a:hover { transform: none; }
 }
+
+
+/* Tighten the transition from the location search into the tools section. */
+.home-landing-page #land-search > .container {
+  padding-bottom: 1rem;
+}
+.home-landing-page section[aria-labelledby="home-tools-title"] {
+  padding-top: .5rem;
+}
+.home-landing-page section[aria-labelledby="home-tools-title"] > .container {
+  padding-top: 1.5rem;
+}
+@media (max-width: 767px) {
+  .home-landing-page #land-search > .container {
+    padding-bottom: .75rem;
+  }
+  .home-landing-page section[aria-labelledby="home-tools-title"] > .container {
+    padding-top: 1rem;
+  }
+}
