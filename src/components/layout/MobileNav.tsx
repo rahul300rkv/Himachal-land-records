@@ -13,7 +13,7 @@ import { NAV_ITEMS } from './nav-items';
 const MOBILE_MENU_ITEMS = [
   { href: '/verify', key: 'verify' },
   ...NAV_ITEMS.filter((item) => item.href === '/guides'),
-];
+] as const;
 
 /**
  * Hamburger menu for screens below `lg`.
