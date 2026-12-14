@@ -258,15 +258,6 @@ export default async function GuidePage({ params }: Props) {
       author: { '@id': `${absoluteUrl('/')}#organization` },
       publisher: { '@id': `${absoluteUrl('/')}#organization` },
     },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: labels.home, item: absoluteUrl(`/${locale}`) },
-        { '@type': 'ListItem', position: 2, name: labels.blog, item: absoluteUrl(`/${locale}/blog`) },
-        { '@type': 'ListItem', position: 3, name: guide.title[language], item: articleUrl },
-      ],
-    },
   ];
 
 
