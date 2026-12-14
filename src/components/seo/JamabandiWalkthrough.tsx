@@ -77,7 +77,7 @@ export function JamabandiWalkthrough({ language }: { language: 'en' | 'hi' }) {
           {examples.map(({ file, [language]: [title, caption] }) => (
             <figure key={file} className="overflow-hidden rounded-xl border bg-card">
               <Image src={`/images/jamabandi/${file}.webp`} width={640} height={430}
-                sizes="(min-width: 640px) 430px, 100vw" alt={title} className="h-auto w-full" />
+                sizes="(min-width: 928px) 430px, (min-width: 640px) calc((100vw - 3.25rem) / 2), calc(100vw - 2rem)" alt={title} className="h-auto w-full" />
               <figcaption className="border-t p-4">
                 <h3 className="text-lg font-semibold">{title}</h3>
                 <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{caption}</p>
