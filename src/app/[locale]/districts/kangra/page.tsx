@@ -225,9 +225,7 @@ export default async function KangraDistrictPage({ params }: Props) {
           <div className="mt-5 divide-y rounded-2xl border bg-card px-5">
             {[
               [t('Can I view Kangra Jamabandi online?', 'क्या कांगड़ा की जमाबंदी ऑनलाइन देख सकते हैं?'), t('The official portal provides online views for eligible villages, but settlement operations, village coverage and data-import dates can affect availability.', 'सरकारी पोर्टल पात्र गाँवों के ऑनलाइन दृश्य देता है, लेकिन सेटलमेंट कार्य, गाँव की कवरेज और डेटा आयात तारीख उपलब्धता को प्रभावित कर सकती है।')],
-              [t('Are the 41 listed units all tehsils?', 'क्या सूची की 41 इकाइयाँ सभी तहसील हैं?'), t('No. The list includes tehsils, sub-tehsils and other revenue-unit labels in the location dataset. The state yearbook separately reports 25 tehsils and 16 sub-tehsils as at 31 March 2026.', 'नहीं। सूची में स्थान डेटा के अनुसार तहसील, उप-तहसील और अन्य राजस्व इकाइयों के लेबल शामिल हैं। राज्य वर्ष-पुस्तिका 31 मार्च 2026 तक 25 तहसील और 16 उप-तहसील बताती है।')],
               [t('Can I use the map to prove ownership or boundaries?', 'क्या नक्शे से स्वामित्व या सीमा साबित होती है?'), t('No. Use the map as a location aid only. Ownership, mutations, encumbrances, court proceedings and official demarcation require separate checks.', 'नहीं। नक्शे को केवल स्थान सहायता मानें। स्वामित्व, इंतकाल, बंधक, न्यायालय कार्यवाही और आधिकारिक निशानदेही की अलग जाँच आवश्यक है।')],
-              [t('Where do I check current circle rates?', 'वर्तमान सर्किल रेट कहाँ जाँचें?'), t('Use the official MEGH/NGDRS lookup and select the relevant registration office. Rates can vary by village and land category.', 'सरकारी MEGH/NGDRS खोज में संबंधित पंजीकरण कार्यालय चुनें। दर गाँव और भूमि श्रेणी के अनुसार बदल सकती है।')],
             ].map(([question, answer]) => (
               <details key={question} className="py-4">
                 <summary className="cursor-pointer font-semibold">{question}</summary>
