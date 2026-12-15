@@ -256,6 +256,7 @@ export default async function GuidePage({ params }: Props) {
       inLanguage: language === 'hi' ? 'hi-IN' : 'en-IN',
       mainEntityOfPage: articleUrl,
       author: { '@id': `${absoluteUrl('/')}#organization` },
+      editor: { '@type': 'Person', name: 'Renjit Kumar', url: absoluteUrl(`/${locale}/about`) },
       publisher: { '@id': `${absoluteUrl('/')}#organization` },
     },
   ];
@@ -312,12 +313,10 @@ export default async function GuidePage({ params }: Props) {
           </span>
         </p>
 
-        {showJamabandiWalkthrough && (
-          <p className="mt-3 text-sm text-muted-foreground">
-            {language === 'hi' ? 'लेखक' : 'Written by'}{' '}
-            <a href={`/${locale}/about`} className="font-semibold text-primary underline underline-offset-4">HimLand Check</a>
-          </p>
-        )}
+        <p className="mt-3 text-sm text-muted-foreground">
+          {language === 'hi' ? 'संपादकीय रूप से देखरेख' : 'Editorially maintained by'}{' '}
+          <a href={`/${locale}/about`} className="font-semibold text-primary underline underline-offset-4">Renjit Kumar</a>
+        </p>
         <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{guide.intro[language]}</p>
         {slug === 'land-demarcation-nishandehi-himachal-pradesh' && (
           <a
