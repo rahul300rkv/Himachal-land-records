@@ -848,3 +848,10 @@
   .home-landing-page .preview-paper { width: 84%; }
   .home-landing-page .report-sheet { width: 62%; }
 }
+
+/* Kangra district page: use a high-contrast keyboard focus indicator. */
+.kangra-district-page :focus-visible {
+  outline: 2px solid #263e60;
+  outline-offset: 3px;
+  box-shadow: none;
+}
