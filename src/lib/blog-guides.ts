@@ -871,6 +871,7 @@ export const BLOG_GUIDES: BlogGuide[] = [
     slug: 'stamp-duty-registration-charges-himachal-pradesh-2026',
     image: '/images/seven-land-documents.webp',
     publishedAt: '2026-11-22T16:00:00+05:30',
+    updatedAt: '2026-12-15T14:00:00+05:30',
     readTime: { en: '10 minute guide', hi: '10 मिनट की मार्गदर्शिका' },
     title: {
       en: 'Stamp Duty and Registration Charges for Buying Land in Himachal Pradesh 2026: Rates, Examples and Calculator',
@@ -881,8 +882,8 @@ export const BLOG_GUIDES: BlogGuide[] = [
       hi: 'बिक्री विलेख की 2026 स्टाम्प शुल्क दरें, एक वर्ष के जुड़े विलेखों का नियम, धारा 118 अनुमति पर 12% दर, पारिवारिक उपहार और पट्टे, साथ में हल किए उदाहरण जिन्हें आप हमारे कैलकुलेटर में दोहरा सकते हैं।',
     },
     intro: {
-      en: 'Stamp duty is usually the largest cost after the price of the land itself, and in Himachal Pradesh it changed in 2026. The Indian Stamp (Himachal Pradesh Second Amendment) Act, 2026 (Act No. 17 of 2026) substituted a new Schedule I-A. A legal-update report records that it was issued on 28 October 2026. This guide explains how the new schedule treats ordinary sale deeds, how linked deeds are added together, when the 12% rate applies, and how gifts and leases are charged. Every example uses the same rules as the HimLand Check stamp duty calculator, so you can reproduce the figures yourself. The calculator gives an estimate, not an official assessment, so confirm the final amount with your Sub-Registrar before paying.',
-      hi: 'जमीन की कीमत के बाद स्टाम्प शुल्क आमतौर पर सबसे बड़ा खर्च होता है, और हिमाचल प्रदेश में 2026 में इसमें बदलाव हुआ। भारतीय स्टाम्प (हिमाचल प्रदेश द्वितीय संशोधन) अधिनियम, 2026 (अधिनियम संख्या 17/2026) ने नई अनुसूची I-A लागू की। एक कानूनी अपडेट रिपोर्ट के अनुसार यह 28 अक्टूबर 2026 को जारी हुआ। यह मार्गदर्शिका बताती है कि नई अनुसूची साधारण बिक्री विलेख को कैसे देखती है, जुड़े विलेख कैसे जोड़े जाते हैं, 12% दर कब लगती है और उपहार तथा पट्टे पर शुल्क कैसे लगता है। हर उदाहरण हिमलैंड चेक स्टाम्प शुल्क कैलकुलेटर के उन्हीं नियमों पर है, इसलिए आप आँकड़े खुद दोहरा सकते हैं। कैलकुलेटर अनुमान देता है, आधिकारिक निर्धारण नहीं, इसलिए भुगतान से पहले अंतिम राशि उप-पंजीयक से पुष्ट करें।',
+      en: 'Stamp duty is usually the largest cost after the price of the land itself, and in Himachal Pradesh it changed in 2026. The Indian Stamp (Himachal Pradesh Second Amendment) Act, 2026 (Act No. 17 of 2026) substituted a new Schedule I-A. The Governor assented to the Act on 26 October 2026; it was published in the Himachal Pradesh Gazette on 30 October 2026 (with the notification dated 28 October). This guide explains how the new schedule treats ordinary sale deeds, how linked deeds are added together, when the 12% rate applies, and how gifts and leases are charged. Every example uses the same rules as the HimLand Check stamp duty calculator, so you can reproduce the figures yourself. The calculator gives an estimate, not an official assessment, so confirm the final amount with your Sub-Registrar before paying.',
+      hi: 'जमीन की कीमत के बाद स्टाम्प शुल्क आमतौर पर सबसे बड़ा खर्च होता है, और हिमाचल प्रदेश में 2026 में इसमें बदलाव हुआ। भारतीय स्टाम्प (हिमाचल प्रदेश द्वितीय संशोधन) अधिनियम, 2026 (अधिनियम संख्या 17/2026) ने नई अनुसूची I-A लागू की। राज्यपाल ने इस अधिनियम को 26 अक्टूबर 2026 को स्वीकृति दी और यह 30 अक्टूबर 2026 को हिमाचल प्रदेश राजपत्र में प्रकाशित हुआ (अधिसूचना दिनांक 28 अक्टूबर 2026)। यह मार्गदर्शिका बताती है कि नई अनुसूची साधारण बिक्री विलेख को कैसे देखती है, जुड़े विलेख कैसे जोड़े जाते हैं, 12% दर कब लगती है और उपहार तथा पट्टे पर शुल्क कैसे लगता है। हर उदाहरण हिमलैंड चेक स्टाम्प शुल्क कैलकुलेटर के उन्हीं नियमों पर है, इसलिए आप आँकड़े खुद दोहरा सकते हैं। कैलकुलेटर अनुमान देता है, आधिकारिक निर्धारण नहीं, इसलिए भुगतान से पहले अंतिम राशि उप-पंजीयक से पुष्ट करें।',
     },
     sections: [
       {
@@ -1100,7 +1101,7 @@ export const BLOG_GUIDES: BlogGuide[] = [
     },
     sources: [
       { label: 'Himachal Pradesh e-Gazette: Act No. 17 of 2026, Schedule I-A', url: 'https://rajpatra.hp.gov.in/OPENFILE1.aspx?ID=52317+&etype=NSPECIAL' },
-      { label: 'Revenue Department notification on registration fees, 12 January 2012', url: 'https://emerginghimachal.hp.gov.in/themes/backend/uploads/notification/Levis/Notification%20for%20Registration%20Fees_Revenue.pdf' },
+      { label: 'Himachal Pradesh Gazette: Revenue Department registration-fee notification dated 12 January 2012', url: 'https://rajpatrahimachal.nic.in/OPENFILE1.aspx?ID=219%2FGAZETTE%2F2012-27%2F01%2F2012&etype=SPECIAL' },
       { label: 'Himachal Pradesh Revenue Department', url: 'https://himachal.nic.in/revenue' },
     ],
   },
