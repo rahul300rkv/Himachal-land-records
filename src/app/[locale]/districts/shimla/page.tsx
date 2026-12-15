@@ -43,8 +43,8 @@ export default async function ShimlaDistrictPage({ params }: Props) {
   ];
 
   const description = t(
-    'Shimla district has 17 tehsils and 10 sub-tehsils (current district administration directory). This page explains how to identify the correct revenue village across its valley and mountain regions, check Jamabandi access and interpret the district’s dated BhuNaksha map-status figures.',
-    'वर्तमान जिला प्रशासन निर्देशिका के अनुसार के अनुसार शिमला जिले में 17 तहसील और 10 उप-तहसील हैं। यहाँ घाटियों और पर्वतीय क्षेत्रों में सही राजस्व गाँव पहचानने, जमाबंदी देखने और भू-नक्शा स्थिति के दिनांकित जिला आँकड़ों को समझने की जानकारी है।',
+    'Shimla district has 17 tehsils and 10 sub-tehsils, as listed in the current district administration directory. This page explains how to identify the correct revenue village across its valley and mountain regions, check Jamabandi access and interpret the district’s dated BhuNaksha map-status figures.',
+    'वर्तमान जिला प्रशासन निर्देशिका के अनुसार शिमला जिले में 17 तहसील और 10 उप-तहसील हैं। यहाँ घाटियों और पर्वतीय क्षेत्रों में सही राजस्व गाँव पहचानने, जमाबंदी देखने और भू-नक्शा स्थिति के दिनांकित जिला आँकड़ों को समझने की जानकारी है।',
   );
 
   const structuredData = {
