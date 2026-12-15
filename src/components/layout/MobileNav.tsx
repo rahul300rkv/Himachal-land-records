@@ -12,7 +12,7 @@ import { NAV_ITEMS } from './nav-items';
 // Primary tasks live in the fixed mobile dock; keep secondary tools reachable here.
 const MOBILE_MENU_ITEMS = [
   { href: '/verify', key: 'verify' },
-  ...NAV_ITEMS.filter((item) => item.href === '/guides'),
+  ...NAV_ITEMS.filter((item) => item.href === '/guides' || item.href === '/glossary'),
 ] as const;
 
 /**
