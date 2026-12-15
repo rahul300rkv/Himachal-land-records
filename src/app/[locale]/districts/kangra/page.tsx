@@ -76,7 +76,7 @@ export default async function KangraDistrictPage({ params }: Props) {
     },
     {
       q: t('Why is my Kangra village missing from the BhuNaksha map?', 'मेरा कांगड़ा गाँव भू-नक्शा में क्यों नहीं दिख रहा है?'),
-      a: t('The dashboard separates digitised villages from georeferenced villages. A digitised record does not necessarily mean a public map is available in the viewer. Check the village’s current status on the HimBhoomi map-status dashboard and confirm the revenue unit and village spelling.', 'डैशबोर्ड डिजिटाइज़ गाँवों और जियोरेफरेंस गाँवों को अलग दिखाता है। रिकॉर्ड डिजिटाइज़ होने का अर्थ यह नहीं कि व्यूअर में सार्वजनिक नक्शा उपलब्ध है। हिमभूमि मैप-स्टेटस डैशबोर्ड पर गाँव की स्थिति देखें और राजस्व इकाई व गाँव की वर्तनी की पुष्टि करें।'),
+      a: t('First try the HimLand Check BhuNaksha map: select the district, tehsil and revenue village, then search the Khasra number shown on your Jamabandi. If the village or parcel is not available, check the official HimBhoomi map-status dashboard and confirm the revenue-unit name and village spelling. Digitisation does not guarantee that a public parcel map is ready.', 'पहले HimLand Check भू-नक्शा खोलें: जिला, तहसील और राजस्व गाँव चुनें, फिर जमाबंदी में दिया खसरा नंबर खोजें। गाँव या खसरा उपलब्ध न हो तो सरकारी हिमभूमि मैप-स्टेटस डैशबोर्ड देखें और राजस्व इकाई का नाम तथा गाँव की वर्तनी जाँचें। डिजिटलीकरण से सार्वजनिक खसरा नक्शा उपलब्ध होना सुनिश्चित नहीं होता।'),
     },
     {
       q: t('Are the Kangra BhuNaksha digitisation figures current?', 'क्या कांगड़ा भू-नक्शा डिजिटलीकरण के आँकड़े नवीनतम हैं?'),
