@@ -44,7 +44,7 @@ export default async function KulluDistrictPage({ params }: Props) {
 
   const description = t(
     'Kullu district has 5 subdivisions, 7 tehsils and 2 sub-tehsils (31 March 2026). This page explains how to find the right revenue unit, check village-level Jamabandi access and interpret the district’s dated BhuNaksha map-status figures.',
-    '31 मार्च 2026 के अनुसार कुल्लू जिले में 25 तहसील और 16 उप-तहसील हैं। यहाँ सही राजस्व इकाई चुनने, गाँव की जमाबंदी देखने और भू-नक्शा स्थिति के दिनांकित जिला आँकड़ों को समझने की जानकारी है।',
+    '31 मार्च 2026 के अनुसार कुल्लू जिले में 5 उपमंडल, 7 तहसील और 2 उप-तहसील हैं। यहाँ सही राजस्व इकाई चुनने, गाँव की जमाबंदी देखने और भू-नक्शा स्थिति के दिनांकित जिला आँकड़ों को समझने की जानकारी है।',
   );
 
   const structuredData = {
@@ -189,7 +189,7 @@ export default async function KulluDistrictPage({ params }: Props) {
             <div className="p-5 sm:p-7">
               <div className="grid grid-cols-2 gap-3">
                 <div className="rounded-xl border border-[#dce4ee] bg-[#f5f7fa] p-4">
-                  <p className="text-3xl font-bold tracking-tight text-[#263e60] tabular-nums">5</p>
+                  <p className="text-3xl font-bold tracking-tight text-[#263e60] tabular-nums">7</p>
                   <p className="mt-1 text-sm font-semibold text-[#263e60]">{t('Tehsils', 'तहसील')}</p>
                 </div>
                 <div className="rounded-xl border border-[#dce4ee] bg-[#f5f7fa] p-4">
@@ -197,7 +197,7 @@ export default async function KulluDistrictPage({ params }: Props) {
                   <p className="mt-1 text-sm font-semibold text-[#263e60]">{t('Sub-tehsils', 'उप-तहसील')}</p>
                 </div>
               </div>
-              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{t('Reported by the Himachal Pradesh Statistical Year Book 2025–26 (administrative position: 31 March 2026). For a land-record search, use the tehsil/revenue unit printed on the latest Jamabandi or shown in the portal.', 'हिमाचल प्रदेश सांख्यिकी वर्ष-पुस्तिका 2025–26 के अनुसार (प्रशासनिक स्थिति: 31 मार्च 2026)। भूमि रिकॉर्ड खोजते समय नवीनतम जमाबंदी या पोर्टल में दर्ज तहसील/राजस्व इकाई चुनें।')}</p>
+              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{t('The Himachal Pradesh Statistical Year Book 2025–26 reports 5 subdivisions, 7 tehsils and 2 sub-tehsils (31 March 2026). The tehsils are Kullu, Bhuntar, Banjar, Sainj, Anni, Nirmand and Manali; the sub-tehsils are Jari and Nither. Use the revenue unit printed on the latest Jamabandi or shown in the portal.', 'हिमाचल प्रदेश सांख्यिकी वर्ष-पुस्तिका 2025–26 के अनुसार 31 मार्च 2026 को 5 उपमंडल, 7 तहसील और 2 उप-तहसील थीं। तहसीलें: कुल्लू, भुंतर, बंजार, सैंज, आनी, निरमंड और मनाली; उप-तहसीलें: जरी और निथर। भूमि रिकॉर्ड खोजते समय नवीनतम जमाबंदी या पोर्टल में दर्ज राजस्व इकाई चुनें।')}</p>
               <div className="mt-5 flex flex-wrap gap-3">
                 <Link href="/search" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#263e60] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#1d304b]">{t('Find village Jamabandi', 'गाँव की जमाबंदी खोजें')} <ArrowRight className="size-4" /></Link>
                 <Link href="/map?district=Kullu" className="inline-flex min-h-12 items-center justify-center rounded-xl border border-[#cbd5e1] bg-white px-4 py-3 text-sm font-semibold text-[#263e60]">{t('Open Kullu map', 'कुल्लू नक्शा खोलें')}</Link>
