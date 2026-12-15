@@ -72,7 +72,7 @@ export function PlotMapLookup() {
   useEffect(() => {
     fetch('/api/bhunaksha/locations')
       .then((response) => response.json())
-      .then((data: { districts?: Option[] }) => {
+      .then(async (data: { districts?: Option[] }) => {
         const availableDistricts = data.districts ?? [];
         setDistricts(availableDistricts);
 
