@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
+import { KangraCoverageChart } from './KangraCoverageChart';
 import { ArrowRight, BookOpen, Building2, CalendarDays, CheckCircle2, FileSearch, Info, MapPinned, Map as MapIcon, ShieldCheck } from 'lucide-react';
 import { setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
@@ -7,7 +8,6 @@ import type { Locale } from '@/i18n/routing';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { pageMetadata } from '@/lib/seo';
-import { getTehsils } from '@/lib/data/districts';
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -46,7 +46,6 @@ export default async function KangraDistrictPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale as Locale);
   const hi = locale === 'hi';
-  const units = getTehsils('Kangra');
   const t = (en: string, hindi: string) => hi ? hindi : en;
   const districtName = t('Kangra', 'कांगड़ा');
   const title = t('Kangra land records', 'कांगड़ा भूमि रिकॉर्ड');
@@ -81,17 +80,17 @@ export default async function KangraDistrictPage({ params }: Props) {
             fill
             priority
             sizes="100vw"
-            className="object-cover object-center opacity-25"
+            className="object-cover object-center opacity-55"
           />
         </div>
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#f4f7f8] via-[#f4f7f8]/95 to-[#e8f1f5]/75" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#071d36]/95 via-[#0c2e4e]/80 to-[#102b4e]/45" />
         <div className="container max-w-7xl py-8 sm:py-12">
           <Breadcrumbs trail={breadcrumbTrail} className="mb-6" />
           <div className="grid items-center gap-8 lg:grid-cols-[1.05fr_.95fr] lg:gap-12">
             <div className="max-w-2xl">
               <p className="text-sm font-semibold uppercase tracking-[.18em] text-primary">{t('District guide · Himachal Pradesh', 'जिला मार्गदर्शिका · हिमाचल प्रदेश')}</p>
-              <h1 className="mt-3 text-4xl font-semibold tracking-tight text-[#102b4e] sm:text-5xl lg:text-6xl">{t('Kangra Land Records', 'कांगड़ा भूमि रिकॉर्ड')}</h1>
-              <p className="mt-4 max-w-xl text-lg leading-relaxed text-[#29415b] sm:text-xl">
+              <h1 className="mt-3 text-4xl font-semibold tracking-tight text-white drop-shadow-sm sm:text-5xl lg:text-6xl">{t('Kangra Land Records', 'कांगड़ा भूमि रिकॉर्ड')}</h1>
+              <p className="mt-4 max-w-xl text-lg leading-relaxed text-white/90 sm:text-xl">
                 {t(
                   'A local guide to revenue administration, Jamabandi access, cadastral-map coverage and the official services used to check land in Kangra.',
                   'कांगड़ा में राजस्व प्रशासन, जमाबंदी, भू-नक्शा कवरेज और भूमि रिकॉर्ड जाँचने की आधिकारिक सेवाओं की स्थानीय जानकारी।',
@@ -105,11 +104,11 @@ export default async function KangraDistrictPage({ params }: Props) {
                   <MapPinned className="size-4" /> {t('Explore Kangra maps', 'कांगड़ा के नक्शे देखें')}
                 </Link>
               </div>
-              <p className="mt-3 text-xs text-[#435a70]">{t('Independent information resource · Not a government website', 'स्वतंत्र सूचना मंच · सरकारी वेबसाइट नहीं')}</p>
+              <p className="mt-3 text-xs text-white/75">{t('Independent information resource · Not a government website', 'स्वतंत्र सूचना मंच · सरकारी वेबसाइट नहीं')}</p>
             </div>
 
             <div className="relative mx-auto w-full max-w-[34rem]">
-              <div className="relative overflow-hidden rounded-[2rem] border border-white/80 bg-white/65 p-5 shadow-[0_24px_70px_rgba(22,54,82,.16)] backdrop-blur-sm sm:p-7">
+              <div className="relative overflow-hidden rounded-[2rem] border border-white/80 bg-white/95 p-5 shadow-[0_24px_70px_rgba(0,0,0,.28)] backdrop-blur-sm sm:p-7">
                 <div className="flex items-center justify-between gap-3">
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-[.16em] text-primary">{t('District locator', 'जिला लोकेटर')}</p>
@@ -156,21 +155,16 @@ export default async function KangraDistrictPage({ params }: Props) {
             <Stat value="25 + 16" label={t('Tehsils + sub-tehsils', 'तहसील + उप-तहसील')} note={t('State statistical yearbook, 2025–26', 'राज्य सांख्यिकी वर्ष-पुस्तिका, 2025–26')} />
             <Stat value="96.49%" label={t('Villages digitised', 'डिजिटाइज़ गाँव')} note={t('3,771 of 3,908 villages', '3,908 में से 3,771 गाँव')} />
           </div>
-          <div className="mt-4 grid gap-3 md:grid-cols-3">
-            <div className="rounded-2xl border bg-card p-5">
-              <p className="text-2xl font-semibold text-primary">3,476</p>
-              <p className="mt-1 font-semibold">{t('Georeferenced villages', 'जियोरेफरेंस किए गए गाँव')}</p>
-              <p className="mt-1 text-sm text-muted-foreground">{t('88.95% of the district total', 'जिले के कुल गाँवों का 88.95%')}</p>
+          <div className="mt-5 grid gap-4 lg:grid-cols-[1.1fr_.9fr]">
+            <div className="rounded-2xl border border-border/70 bg-card p-4 sm:p-5">
+              <h3 className="font-semibold text-foreground">{t('BhuNaksha digitisation status', 'भू-नक्शा डिजिटलीकरण स्थिति')}</h3>
+              <p className="mb-2 text-xs text-muted-foreground">{t('Village status shown in the HimBhoomi dashboard', 'हिमभूमि डैशबोर्ड में दिखाई गई गाँव स्थिति')}</p>
+              <KangraCoverageChart locale={locale} />
             </div>
-            <div className="rounded-2xl border bg-card p-5">
-              <p className="text-2xl font-semibold text-primary">295</p>
-              <p className="mt-1 font-semibold">{t('Digitised, not georeferenced', 'डिजिटाइज़, पर जियोरेफरेंस नहीं')}</p>
-              <p className="mt-1 text-sm text-muted-foreground">{t('A separate status from map digitisation', 'नक्शा डिजिटलीकरण से अलग स्थिति')}</p>
-            </div>
-            <div className="rounded-2xl border bg-card p-5">
-              <p className="text-2xl font-semibold text-primary">137</p>
-              <p className="mt-1 font-semibold">{t('Not digitised in the dashboard', 'डैशबोर्ड में डिजिटाइज़ नहीं')}</p>
-              <p className="mt-1 text-sm text-muted-foreground">{t('Status shown at the last import date', 'अंतिम आयात तारीख पर दिखाई गई स्थिति')}</p>
+            <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
+              <div className="rounded-2xl border bg-card p-4"><p className="text-2xl font-semibold text-emerald-700">3,476</p><p className="mt-1 font-semibold">{t('Georeferenced villages', 'जियोरेफरेंस किए गए गाँव')}</p><p className="mt-1 text-sm text-muted-foreground">{t('88.95% of all revenue villages', 'कुल राजस्व गाँवों का 88.95%')}</p></div>
+              <div className="rounded-2xl border bg-card p-4"><p className="text-2xl font-semibold text-amber-700">295</p><p className="mt-1 font-semibold">{t('Digitised, not georeferenced', 'डिजिटाइज़, पर जियोरेफरेंस नहीं')}</p></div>
+              <div className="rounded-2xl border bg-card p-4"><p className="text-2xl font-semibold text-slate-600">137</p><p className="mt-1 font-semibold">{t('Not digitised in the dashboard', 'डैशबोर्ड में डिजिटाइज़ नहीं')}</p></div>
             </div>
           </div>
           <p className="mt-4 rounded-xl border border-amber-500/25 bg-amber-50/70 p-4 text-sm leading-relaxed text-amber-950">
@@ -213,28 +207,17 @@ export default async function KangraDistrictPage({ params }: Props) {
           </div>
         </section>
 
-        <section className="mt-12" aria-labelledby="kangra-units">
-          <div className="flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <p className="text-sm font-semibold uppercase tracking-[.14em] text-primary">{t('Location directory', 'स्थान निर्देशिका')}</p>
-              <h2 id="kangra-units" className="mt-2 text-2xl font-semibold sm:text-3xl">{t('Tehsils and revenue units listed for Kangra', 'कांगड़ा के लिए सूचीबद्ध तहसील और राजस्व इकाइयाँ')}</h2>
-            </div>
-            <span className="rounded-full border bg-muted/40 px-3 py-1 text-sm font-semibold">{units.length} {t('listed units', 'सूचीबद्ध इकाइयाँ')}</span>
+        <section className="mt-12" aria-labelledby="kangra-next-steps">
+          <div className="max-w-3xl">
+            <p className="text-sm font-semibold uppercase tracking-[.14em] text-primary">{t('A practical route through the records', 'रिकॉर्ड जाँचने का व्यावहारिक तरीका')}</p>
+            <h2 id="kangra-next-steps" className="mt-2 text-2xl font-semibold sm:text-3xl">{t('What are you trying to verify?', 'आप क्या सत्यापित करना चाहते हैं?')}</h2>
+            <p className="mt-3 leading-relaxed text-muted-foreground">{t('Start with the revenue location and the question you need answered. These steps take you to the existing HimLand Check tools; they do not create a second search or map system.', 'राजस्व स्थान और अपने सवाल से शुरुआत करें। ये चरण आपको HimLand Check के मौजूदा टूल तक ले जाते हैं; कोई अलग खोज या नक्शा प्रणाली नहीं बनाते।')}</p>
           </div>
-          <p className="mt-3 max-w-4xl text-sm leading-relaxed text-muted-foreground">
-            {t(
-              'The location dataset used by HimLand Check contains the following Kangra entries. Names and classifications can differ between departmental lists; confirm the exact revenue unit and village in the official record before proceeding.',
-              'HimLand Check के स्थान डेटा में कांगड़ा के लिए नीचे दी गई प्रविष्टियाँ हैं। विभागीय सूचियों में नाम और वर्गीकरण अलग हो सकते हैं; आगे बढ़ने से पहले सरकारी रिकॉर्ड में सही राजस्व इकाई और गाँव की पुष्टि करें।',
-            )}
-          </p>
-          <ul className="mt-5 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-            {units.map((unit) => (
-              <li key={unit.value} className="flex items-center justify-between gap-3 rounded-xl border bg-card px-4 py-3">
-                <span className="font-medium">{unit.value}</span>
-                <span className="text-xs text-muted-foreground">{unit.kind === 'tehsil' ? t('Tehsil', 'तहसील') : unit.kind === 'sub-tehsil' ? t('Sub-tehsil', 'उप-तहसील') : t('Revenue unit', 'राजस्व इकाई')}</span>
-              </li>
-            ))}
-          </ul>
+          <div className="mt-5 grid gap-4 md:grid-cols-3">
+            <Link href="/search" className="group rounded-2xl border bg-card p-5 transition hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg"><span className="inline-flex size-11 items-center justify-center rounded-xl bg-blue-50 text-blue-800"><FileSearch className="size-5" /></span><h3 className="mt-4 text-lg font-semibold">{t('1. Read the revenue entry', '1. राजस्व प्रविष्टि देखें')}</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t('Find the relevant Jamabandi and review recorded owners, shares, land classification and mutation references.', 'संबंधित जमाबंदी खोजें और दर्ज मालिकों, हिस्सों, भूमि वर्गीकरण तथा इंतकाल संदर्भों को देखें।')}</p><span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary">{t('Open Jamabandi search', 'जमाबंदी खोजें')} <ArrowRight className="size-4" /></span></Link>
+            <Link href="/map?district=Kangra" className="group rounded-2xl border bg-card p-5 transition hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg"><span className="inline-flex size-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-800"><MapPinned className="size-5" /></span><h3 className="mt-4 text-lg font-semibold">{t('2. Locate the parcel', '2. भूखंड का स्थान देखें')}</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t('Open the existing BhuNaksha viewer with Kangra selected, then choose the revenue unit and village available in the map data.', 'कांगड़ा चयनित करके मौजूदा भू-नक्शा व्यूअर खोलें, फिर नक्शा डेटा में उपलब्ध राजस्व इकाई और गाँव चुनें।')}</p><span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary">{t('Open Kangra map', 'कांगड़ा नक्शा खोलें')} <ArrowRight className="size-4" /></span></Link>
+            <Link href="/verify" className="group rounded-2xl border bg-card p-5 transition hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg"><span className="inline-flex size-11 items-center justify-center rounded-xl bg-violet-50 text-violet-800"><ShieldCheck className="size-5" /></span><h3 className="mt-4 text-lg font-semibold">{t('3. Check beyond the map', '3. नक्शे से आगे जाँचें')}</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t('Treat the map as a location aid. Check registered documents, encumbrances, court matters and physical access separately.', 'नक्शे को स्थान सहायता मानें। पंजीकृत दस्तावेज़, बंधक, न्यायालय मामले और मौके के रास्ते की अलग जाँच करें।')}</p><span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary">{t('Explore verification', 'सत्यापन देखें')} <ArrowRight className="size-4" /></span></Link>
+          </div>
         </section>
 
         <section className="mt-12 grid gap-5 md:grid-cols-2">
