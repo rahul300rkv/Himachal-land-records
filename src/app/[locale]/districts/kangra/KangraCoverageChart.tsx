@@ -60,10 +60,12 @@ export function KangraCoverageChart({ locale }: { locale: string }) {
     chartRef.current = new Chart(context, {
       type: 'doughnut',
       data: {
-        labels: hindi ? ['डिजिटाइज़', 'डिजिटाइज़ नहीं'] : ['Digitised', 'Not digitised'],
+        labels: hindi
+          ? ['डिजिटाइज़ और जियोरेफरेंस', 'डिजिटाइज़, जियोरेफरेंस नहीं', 'डिजिटाइज़ नहीं']
+          : ['Digitised and georeferenced', 'Digitised, not georeferenced', 'Not digitised'],
         datasets: [{
-          data: [3771, 137],
-          backgroundColor: ['#168653', '#d7dee8'],
+          data: [3476, 295, 137],
+          backgroundColor: ['#168653', '#d49a43', '#9aa8b8'],
           borderColor: '#ffffff',
           borderWidth: 3,
         }],
@@ -106,7 +108,7 @@ export function KangraCoverageChart({ locale }: { locale: string }) {
         </div>
       </div>
       <p className="mt-2 text-center text-sm font-medium text-slate-700">
-        {hindi ? '3,908 राजस्व गाँवों में से 3,771 डिजिटाइज़ हैं; 137 अभी डिजिटाइज़ नहीं हैं।' : '3,771 of 3,908 revenue villages are digitised; 137 are not yet digitised.'}
+        {hindi ? '3,908 राजस्व गाँवों में से 3,476 जियोरेफरेंस हैं, 295 डिजिटाइज़ लेकिन जियोरेफरेंस नहीं हैं और 137 डिजिटाइज़ नहीं हैं।' : 'Of 3,908 revenue villages, 3,476 are georeferenced, 295 are digitised but not georeferenced, and 137 are not digitised.'}
       </p>
     </>
   );
