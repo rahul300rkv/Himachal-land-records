@@ -189,11 +189,11 @@ export default async function BilaspurDistrictPage({ params }: Props) {
             <div className="p-5 sm:p-7">
               <div className="grid grid-cols-2 gap-3">
                 <div className="rounded-xl border border-[#dce4ee] bg-[#f5f7fa] p-4">
-                  <p className="text-3xl font-bold tracking-tight text-[#263e60] tabular-nums">17</p>
+                  <p className="text-3xl font-bold tracking-tight text-[#263e60] tabular-nums">4</p>
                   <p className="mt-1 text-sm font-semibold text-[#263e60]">{t('Tehsils', 'तहसील')}</p>
                 </div>
                 <div className="rounded-xl border border-[#dce4ee] bg-[#f5f7fa] p-4">
-                  <p className="text-3xl font-bold tracking-tight text-[#263e60] tabular-nums">14</p>
+                  <p className="text-3xl font-bold tracking-tight text-[#263e60] tabular-nums">3</p>
                   <p className="mt-1 text-sm font-semibold text-[#263e60]">{t('Sub-tehsils', 'उप-तहसील')}</p>
                 </div>
               </div>
