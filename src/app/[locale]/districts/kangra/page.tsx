@@ -54,7 +54,6 @@ export default async function KangraDistrictPage({ params }: Props) {
 
   const breadcrumbTrail = [
     { name: t('Home', 'होम'), href: '/' },
-    { name: t('Districts', 'जिले'), href: '/districts' },
     { name: districtName, href: '/districts/kangra' },
   ];
 
