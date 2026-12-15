@@ -1,6 +1,7 @@
 'use client';
 
 import { ChevronDown, Menu, X } from 'lucide-react';
+import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 import { AuthActions } from '@/components/auth/AuthActions';
@@ -24,6 +25,21 @@ const DISTRICTS = [
   { href: '/districts/solan', key: 'solan' },
   { href: '/districts/una', key: 'una' },
 ] as const;
+
+const DISTRICT_IMAGES: Record<(typeof DISTRICTS)[number]['key'], string> = {
+  bilaspur: '/images/bilaspur-district-map.webp',
+  chamba: '/images/chamba-district-map.webp',
+  hamirpur: '/images/hamirpur-district-map.webp',
+  kangra: '/images/kangra-district-map.webp',
+  kinnaur: '/images/kinnaur-district-map.webp',
+  kullu: '/images/kullu-district-map.webp',
+  lahaulSpiti: '/images/lahaul-spiti-district-map.webp',
+  mandi: '/images/mandi-district-map.webp',
+  shimla: '/images/shimla-district-map.webp',
+  sirmaur: '/images/sirmaur-district-map.webp',
+  solan: '/images/solan-district-map.webp',
+  una: '/images/una-district-map.webp',
+};
 
 const MOBILE_MENU_ITEMS = [
   { href: '/verify', key: 'verify' },
@@ -93,23 +109,38 @@ export function MobileNav({ className }: { className?: string }) {
                   <ChevronDown className={cn('size-4 transition-transform', districtsOpen && 'rotate-180')} />
                 </button>
                 {districtsOpen && (
-                  <div id="mobile-district-links" className="grid grid-cols-2 gap-1 py-1 pl-3">
-                    {DISTRICTS.map((district) => {
-                      const active = pathname === district.href;
-                      return (
-                        <Link
-                          key={district.href}
-                          href={district.href}
-                          aria-current={active ? 'page' : undefined}
-                          className={cn(
-                            'flex min-h-10 items-center rounded-md px-3 text-sm transition-colors',
-                            active ? 'bg-primary-soft text-primary font-medium' : 'text-muted-foreground hover:bg-accent hover:text-foreground',
-                          )}
-                        >
-                          {t(district.key)}
-                        </Link>
-                      );
-                    })}
+                  <div id="mobile-district-links" className="py-3">
+                    <p className="mb-3 px-3 text-sm text-muted-foreground">{t('districtsIntro')}</p>
+                    <div className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-3 [scrollbar-width:thin]">
+                      {DISTRICTS.map((district) => {
+                        const active = pathname === district.href;
+                        return (
+                          <Link
+                            key={district.href}
+                            href={district.href}
+                            aria-current={active ? 'page' : undefined}
+                            className={cn(
+                              'group w-[ min(72vw, 15rem)] min-w-[min(72vw,15rem)] snap-start overflow-hidden rounded-xl border bg-card shadow-sm transition-colors hover:border-primary/40',
+                              active && 'border-primary ring-1 ring-primary/30',
+                            )}
+                          >
+                            <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted">
+                              <Image
+                                src={DISTRICT_IMAGES[district.key]}
+                                alt=""
+                                fill
+                                sizes="240px"
+                                className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                              />
+                            </div>
+                            <div className="flex items-center justify-between gap-2 px-3 py-3">
+                              <span className="text-sm font-semibold text-foreground">{t(district.key)}</span>
+                              <span className="shrink-0 text-xs font-medium text-primary">{t('viewDistrictProfile')} →</span>
+                            </div>
+                          </Link>
+                        );
+                      })}
+                    </div>
                   </div>
                 )}
               </div>
