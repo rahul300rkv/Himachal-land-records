@@ -84,10 +84,47 @@ export function PlotMapLookup() {
             (item) => item.name.toLocaleLowerCase() === requestedDistrict.toLocaleLowerCase(),
           );
           if (match) {
-            setDistrictId(match.id);
-            setTehsilId('');
-            setVillageId('');
-            setPlot('');
+            // A district-only link must open a usable village map, not leave the
+            // viewer hidden behind empty tehsil and village selections. Prefer a
+            // familiar district centre where available, then fall back to the
+            // first catalogue tehsil and its first village.
+            const tehsilResponse = await fetch(`/api/bhunaksha/locations?districtId=${match.id}`);
+            if (!tehsilResponse.ok) throw new Error('district tehsils');
+            const tehsilData = await tehsilResponse.json() as { tehsils?: Option[] };
+            const availableTehsils = tehsilData.tehsils ?? [];
+            const preferredTehsilNames: Record<string, string[]> = {
+              Kangra: ['पालमपुर', 'Palampur'],
+              Kinnaur: ['कल्पा', 'Kalpa'],
+            };
+            const preferredNames = preferredTehsilNames[match.name] ?? [];
+            const selectedTehsil = availableTehsils.find((item) =>
+              preferredNames.some((name) => item.name.toLocaleLowerCase() === name.toLocaleLowerCase()),
+            ) ?? availableTehsils[0];
+
+            if (selectedTehsil) {
+              const villageResponse = await fetch(
+                `/api/bhunaksha/locations?districtId=${match.id}&tehsilId=${selectedTehsil.id}`,
+              );
+              if (!villageResponse.ok) throw new Error('district villages');
+              const villageData = await villageResponse.json() as { villages?: Option[] };
+              const selectedVillage = villageData.villages?.[0];
+
+              setDistrictId(match.id);
+              setTehsilId(selectedTehsil.id);
+              setVillageId(selectedVillage?.id ?? '');
+              setPlot('');
+              if (selectedVillage) {
+                const url = new URL(window.location.href);
+                url.searchParams.set('gis', match.id + selectedTehsil.id + selectedVillage.id);
+                url.searchParams.delete('plot');
+                window.history.replaceState(null, '', url);
+              }
+            } else {
+              setDistrictId(match.id);
+              setTehsilId('');
+              setVillageId('');
+              setPlot('');
+            }
           }
         }
       })
