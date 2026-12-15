@@ -8,6 +8,7 @@ import type { Locale } from '@/i18n/routing';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { pageMetadata } from '@/lib/seo';
+import { DistrictInterlinks } from '@/components/seo/DistrictInterlinks';
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -317,6 +318,8 @@ export default async function KangraDistrictPage({ params }: Props) {
             ))}
           </div>
         </section>
+
+        <DistrictInterlinks current="kangra" locale={locale} />
 
         <section className="mt-12 grid gap-5 lg:grid-cols-[1fr_1fr]">
           <div className="rounded-2xl border bg-card p-5 sm:p-7">
