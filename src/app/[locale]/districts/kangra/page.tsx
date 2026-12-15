@@ -117,18 +117,7 @@ export default async function KangraDistrictPage({ params }: Props) {
                   <span className="rounded-full border border-primary/20 bg-primary/5 px-3 py-1 text-xs font-semibold text-primary">HP · IN</span>
                 </div>
                 <div className="relative mt-4 flex min-h-[15rem] items-center justify-center overflow-hidden rounded-2xl bg-[radial-gradient(ellipse_at_50%_45%,#e4f0e7_0%,#d7e8e9_45%,#c7dbe8_100%)]">
-                  <svg viewBox="0 0 520 330" role="img" aria-label={t('Illustrative Kangra district locator, not a cadastral boundary map', 'कांगड़ा का सांकेतिक जिला लोकेटर, भू-अभिलेख सीमा नक्शा नहीं')} className="h-auto w-full max-w-[31rem] drop-shadow-[0_14px_12px_rgba(35,73,75,.2)]">
-                    <defs>
-                      <pattern id="kangra-contours" width="22" height="22" patternUnits="userSpaceOnUse">
-                        <path d="M0 11 Q5 2 11 11 T22 11" fill="none" stroke="#7caa91" strokeOpacity=".22" strokeWidth="1" />
-                      </pattern>
-                    </defs>
-                    <path d="M108 72 L151 45 L198 54 L226 32 L274 48 L312 37 L346 62 L392 58 L419 91 L452 110 L439 148 L458 176 L430 205 L439 237 L402 253 L378 283 L335 268 L301 291 L264 270 L224 283 L193 256 L154 263 L131 229 L94 214 L104 180 L76 151 L95 119 Z" fill="#e4efdc" stroke="#5d8b72" strokeWidth="5" strokeLinejoin="round" />
-                    <path d="M108 72 L151 45 L198 54 L226 32 L274 48 L312 37 L346 62 L392 58 L419 91 L452 110 L439 148 L458 176 L430 205 L439 237 L402 253 L378 283 L335 268 L301 291 L264 270 L224 283 L193 256 L154 263 L131 229 L94 214 L104 180 L76 151 L95 119 Z" fill="url(#kangra-contours)" />
-                    <path d="M128 142 Q205 94 272 133 T408 137 M118 194 Q203 151 272 184 T416 191 M167 235 Q244 205 325 232" fill="none" stroke="#8ab39a" strokeWidth="2" strokeDasharray="5 7" />
-                    <circle cx="262" cy="165" r="8" fill="#1e5c8d" stroke="white" strokeWidth="4" />
-                    <text x="262" y="207" textAnchor="middle" fill="#173b4c" fontSize="30" fontWeight="700">{t('Kangra', 'कांगड़ा')}</text>
-                  </svg>
+                  <Image src="/images/kangra-district-map.webp" alt={t('Illustrative Himalayan valley and Kangra locator graphic; not an official boundary map', 'हिमालयी घाटी और कांगड़ा का सांकेतिक चित्र; आधिकारिक सीमा नक्शा नहीं')} fill sizes="(max-width: 768px) 100vw, 520px" className="object-cover" />
                 </div>
                 <div className="mt-3 flex items-start gap-2 text-xs leading-relaxed text-muted-foreground">
                   <Info className="mt-0.5 size-4 shrink-0" />
