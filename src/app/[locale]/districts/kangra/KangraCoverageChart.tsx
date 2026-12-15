@@ -105,6 +105,9 @@ export function KangraCoverageChart({ locale }: { locale: string }) {
           <span className="text-xs font-medium text-slate-600">{hindi ? 'गाँव डिजिटाइज़' : 'villages digitised'}</span>
         </div>
       </div>
+      <p className="mt-2 text-center text-sm font-medium text-slate-700">
+        {hindi ? '3,908 राजस्व गाँवों में से 3,771 डिजिटाइज़ हैं; 137 अभी डिजिटाइज़ नहीं हैं।' : '3,771 of 3,908 revenue villages are digitised; 137 are not yet digitised.'}
+      </p>
     </>
   );
 }
