@@ -71,6 +71,7 @@ export default async function SevenDocumentsPage({ params }: Props) {
           blog: 'ब्लॉग',
           published: 'प्रकाशित',
           updated: 'अद्यतन',
+          editoriallyMaintained: 'संपादकीय रूप से देखरेख',
           readTime: '7 दस्तावेज़ों की जाँच-सूची',
           toc: 'इस लेख में',
           checklist: 'त्वरित जाँच-सूची',
@@ -85,6 +86,7 @@ export default async function SevenDocumentsPage({ params }: Props) {
           blog: 'Blog',
           published: 'Published',
           updated: 'Last updated',
+          editoriallyMaintained: 'Editorially maintained by',
           readTime: '7-document checklist',
           toc: 'In this guide',
           checklist: 'Quick checklist',
@@ -95,7 +97,15 @@ export default async function SevenDocumentsPage({ params }: Props) {
           readMore: 'Read guide',
         };
 
-  const relatedGuides = BLOG_GUIDES.filter((g) => g.slug !== SLUG).slice(0, 4);
+  const relatedSlugs = [
+    'how-to-read-jamabandi-khewat-khatauni-khasra',
+    'section-118-permission-himachal-land-buyers',
+    'himachal-land-mutation-intkal-guide',
+  ];
+  const relatedGuides = relatedSlugs.flatMap((slug) => {
+    const guide = BLOG_GUIDES.find((item) => item.slug === slug);
+    return guide ? [guide] : [];
+  });
 
   const jsonLd = [
     {
@@ -109,7 +119,8 @@ export default async function SevenDocumentsPage({ params }: Props) {
       dateModified: UPDATED_AT,
       inLanguage: language === 'hi' ? 'hi-IN' : 'en-IN',
       mainEntityOfPage: articleUrl,
-      author: { '@type': 'Organization', name: 'HimachalLand Check', url: absoluteUrl('/') },
+      author: { '@id': `${absoluteUrl('/')}#organization` },
+      editor: { '@type': 'Person', name: 'Renjit Kumar', url: absoluteUrl(`/${locale}/about`) },
       publisher: { '@id': `${absoluteUrl('/')}#organization` },
       about: DOCUMENTS.map(({ key }) => t(`items.${key}.title`)),
     },
@@ -179,6 +190,10 @@ export default async function SevenDocumentsPage({ params }: Props) {
           <span>
             {labels.updated}: <time dateTime={UPDATED_AT}>{formatDate(UPDATED_AT, language)}</time>
           </span>
+        </p>
+        <p className="mt-3 text-sm text-muted-foreground">
+          {labels.editoriallyMaintained}{' '}
+          <a href={`/${locale}/about`} className="font-semibold text-primary underline underline-offset-4">Renjit Kumar</a>
         </p>
         <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{t('intro')}</p>
       </header>

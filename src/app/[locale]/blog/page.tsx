@@ -20,6 +20,7 @@ export default async function BlogPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale as Locale);
   const t = await getTranslations('Blog');
+  const tSevenDocuments = await getTranslations({ locale: locale as Locale, namespace: 'Blog.sevenDocuments' });
   const tSeo = await getTranslations('Seo');
   const breadcrumbTrail = [
     { name: tSeo('breadcrumb.home'), href: '/' },
@@ -50,6 +51,17 @@ export default async function BlogPage({ params }: Props) {
             <div className="p-6"><p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{guide.readTime[language]}</p><h2 className="mt-2 text-2xl">{guide.title[language]}</h2><p className="mt-3 leading-relaxed text-muted-foreground">{guide.summary[language]}</p><span className="mt-5 inline-flex items-center gap-2 font-semibold text-primary">{t('read')} <ArrowRight className="size-4 transition group-hover:translate-x-1" aria-hidden="true" /></span></div>
           </Link>;
         })}
+        <Link href="/blog/7-documents-before-buying-land" className="concept-card group overflow-hidden rounded-3xl border bg-card shadow-[6px_7px_0_rgba(42,16,45,0.07)] transition hover:-translate-y-1 hover:border-primary/40">
+          <div className="relative aspect-[16/9] overflow-hidden">
+            <Image src="/images/seven-land-documents.webp" alt={tSevenDocuments('title')} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover transition duration-700 group-hover:scale-[1.03]" />
+          </div>
+          <div className="p-6">
+            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{language === 'hi' ? '7 दस्तावेज़ों की जाँच-सूची' : '7-document checklist'}</p>
+            <h2 className="mt-2 text-2xl">{tSevenDocuments('title')}</h2>
+            <p className="mt-3 leading-relaxed text-muted-foreground">{tSevenDocuments('intro')}</p>
+            <span className="mt-5 inline-flex items-center gap-2 font-semibold text-primary">{t('read')} <ArrowRight className="size-4 transition group-hover:translate-x-1" aria-hidden="true" /></span>
+          </div>
+        </Link>
       </div>
       <section aria-labelledby="buying-guide-heading" className="mt-7 rounded-2xl border border-primary/20 bg-primary/[0.04] p-5 sm:p-6">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
