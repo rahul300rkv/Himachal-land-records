@@ -4,7 +4,7 @@ import { rawNakalSchema, type RawNakal } from './schema';
 import { inferMutationKind, readMutationEvidence, type NakalWithEvidence } from './mutation-evidence';
 
 /**
- * Reads a nakal PDF with Google's Gemini API only when the server explicitly confirms Paid Services.
+ * Reads a nakal PDF with Google's Gemini API (free tier works with an AI Studio key).
  * Model IDs change often: set GEMINI_MODELS (comma separated, tried in order) from the
  * model list in AI Studio. A 429 / 404 / 5xx falls through to the next model.
  */
@@ -153,10 +153,7 @@ async function supplementCrystalReport(pdf: Buffer, raw: RawNakal): Promise<Naka
 }
 
 export async function extractNakal(pdf: Buffer): Promise<{ raw: NakalWithEvidence; model: string }> {
-  // Google's unpaid Gemini API terms prohibit submitting sensitive, confidential or personal information.
-  // Jamabandi PDFs can contain all three. Never use Gemini unless the operator has
-  // confirmed that this key belongs to a Cloud Project with active billing.
-  const key = process.env.GEMINI_API_PAID === 'true' ? process.env.GEMINI_API_KEY : undefined;
+  const key = process.env.GEMINI_API_KEY;
   const nvidiaKey = process.env.NVIDIA_API_KEY?.trim();
   if (!key && !nvidiaKey) throw new ExtractionError('not_configured', 'No document provider is configured');
   const deadline = Date.now() + EXTRACTION_TIMEOUT_MS;

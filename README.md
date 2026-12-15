@@ -87,9 +87,8 @@ cp .env.local.example .env.local
 | `SUPABASE_SERVICE_ROLE_KEY` | Project Settings -> API | **Server only.** Bypasses RLS. Used to save generated reports. Never prefix with `NEXT_PUBLIC_` |
 | `NEXT_PUBLIC_SITE_URL` | your domain | `http://localhost:3000` locally |
 | `GOOGLE_SITE_VERIFICATION` | Search Console -> URL-prefix property -> HTML tag | Paste only the verification token; optional locally |
-| `GEMINI_API_KEY` | Google AI Studio / Google Cloud project | Gemini API key; server-only. Used only when `GEMINI_API_PAID=true` |
-| `GEMINI_MODELS` | Your enabled Gemini API models | Optional comma-separated fallback order |
-| `GEMINI_API_PAID` | Operator confirmation | Set to `true` only when the API key belongs to a Google Cloud project with active billing; unpaid Gemini quota is deliberately disabled for Jamabandi uploads |
+| `GEMINI_API_KEY` | Google AI Studio | Primary Nakal PDF extraction provider; server-only |
+| `GEMINI_MODELS` | Your Google AI Studio model list | Optional comma-separated fallback order |
 | `NVIDIA_API_KEY` | NVIDIA NIM | Optional fallback when Gemini is unavailable; server-only |
 | `NVIDIA_MODEL` | NVIDIA NIM model ID | Optional; defaults to `microsoft/phi-4-multimodal-instruct` |
 
@@ -296,10 +295,10 @@ supabase/
 
 Pipeline: `src/lib/nakal/extract.ts` sends the PDF to Gemini first and can fall back to `src/lib/nakal/nvidia.ts`, which renders pages locally with `pdfjs-dist` and `@napi-rs/canvas` before sending images to NVIDIA NIM. The returned JSON is validated by Zod, then `src/lib/nakal/assess.ts` applies deterministic rules; the AI never sets the score. `NakalChecker.tsx` shows the score, flags and extracted summary in Hindi/English (`NakalCheck` messages).
 
-Setup: create a Gemini API key and set `GEMINI_API_KEY` (optionally `GEMINI_MODELS`). Gemini extraction is intentionally disabled unless `GEMINI_API_PAID=true` is set AND the key belongs to a Google Cloud project with an active billing account. Do not set this flag for unpaid quota or merely because an API key exists. Google's current unpaid Gemini terms prohibit submitting sensitive, confidential or personal information; Jamabandi PDFs can contain all three. Paid Services terms state that prompts, uploaded files and responses are not used to improve Google's products, although limited safety/security/legal logging may occur. To enable the optional NVIDIA fallback, set `NVIDIA_API_KEY` and optionally `NVIDIA_MODEL` only after reviewing NVIDIA's current data-processing and retention terms. All provider keys are server-only and must never use the `NEXT_PUBLIC_` prefix.
+Setup: create a Gemini key at <https://aistudio.google.com/app/api-keys> and set `GEMINI_API_KEY` (optionally `GEMINI_MODELS`). To enable the fallback, also set `NVIDIA_API_KEY` and optionally `NVIDIA_MODEL`. All provider keys are server-only environment variables and must never use the `NEXT_PUBLIC_` prefix.
 
 Notes:
-- Gemini unpaid quota is disabled for Jamabandi uploads. The application uses Gemini only after the operator explicitly confirms Paid Services through `GEMINI_API_PAID=true`; verify active billing on the exact Cloud Project that owns the API key. Paid Services may still log prompts and responses for a limited period for safety, security and legal purposes. NVIDIA processing sends rendered page images to NVIDIA; review its current provider terms before enabling it for real users. Land records contain personal information, so do not use unpaid AI services for these uploads.
+- Gemini has quota and model-availability limits. Google may use free-tier inputs to improve its models; NVIDIA processing sends rendered page images to NVIDIA. Land records name real people: use an appropriate paid/provider agreement before real users and keep the consent notice current.
 - Uploads are limited to 4 MB and are not persisted as files. A successful result may remain in a best-effort in-memory server cache for up to six hours, keyed by a SHA-256 digest, so repeat analysis can avoid another provider request.
 - Rule penalties in `assess.ts` are starting values: calibrate them with a local lawyer or patwari.
 - Area units reuse the marla = 19.2 sq m / kanal = 384 sq m rates from the converter (`src/lib/nakal/units.ts`).
@@ -340,8 +339,6 @@ Notes:
 ## Before you launch
 
 - [ ] Confirm the configured `companyName`, `contactEmail`, and `jurisdiction` in `src/lib/site.ts`; bump `legalLastUpdated` whenever legal pages change.
-- [ ] Before enabling Gemini for Jamabandi uploads, confirm active billing on the exact Google Cloud project used by `GEMINI_API_KEY` and set `GEMINI_API_PAID=true`; never use unpaid Gemini quota for personal land records.
-- [ ] Review NVIDIA's current data-processing and retention terms before setting `NVIDIA_API_KEY` for real-user uploads.
 - [ ] Before enabling AdSense, add ad code only to reviewed editorial pages, configure Auto ads exclusions for tool, login, submission, error and empty-result screens in the AdSense account, and re-check the privacy disclosures and regional consent requirements.
 - [ ] Have an advocate review the **Disclaimer, Privacy policy, Terms of use** and the About page. They are careful drafts, **not legal advice**.
 - [ ] Have the Hindi text reviewed by a native speaker.
