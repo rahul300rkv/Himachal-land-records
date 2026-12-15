@@ -72,7 +72,25 @@ export function PlotMapLookup() {
   useEffect(() => {
     fetch('/api/bhunaksha/locations')
       .then((response) => response.json())
-      .then((data: { districts?: Option[] }) => setDistricts(data.districts ?? []))
+      .then((data: { districts?: Option[] }) => {
+        const availableDistricts = data.districts ?? [];
+        setDistricts(availableDistricts);
+
+        // District landing pages can preselect a district without changing the
+        // existing GIS lookup flow: /map?district=Kangra.
+        const requestedDistrict = new URLSearchParams(window.location.search).get('district')?.trim();
+        if (requestedDistrict) {
+          const match = availableDistricts.find(
+            (item) => item.name.toLocaleLowerCase() === requestedDistrict.toLocaleLowerCase(),
+          );
+          if (match) {
+            setDistrictId(match.id);
+            setTehsilId('');
+            setVillageId('');
+            setPlot('');
+          }
+        }
+      })
       .finally(() => setLoading(''));
   }, []);
 
