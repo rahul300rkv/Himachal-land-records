@@ -25,12 +25,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       ? 'मंडी जमाबंदी और भू-नक्शा | तहसील, गाँव व सर्किल रेट'
       : 'Mandi Jamabandi Nakal & BhuNaksha Map Online (2026 Guide)',
     description: hi
-      ? 'मंडी की 5 तहसीलों और 14 उप-तहसीलों की जानकारी, भू-नक्शा डिजिटलीकरण के दिनांकित आँकड़े और जमाबंदी व सर्किल रेट के आधिकारिक लिंक।'
-      : 'Check Mandi district Jamabandi Nakal, Shajra Nasb, BhuNaksha cadastral maps, and NGDRS circle rates across 31 tehsils, 14 sub-tehsils and 5 subdivisions in Himachal Pradesh.',
+      ? 'मंडी की 17 तहसीलों और 14 उप-तहसीलों की जानकारी, भू-नक्शा डिजिटलीकरण के दिनांकित आँकड़े और जमाबंदी व सर्किल रेट के आधिकारिक लिंक।'
+      : 'Check Mandi district Jamabandi Nakal, Shajra Nasb, BhuNaksha cadastral maps, and NGDRS circle rates across 17 tehsils, 14 sub-tehsils and 12 subdivisions in Himachal Pradesh.',
   });
 }
 
-export default async function MandiMandiDistrictPage({ params }: Props) {
+export default async function MandiDistrictPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale as Locale);
   const hi = locale === 'hi';
@@ -43,7 +43,7 @@ export default async function MandiMandiDistrictPage({ params }: Props) {
   ];
 
   const description = t(
-    'Mandi district has 12 subdivisions, 131 tehsils and 14 sub-tehsils (31 March 2026). This page explains how to find the right revenue unit, check village-level Jamabandi access and interpret the district’s dated BhuNaksha map-status figures.',
+    'Mandi district has 12 subdivisions, 17 tehsils and 14 sub-tehsils (31 March 2026). This page explains how to find the right revenue unit, check village-level Jamabandi access and interpret the district’s dated BhuNaksha map-status figures.',
     '31 मार्च 2026 के अनुसार मंडी जिले में 12 उपमंडल, 17 तहसील और 14 उप-तहसील हैं। यहाँ सही राजस्व इकाई चुनने, गाँव की जमाबंदी देखने और भू-नक्शा स्थिति के दिनांकित जिला आँकड़ों को समझने की जानकारी है।',
   );
 
@@ -95,7 +95,7 @@ export default async function MandiMandiDistrictPage({ params }: Props) {
                 <Link href="/search" className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
                   <FileSearch className="size-4" /> {t('Search Jamabandi', 'जमाबंदी खोजें')} <ArrowRight className="size-4" />
                 </Link>
-                <Link href="/map?district=Mandi%20and%20Mandi" className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-[#cbd6d0] bg-white px-5 py-3 text-sm font-semibold text-[#214d42]">
+                <Link href="/map?district=Mandi" className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-[#cbd6d0] bg-white px-5 py-3 text-sm font-semibold text-[#214d42]">
                   <MapPinned className="size-4" /> {t('Open Mandi map', 'मंडी नक्शा खोलें')}
                 </Link>
               </div>
@@ -142,7 +142,7 @@ export default async function MandiMandiDistrictPage({ params }: Props) {
             </div>
           </div>
           <p className="mt-4 text-sm text-muted-foreground"><a href={MAP_STATUS_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary underline underline-offset-4">{t('View the village-level status on HimBhoomi', 'हिमभूमि पर गाँव-स्तरीय स्थिति देखें')}</a></p>
-          <p className="mt-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-relaxed text-amber-950">{t('Source note: the district administration’s administrative setup page reports 3,374 villages, while the HimBhoomi map-status dashboard contains 3,367. These sources may use different reporting contexts. This chart uses the dashboard total (3367) only; the figures are not combined.', 'स्रोत टिप्पणी: जिला प्रशासन के प्रशासनिक सेटअप पृष्ठ पर 3,374 गाँव दर्ज हैं, जबकि हिमभूमि मैप-स्टेटस डैशबोर्ड में 3367 हैं। ये स्रोत अलग रिपोर्टिंग संदर्भों का उपयोग कर सकते हैं। यह चार्ट केवल डैशबोर्ड के 3367 गाँवों का उपयोग करता है; दोनों आँकड़ों को नहीं मिलाया गया है।')}</p>
+          <p className="mt-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-relaxed text-amber-950">{t('Source note: the district administration’s administrative setup page reports 3,374 villages, while the HimBhoomi map-status dashboard contains 3,367. These sources may use different reporting contexts. This chart uses the dashboard total (3,367) only; the figures are not combined.', 'स्रोत टिप्पणी: जिला प्रशासन के प्रशासनिक सेटअप पृष्ठ पर 3,374 गाँव दर्ज हैं, जबकि हिमभूमि मैप-स्टेटस डैशबोर्ड में 3,367 हैं। ये स्रोत अलग रिपोर्टिंग संदर्भों का उपयोग कर सकते हैं। यह चार्ट केवल डैशबोर्ड के 3,367 गाँवों का उपयोग करता है; दोनों आँकड़ों को नहीं मिलाया गया है।')}</p>
         </section>
 
         <section className="mt-8" aria-labelledby="mandi-quick-tasks">
@@ -152,13 +152,13 @@ export default async function MandiMandiDistrictPage({ params }: Props) {
             <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">{t('Start with the task you need. The sections below explain the district-specific steps and limitations.', 'अपनी ज़रूरत के अनुसार शुरुआत करें। नीचे दिए गए अनुभाग जिले से जुड़े चरण और सीमाएँ समझाते हैं।')}</p>
           </div>
           <div className="grid gap-3 md:grid-cols-3">
-            <Link href="/search?districtCode=Mandi%20and%20Mandi" className="group rounded-2xl border border-[#174f43]/20 bg-[#f5f8f5] p-5 transition hover:-translate-y-0.5 hover:shadow-md">
+            <Link href="/search?districtCode=Mandi" className="group rounded-2xl border border-[#174f43]/20 bg-[#f5f8f5] p-5 transition hover:-translate-y-0.5 hover:shadow-md">
               <span className="flex size-10 items-center justify-center rounded-xl bg-[#d2e6dc] text-[#174f43]"><FileSearch className="size-5" /></span>
               <h3 className="mt-3 font-semibold text-[#183b32]">{t('Find Jamabandi / Nakal', 'जमाबंदी / नकल खोजें')}</h3>
               <p className="mt-1 text-sm leading-relaxed text-[#53675f]">{t('Choose the revenue village and look up available Jamabandi records.', 'राजस्व गाँव चुनें और उपलब्ध जमाबंदी रिकॉर्ड खोजें।')}</p>
               <span className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-[#174f43]">{t('Search records', 'रिकॉर्ड खोजें')} <ArrowRight className="size-4 transition group-hover:translate-x-1" /></span>
             </Link>
-            <Link href="/map?district=Mandi%20and%20Mandi" className="group rounded-2xl border border-[#263e60]/20 bg-[#f5f7fa] p-5 transition hover:-translate-y-0.5 hover:shadow-md">
+            <Link href="/map?district=Mandi" className="group rounded-2xl border border-[#263e60]/20 bg-[#f5f7fa] p-5 transition hover:-translate-y-0.5 hover:shadow-md">
               <span className="flex size-10 items-center justify-center rounded-xl bg-[#d5e1f0] text-[#263e60]"><MapPinned className="size-5" /></span>
               <h3 className="mt-3 font-semibold text-[#1e3553]">{t('Locate a Khasra on BhuNaksha', 'भू-नक्शा पर खसरा देखें')}</h3>
               <p className="mt-1 text-sm leading-relaxed text-[#40536b]">{t('Open the map, select the revenue village and inspect available parcel boundaries.', 'नक्शा खोलें, राजस्व गाँव चुनें और उपलब्ध भूखंड सीमाएँ देखें।')}</p>
@@ -197,10 +197,10 @@ export default async function MandiMandiDistrictPage({ params }: Props) {
                   <p className="mt-1 text-sm font-semibold text-[#263e60]">{t('Sub-tehsils', 'उप-तहसील')}</p>
                 </div>
               </div>
-              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{t('The Himachal Pradesh Statistical Year Book 2025–26 reports 12 subdivisions, 131 tehsils and 14 sub-tehsils (31 March 2026). The subdivisions are Mandi Sadar, Mandi and Udaipur; the tehsils are Mandi (Keylong) and Mandi (Kaza); the sub-tehsils are Katola and Rewalsar. Use the revenue unit printed on the latest Jamabandi or shown in the portal.', 'हिमाचल प्रदेश सांख्यिकी वर्ष-पुस्तिका 2025–26 के अनुसार 31 मार्च 2026 को 12 उपमंडल, 17 तहसील और 14 उप-तहसील थीं। उपमंडल: मंडी (केलांग), मंडी (काज़ा) और उदयपुर; तहसीलें: मंडी (केलांग) और मंडी (काज़ा); उप-तहसीलें: ताबो और उदयपुर। भूमि रिकॉर्ड खोजते समय नवीनतम जमाबंदी या पोर्टल में दर्ज राजस्व इकाई चुनें।')}</p>
+              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{t('The Himachal Pradesh Statistical Year Book 2025–26 reports 12 subdivisions, 17 tehsils and 14 sub-tehsils (31 March 2026). The subdivisions are Mandi Sadar, Mandi and Udaipur; the tehsils are Mandi Sadar, Aut, Kotli, Balah, Chachiyot at Gohar, Bali Chowki, JoginderNagar, Lad-Bharol, Sandhol, Dharmapur, Sarkaghat, Baldwara, SunderNagar, Nihari, Karsog, Padhar and Thunag; the sub-tehsils are Katola, Rewalsar, Thachi, Makreri, Tihra, Mandap, Bhadrota at Dopi, Dhalwan, Dehar, Pangana, Bagshad, Tikkan, Chhatri and Bagachanogi. Use the revenue unit printed on the latest Jamabandi or shown in the portal.', 'हिमाचल प्रदेश सांख्यिकी वर्ष-पुस्तिका 2025–26 के अनुसार 31 मार्च 2026 को 12 उपमंडल, 17 तहसील और 14 उप-तहसील थीं। तहसीलें: मंडी सदर, औट, कोटली, बल्ह, गोहर, बाली चौकी, जोगिंदरनगर, लड़-भड़ोल, संधोल, धर्मपुर, सरकाघाट, बलद्वाड़ा, सुंदरनगर, निहरी, करसोग, पधर और थुनाग। उप-तहसीलें: कटौला, रिवालसर, थाची, मकरीड़ी, टिहरा, मंडप, भद्रोटा (डोपी), ढलवान, डेहर, पांगणा, बगशाड़, टिक्कन, छतरी और बगाचनोगी। भूमि रिकॉर्ड खोजते समय नवीनतम जमाबंदी या पोर्टल में दर्ज राजस्व इकाई चुनें।')}</p>
               <div className="mt-5 flex flex-wrap gap-3">
                 <Link href="/search" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#263e60] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#1d304b]">{t('Find village Jamabandi', 'गाँव की जमाबंदी खोजें')} <ArrowRight className="size-4" /></Link>
-                <Link href="/map?district=Mandi%20and%20Mandi" className="inline-flex min-h-12 items-center justify-center rounded-xl border border-[#cbd5e1] bg-white px-4 py-3 text-sm font-semibold text-[#263e60]">{t('Open Mandi map', 'मंडी नक्शा खोलें')}</Link>
+                <Link href="/map?district=Mandi" className="inline-flex min-h-12 items-center justify-center rounded-xl border border-[#cbd5e1] bg-white px-4 py-3 text-sm font-semibold text-[#263e60]">{t('Open Mandi map', 'मंडी नक्शा खोलें')}</Link>
               </div>
             </div>
           </div>
@@ -239,7 +239,7 @@ export default async function MandiMandiDistrictPage({ params }: Props) {
                 <a href={JAMABANDI_URL} target="_blank" rel="noopener noreferrer" className="shrink-0 font-semibold underline underline-offset-4">{t('Official portal', 'सरकारी पोर्टल')} ↗</a>
               </div>
               <div className="mt-5 flex flex-wrap gap-3">
-                <Link href="/search?districtCode=Mandi%20and%20Mandi" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#174f43] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#103d33]">{t('Search Mandi Jamabandi', 'मंडी जमाबंदी खोजें')} <ArrowRight className="size-4" /></Link>
+                <Link href="/search?districtCode=Mandi" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#174f43] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#103d33]">{t('Search Mandi Jamabandi', 'मंडी जमाबंदी खोजें')} <ArrowRight className="size-4" /></Link>
                 <Link href="/check" className="inline-flex min-h-12 items-center justify-center rounded-xl border border-[#cbd8d1] bg-white px-4 py-3 text-sm font-semibold text-[#174f43]">{t('Check a downloaded Nakal', 'डाउनलोड की गई नकल जाँचें')}</Link>
               </div>
             </div>
