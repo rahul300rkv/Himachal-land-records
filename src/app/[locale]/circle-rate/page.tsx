@@ -1,0 +1,86 @@
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { CircleRateLookup } from '@/components/tools/CircleRateLookup';
+import { Link } from '@/i18n/navigation';
+import type { Locale } from '@/i18n/routing';
+import { pageMetadata } from '@/lib/seo';
+import { meghDistricts } from '@/lib/megh-circle-rates';
+import { districtLabel } from '@/lib/data/districts';
+import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
+import { RelatedTools } from '@/components/seo/RelatedTools';
+import { PageIntro } from '@/components/layout/PageIntro';
+
+const topics = ['lookup', 'meaning', 'variation', 'date', 'unit', 'valuation', 'missing', 'update', 'convert', 'road', 'jurisdiction', 'upload'] as const;
+const lookupKeys = ['district', 'office', 'choose', 'submit', 'loading', 'failed', 'empty', 'file', 'uploaded', 'download'] as const;
+type Props = { params: Promise<{ locale: Locale }> };
+
+export async function generateMetadata({ params }: Props) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'CircleRateTool' });
+  return pageMetadata({ locale, path: '/circle-rate', title: t('metaTitle'), description: t('metaDescription') });
+}
+
+export default async function CircleRatePage({ params }: Props) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const t = await getTranslations('CircleRateTool');
+
+  return (
+    <article className="container max-w-6xl py-10 sm:py-14">
+      <Breadcrumbs current="circleRate" className="mb-6" />
+      <PageIntro title={t('title')} description={t('intro')} />
+      <section className="mt-8 rounded-xl border bg-card p-5 sm:p-6">
+        <h2 className="text-2xl">{t('lookup')}</h2>
+        <p className="mt-2 text-muted-foreground">{t('lookupHelp')}</p>
+        <CircleRateLookup
+          districts={meghDistricts.map(([id, name]) => [id, districtLabel(name === 'Lahaul-Spiti' ? 'Lahaul and Spiti' : name, locale)])}
+          copy={Object.fromEntries(lookupKeys.map((key) => [key, t(`form.${key}`)])) as Record<(typeof lookupKeys)[number], string>}
+        />
+      </section>
+      <figure className="mt-8 overflow-hidden rounded-2xl border bg-card">
+        <figcaption className="border-b px-5 py-4 text-xl font-semibold">{t('sample.title')}</figcaption>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="https://mp-sample-docs.s3.ap-south-1.amazonaws.com/hp/hp-circle-rate-sample-document.jpg"
+          alt={t('sample.alt')}
+          loading="lazy"
+          decoding="async"
+          className="mx-auto block h-auto w-full max-w-3xl"
+        />
+      </figure>
+      <section aria-labelledby="circle-rate-overview" className="mt-10 max-w-3xl">
+        <h2 id="circle-rate-overview" className="text-2xl">{t('overview')}</h2>
+        <p className="mt-3 text-muted-foreground">{t('overviewBody')}</p>
+        <h3 className="mt-5 text-lg font-semibold">{t('readTitle')}</h3>
+        <ul className="mt-2 list-disc space-y-2 pl-5 text-muted-foreground">
+          <li>{t('readLocation')}</li>
+          <li>{t('readCategory')}</li>
+          <li>{t('readUnit')}</li>
+        </ul>
+        <Link href="/stamp-duty-calculator" className="mt-2 inline-flex min-h-12 items-center font-medium text-primary underline">
+          {t('stampDuty')}
+        </Link>
+      </section>
+      <section aria-labelledby="circle-rate-faq" className="mt-8 max-w-3xl">
+        <h2 id="circle-rate-faq" className="text-2xl">{t('faq')}</h2>
+        <div className="mt-4 space-y-3">
+          {topics.map((topic) => (
+            <details key={topic} className="rounded-xl border bg-card">
+              <summary className="min-h-12 cursor-pointer px-4 py-3 font-medium">{t(`questions.${topic}.q`)}</summary>
+              <p className="px-4 pb-4 text-muted-foreground">{t(`questions.${topic}.a`)}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+      <section aria-labelledby="circle-rate-context" className="mt-10 max-w-3xl">
+        <h2 id="circle-rate-context" className="text-2xl">{t('contextTitle')}</h2>
+        <p className="mt-3 leading-relaxed text-muted-foreground">{t('contextBody')}</p>
+        <h3 className="mt-6 text-xl">{t('categoryTitle')}</h3>
+        <p className="mt-3 leading-relaxed text-muted-foreground">{t('categoryBody')}</p>
+        <h3 className="mt-6 text-xl">{t('verificationTitle')}</h3>
+        <p className="mt-3 leading-relaxed text-muted-foreground">{t('verificationBody')}</p>
+        <a href="https://ngdrshp.gov.in/NGDRS_HP_LIVE/" target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-12 items-center font-medium text-primary underline">{t('officialPortal')}</a>
+      </section>
+      <RelatedTools current="circleRate" />
+    </article>
+  );
+}

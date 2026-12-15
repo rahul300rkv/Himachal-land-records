@@ -1,0 +1,20 @@
+/*
+ * Priestacy requires a commercial webfont license. Once licensed, place
+ * Priestacy.woff2 in /public/fonts; the browser will use it before Allura.
+ */
+@font-face {
+  font-family: 'Priestacy Web';
+  src: local('Priestacy');
+  font-display: swap;
+  font-style: normal;
+  font-weight: 400;
+}
+
+:root {
+  --font-signature: 'Priestacy Web', 'Noto Serif', 'Noto Serif Devanagari', serif;
+  --font-display: 'Noto Serif', 'Noto Serif Devanagari', serif;
+  --font-body-editorial: 'Hind', system-ui, sans-serif;
+}
+
+.font-display { font-family: var(--font-display); }
+.font-signature { font-family: var(--font-signature); }

@@ -1,0 +1,71 @@
+import type { MetadataRoute } from 'next';
+import { routing } from '@/i18n/routing';
+import { absoluteUrl } from '@/lib/utils';
+import { BLOG_GUIDES } from '@/lib/blog-guides';
+import { LANDING_PAGES } from '@/lib/seo/landing-pages';
+
+// Public, indexable pages. (Record pages hold personal data and are deliberately excluded;
+// add individual marketplace listings here once you want them indexed.)
+const PATHS = [
+  '',
+  '/search',
+  '/check',
+  '/converter',
+  '/stamp-duty-calculator',
+  '/circle-rate',
+  '/map',
+  '/districts/kangra',
+  '/tools',
+  '/guides',
+  '/glossary',
+  '/blog',
+  '/blog/7-documents-before-buying-land',
+  ...BLOG_GUIDES.map(({ slug }) => `/blog/${slug}`),
+  ...LANDING_PAGES.map(({ slug }) => `/land-records/${slug}`),
+  '/about',
+  '/contact',
+  '/disclaimer',
+  '/privacy',
+  '/terms',
+];
+function lastModified(path: string): Date | undefined {
+  const guide = BLOG_GUIDES.find(({ slug }) => path === `/blog/${slug}`);
+  if (guide) return new Date(guide.updatedAt ?? guide.publishedAt);
+  if (path === '/blog/7-documents-before-buying-land') return new Date('2026-11-15T09:00:00+05:30');
+  if (path === '/districts/kangra') return new Date('2026-12-15T00:00:00+05:30');
+  // Do not claim that evergreen pages were modified on every build. Only
+  // publish lastModified where the content registry has a real editorial date.
+  return undefined;
+}
+
+function priority(path: string) {
+  if (path === '') return 1;
+  if (path === '/search' || path === '/blog' || path.startsWith('/land-records/')) return 0.8;
+  if (path.startsWith('/blog/')) return 0.75;
+  return 0.7;
+}
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  return PATHS.flatMap((path) =>
+    routing.locales.map((locale) => {
+      const modified = lastModified(path);
+      return {
+        url: absoluteUrl(`/${locale}${path}`),
+        ...(modified ? { lastModified: modified } : {}),
+        changeFrequency:
+          path === '' || path === '/marketplace'
+            ? ('daily' as const)
+            : path === '/blog'
+              ? ('weekly' as const)
+              : ('monthly' as const),
+        priority: priority(path),
+        alternates: {
+          languages: {
+            ...Object.fromEntries(routing.locales.map((l) => [l, absoluteUrl(`/${l}${path}`)])),
+            'x-default': absoluteUrl(`/${routing.defaultLocale}${path}`),
+          },
+        },
+      };
+    }),
+  );
+}

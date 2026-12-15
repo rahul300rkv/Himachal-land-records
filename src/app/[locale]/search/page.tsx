@@ -1,0 +1,338 @@
+import { Link } from '@/i18n/navigation';
+import { CircleAlert, Info, SearchX, TestTube2 } from 'lucide-react';
+import type { Metadata } from 'next';
+import Image from 'next/image';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { Filters } from '@/components/search/Filters';
+import { Pagination } from '@/components/search/Pagination';
+import { ResultCard } from '@/components/search/ResultCard';
+import { SaveSearchButton } from '@/components/search/SaveSearchButton';
+import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { RelatedTools } from '@/components/seo/RelatedTools';
+import { SearchForm } from '@/components/search/SearchForm';
+import { districtLabel, tehsilLabel } from '@/lib/data/districts';
+import { getCurrentUser } from '@/lib/auth';
+import { parseSearchParams, searchLandRecords } from '@/lib/search';
+import { pageMetadata } from '@/lib/seo';
+import { isSupabaseConfigured } from '@/lib/supabase/config';
+import { absoluteUrl } from '@/lib/utils';
+import type { Locale } from '@/i18n/routing';
+
+type Props = {
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+};
+
+export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
+  const { locale } = await params;
+  const raw = await searchParams;
+  const t = await getTranslations({ locale: locale as Locale, namespace: 'Search' });
+  // Index the search page itself, not the endless result pages.
+  return pageMetadata({
+    locale,
+    path: '/search',
+    title: t('metaTitle'),
+    description: t('subtitle'),
+    noindex: Object.keys(raw).length > 0,
+  });
+}
+
+function Message({
+  icon: Icon,
+  title,
+  body,
+  tone = 'neutral',
+}: {
+  icon: typeof Info;
+  title: string;
+  body: string;
+  tone?: 'neutral' | 'error';
+}) {
+  return (
+    <div role={tone === 'error' ? 'alert' : 'status'} className="rounded-lg border border-dashed px-6 py-10 text-center">
+      <Icon
+        className={`mx-auto size-8 ${tone === 'error' ? 'text-destructive' : 'text-muted-foreground'}`}
+        aria-hidden="true"
+      />
+      <h2 className="mt-3 font-sans text-lg font-semibold tracking-normal">{title}</h2>
+      <p className="mx-auto mt-1.5 max-w-md text-muted-foreground">{body}</p>
+    </div>
+  );
+}
+
+export default async function SearchPage({ params, searchParams }: Props) {
+  const { locale } = await params;
+  setRequestLocale(locale as Locale);
+
+  const t = await getTranslations('Search');
+  const raw = await searchParams;
+  const initialLocation = typeof raw.districtCode === 'string' ? {
+    district: raw.districtCode,
+    tehsil: typeof raw.tehsilCode === 'string' ? raw.tehsilCode : '',
+    village: typeof raw.villageCode === 'string' ? raw.villageCode : '',
+  } : undefined;
+  const parsed = parseSearchParams(initialLocation ? {} : raw);
+  const result = parsed.status === 'ok' ? await searchLandRecords(parsed.query) : null;
+  const user = result ? await getCurrentUser() : null;
+
+  // Query string kept by the pagination links (page itself is added there).
+  const currentQuery = Object.fromEntries(
+    Object.entries(raw)
+      .map(([key, value]) => [key, Array.isArray(value) ? value[0] : value] as const)
+      .filter(([key, value]) => key !== 'page' && value),
+  ) as Record<string, string>;
+
+  const place =
+    parsed.status === 'ok'
+      ? [
+          parsed.query.village,
+          parsed.query.tehsil && tehsilLabel(parsed.query.district, parsed.query.tehsil, locale),
+          districtLabel(parsed.query.district, locale),
+        ]
+          .filter(Boolean)
+          .join(', ')
+      : '';
+
+  const structuredData: Record<string, unknown>[] = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebApplication',
+      name: locale === 'hi' ? 'हिमलैंड चेक — जमाबंदी खोज' : 'HimLand Check — Jamabandi Search',
+      '@id': `${absoluteUrl(`/${locale}/search`)}#webapplication`,
+      url: absoluteUrl(`/${locale}/search`),
+      applicationCategory: 'BusinessApplication',
+      operatingSystem: 'Any',
+      isAccessibleForFree: true,
+      inLanguage: locale,
+      description: locale === 'hi'
+        ? 'हिमाचल प्रदेश के राजस्व स्थान और जमाबंदी विकल्पों के माध्यम से हिमभूमि से जुड़ी इंटरैक्टिव खोज सुविधा। उपयोगकर्ता को आधिकारिक CAPTCHA स्वयं पूरा करना होता है।'
+        : 'An interactive HimBhoomi-linked workflow for choosing Himachal Pradesh revenue locations and Jamabandi record options. The user must complete the official CAPTCHA themselves.',
+      browserRequirements: 'JavaScript-enabled browser; interactive session and user-completed HimBhoomi CAPTCHA required.',
+      featureList: locale === 'hi'
+        ? ['जिला, तहसील और गाँव चुनना', 'उपलब्ध जमाबंदी वर्ष और अभिलेख विकल्प देखना', 'आधिकारिक CAPTCHA पूरा करके अभिलेख लोड करना']
+        : ['Select district, tehsil and revenue village', 'View available Jamabandi years and record options', 'Load a record after the user completes the official CAPTCHA'],
+      isPartOf: { '@id': `${absoluteUrl('/')}#website` },
+      provider: { '@id': `${absoluteUrl('/')}#organization` },
+    },
+  ];
+
+  return (
+    <div className="container py-10 sm:py-14">
+      <Breadcrumbs current="search" className="mb-6" />
+      <JsonLd data={structuredData} />
+      <header className="max-w-2xl">
+        <h1 className="text-3xl sm:text-4xl">{t('title')}</h1>
+        <p className="mt-3 text-lg text-muted-foreground">{t('subtitle')}</p>
+        <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold text-primary">
+          <Link href="/map" className="inline-flex min-h-11 items-center underline underline-offset-4">{locale === 'hi' ? 'खसरा नंबर का भू-नक्शा देखें' : 'View the Khasra number on BhuNaksha'}</Link>
+          <Link href="/check" className="inline-flex min-h-11 items-center underline underline-offset-4">{locale === 'hi' ? 'नकल PDF है? उसे जाँचें' : 'Have a Nakal PDF? Check it'}</Link>
+        </div>
+      </header>
+
+      <section className="mt-8 rounded-xl border bg-card p-5 shadow-sm sm:p-6" aria-label={t('title')}>
+        <SearchForm key={JSON.stringify(initialLocation)} initialLocation={initialLocation} />
+      </section>
+
+      <section className="mt-6 rounded-xl border border-primary/20 bg-primary/5 p-5 sm:p-6" aria-labelledby="search-official-answer">
+        <h2 id="search-official-answer" className="text-lg font-semibold">{locale === 'hi' ? 'हिमाचल जमाबंदी ऑनलाइन: आधिकारिक स्थिति' : 'Himachal Jamabandi online: the official position'}</h2>
+        <p className="mt-2 max-w-4xl text-sm leading-relaxed text-muted-foreground">
+          {locale === 'hi'
+            ? 'राजस्व विभाग का ऑनलाइन दृश्य उपलब्धता और रिकॉर्ड खोजने में मदद करता है, लेकिन हर गाँव या हर वर्ष का डेटा उपलब्ध होना सुनिश्चित नहीं है। विभाग सेटलमेंट कार्य, डिजिटलीकरण की स्थिति और केंद्रीय सर्वर पर अंतिम डेटा आयात की तारीख देखने की सलाह देता है। ऑनलाइन दृश्य को प्रमाणित प्रति न मानें: 5 सितंबर 2025 की राजपत्र अधिसूचना के अनुसार e-District से प्राप्त अद्यतन जमाबंदी प्रति सभी प्रयोजनों के लिए वैध है।'
+            : 'The Revenue Department’s online view helps locate available records, but it does not guarantee that every village or year is online. The Department advises users to consider settlement operations, village digitisation status and the last data-import date shown for the central server. Do not treat an ordinary online view as a certified copy: under the Gazette notification dated 5 September 2025, an updated Jamabandi copy obtained through e-District is legally valid for all purposes.'}
+        </p>
+        <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+          {locale === 'hi'
+            ? 'स्रोत: हिमाचल प्रदेश राजस्व विभाग की नागरिक सेवाएँ और 5 सितंबर 2025 की राजपत्र अधिसूचना। शुल्क/उपलब्धता बदल सकती है; आवेदन से पहले आधिकारिक पोर्टल पर पुष्टि करें।'
+            : 'Sources: Himachal Pradesh Revenue Department citizen services and the Gazette notification dated 5 September 2025. Fees and service availability may change; confirm them on the official portal before applying.'}
+        </p>
+        <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
+          <a href="https://ehimbhoomi.nic.in/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{locale === 'hi' ? 'आधिकारिक eHimBhoomi' : 'Official eHimBhoomi'}</a>
+          <a href="https://rajpatrahimachal.nic.in/OPENFILE1.aspx?ID=39%2FGAZETTE%2F2025-23%2F05%2F2025+&etype=SPECIAL" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{locale === 'hi' ? 'राजपत्र अधिसूचना' : 'Gazette notification'}</a>
+        </div>
+      </section>
+
+      <section className="mt-8 rounded-xl border bg-muted/30 p-5 sm:p-6" aria-labelledby="search-prepare-title">
+        <h2 id="search-prepare-title" className="text-xl font-semibold">{t('prepareTitle')}</h2>
+        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">{t('prepareIntro')}</p>
+        <div className="mt-4 grid gap-3 sm:grid-cols-3">
+          {(['location', 'year', 'identifier'] as const).map((key, index) => (
+            <article key={key} className="rounded-lg border bg-card p-4">
+              <p className="text-xs font-semibold uppercase tracking-wide text-primary">{index + 1}</p>
+              <h3 className="mt-1 font-semibold">{t(`prepareItems.${key}.title`)}</h3>
+              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{t(`prepareItems.${key}.body`)}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="mt-6 rounded-xl border border-primary/20 bg-primary/5 p-5 sm:p-6" aria-labelledby="search-name-title">
+        <h2 id="search-name-title" className="text-xl font-semibold">{t('nameSearchTitle')}</h2>
+        <p className="mt-2 max-w-4xl text-sm leading-relaxed text-muted-foreground">{t('nameSearchBody')}</p>
+      </section>
+
+      {parsed.status === 'idle' && (
+        <section className="mt-8 grid gap-5 lg:grid-cols-2" aria-label={t('termsTitle')}>
+          <div className="rounded-xl border bg-card p-5 sm:p-6">
+            <h2 className="text-xl font-semibold">{t('termsTitle')}</h2>
+            <p className="mt-2 text-sm text-muted-foreground">{t('termsIntro')}</p>
+            <dl className="mt-4 space-y-3">
+              {(['khewat', 'khatauni', 'khasra'] as const).map((key) => (
+                <div key={key} className="border-t pt-3 first:border-0 first:pt-0">
+                  <dt className="font-semibold">{t(`terms.${key}.title`)}</dt>
+                  <dd className="mt-1 text-sm leading-relaxed text-muted-foreground">{t(`terms.${key}.body`)}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <div className="rounded-xl border border-primary/20 bg-primary/5 p-5 sm:p-6">
+            <h2 className="text-xl font-semibold">{t('helpTitle')}</h2>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t('captchaNote')}</p>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{t('helpBody')}</p>
+            <a href="https://himbhoomilmk.nic.in/viewlandrecords.aspx" target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-10 items-center font-semibold text-primary underline underline-offset-4">
+              {t('official.openOfficial')}
+            </a>
+          </div>
+        </section>
+      )}
+
+      {parsed.status === 'idle' && (
+        <section className="mt-10 grid items-start gap-5 rounded-xl border bg-card p-5 sm:grid-cols-[1fr_20rem] sm:p-6" aria-labelledby="lookup-example-title">
+          <div>
+            <h2 id="lookup-example-title" className="text-2xl">{t('lookupExample.title')}</h2>
+            <ol className="mt-3 list-decimal space-y-2 pl-5 text-muted-foreground marker:font-semibold marker:text-primary">
+              <li>{t('lookupExample.location')}</li>
+              <li>{t('lookupExample.khasra')}</li>
+              <li>{t('lookupExample.result')}</li>
+            </ol>
+            <Link href="/blog/how-to-read-jamabandi-khewat-khatauni-khasra#jamabandi-fields" className="mt-3 inline-flex min-h-10 items-center text-sm font-semibold text-primary underline underline-offset-4">
+              {t('lookupExample.guide')}
+            </Link>
+          </div>
+          <figure className="max-w-xs overflow-hidden rounded-lg border bg-background">
+            <Image src="/images/jamabandi/parcels-and-area.webp" width={640} height={430} sizes="(max-width: 360px) 85vw, 320px" loading="lazy" alt={t('lookupExample.imageAlt')} className="h-auto w-full" />
+            <figcaption className="border-t px-3 py-2 text-sm text-muted-foreground">{t('lookupExample.caption')}</figcaption>
+          </figure>
+        </section>
+      )}
+
+      <section className="mt-10" aria-live="polite">
+        {parsed.status === 'idle' && (
+          <section className="rounded-xl border bg-card p-6" aria-labelledby="search-faq-title">
+            <h2 id="search-faq-title" className="text-2xl">{t('results.faq.title')}</h2>
+            <div className="mt-4 divide-y">
+              {(['a', 'b', 'c', 'd', 'e'] as const).map((key) => (
+                <details key={key} className="group py-4 first:pt-0 last:pb-0">
+                  <summary className="cursor-pointer list-none font-semibold marker:hidden">{t(`results.faq.${key}.q`)}</summary>
+                  <p className="mt-2 text-muted-foreground">{t(`results.faq.${key}.a`)}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {parsed.status === 'invalid' && (
+          <Message icon={Info} title={t('results.invalid.title')} body={t('results.invalid.body')} />
+        )}
+
+        {result && parsed.status === 'ok' && (
+          <>
+            {result.mode === 'demo' && (
+              <p className="mb-4 flex items-start gap-2 rounded-md border border-notice-border bg-notice px-4 py-3 text-sm text-notice-foreground">
+                <TestTube2 className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+                {t('results.demoNotice')}
+              </p>
+            )}
+
+            <Filters
+              defaults={{
+                khewat: parsed.query.khewatNumber,
+                khatauni: parsed.query.khatauniNumber,
+                type: parsed.query.landType,
+                year: parsed.query.jamabandiYear,
+              }}
+            />
+
+            {result.error ? (
+              <div className="mt-6">
+                <Message
+                  tone="error"
+                  icon={CircleAlert}
+                  title={t('results.error.title')}
+                  body={t('results.error.body')}
+                />
+              </div>
+            ) : result.records.length === 0 ? (
+              <div className="mt-6">
+                <Message icon={SearchX} title={t('results.empty.title')} body={t('results.empty.body')} />
+              </div>
+            ) : (
+              <>
+                <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                  <div>
+                    <h2 className="font-sans text-lg font-semibold tracking-normal">
+                      {t('results.searchedIn', { place })}
+                    </h2>
+                    <p className="mt-1 text-sm text-muted-foreground">
+                      {t('results.summary', { page: result.page, count: result.records.length })}
+                    </p>
+                  </div>
+                  {isSupabaseConfigured && (
+                    <SaveSearchButton
+                      params={currentQuery}
+                      name={[place, parsed.query.khasraNumber && `${parsed.query.khasraNumber}`, parsed.query.jamabandiYear]
+                        .filter(Boolean)
+                        .join(' · ')}
+                      isAuthenticated={Boolean(user)}
+                    />
+                  )}
+                </div>
+
+                <p className="mt-3 flex items-start gap-2 text-sm text-muted-foreground">
+                  <Info className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+                  {t('results.notice')}
+                </p>
+
+                <ul className="mt-5 grid gap-4 lg:grid-cols-2">
+                  {result.records.map((record) => (
+                    <li key={record.id} className="flex">
+                      <div className="flex w-full flex-col [&>article]:flex-1">
+                        <ResultCard record={record} />
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+
+                <Pagination page={result.page} hasMore={result.hasMore} query={currentQuery} />
+              </>
+            )}
+          </>
+        )}
+      </section>
+      
+      <section className="mt-12 border-t border-border pt-8" aria-labelledby="search-how-title">
+        <h2 id="search-how-title" className="text-2xl sm:text-3xl">{t('howTitle')}</h2>
+        <p className="mt-3 max-w-4xl leading-relaxed text-muted-foreground">{t('howBody')}</p>
+        <div className="mt-6 grid gap-4 md:grid-cols-3">
+          {(['one', 'two', 'three'] as const).map((key) => (
+            <article key={key} className="rounded-xl border border-border bg-card p-5">
+              <p className="text-sm font-semibold uppercase tracking-[0.12em] text-primary">{t(`steps.${key}.label`)}</p>
+              <h3 className="mt-2 text-lg">{t(`steps.${key}.title`)}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t(`steps.${key}.body`)}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="mt-10 rounded-xl border border-border bg-card p-6" aria-labelledby="search-what-title">
+        <h2 id="search-what-title" className="text-2xl sm:text-3xl">{t('whatTitle')}</h2>
+        <p className="mt-3 leading-relaxed text-muted-foreground">{t('whatBody')}</p>
+      </section>
+
+      <Link href="/blog/ehimbhoomi-himachal-land-records-guide" className="mt-5 inline-flex min-h-10 items-center text-sm font-semibold text-primary underline underline-offset-4">
+        {locale === 'hi' ? 'ई-हिमभूमि पर जमाबंदी खोजने की मार्गदर्शिका' : 'Read the eHimBhoomi Jamabandi lookup guide'}
+      </Link>
+      <RelatedTools current="search" />
+    </div>
+  );
+}
