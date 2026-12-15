@@ -158,15 +158,15 @@ export default async function KangraDistrictPage({ params }: Props) {
           <div className="rounded-2xl border border-sky-900/10 bg-[#edf5f8] p-5 sm:p-7">
             <div className="flex items-center gap-3">
               <MapIcon className="size-6 text-primary" />
-              <h2 className="text-2xl font-semibold text-[#153c58]">{t('What the map statistics mean', 'नक्शा आँकड़ों का अर्थ')}</h2>
+              <h2 className="text-2xl font-semibold text-[#153c58]">{t('Check a village on the live dashboard', 'लाइव डैशबोर्ड पर गाँव की स्थिति देखें')}</h2>
             </div>
             <p className="mt-3 text-sm leading-relaxed text-[#345268]">
               {t(
-                'Digitisation, georeferencing and public access are different stages. A village may appear as digitised while its map is not georeferenced, or the public viewer may not return the map you expect. Treat the dashboard as a status indicator and the official viewer as the place to test a specific village and Khasra.',
-                'डिजिटलीकरण, जियोरेफरेंसिंग और सार्वजनिक उपलब्धता अलग-अलग चरण हैं। कोई गाँव डिजिटाइज़ दिख सकता है, लेकिन उसका नक्शा जियोरेफरेंस न हो या सार्वजनिक व्यूअर में अपेक्षित नक्शा न मिले। डैशबोर्ड को स्थिति संकेतक और सरकारी व्यूअर को विशिष्ट गाँव/खसरा जाँचने का माध्यम मानें।',
+                'The district totals are a starting point. Check the official dashboard for the specific revenue village you need before relying on map availability.',
+                'जिले के कुल आँकड़े केवल शुरुआती जानकारी हैं। नक्शे की उपलब्धता पर निर्भर होने से पहले संबंधित राजस्व गाँव की स्थिति सरकारी डैशबोर्ड पर जाँचें।',
               )}
             </p>
-            <a href="https://himbhoomilmk.nic.in/mapstatusreport.aspx" target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-primary underline underline-offset-4">{t('Check live village map status', 'गाँव की लाइव नक्शा स्थिति देखें')} <ArrowRight className="size-4" /></a>
+            <a href="https://himbhoomilmk.nic.in/mapstatusreport.aspx" target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-primary underline underline-offset-4">{t('Open HimBhoomi status dashboard', 'हिमभूमि स्थिति डैशबोर्ड खोलें')} <ArrowRight className="size-4" /></a>
           </div>
         </section>
 
