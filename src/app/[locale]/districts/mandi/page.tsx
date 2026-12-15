@@ -131,7 +131,7 @@ export default async function MandiDistrictPage({ params }: Props) {
           </div>
           <div className="mt-5 grid gap-4 lg:grid-cols-[1.1fr_.9fr]">
             <div className="rounded-2xl border border-border/70 bg-card p-4 sm:p-5">
-              <h3 className="font-semibold text-foreground">{t('Overall village digitisation coverage (3,354 of 3,367 dashboard villages)', 'गाँवों का कुल डिजिटलीकरण (3,367 में से 3,354 डैशबोर्ड गाँव)')}</h3>
+              <h3 className="font-semibold text-foreground">{t('Revenue villages by digitisation status (3,354 of 3,367 dashboard villages)', 'डिजिटलीकरण स्थिति के अनुसार राजस्व गाँव (3,367 में से 3,354 डैशबोर्ड गाँव)')}</h3>
               <p className="mb-2 text-xs text-muted-foreground">{t('HimBhoomi dashboard import dated 17 January 2026', 'हिमभूमि डैशबोर्ड आयात: 17 जनवरी 2026')}</p>
               <MandiCoverageChart locale={locale} />
             </div>
