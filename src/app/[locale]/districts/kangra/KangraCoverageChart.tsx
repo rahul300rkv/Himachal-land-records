@@ -98,7 +98,7 @@ export function KangraCoverageChart({ locale }: { locale: string }) {
         <canvas
           ref={canvasRef}
           role="img"
-          aria-label={hindi ? '3,908 में से 3,771 राजस्व गाँव डिजिटाइज़ हैं' : '3,771 of 3,908 revenue villages are digitised'}
+          aria-label={hindi ? 'डिजिटलीकरण चार्ट: 3,908 में से 3,771 राजस्व गाँव डिजिटाइज़ हैं और 137 डिजिटाइज़ नहीं हैं। साथ के आँकड़ों में 3,476 जियोरेफरेंस और 295 डिजिटाइज़ लेकिन जियोरेफरेंस नहीं किए गए गाँव शामिल हैं।' : 'Digitisation chart: 3,771 of 3,908 revenue villages are digitised and 137 are not. The accompanying figures show 3,476 georeferenced villages and 295 digitised but not georeferenced villages.'}
         />
         <div className="pointer-events-none absolute inset-x-0 top-[34%] text-center">
           <strong className="block text-3xl font-bold text-[#123b2a]">96.49%</strong>
