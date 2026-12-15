@@ -32,7 +32,20 @@
     "tools": "Tools",
     "guides": "Guides",
     "glossary": "Glossary",
-    "blog": "Blog"
+    "blog": "Blog",
+    "districts": "Districts",
+    "bilaspur": "Bilaspur",
+    "chamba": "Chamba",
+    "hamirpur": "Hamirpur",
+    "kangra": "Kangra",
+    "kinnaur": "Kinnaur",
+    "kullu": "Kullu",
+    "lahaulSpiti": "Lahaul & Spiti",
+    "mandi": "Mandi",
+    "shimla": "Shimla",
+    "sirmaur": "Sirmaur",
+    "solan": "Solan",
+    "una": "Una"
   },
   "Common": {
     "skipToContent": "Skip to main content",

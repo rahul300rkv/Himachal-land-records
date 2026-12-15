@@ -32,7 +32,20 @@
     "tools": "उपकरण",
     "guides": "मार्गदर्शिकाएँ",
     "glossary": "शब्दावली",
-    "blog": "ब्लॉग"
+    "blog": "ब्लॉग",
+    "districts": "ज़िले",
+    "bilaspur": "बिलासपुर",
+    "chamba": "चंबा",
+    "hamirpur": "हमीरपुर",
+    "kangra": "कांगड़ा",
+    "kinnaur": "किन्नौर",
+    "kullu": "कुल्लू",
+    "lahaulSpiti": "लाहौल और स्पीति",
+    "mandi": "मंडी",
+    "shimla": "शिमला",
+    "sirmaur": "सिरमौर",
+    "solan": "सोलन",
+    "una": "ऊना"
   },
   "Common": {
     "skipToContent": "मुख्य सामग्री पर जाएँ",
