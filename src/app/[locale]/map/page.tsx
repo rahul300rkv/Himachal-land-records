@@ -59,6 +59,7 @@ export default async function MapPage({ params }: Props) {
           <li><strong>{locale === 'hi' ? 'हमीरपुर' : 'Hamirpur'}</strong>{' '}{locale === 'hi' ? 'अगर नकल में नादौन तहसील लिखी है, तो हमीरपुर → नादौन → उसी राजस्व गाँव को चुनें। खसरा न दिखे तो पहले गाँव और पूरे खसरा नंबर की पुष्टि करें।' : 'If the nakal lists Nadaun tehsil, select Hamirpur → Nadaun → the same revenue village. If the parcel is missing, first check the village and the complete Khasra number.'}</li>
         </ul>
         <Link href="/search" className="mt-3 inline-flex min-h-10 items-center text-sm font-semibold text-primary underline underline-offset-4">{locale === 'hi' ? 'खसरा नंबर के लिए जमाबंदी खोजें' : 'Find the Khasra number in your Jamabandi'}</Link>
+        <Link href="/districts/kangra" className="mt-3 ml-4 inline-flex min-h-10 items-center text-sm font-semibold text-primary underline underline-offset-4">{locale === 'hi' ? 'कांगड़ा जिला भूमि रिकॉर्ड मार्गदर्शिका' : 'Kangra district land-record guide'}</Link>
       </section>
       <section aria-labelledby="map-context" className="mt-10 max-w-3xl">
         <h2 id="map-context" className="text-2xl sm:text-3xl">{t('contextTitle')}</h2>
