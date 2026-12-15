@@ -32,16 +32,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
 }
 
-function Stat({ value, label, note }: { value: string; label: string; note?: string }) {
-  return (
-    <div className="rounded-2xl border border-border/70 bg-card/90 p-4 sm:p-5">
-      <p className="text-2xl font-semibold tracking-tight text-primary sm:text-3xl">{value}</p>
-      <p className="mt-1 text-sm font-semibold">{label}</p>
-      {note && <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{note}</p>}
-    </div>
-  );
-}
-
 export default async function KangraDistrictPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale as Locale);
@@ -72,14 +62,14 @@ export default async function KangraDistrictPage({ params }: Props) {
   return (
     <article className="kangra-district-page">
       <JsonLd data={structuredData} />
-      <section className="relative isolate overflow-hidden border-b border-border/60 bg-gradient-to-br from-[#071d36] via-[#0c2e4e] to-[#183f5d]">
+      <section className="relative isolate overflow-hidden border-b border-[#e7e1d5] bg-[#f4f1e9]">
         <div className="container max-w-7xl py-8 sm:py-12">
           <Breadcrumbs trail={breadcrumbTrail} className="mb-6" />
           <div className="grid items-center gap-8 lg:grid-cols-[1.05fr_.95fr] lg:gap-12">
             <div className="max-w-2xl">
               <p className="text-sm font-semibold uppercase tracking-[.18em] text-primary">{t('District guide · Himachal Pradesh', 'जिला मार्गदर्शिका · हिमाचल प्रदेश')}</p>
-              <h1 className="mt-3 text-4xl font-semibold tracking-tight text-white drop-shadow-sm sm:text-5xl lg:text-6xl">{t('Kangra Land Records', 'कांगड़ा भूमि रिकॉर्ड')}</h1>
-              <p className="mt-4 max-w-xl text-lg leading-relaxed text-white/90 sm:text-xl">
+              <h1 className="mt-3 text-4xl font-semibold tracking-tight text-[#172f3d] sm:text-5xl lg:text-6xl">{t('Kangra Land Records', 'कांगड़ा भूमि रिकॉर्ड')}</h1>
+              <p className="mt-4 max-w-xl text-lg leading-relaxed text-[#405968] sm:text-xl">
                 {t(
                   'A local guide to revenue administration, Jamabandi access, cadastral-map coverage and the official services used to check land in Kangra.',
                   'कांगड़ा में राजस्व प्रशासन, जमाबंदी, भू-नक्शा कवरेज और भूमि रिकॉर्ड जाँचने की आधिकारिक सेवाओं की स्थानीय जानकारी।',
@@ -89,11 +79,11 @@ export default async function KangraDistrictPage({ params }: Props) {
                 <Link href="/search" className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
                   <FileSearch className="size-4" /> {t('Find Jamabandi', 'जमाबंदी खोजें')} <ArrowRight className="size-4" />
                 </Link>
-                <Link href="/map?district=Kangra" className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-primary/30 bg-white/85 px-5 py-3 text-sm font-semibold text-primary transition hover:bg-white">
+                <Link href="/map?district=Kangra" className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-[#cbd6d0] bg-white px-5 py-3 text-sm font-semibold text-[#214d42] transition hover:bg-white">
                   <MapPinned className="size-4" /> {t('Explore Kangra maps', 'कांगड़ा के नक्शे देखें')}
                 </Link>
               </div>
-              <p className="mt-3 text-xs text-white/75">{t('Independent information resource · Not a government website', 'स्वतंत्र सूचना मंच · सरकारी वेबसाइट नहीं')}</p>
+              <p className="mt-3 text-xs text-[#61717a]">{t('Independent information resource · Not a government website', 'स्वतंत्र सूचना मंच · सरकारी वेबसाइट नहीं')}</p>
             </div>
 
             <div className="relative mx-auto w-full max-w-[34rem]">
@@ -105,7 +95,7 @@ export default async function KangraDistrictPage({ params }: Props) {
                   </div>
                   <span className="rounded-full border border-primary/20 bg-primary/5 px-3 py-1 text-xs font-semibold text-primary">HP · IN</span>
                 </div>
-                <div className="mt-4 flex items-center justify-center overflow-hidden rounded-2xl bg-[#eef4f1] px-3 py-2">
+                <div className="mt-4 flex items-center justify-center overflow-hidden rounded-2xl bg-white px-3 py-2">
                   <Image src="/images/kangra-district-map.webp" alt={t('Illustrative Himalayan valley and Kangra locator graphic; not an official boundary map', 'हिमालयी घाटी और कांगड़ा का सांकेतिक चित्र; आधिकारिक सीमा नक्शा नहीं')} width={480} height={320} priority sizes="(max-width: 768px) 100vw, 520px" className="h-auto max-h-[19rem] w-full object-contain" />
                 </div>
                 <div className="mt-3 flex items-start gap-2 text-xs leading-relaxed text-muted-foreground">
@@ -119,20 +109,15 @@ export default async function KangraDistrictPage({ params }: Props) {
       </section>
 
       <div className="container max-w-7xl py-8 sm:py-12">
-        <section aria-labelledby="kangra-snapshot">
+        <section aria-labelledby="kangra-coverage">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <p className="text-sm font-semibold uppercase tracking-[.14em] text-primary">{t('District snapshot', 'जिले की झलक')}</p>
-              <h2 id="kangra-snapshot" className="mt-2 text-2xl font-semibold sm:text-3xl">{t('Kangra at a glance', 'कांगड़ा एक नज़र में')}</h2>
+              <p className="text-sm font-semibold uppercase tracking-[.14em] text-primary">{t('Map coverage', 'नक्शा कवरेज')}</p>
+              <h2 id="kangra-coverage" className="mt-2 text-2xl font-semibold sm:text-3xl">{t('Kangra BhuNaksha digitisation status', 'कांगड़ा भू-नक्शा डिजिटलीकरण स्थिति')}</h2>
+              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">{t('A single view of the district dashboard figures, with georeferencing detail alongside the overall digitisation share.', 'जिला डैशबोर्ड के आँकड़ों का एकल दृश्य, कुल डिजिटलीकरण के साथ जियोरेफरेंसिंग का विवरण।')}</p>
             </div>
-            <p className="text-xs text-muted-foreground">{t('Administrative figures: 31 March 2026 · Map status import: 17 January 2026', 'प्रशासनिक आँकड़े: 31 मार्च 2026 · नक्शा स्थिति आयात: 17 जनवरी 2026')}</p>
+            <p className="text-xs text-muted-foreground">{t('Dashboard import: 17 January 2026', 'डैशबोर्ड आयात: 17 जनवरी 2026')}</p>
           </div>
-          <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
-            <Stat value="3,908" label={t('Revenue villages', 'राजस्व गाँव')} note={t('District administration figure', 'जिला प्रशासन का आँकड़ा')} />
-            <Stat value="847" label={t('Gram panchayats', 'ग्राम पंचायतें')} note={t('District administration figure', 'जिला प्रशासन का आँकड़ा')} />
-            <Stat value="25 + 16" label={t('Tehsils + sub-tehsils', 'तहसील + उप-तहसील')} note={t('State statistical yearbook, 2025–26', 'राज्य सांख्यिकी वर्ष-पुस्तिका, 2025–26')} />
-          </div>
-
           <div className="mt-5 grid gap-4 lg:grid-cols-[1.1fr_.9fr]">
             <div className="rounded-2xl border border-border/70 bg-card p-4 sm:p-5">
               <h3 className="font-semibold text-foreground">{t('BhuNaksha digitisation status', 'भू-नक्शा डिजिटलीकरण स्थिति')}</h3>
