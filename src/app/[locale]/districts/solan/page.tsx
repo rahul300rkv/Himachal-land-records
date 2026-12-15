@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       ? 'सोलन जमाबंदी और भू-नक्शा | तहसील, गाँव व सर्किल रेट'
       : 'Solan Jamabandi Nakal & BhuNaksha Map Online (2026 Guide)',
     description: hi
-      ? 'सोलन की 8 तहसीलों और 4 उप-तहसीलों की जानकारी, भू-नक्शा डिजिटलीकरण के दिनांकित आँकड़े और जमाबंदी व सर्किल रेट के आधिकारिक लिंक।'
+      ? 'सोलन की 7 तहसीलों और 7 उप-तहसीलों की जानकारी, भू-नक्शा डिजिटलीकरण के दिनांकित आँकड़े और जमाबंदी व सर्किल रेट के आधिकारिक लिंक।'
       : 'Check Solan district Jamabandi Nakal, Shajra Nasb, BhuNaksha cadastral maps, and NGDRS circle rates across all 7 tehsils and 7 sub-tehsils in Himachal Pradesh.',
   });
 }
@@ -113,7 +113,7 @@ export default async function SolanDistrictPage({ params }: Props) {
             <div>
               <p className="text-sm font-semibold uppercase tracking-[.14em] text-primary">{t('HimBhoomi dashboard snapshot', 'हिमभूमि डैशबोर्ड स्नैपशॉट')}</p>
               <h2 id="solan-coverage" className="mt-2 text-2xl font-semibold sm:text-3xl">{t('Solan BhuNaksha digitisation and georeferencing status (HimBhoomi)', 'हिमभूमि पर सोलन भू-नक्शा डिजिटलीकरण और जियोरेफरेंसिंग स्थिति')}</h2>
-              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">{t('The dashboard recorded 2,523 of 2,623 villages as digitised in this import. The breakdown distinguishes digitisation from georeferencing; the dashboard lists 14 map-status units, separate from the district’s 7 tehsils and 7 sub-tehsils.', 'इस डैशबोर्ड आयात में 2,623 गाँवों में से 2,523 डिजिटाइज़ दर्ज थे। विवरण डिजिटलीकरण और जियोरेफरेंसिंग में अंतर बताता है; डैशबोर्ड की 14 मैप-स्टेटस इकाइयाँ जिले की 8 तहसीलों और 4 उप-तहसीलों से अलग हैं।')}</p>
+              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">{t('The dashboard recorded 2,523 of 2,623 villages as digitised in this import. Of these, 2,251 are georeferenced and 272 are digitised but not georeferenced; 100 are not digitised. The dashboard lists 14 map-status units, separate from the district directory’s 7 tehsils and 7 sub-tehsils.', 'इस डैशबोर्ड आयात में 2,623 गाँवों में से 2,523 डिजिटाइज़ दर्ज थे। इनमें से 2,251 जियोरेफरेंस हैं और 272 डिजिटाइज़ हैं लेकिन जियोरेफरेंस नहीं; 100 डिजिटाइज़ नहीं हैं। डैशबोर्ड की 14 मैप-स्टेटस इकाइयाँ जिला निर्देशिका की 7 तहसीलों और 7 उप-तहसीलों से अलग रिपोर्टिंग इकाइयाँ हैं।')}</p>
             </div>
             <p className="rounded-lg border border-amber-500/30 bg-amber-50 px-3 py-2 text-xs font-medium text-amber-950">{t('Historical snapshot · 17 January 2026', 'पुराना स्नैपशॉट · 17 जनवरी 2026')}</p>
           </div>
