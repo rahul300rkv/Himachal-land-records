@@ -289,6 +289,24 @@ export default async function KinnaurDistrictPage({ params }: Props) {
           </div>
         </section>
 
+        <section className="mt-12" aria-labelledby="kinnaur-revenue-context">
+          <div className="mb-5">
+            <p className="text-sm font-semibold uppercase tracking-[.14em] text-primary">{t('Kinnaur district profile', 'किन्नौर जिला परिचय')}</p>
+            <h2 id="kinnaur-revenue-context" className="mt-2 text-2xl font-semibold sm:text-3xl">{t('Kinnaur: why the revenue location matters', 'किन्नौर: राजस्व स्थान की सही पहचान क्यों ज़रूरी है')}</h2>
+            <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">{t('Kinnaur’s settlements lie across the Sutlej, Baspa and Spiti valley systems and high mountain terrain. Local place names, valley names and administrative names are not interchangeable. Use the tehsil and revenue-village entry on the Jamabandi rather than relying on a broad location such as “near Reckong Peo” or “Sangla Valley”.', 'किन्नौर की बस्तियाँ सतलुज, बास्पा और स्पीति घाटियों तथा ऊँचे पर्वतीय भूभाग में फैली हैं। स्थानीय स्थान-नाम, घाटी के नाम और प्रशासनिक नाम एक-दूसरे के स्थान पर उपयोग नहीं किए जा सकते। “रिकांग पिओ के पास” या “सांगला घाटी” जैसे व्यापक स्थान-विवरण के बजाय जमाबंदी में दर्ज तहसील और राजस्व गाँव चुनें।')}</p>
+          </div>
+          <div className="grid gap-4 md:grid-cols-2">
+            <div className="rounded-2xl border border-[#174f43]/20 bg-[#f5f8f5] p-5 sm:p-6">
+              <h3 className="text-lg font-semibold text-[#183b32]">{t('Kalpa, Sangla and Nichar areas', 'कल्पा, सांगला और निचार क्षेत्र')}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-[#53675f]">{t('The district administration lists Kalpa, Nichar and Pooh as subdivisions, with tehsils including Kalpa, Sangla and Nichar. Reckong Peo is the district headquarters within the Kalpa area. These administrative relationships help orient a search, but the exact revenue village and tehsil must still match the land record.', 'जिला प्रशासन कल्पा, निचार और पूह को उपमंडल बताता है तथा तहसीलों में कल्पा, सांगला और निचार शामिल हैं। रिकांग पिओ, कल्पा क्षेत्र में जिला मुख्यालय है। ये प्रशासनिक संबंध खोज को दिशा देते हैं, लेकिन राजस्व गाँव और तहसील का मिलान भूमि रिकॉर्ड से ही करें।')}</p>
+            </div>
+            <div className="rounded-2xl border border-[#263e60]/20 bg-[#f5f7fa] p-5 sm:p-6">
+              <h3 className="text-lg font-semibold text-[#1e3553]">{t('Pooh, Moorang and Hangrang', 'पूह, मोरंग और हंगरंग')}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-[#40536b]">{t('The official administrative setup places Pooh and Moorang tehsils, and Hangrang and Tapri sub-tehsils, within the district structure. In this high-altitude region, do not assume that a village belongs to the nearest named valley or market. Confirm the exact tehsil, sub-tehsil and village spelling shown in the record before searching a Khasra.', 'आधिकारिक प्रशासनिक व्यवस्था में पूह और मोरंग तहसील तथा हंगरंग और तपरी उप-तहसील शामिल हैं। इस ऊँचे पर्वतीय क्षेत्र में यह न मानें कि गाँव निकटतम प्रसिद्ध घाटी या बाज़ार की ही राजस्व इकाई में आता है। खसरा खोजने से पहले रिकॉर्ड में दर्ज तहसील, उप-तहसील और गाँव की वर्तनी की पुष्टि करें।')}</p>
+            </div>
+          </div>
+        </section>
+
         <section className="mt-12" aria-labelledby="kinnaur-faq">
           <h2 id="kinnaur-faq" className="text-2xl font-semibold sm:text-3xl">{t('Frequently asked questions', 'अक्सर पूछे जाने वाले सवाल')}</h2>
           <div className="mt-5 divide-y rounded-2xl border bg-card px-5">
@@ -306,6 +324,8 @@ export default async function KinnaurDistrictPage({ params }: Props) {
             <div className="flex items-center gap-3"><BookOpen className="size-6 text-primary" /><h2 className="text-xl font-semibold">{t('Sources and data dates', 'स्रोत और डेटा की तारीखें')}</h2></div>
             <ul className="mt-4 space-y-3 text-sm">
               <li><a href="https://hpkinnaur.nic.in/" target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline underline-offset-4">{t('Kinnaur District Administration', 'किन्नौर जिला प्रशासन')}</a> <span className="text-muted-foreground">— {t('district administration and local notices', 'जिला प्रशासन और स्थानीय सूचनाएँ')}</span></li>
+              <li><a href="https://hpkinnaur.nic.in/administrative-setup/" target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline underline-offset-4">{t('Kinnaur administrative setup', 'किन्नौर की प्रशासनिक व्यवस्था')}</a></li>
+              <li><a href="https://hpkinnaur.nic.in/about-district/" target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline underline-offset-4">{t('About Kinnaur and its valley geography', 'किन्नौर और इसकी घाटियों का भूगोल')}</a></li>
               <li><a href={MAP_STATUS_URL} target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline underline-offset-4">{t('HimBhoomi map-status dashboard', 'हिमभूमि मैप-स्टेटस डैशबोर्ड')}</a> <span className="text-muted-foreground">— {t('map figures imported 17 January 2026', '17 जनवरी 2026 को आयात किए गए नक्शा आँकड़े')}</span></li>
               <li><a href={JAMABANDI_URL} target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline underline-offset-4">{t('HimBhoomi citizen portal', 'हिमभूमि नागरिक पोर्टल')}</a> <span className="text-muted-foreground">— {t('Jamabandi and Shajra Nasb access', 'जमाबंदी और शजरा-नस्ब उपलब्धता')}</span></li>
               <li><a href="https://econstats.hp.gov.in/wp-content/uploads/2026/11/Statistical-Year-Book-2025-26.pdf" target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline underline-offset-4">{t('HP Statistical Year Book 2025–26', 'हिमाचल प्रदेश सांख्यिकी वर्ष-पुस्तिका 2025–26')}</a></li>

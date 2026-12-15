@@ -288,6 +288,24 @@ export default async function KangraDistrictPage({ params }: Props) {
           </div>
         </section>
 
+        <section className="mt-12" aria-labelledby="kangra-revenue-context">
+          <div className="mb-5">
+            <p className="text-sm font-semibold uppercase tracking-[.14em] text-primary">{t('Kangra district profile', 'कांगड़ा जिला परिचय')}</p>
+            <h2 id="kangra-revenue-context" className="mt-2 text-2xl font-semibold sm:text-3xl">{t('Kangra: why the revenue location matters', 'कांगड़ा: राजस्व स्थान की सही पहचान क्यों ज़रूरी है')}</h2>
+            <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">{t('Kangra spans the Shivalik foothills, the Dhauladhar slopes and the broad Kangra Valley. A familiar place name or nearby town may not be the revenue village used in a Jamabandi or cadastral map. Start with the village and tehsil written on the land record, then match the spelling in the search.', 'कांगड़ा जिले में शिवालिक की तलहटी, धौलाधार की ढलानें और विस्तृत कांगड़ा घाटी शामिल हैं। किसी प्रसिद्ध स्थान या नज़दीकी कस्बे का नाम जमाबंदी या भू-नक्शे में दर्ज राजस्व गाँव से अलग हो सकता है। भूमि रिकॉर्ड पर लिखे गाँव और तहसील से शुरुआत करें और खोज में उसी वर्तनी का मिलान करें।')}</p>
+          </div>
+          <div className="grid gap-4 md:grid-cols-2">
+            <div className="rounded-2xl border border-[#174f43]/20 bg-[#f5f8f5] p-5 sm:p-6">
+              <h3 className="text-lg font-semibold text-[#183b32]">{t('Kangra Valley and the Dhauladhar belt', 'कांगड़ा घाटी और धौलाधार क्षेत्र')}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-[#53675f]">{t('The district administration describes a marked change in terrain and altitude from the Shivaliks through the Dhauladhar and higher Himalayan ranges. Agricultural and settlement patterns also vary between the valley, foothills and mid-hill areas. Do not select a tehsil solely because a property is described as being near Dharamshala, Palampur or Kangra town.', 'जिला प्रशासन के अनुसार शिवालिक से धौलाधार और ऊँचे हिमालयी क्षेत्रों तक भू-आकृति और ऊँचाई में बड़ा अंतर है। घाटी, तलहटी और मध्य-पहाड़ी क्षेत्रों में कृषि तथा बस्तियों का स्वरूप भी अलग है। केवल संपत्ति के धर्मशाला, पालमपुर या कांगड़ा नगर के पास बताए जाने से तहसील तय न करें।')}</p>
+            </div>
+            <div className="rounded-2xl border border-[#263e60]/20 bg-[#f5f7fa] p-5 sm:p-6">
+              <h3 className="text-lg font-semibold text-[#1e3553]">{t('Match the revenue village, not just the locality', 'केवल इलाके नहीं, राजस्व गाँव का मिलान करें')}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-[#40536b]">{t('Kangra’s official agriculture profile distinguishes areas such as Kangra Valley, Dhauladhar, Shivalik foothills and the Beas Basin. These are useful geographic descriptions, not substitutes for a revenue-village name. Check the Jamabandi’s village, tehsil and Khasra details before opening BhuNaksha or comparing circle rates.', 'कांगड़ा की आधिकारिक कृषि प्रोफ़ाइल में कांगड़ा घाटी, धौलाधार, शिवालिक की तलहटी और ब्यास बेसिन जैसे क्षेत्र अलग बताए गए हैं। ये भौगोलिक विवरण हैं, राजस्व गाँव के नाम का विकल्प नहीं। भू-नक्शा खोलने या सर्किल रेट की तुलना करने से पहले जमाबंदी में गाँव, तहसील और खसरा विवरण जाँचें।')}</p>
+            </div>
+          </div>
+        </section>
+
         <section className="mt-12" aria-labelledby="kangra-faq">
           <h2 id="kangra-faq" className="text-2xl font-semibold sm:text-3xl">{t('Frequently asked questions', 'अक्सर पूछे जाने वाले सवाल')}</h2>
           <div className="mt-5 divide-y rounded-2xl border bg-card px-5">
@@ -305,6 +323,8 @@ export default async function KangraDistrictPage({ params }: Props) {
             <div className="flex items-center gap-3"><BookOpen className="size-6 text-primary" /><h2 className="text-xl font-semibold">{t('Sources and data dates', 'स्रोत और डेटा की तारीखें')}</h2></div>
             <ul className="mt-4 space-y-3 text-sm">
               <li><a href="https://hpkangra.nic.in/" target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline underline-offset-4">{t('Kangra District Administration', 'कांगड़ा जिला प्रशासन')}</a> <span className="text-muted-foreground">— {t('district administration and local notices', 'जिला प्रशासन और स्थानीय सूचनाएँ')}</span></li>
+              <li><a href="https://hpkangra.nic.in/about-district/" target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline underline-offset-4">{t('Kangra district geography and history', 'कांगड़ा जिले का भूगोल और इतिहास')}</a></li>
+              <li><a href="https://hpsamb.hp.gov.in/kangra_about" target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline underline-offset-4">{t('Kangra agriculture and geographic zones', 'कांगड़ा के कृषि और भौगोलिक क्षेत्र')}</a></li>
               <li><a href={MAP_STATUS_URL} target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline underline-offset-4">{t('HimBhoomi map-status dashboard', 'हिमभूमि मैप-स्टेटस डैशबोर्ड')}</a> <span className="text-muted-foreground">— {t('map figures imported 17 January 2026', '17 जनवरी 2026 को आयात किए गए नक्शा आँकड़े')}</span></li>
               <li><a href={JAMABANDI_URL} target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline underline-offset-4">{t('HimBhoomi citizen portal', 'हिमभूमि नागरिक पोर्टल')}</a> <span className="text-muted-foreground">— {t('Jamabandi and Shajra Nasb access', 'जमाबंदी और शजरा-नस्ब उपलब्धता')}</span></li>
               <li><a href="https://himachal.nic.in/en-IN/RevenueDepartment" target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline underline-offset-4">{t('Himachal Pradesh Revenue Department', 'हिमाचल प्रदेश राजस्व विभाग')}</a></li>

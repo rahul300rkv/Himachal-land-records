@@ -289,6 +289,24 @@ export default async function KulluDistrictPage({ params }: Props) {
           </div>
         </section>
 
+        <section className="mt-12" aria-labelledby="kullu-revenue-context">
+          <div className="mb-5">
+            <p className="text-sm font-semibold uppercase tracking-[.14em] text-primary">{t('Kullu district profile', 'कुल्लू जिला परिचय')}</p>
+            <h2 id="kullu-revenue-context" className="mt-2 text-2xl font-semibold sm:text-3xl">{t('Kullu: why the revenue location matters', 'कुल्लू: राजस्व स्थान की सही पहचान क्यों ज़रूरी है')}</h2>
+            <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">{t('Kullu’s mountainous district includes the Beas valley and settlements connected to the Parvati, Sainj and Tirthan valleys, as well as the Satluj-side areas of Anni and Nirmand. A valley, tourist destination or nearby town is not necessarily the revenue village named in a land record. Match the tehsil and village before searching.', 'कुल्लू के पर्वतीय जिले में ब्यास घाटी के साथ पार्वती, सैंज और तीर्थन घाटियों की बस्तियाँ तथा सतलुज की ओर आनी और निरमंड क्षेत्र शामिल हैं। किसी घाटी, पर्यटन स्थल या नज़दीकी कस्बे का नाम भूमि रिकॉर्ड में दर्ज राजस्व गाँव होना आवश्यक नहीं है। खोज से पहले तहसील और गाँव का मिलान करें।')}</p>
+          </div>
+          <div className="grid gap-4 md:grid-cols-2">
+            <div className="rounded-2xl border border-[#174f43]/20 bg-[#f5f8f5] p-5 sm:p-6">
+              <h3 className="text-lg font-semibold text-[#183b32]">{t('Beas, Parvati, Sainj and Tirthan valleys', 'ब्यास, पार्वती, सैंज और तीर्थन घाटियाँ')}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-[#53675f]">{t('The Beas runs through the Kullu-Manali corridor, while the Parvati joins it near Bhuntar and the Sainj and Tirthan are other important tributary valleys. Use these names to understand the landscape, not to infer a revenue jurisdiction. A property described as “near Manali” or “in Parvati Valley” still needs its exact revenue village and tehsil.', 'ब्यास कुल्लू-मनाली क्षेत्र से बहती है, जबकि पार्वती भुंतर के पास इसमें मिलती है और सैंज तथा तीर्थन अन्य महत्वपूर्ण सहायक घाटियाँ हैं। इन नामों से भूगोल समझें, राजस्व अधिकार-क्षेत्र का अनुमान न लगाएँ। “मनाली के पास” या “पार्वती घाटी में” बताई गई संपत्ति के लिए भी सटीक राजस्व गाँव और तहसील आवश्यक है।')}</p>
+            </div>
+            <div className="rounded-2xl border border-[#263e60]/20 bg-[#f5f7fa] p-5 sm:p-6">
+              <h3 className="text-lg font-semibold text-[#1e3553]">{t('Outer Seraj: Anni and Nirmand side', 'बाहरी सराज: आनी और निरमंड क्षेत्र')}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-[#40536b]">{t('The district’s southern side includes the Anni and Nirmand areas, with drainage towards the Satluj rather than the main Beas corridor. This is a useful reminder that “Kullu” does not mean every property lies in the central valley. Check the recorded tehsil and revenue village on the Jamabandi before using the map or circle-rate lookup.', 'जिले के दक्षिणी भाग में आनी और निरमंड क्षेत्र हैं, जहाँ जल-निकास मुख्य ब्यास घाटी के बजाय सतलुज की ओर है। इससे स्पष्ट होता है कि “कुल्लू” जिले की हर संपत्ति केंद्रीय घाटी में नहीं है। नक्शा या सर्किल रेट खोजने से पहले जमाबंदी पर दर्ज तहसील और राजस्व गाँव जाँचें।')}</p>
+            </div>
+          </div>
+        </section>
+
         <section className="mt-12" aria-labelledby="kullu-faq">
           <h2 id="kullu-faq" className="text-2xl font-semibold sm:text-3xl">{t('Frequently asked questions', 'अक्सर पूछे जाने वाले सवाल')}</h2>
           <div className="mt-5 divide-y rounded-2xl border bg-card px-5">
@@ -306,6 +324,8 @@ export default async function KulluDistrictPage({ params }: Props) {
             <div className="flex items-center gap-3"><BookOpen className="size-6 text-primary" /><h2 className="text-xl font-semibold">{t('Sources and data dates', 'स्रोत और डेटा की तारीखें')}</h2></div>
             <ul className="mt-4 space-y-3 text-sm">
               <li><a href="https://hpkullu.nic.in/" target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline underline-offset-4">{t('Kullu District Administration', 'कुल्लू जिला प्रशासन')}</a> <span className="text-muted-foreground">— {t('district administration and local notices', 'जिला प्रशासन और स्थानीय सूचनाएँ')}</span></li>
+              <li><a href="https://hpkullu.nic.in/about-disaster-managment/" target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline underline-offset-4">{t('Kullu geography and river valleys', 'कुल्लू का भूगोल और नदी घाटियाँ')}</a></li>
+              <li><a href="https://hpkullu.nic.in/districtatglance/" target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline underline-offset-4">{t('Kullu district at a glance', 'कुल्लू जिला एक नज़र में')}</a></li>
               <li><a href={MAP_STATUS_URL} target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline underline-offset-4">{t('HimBhoomi map-status dashboard', 'हिमभूमि मैप-स्टेटस डैशबोर्ड')}</a> <span className="text-muted-foreground">— {t('map figures imported 17 January 2026', '17 जनवरी 2026 को आयात किए गए नक्शा आँकड़े')}</span></li>
               <li><a href={JAMABANDI_URL} target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline underline-offset-4">{t('HimBhoomi citizen portal', 'हिमभूमि नागरिक पोर्टल')}</a> <span className="text-muted-foreground">— {t('Jamabandi and Shajra Nasb access', 'जमाबंदी और शजरा-नस्ब उपलब्धता')}</span></li>
               <li><a href="https://econstats.hp.gov.in/wp-content/uploads/2026/11/Statistical-Year-Book-2025-26.pdf" target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline underline-offset-4">{t('HP Statistical Year Book 2025–26', 'हिमाचल प्रदेश सांख्यिकी वर्ष-पुस्तिका 2025–26')}</a></li>
