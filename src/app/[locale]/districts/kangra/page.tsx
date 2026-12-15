@@ -89,7 +89,7 @@ export default async function KangraDistrictPage({ params }: Props) {
           <div className="grid items-center gap-8 lg:grid-cols-[1.05fr_.95fr] lg:gap-12">
             <div className="max-w-2xl">
               <p className="text-sm font-semibold uppercase tracking-[.18em] text-primary">{t('Kangra district · Himachal Pradesh', 'कांगड़ा जिला · हिमाचल प्रदेश')}</p>
-              <h1 className="mt-3 text-4xl font-semibold tracking-tight text-[#172f3d] sm:text-5xl lg:text-6xl">{t('Kangra Jamabandi Nakal & BhuNaksha Map Online – Himachal Pradesh', 'कांगड़ा जमाबंदी नकल और भू-नक्शा ऑनलाइन – हिमाचल प्रदेश')}</h1>
+              <h1 className="mt-3 text-4xl font-semibold tracking-tight text-[#172f3d] sm:text-5xl lg:text-6xl">{t('Kangra Jamabandi Nakal & BhuNaksha Map Online', 'कांगड़ा जमाबंदी नकल और भू-नक्शा ऑनलाइन')}</h1>
               <p className="mt-4 max-w-xl text-lg leading-relaxed text-[#405968] sm:text-xl">{description}</p>
               <div className="mt-7 flex flex-wrap gap-3">
                 <Link href="/search" className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
@@ -225,7 +225,7 @@ export default async function KangraDistrictPage({ params }: Props) {
                 <span className="flex size-11 items-center justify-center rounded-xl bg-white/15"><Building2 className="size-6" /></span>
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-[.16em] text-fuchsia-100">{t('Before registration · Kangra', 'पंजीकरण से पहले · कांगड़ा')}</p>
-                  <h2 id="kangra-circle-rates" className="mt-1 text-2xl font-semibold">{t('Kangra land circle rates and Sub-Registrar lookup (MEGH / NGDRS)', 'कांगड़ा भूमि सर्किल रेट और सब-रजिस्ट्रार खोज (MEGH / NGDRS)')}</h2>
+                  <h2 id="kangra-circle-rates" className="mt-1 text-2xl font-semibold">{t('Kangra land circle rates', 'कांगड़ा भूमि सर्किल रेट')}</h2>
                 </div>
               </div>
               <p className="relative mt-3 max-w-2xl text-sm leading-relaxed text-fuchsia-50">{t('There is no single rate for the whole district. Start with the location and registration details for the land.', 'पूरे जिले के लिए एक ही दर नहीं है। जमीन के स्थान और पंजीकरण विवरण से शुरुआत करें।')}</p>
@@ -261,7 +261,7 @@ export default async function KangraDistrictPage({ params }: Props) {
         </section>
 
         <section className="mt-12" aria-labelledby="kangra-faq">
-          <h2 id="kangra-faq" className="text-2xl font-semibold sm:text-3xl">{t('Kangra district land records and BhuNaksha: frequently asked questions', 'कांगड़ा जिला भूमि रिकॉर्ड और भू-नक्शा: अक्सर पूछे जाने वाले सवाल')}</h2>
+          <h2 id="kangra-faq" className="text-2xl font-semibold sm:text-3xl">{t('Frequently asked questions', 'अक्सर पूछे जाने वाले सवाल')}</h2>
           <div className="mt-5 divide-y rounded-2xl border bg-card px-5">
             {faqs.map(({ q, a }) => (
               <details key={q} className="py-4">
