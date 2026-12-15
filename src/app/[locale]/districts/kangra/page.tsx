@@ -145,12 +145,34 @@ export default async function KangraDistrictPage({ params }: Props) {
         </section>
 
         <section className="mt-12 grid gap-5 lg:grid-cols-[1.1fr_.9fr]" aria-labelledby="kangra-administration">
-          <div className="rounded-2xl border bg-card p-5 sm:p-7">
-            <div className="flex items-center gap-3"><Building2 className="size-6 text-primary" /><h2 id="kangra-administration" className="text-2xl font-semibold">{t('Tehsils and sub-tehsils in Kangra', 'कांगड़ा की तहसील और उप-तहसील')}</h2></div>
-            <p className="mt-3 leading-relaxed text-muted-foreground">{t('The Himachal Pradesh Statistical Year Book 2025–26 reports 25 tehsils and 16 sub-tehsils in Kangra as at 31 March 2026. When searching for a village, use the revenue unit shown in its latest Jamabandi or the official portal. A nearby town name is not a reliable substitute for the village’s recorded tehsil.', 'हिमाचल प्रदेश सांख्यिकी वर्ष-पुस्तिका 2025–26 के अनुसार 31 मार्च 2026 को कांगड़ा में 25 तहसील और 16 उप-तहसील थीं। गाँव खोजते समय उसकी नवीनतम जमाबंदी या सरकारी पोर्टल में दर्ज राजस्व इकाई चुनें। पास के कस्बे का नाम गाँव की दर्ज तहसील का विकल्प नहीं है।')}</p>
-            <div className="mt-4 flex flex-wrap gap-3">
-              <Link href="/search" className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">{t('Find the village Jamabandi', 'गाँव की जमाबंदी खोजें')} <ArrowRight className="size-4" /></Link>
-              <Link href="/map?district=Kangra" className="inline-flex min-h-11 items-center gap-2 rounded-lg border px-4 py-2 text-sm font-semibold">{t('Choose Kangra on the map', 'नक्शे पर कांगड़ा चुनें')} <ArrowRight className="size-4" /></Link>
+          <div className="relative overflow-hidden rounded-2xl border border-[#263e60]/20 bg-white shadow-[0_14px_36px_rgba(25,48,77,.10)]">
+            <div className="relative overflow-hidden bg-[#263e60] px-5 py-5 text-white sm:px-7 sm:py-6">
+              <div className="absolute -right-8 -top-12 size-40 rounded-full border-[22px] border-white/10" />
+              <div className="relative flex items-center gap-3">
+                <span className="flex size-11 items-center justify-center rounded-xl bg-white/15"><Building2 className="size-6" /></span>
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[.16em] text-blue-100">{t('Kangra · Revenue administration', 'कांगड़ा · राजस्व प्रशासन')}</p>
+                  <h2 id="kangra-administration" className="mt-1 text-2xl font-semibold">{t('Find your tehsil', 'अपनी तहसील पहचानें')}</h2>
+                </div>
+              </div>
+              <p className="relative mt-3 max-w-xl text-sm leading-relaxed text-blue-50">{t('Choose the revenue unit recorded for your village—not simply the nearest town.', 'अपने गाँव के लिए दर्ज राजस्व इकाई चुनें—केवल निकटतम कस्बे के आधार पर नहीं।')}</p>
+            </div>
+            <div className="p-5 sm:p-7">
+              <div className="grid grid-cols-2 gap-3">
+                <div className="rounded-xl border border-[#dce4ee] bg-[#f5f7fa] p-4">
+                  <p className="text-3xl font-bold tracking-tight text-[#263e60] tabular-nums">25</p>
+                  <p className="mt-1 text-sm font-semibold text-[#263e60]">{t('Tehsils', 'तहसील')}</p>
+                </div>
+                <div className="rounded-xl border border-[#dce4ee] bg-[#f5f7fa] p-4">
+                  <p className="text-3xl font-bold tracking-tight text-[#263e60] tabular-nums">16</p>
+                  <p className="mt-1 text-sm font-semibold text-[#263e60]">{t('Sub-tehsils', 'उप-तहसील')}</p>
+                </div>
+              </div>
+              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{t('Reported by the Himachal Pradesh Statistical Year Book 2025–26 (administrative position: 31 March 2026). For a land-record search, use the tehsil/revenue unit printed on the latest Jamabandi or shown in the portal.', 'हिमाचल प्रदेश सांख्यिकी वर्ष-पुस्तिका 2025–26 के अनुसार (प्रशासनिक स्थिति: 31 मार्च 2026)। भूमि रिकॉर्ड खोजते समय नवीनतम जमाबंदी या पोर्टल में दर्ज तहसील/राजस्व इकाई चुनें।')}</p>
+              <div className="mt-5 flex flex-wrap gap-3">
+                <Link href="/search" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#263e60] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#1d304b]">{t('Find village Jamabandi', 'गाँव की जमाबंदी खोजें')} <ArrowRight className="size-4" /></Link>
+                <Link href="/map?district=Kangra" className="inline-flex min-h-12 items-center justify-center rounded-xl border border-[#cbd5e1] bg-white px-4 py-3 text-sm font-semibold text-[#263e60]">{t('Open Kangra map', 'कांगड़ा नक्शा खोलें')}</Link>
+              </div>
             </div>
           </div>
           <div className="relative overflow-hidden rounded-2xl border border-[#174f43]/20 bg-white shadow-[0_14px_36px_rgba(20,63,53,.12)]">
@@ -195,12 +217,46 @@ export default async function KangraDistrictPage({ params }: Props) {
           </div>
         </section>
 
-        <section className="mt-12 rounded-2xl border bg-card p-5 sm:p-7" aria-labelledby="kangra-circle-rates">
-          <div className="flex items-center gap-3"><Building2 className="size-6 text-primary" /><h2 id="kangra-circle-rates" className="text-2xl font-semibold">{t('Circle rates and registration in Kangra', 'कांगड़ा में सर्किल रेट और पंजीकरण')}</h2></div>
-          <p className="mt-3 max-w-4xl leading-relaxed text-muted-foreground">{t('There is no single circle rate for the whole Kangra district. The applicable rate depends on the selected location, land category and registration office. In the official MEGH/NGDRS lookup, select Kangra and the relevant Sub-Registrar Office, then verify the location, category and schedule effective date. Do not apply a rate listed for Kangra tehsil to another tehsil without checking its schedule.', 'पूरे कांगड़ा जिले के लिए एक ही सर्किल रेट नहीं है। लागू दर चुने गए स्थान, भूमि श्रेणी और पंजीकरण कार्यालय पर निर्भर करती है। सरकारी MEGH/NGDRS खोज में कांगड़ा और संबंधित उप-पंजीयक कार्यालय चुनें, फिर स्थान, श्रेणी और दर-सूची की प्रभावी तारीख जाँचें। कांगड़ा तहसील की दर दूसरी तहसील पर बिना पुष्टि लागू न करें।')}</p>
-          <div className="mt-4 flex flex-wrap gap-4 text-sm font-semibold">
-            <Link href="/circle-rate" className="inline-flex min-h-11 items-center gap-2 text-primary underline underline-offset-4">{t('Check Kangra circle rates with HimLand Check', 'HimLand Check से कांगड़ा सर्किल रेट देखें')} <ArrowRight className="size-4" /></Link>
-            <a href={MEGH_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-primary underline underline-offset-4">{t('Open official MEGH / NGDRS source', 'सरकारी MEGH / NGDRS स्रोत खोलें')}</a>
+        <section className="mt-12" aria-labelledby="kangra-circle-rates">
+          <div className="relative overflow-hidden rounded-2xl border border-[#65415f]/20 bg-white shadow-[0_14px_36px_rgba(67,42,65,.10)]">
+            <div className="relative overflow-hidden bg-[#65415f] px-5 py-5 text-white sm:px-7 sm:py-6">
+              <div className="absolute -right-8 -top-12 size-40 rounded-full border-[22px] border-white/10" />
+              <div className="relative flex items-center gap-3">
+                <span className="flex size-11 items-center justify-center rounded-xl bg-white/15"><Building2 className="size-6" /></span>
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[.16em] text-fuchsia-100">{t('Before registration · Kangra', 'पंजीकरण से पहले · कांगड़ा')}</p>
+                  <h2 id="kangra-circle-rates" className="mt-1 text-2xl font-semibold">{t('Check the applicable circle rate', 'लागू सर्किल रेट जाँचें')}</h2>
+                </div>
+              </div>
+              <p className="relative mt-3 max-w-2xl text-sm leading-relaxed text-fuchsia-50">{t('There is no single rate for the whole district. Start with the location and registration details for the land.', 'पूरे जिले के लिए एक ही दर नहीं है। जमीन के स्थान और पंजीकरण विवरण से शुरुआत करें।')}</p>
+            </div>
+            <div className="p-5 sm:p-7">
+              <ol className="grid gap-3 sm:grid-cols-3">
+                <li className="rounded-xl border border-[#e8dfe7] bg-[#faf7fa] p-4">
+                  <span className="flex size-8 items-center justify-center rounded-full bg-[#65415f] text-sm font-bold text-white">1</span>
+                  <h3 className="mt-3 font-semibold text-[#4e344b]">{t('Select location', 'स्थान चुनें')}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-[#685968]">{t('Choose Kangra and the relevant registration office or area.', 'कांगड़ा और संबंधित पंजीकरण कार्यालय या क्षेत्र चुनें।')}</p>
+                </li>
+                <li className="rounded-xl border border-[#e8dfe7] bg-[#faf7fa] p-4">
+                  <span className="flex size-8 items-center justify-center rounded-full bg-[#65415f] text-sm font-bold text-white">2</span>
+                  <h3 className="mt-3 font-semibold text-[#4e344b]">{t('Match land category', 'भूमि श्रेणी मिलाएँ')}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-[#685968]">{t('Check the applicable location and land-use/category entry; rates can differ within a tehsil.', 'लागू स्थान और भूमि उपयोग/श्रेणी की प्रविष्टि देखें; एक तहसील में भी दरें अलग हो सकती हैं।')}</p>
+                </li>
+                <li className="rounded-xl border border-[#e8dfe7] bg-[#faf7fa] p-4">
+                  <span className="flex size-8 items-center justify-center rounded-full bg-[#65415f] text-sm font-bold text-white">3</span>
+                  <h3 className="mt-3 font-semibold text-[#4e344b]">{t('Verify effective date', 'प्रभावी तारीख जाँचें')}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-[#685968]">{t('Confirm the schedule year and effective date before using a rate for a transaction.', 'लेन-देन में दर उपयोग करने से पहले सूची का वर्ष और प्रभावी तारीख जाँचें।')}</p>
+                </li>
+              </ol>
+              <div className="mt-5 flex flex-col gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950 sm:flex-row sm:items-center sm:justify-between">
+                <p className="leading-relaxed">{t('Use the official schedule as the final reference. Do not apply a rate from another tehsil or category.', 'अंतिम पुष्टि के लिए सरकारी दर-सूची देखें। दूसरी तहसील या श्रेणी की दर लागू न करें।')}</p>
+                <a href={MEGH_URL} target="_blank" rel="noopener noreferrer" className="shrink-0 font-semibold underline underline-offset-4">{t('Official MEGH / NGDRS', 'सरकारी MEGH / NGDRS')} ↗</a>
+              </div>
+              <div className="mt-5 flex flex-wrap gap-3">
+                <Link href="/circle-rate" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#65415f] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#50334b]">{t('Check circle rates with HimLand Check', 'HimLand Check से सर्किल रेट देखें')} <ArrowRight className="size-4" /></Link>
+                <a href={MEGH_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center rounded-xl border border-[#decfdd] bg-white px-4 py-3 text-sm font-semibold text-[#65415f]">{t('Open government schedule', 'सरकारी दर-सूची खोलें')}</a>
+              </div>
+            </div>
           </div>
         </section>
 
