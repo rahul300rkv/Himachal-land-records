@@ -18,6 +18,7 @@ const SECTION_KEYS = [
   'officialSources',
   'location',
   'cookies',
+  'advertising',
   'retention',
   'security',
   'rights',

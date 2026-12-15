@@ -13,7 +13,7 @@ export const SITE = {
   /** TODO: confirm the place whose courts have jurisdiction (see Terms of use). */
   jurisdiction: 'Shimla, Himachal Pradesh',
   /** Update this date (YYYY-MM-DD) whenever the legal pages change. */
-  legalLastUpdated: '2026-12-03',
+  legalLastUpdated: '2026-12-15',
 } as const;
 
 /** Formats the "last updated" date for the visitor's language, e.g. "11 October 2026". */
