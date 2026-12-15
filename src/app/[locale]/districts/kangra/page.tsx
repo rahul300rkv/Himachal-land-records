@@ -146,16 +146,16 @@ export default async function KangraDistrictPage({ params }: Props) {
 
         <section className="mt-12 grid gap-5 lg:grid-cols-[1.1fr_.9fr]" aria-labelledby="kangra-administration">
           <div className="relative overflow-hidden rounded-2xl border border-[#263e60]/20 bg-white shadow-[0_14px_36px_rgba(25,48,77,.10)]">
-            <div className="relative overflow-hidden bg-[#263e60] px-5 py-5 text-white sm:px-7 sm:py-6">
+            <div className="relative overflow-hidden bg-[#eaf0f8] px-5 py-5 text-[#1e3553] sm:px-7 sm:py-6">
               <div className="absolute -right-8 -top-12 size-40 rounded-full border-[22px] border-white/10" />
               <div className="relative flex items-center gap-3">
-                <span className="flex size-11 items-center justify-center rounded-xl bg-white/15"><Building2 className="size-6" /></span>
+                <span className="flex size-11 items-center justify-center rounded-xl bg-[#d5e1f0]"><Building2 className="size-6" /></span>
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-[.16em] text-blue-100">{t('Kangra · Revenue administration', 'कांगड़ा · राजस्व प्रशासन')}</p>
+                  <p className="text-xs font-semibold uppercase tracking-[.16em] text-[#425b7a]">{t('Kangra · Revenue administration', 'कांगड़ा · राजस्व प्रशासन')}</p>
                   <h2 id="kangra-administration" className="mt-1 text-2xl font-semibold">{t('Tehsils and sub-tehsils in Kangra district', 'कांगड़ा जिले की तहसीलें और उप-तहसीलें')}</h2>
                 </div>
               </div>
-              <p className="relative mt-3 max-w-xl text-sm leading-relaxed text-blue-50">{t('Choose the revenue unit recorded for your village—not simply the nearest town.', 'अपने गाँव के लिए दर्ज राजस्व इकाई चुनें—केवल निकटतम कस्बे के आधार पर नहीं।')}</p>
+              <p className="relative mt-3 max-w-xl text-sm leading-relaxed text-[#40536b]">{t('Choose the revenue unit recorded for your village—not simply the nearest town.', 'अपने गाँव के लिए दर्ज राजस्व इकाई चुनें—केवल निकटतम कस्बे के आधार पर नहीं।')}</p>
             </div>
             <div className="p-5 sm:p-7">
               <div className="grid grid-cols-2 gap-3">
@@ -176,16 +176,16 @@ export default async function KangraDistrictPage({ params }: Props) {
             </div>
           </div>
           <div className="relative overflow-hidden rounded-2xl border border-[#174f43]/20 bg-white shadow-[0_14px_36px_rgba(20,63,53,.12)]">
-            <div className="relative overflow-hidden bg-[#174f43] px-5 py-5 text-white sm:px-7 sm:py-6">
+            <div className="relative overflow-hidden bg-[#e8f2ed] px-5 py-5 text-[#174f43] sm:px-7 sm:py-6">
               <div className="absolute -right-8 -top-12 size-40 rounded-full border-[22px] border-white/10" />
               <div className="relative flex items-center gap-3">
-                <span className="flex size-11 items-center justify-center rounded-xl bg-white/15"><FileSearch className="size-6" /></span>
+                <span className="flex size-11 items-center justify-center rounded-xl bg-[#d2e6dc]"><FileSearch className="size-6" /></span>
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-[.16em] text-emerald-100">{t('Start here · Kangra', 'यहाँ से शुरू करें · कांगड़ा')}</p>
+                  <p className="text-xs font-semibold uppercase tracking-[.16em] text-[#376b5b]">{t('Start here · Kangra', 'यहाँ से शुरू करें · कांगड़ा')}</p>
                   <h2 className="mt-1 text-2xl font-semibold">{t('How to check Kangra Jamabandi Nakal and Shajra Nasb online', 'कांगड़ा जमाबंदी नकल और शजरा-नस्ब ऑनलाइन कैसे देखें')}</h2>
                 </div>
               </div>
-              <p className="relative mt-3 max-w-xl text-sm leading-relaxed text-emerald-50">{t('Use HimLand Check to reach the village-level record search, then complete the official record lookup.', 'गाँव-स्तरीय रिकॉर्ड खोज तक पहुँचने के लिए HimLand Check का उपयोग करें, फिर सरकारी रिकॉर्ड खोज पूरी करें।')}</p>
+              <p className="relative mt-3 max-w-xl text-sm leading-relaxed text-[#405f54]">{t('Use HimLand Check to reach the village-level record search, then complete the official record lookup.', 'गाँव-स्तरीय रिकॉर्ड खोज तक पहुँचने के लिए HimLand Check का उपयोग करें, फिर सरकारी रिकॉर्ड खोज पूरी करें।')}</p>
             </div>
             <div className="p-5 sm:p-7">
               <ol className="grid gap-3 sm:grid-cols-3">
@@ -219,16 +219,16 @@ export default async function KangraDistrictPage({ params }: Props) {
 
         <section className="mt-12" aria-labelledby="kangra-circle-rates">
           <div className="relative overflow-hidden rounded-2xl border border-[#65415f]/20 bg-white shadow-[0_14px_36px_rgba(67,42,65,.10)]">
-            <div className="relative overflow-hidden bg-[#65415f] px-5 py-5 text-white sm:px-7 sm:py-6">
+            <div className="relative overflow-hidden bg-[#f2eaf1] px-5 py-5 text-[#50334b] sm:px-7 sm:py-6">
               <div className="absolute -right-8 -top-12 size-40 rounded-full border-[22px] border-white/10" />
               <div className="relative flex items-center gap-3">
-                <span className="flex size-11 items-center justify-center rounded-xl bg-white/15"><Building2 className="size-6" /></span>
+                <span className="flex size-11 items-center justify-center rounded-xl bg-[#e5d6e3]"><Building2 className="size-6" /></span>
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-[.16em] text-fuchsia-100">{t('Before registration · Kangra', 'पंजीकरण से पहले · कांगड़ा')}</p>
+                  <p className="text-xs font-semibold uppercase tracking-[.16em] text-[#76546f]">{t('Before registration · Kangra', 'पंजीकरण से पहले · कांगड़ा')}</p>
                   <h2 id="kangra-circle-rates" className="mt-1 text-2xl font-semibold">{t('Kangra land circle rates', 'कांगड़ा भूमि सर्किल रेट')}</h2>
                 </div>
               </div>
-              <p className="relative mt-3 max-w-2xl text-sm leading-relaxed text-fuchsia-50">{t('There is no single rate for the whole district. Start with the location and registration details for the land.', 'पूरे जिले के लिए एक ही दर नहीं है। जमीन के स्थान और पंजीकरण विवरण से शुरुआत करें।')}</p>
+              <p className="relative mt-3 max-w-2xl text-sm leading-relaxed text-[#685568]">{t('There is no single rate for the whole district. Start with the location and registration details for the land.', 'पूरे जिले के लिए एक ही दर नहीं है। जमीन के स्थान और पंजीकरण विवरण से शुरुआत करें।')}</p>
             </div>
             <div className="p-5 sm:p-7">
               <ol className="grid gap-3 sm:grid-cols-3">
