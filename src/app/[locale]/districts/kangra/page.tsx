@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
+import { KangraCoverageChart } from './KangraCoverageChart';
 import { ArrowRight, BookOpen, Building2, CalendarDays, CheckCircle2, FileSearch, Info, MapPinned, Map as MapIcon, ShieldCheck } from 'lucide-react';
 import { setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
@@ -12,6 +13,7 @@ type Props = { params: Promise<{ locale: string }> };
 
 const SOURCES = [
   { name: 'Kangra District Administration', url: 'https://hpkangra.nic.in/' },
+  { name: 'HimBhoomi map digitisation dashboard', url: 'https://himbhoomilmk.nic.in/mapstatusreport.aspx' },
   { name: 'HimBhoomi citizen portal', url: 'https://ehimbhoomi.nic.in/' },
   { name: 'Himachal Pradesh Revenue Department', url: 'https://himachal.nic.in/en-IN/RevenueDepartment' },
   { name: 'MEGH / NGDRS Himachal Pradesh', url: 'https://ngdrshp.gov.in/NGDRS_HP_LIVE/' },
@@ -130,6 +132,25 @@ export default async function KangraDistrictPage({ params }: Props) {
             <Stat value="847" label={t('Gram panchayats', 'ग्राम पंचायतें')} note={t('District administration figure', 'जिला प्रशासन का आँकड़ा')} />
             <Stat value="25 + 16" label={t('Tehsils + sub-tehsils', 'तहसील + उप-तहसील')} note={t('State statistical yearbook, 2025–26', 'राज्य सांख्यिकी वर्ष-पुस्तिका, 2025–26')} />
           </div>
+
+          <div className="mt-5 grid gap-4 lg:grid-cols-[1.1fr_.9fr]">
+            <div className="rounded-2xl border border-border/70 bg-card p-4 sm:p-5">
+              <h3 className="font-semibold text-foreground">{t('BhuNaksha digitisation status', 'भू-नक्शा डिजिटलीकरण स्थिति')}</h3>
+              <p className="mb-2 text-xs text-muted-foreground">{t('Village status shown in the HimBhoomi dashboard · Import: 17 January 2026', 'हिमभूमि डैशबोर्ड में गाँव की स्थिति · आयात: 17 जनवरी 2026')}</p>
+              <KangraCoverageChart locale={locale} />
+            </div>
+            <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
+              <div className="rounded-2xl border bg-card p-4"><p className="text-2xl font-semibold text-emerald-700">3,476</p><p className="mt-1 font-semibold">{t('Georeferenced villages', 'जियोरेफरेंस किए गए गाँव')}</p><p className="mt-1 text-sm text-muted-foreground">{t('88.95% of all revenue villages', 'कुल राजस्व गाँवों का 88.95%')}</p></div>
+              <div className="rounded-2xl border bg-card p-4"><p className="text-2xl font-semibold text-amber-700">295</p><p className="mt-1 font-semibold">{t('Digitised, not georeferenced', 'डिजिटाइज़, पर जियोरेफरेंस नहीं')}</p></div>
+              <div className="rounded-2xl border bg-card p-4"><p className="text-2xl font-semibold text-slate-600">137</p><p className="mt-1 font-semibold">{t('Not digitised in the dashboard', 'डैशबोर्ड में डिजिटाइज़ नहीं')}</p></div>
+            </div>
+          </div>
+          <p className="mt-4 rounded-xl border border-amber-500/25 bg-amber-50/70 p-4 text-sm leading-relaxed text-amber-950">
+            {t(
+              'Digitised does not necessarily mean that a current map is publicly viewable for every village. Georeferencing is a map-data status, not verification of ownership, possession or legal boundaries. Check the live dashboard for the village you need.',
+              'डिजिटाइज़ होने का अर्थ यह नहीं कि हर गाँव का नवीनतम नक्शा सार्वजनिक रूप से उपलब्ध है। जियोरेफरेंसिंग नक्शा डेटा की स्थिति है, स्वामित्व, कब्ज़े या कानूनी सीमा का प्रमाण नहीं। संबंधित गाँव की स्थिति लाइव डैशबोर्ड पर जाँचें।',
+            )}
+          </p>
         </section>
 
         <section className="mt-12 grid gap-5 lg:grid-cols-[1.15fr_.85fr]" aria-label={t('Local administration and record access', 'स्थानीय प्रशासन और रिकॉर्ड उपलब्धता')}>
@@ -237,7 +258,7 @@ export default async function KangraDistrictPage({ params }: Props) {
             <ul className="mt-4 space-y-3 text-sm">
               {SOURCES.map((source) => <li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline underline-offset-4">{source.name}</a></li>)}
             </ul>
-            <p className="mt-4 text-xs leading-relaxed text-muted-foreground">{t('Administrative figures refer to 31 March 2026. The 41-name location list comes from HimLand Check’s supplied Himachal Pradesh village-directory dataset dated 15 November 2026.', 'प्रशासनिक आँकड़े 31 मार्च 2026 के हैं। 41 नामों की स्थान सूची HimLand Check के 15 नवंबर 2026 दिनांकित उपलब्ध हिमाचल गाँव निर्देशिका डेटा से है।')}</p>
+            <p className="mt-4 text-xs leading-relaxed text-muted-foreground">{t('Administrative figures refer to 31 March 2026. Map-status figures show the HimBhoomi dashboard import dated 17 January 2026. The 41-name location list comes from HimLand Check’s supplied Himachal Pradesh village-directory dataset dated 15 November 2026.', 'प्रशासनिक आँकड़े 31 मार्च 2026 के हैं। नक्शा स्थिति आँकड़े 17 जनवरी 2026 के डैशबोर्ड आयात के हैं। 41 नामों की स्थान सूची HimLand Check के 15 नवंबर 2026 दिनांकित उपलब्ध हिमाचल गाँव निर्देशिका डेटा से है।')}</p>
             <div className="mt-4 flex items-center gap-2 border-t pt-4 text-xs text-muted-foreground"><CalendarDays className="size-4" /> {t('Page reviewed', 'पृष्ठ समीक्षा')}: {reviewed}</div>
           </div>
           <aside className="rounded-2xl border border-primary/15 bg-primary/[.045] p-5 sm:p-7">
