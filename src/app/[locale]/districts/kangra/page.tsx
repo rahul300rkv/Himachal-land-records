@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import { KangraCoverageChart } from './KangraCoverageChart';
 import { ArrowRight, BookOpen, Building2, CalendarDays, CheckCircle2, FileSearch, Info, MapPinned, Map as MapIcon, ShieldCheck } from 'lucide-react';
 import { setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
@@ -13,7 +12,6 @@ type Props = { params: Promise<{ locale: string }> };
 
 const SOURCES = [
   { name: 'Kangra District Administration', url: 'https://hpkangra.nic.in/' },
-  { name: 'HimBhoomi map digitisation dashboard', url: 'https://himbhoomilmk.nic.in/mapstatusreport.aspx' },
   { name: 'HimBhoomi citizen portal', url: 'https://ehimbhoomi.nic.in/' },
   { name: 'Himachal Pradesh Revenue Department', url: 'https://himachal.nic.in/en-IN/RevenueDepartment' },
   { name: 'MEGH / NGDRS Himachal Pradesh', url: 'https://ngdrshp.gov.in/NGDRS_HP_LIVE/' },
@@ -72,18 +70,7 @@ export default async function KangraDistrictPage({ params }: Props) {
   return (
     <article className="kangra-district-page">
       <JsonLd data={structuredData} />
-      <section className="relative isolate overflow-hidden border-b border-border/60 bg-[#f2f6f8]">
-        <div className="absolute inset-0 -z-20">
-          <Image
-            src="/images/himachal-valley.jpg"
-            alt=""
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center opacity-55"
-          />
-        </div>
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#071d36]/95 via-[#0c2e4e]/80 to-[#102b4e]/45" />
+      <section className="relative isolate overflow-hidden border-b border-border/60 bg-gradient-to-br from-[#071d36] via-[#0c2e4e] to-[#183f5d]">
         <div className="container max-w-7xl py-8 sm:py-12">
           <Breadcrumbs trail={breadcrumbTrail} className="mb-6" />
           <div className="grid items-center gap-8 lg:grid-cols-[1.05fr_.95fr] lg:gap-12">
@@ -116,8 +103,8 @@ export default async function KangraDistrictPage({ params }: Props) {
                   </div>
                   <span className="rounded-full border border-primary/20 bg-primary/5 px-3 py-1 text-xs font-semibold text-primary">HP · IN</span>
                 </div>
-                <div className="relative mt-4 flex min-h-[15rem] items-center justify-center overflow-hidden rounded-2xl bg-[radial-gradient(ellipse_at_50%_45%,#e4f0e7_0%,#d7e8e9_45%,#c7dbe8_100%)]">
-                  <Image src="/images/kangra-district-map.webp" alt={t('Illustrative Himalayan valley and Kangra locator graphic; not an official boundary map', 'हिमालयी घाटी और कांगड़ा का सांकेतिक चित्र; आधिकारिक सीमा नक्शा नहीं')} fill sizes="(max-width: 768px) 100vw, 520px" className="object-cover" />
+                <div className="mt-4 flex items-center justify-center overflow-hidden rounded-2xl bg-[#eef4f1] px-3 py-2">
+                  <Image src="/images/kangra-district-map.webp" alt={t('Illustrative Himalayan valley and Kangra locator graphic; not an official boundary map', 'हिमालयी घाटी और कांगड़ा का सांकेतिक चित्र; आधिकारिक सीमा नक्शा नहीं')} width={480} height={320} priority sizes="(max-width: 768px) 100vw, 520px" className="h-auto max-h-[19rem] w-full object-contain" />
                 </div>
                 <div className="mt-3 flex items-start gap-2 text-xs leading-relaxed text-muted-foreground">
                   <Info className="mt-0.5 size-4 shrink-0" />
@@ -138,30 +125,11 @@ export default async function KangraDistrictPage({ params }: Props) {
             </div>
             <p className="text-xs text-muted-foreground">{t('Administrative figures: 31 March 2026 · Map status import: 17 January 2026', 'प्रशासनिक आँकड़े: 31 मार्च 2026 · नक्शा स्थिति आयात: 17 जनवरी 2026')}</p>
           </div>
-          <div className="mt-5 grid gap-3 grid-cols-2 lg:grid-cols-4">
+          <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
             <Stat value="3,908" label={t('Revenue villages', 'राजस्व गाँव')} note={t('District administration figure', 'जिला प्रशासन का आँकड़ा')} />
             <Stat value="847" label={t('Gram panchayats', 'ग्राम पंचायतें')} note={t('District administration figure', 'जिला प्रशासन का आँकड़ा')} />
             <Stat value="25 + 16" label={t('Tehsils + sub-tehsils', 'तहसील + उप-तहसील')} note={t('State statistical yearbook, 2025–26', 'राज्य सांख्यिकी वर्ष-पुस्तिका, 2025–26')} />
-            <Stat value="96.49%" label={t('Villages digitised', 'डिजिटाइज़ गाँव')} note={t('3,771 of 3,908 villages', '3,908 में से 3,771 गाँव')} />
           </div>
-          <div className="mt-5 grid gap-4 lg:grid-cols-[1.1fr_.9fr]">
-            <div className="rounded-2xl border border-border/70 bg-card p-4 sm:p-5">
-              <h3 className="font-semibold text-foreground">{t('BhuNaksha digitisation status', 'भू-नक्शा डिजिटलीकरण स्थिति')}</h3>
-              <p className="mb-2 text-xs text-muted-foreground">{t('Village status shown in the HimBhoomi dashboard', 'हिमभूमि डैशबोर्ड में दिखाई गई गाँव स्थिति')}</p>
-              <KangraCoverageChart locale={locale} />
-            </div>
-            <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
-              <div className="rounded-2xl border bg-card p-4"><p className="text-2xl font-semibold text-emerald-700">3,476</p><p className="mt-1 font-semibold">{t('Georeferenced villages', 'जियोरेफरेंस किए गए गाँव')}</p><p className="mt-1 text-sm text-muted-foreground">{t('88.95% of all revenue villages', 'कुल राजस्व गाँवों का 88.95%')}</p></div>
-              <div className="rounded-2xl border bg-card p-4"><p className="text-2xl font-semibold text-amber-700">295</p><p className="mt-1 font-semibold">{t('Digitised, not georeferenced', 'डिजिटाइज़, पर जियोरेफरेंस नहीं')}</p></div>
-              <div className="rounded-2xl border bg-card p-4"><p className="text-2xl font-semibold text-slate-600">137</p><p className="mt-1 font-semibold">{t('Not digitised in the dashboard', 'डैशबोर्ड में डिजिटाइज़ नहीं')}</p></div>
-            </div>
-          </div>
-          <p className="mt-4 rounded-xl border border-amber-500/25 bg-amber-50/70 p-4 text-sm leading-relaxed text-amber-950">
-            {t(
-              'Digitised does not necessarily mean that a current map is publicly viewable for every village. Georeferencing is a map-data status, not verification of ownership, possession or legal boundaries. Check the live dashboard for the village you need.',
-              'डिजिटाइज़ होने का अर्थ यह नहीं कि हर गाँव का नवीनतम नक्शा सार्वजनिक रूप से उपलब्ध है। जियोरेफरेंसिंग नक्शा डेटा की स्थिति है, स्वामित्व, कब्ज़े या कानूनी सीमा का प्रमाण नहीं। संबंधित गाँव की स्थिति लाइव डैशबोर्ड पर जाँचें।',
-            )}
-          </p>
         </section>
 
         <section className="mt-12 grid gap-5 lg:grid-cols-[1.15fr_.85fr]" aria-label={t('Local administration and record access', 'स्थानीय प्रशासन और रिकॉर्ड उपलब्धता')}>
@@ -251,7 +219,6 @@ export default async function KangraDistrictPage({ params }: Props) {
           <div className="mt-5 divide-y rounded-2xl border bg-card px-5">
             {[
               [t('Can I view Kangra Jamabandi online?', 'क्या कांगड़ा की जमाबंदी ऑनलाइन देख सकते हैं?'), t('The official portal provides online views for eligible villages, but settlement operations, village coverage and data-import dates can affect availability.', 'सरकारी पोर्टल पात्र गाँवों के ऑनलाइन दृश्य देता है, लेकिन सेटलमेंट कार्य, गाँव की कवरेज और डेटा आयात तारीख उपलब्धता को प्रभावित कर सकती है।')],
-              [t('Does 96.49% digitisation mean every Kangra map is available?', 'क्या 96.49% डिजिटलीकरण का अर्थ हर कांगड़ा नक्शा उपलब्ध है?'), t('No. Digitisation, georeferencing and public access are different statuses. Test the specific village in the official map viewer.', 'नहीं। डिजिटलीकरण, जियोरेफरेंसिंग और सार्वजनिक उपलब्धता अलग स्थितियाँ हैं। संबंधित गाँव को सरकारी नक्शा व्यूअर में जाँचें।')],
               [t('Are the 41 listed units all tehsils?', 'क्या सूची की 41 इकाइयाँ सभी तहसील हैं?'), t('No. The list includes tehsils, sub-tehsils and other revenue-unit labels in the location dataset. The state yearbook separately reports 25 tehsils and 16 sub-tehsils as at 31 March 2026.', 'नहीं। सूची में स्थान डेटा के अनुसार तहसील, उप-तहसील और अन्य राजस्व इकाइयों के लेबल शामिल हैं। राज्य वर्ष-पुस्तिका 31 मार्च 2026 तक 25 तहसील और 16 उप-तहसील बताती है।')],
               [t('Can I use the map to prove ownership or boundaries?', 'क्या नक्शे से स्वामित्व या सीमा साबित होती है?'), t('No. Use the map as a location aid only. Ownership, mutations, encumbrances, court proceedings and official demarcation require separate checks.', 'नहीं। नक्शे को केवल स्थान सहायता मानें। स्वामित्व, इंतकाल, बंधक, न्यायालय कार्यवाही और आधिकारिक निशानदेही की अलग जाँच आवश्यक है।')],
               [t('Where do I check current circle rates?', 'वर्तमान सर्किल रेट कहाँ जाँचें?'), t('Use the official MEGH/NGDRS lookup and select the relevant registration office. Rates can vary by village and land category.', 'सरकारी MEGH/NGDRS खोज में संबंधित पंजीकरण कार्यालय चुनें। दर गाँव और भूमि श्रेणी के अनुसार बदल सकती है।')],
@@ -270,7 +237,7 @@ export default async function KangraDistrictPage({ params }: Props) {
             <ul className="mt-4 space-y-3 text-sm">
               {SOURCES.map((source) => <li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline underline-offset-4">{source.name}</a></li>)}
             </ul>
-            <p className="mt-4 text-xs leading-relaxed text-muted-foreground">{t('Administrative figures refer to 31 March 2026. Map-status figures show the dashboard import dated 17 January 2026. The 41-name location list comes from HimLand Check’s supplied Himachal Pradesh village-directory dataset dated 15 November 2026.', 'प्रशासनिक आँकड़े 31 मार्च 2026 के हैं। नक्शा स्थिति आँकड़े 17 जनवरी 2026 के डैशबोर्ड आयात के हैं। 41 नामों की स्थान सूची HimLand Check के 15 नवंबर 2026 दिनांकित उपलब्ध हिमाचल गाँव निर्देशिका डेटा से है।')}</p>
+            <p className="mt-4 text-xs leading-relaxed text-muted-foreground">{t('Administrative figures refer to 31 March 2026. The 41-name location list comes from HimLand Check’s supplied Himachal Pradesh village-directory dataset dated 15 November 2026.', 'प्रशासनिक आँकड़े 31 मार्च 2026 के हैं। 41 नामों की स्थान सूची HimLand Check के 15 नवंबर 2026 दिनांकित उपलब्ध हिमाचल गाँव निर्देशिका डेटा से है।')}</p>
             <div className="mt-4 flex items-center gap-2 border-t pt-4 text-xs text-muted-foreground"><CalendarDays className="size-4" /> {t('Page reviewed', 'पृष्ठ समीक्षा')}: {reviewed}</div>
           </div>
           <aside className="rounded-2xl border border-primary/15 bg-primary/[.045] p-5 sm:p-7">
