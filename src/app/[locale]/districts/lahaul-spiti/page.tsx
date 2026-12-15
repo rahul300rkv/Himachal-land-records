@@ -158,7 +158,7 @@ export default async function LahaulSpitiDistrictPage({ params }: Props) {
               <p className="mt-1 text-sm leading-relaxed text-[#53675f]">{t('Choose the revenue village and look up available Jamabandi records.', 'राजस्व गाँव चुनें और उपलब्ध जमाबंदी रिकॉर्ड खोजें।')}</p>
               <span className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-[#174f43]">{t('Search records', 'रिकॉर्ड खोजें')} <ArrowRight className="size-4 transition group-hover:translate-x-1" /></span>
             </Link>
-            <Link href="/map?district=Lahaul & Spiti" className="group rounded-2xl border border-[#263e60]/20 bg-[#f5f7fa] p-5 transition hover:-translate-y-0.5 hover:shadow-md">
+            <Link href="/map?district=Lahaul%20and%20Spiti" className="group rounded-2xl border border-[#263e60]/20 bg-[#f5f7fa] p-5 transition hover:-translate-y-0.5 hover:shadow-md">
               <span className="flex size-10 items-center justify-center rounded-xl bg-[#d5e1f0] text-[#263e60]"><MapPinned className="size-5" /></span>
               <h3 className="mt-3 font-semibold text-[#1e3553]">{t('Locate a Khasra on BhuNaksha', 'भू-नक्शा पर खसरा देखें')}</h3>
               <p className="mt-1 text-sm leading-relaxed text-[#40536b]">{t('Open the map, select the revenue village and inspect available parcel boundaries.', 'नक्शा खोलें, राजस्व गाँव चुनें और उपलब्ध भूखंड सीमाएँ देखें।')}</p>
@@ -200,7 +200,7 @@ export default async function LahaulSpitiDistrictPage({ params }: Props) {
               <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{t('The Himachal Pradesh Statistical Year Book 2025–26 reports 3 subdivisions, 2 tehsils and 2 sub-tehsils (31 March 2026). The subdivisions are Lahaul (Keylong), Spiti (Kaza) and Udaipur; the tehsils are Lahaul (Keylong) and Spiti (Kaza); the sub-tehsils are Tabo and Udaypur. Use the revenue unit printed on the latest Jamabandi or shown in the portal.', 'हिमाचल प्रदेश सांख्यिकी वर्ष-पुस्तिका 2025–26 के अनुसार 31 मार्च 2026 को 3 उपमंडल, 2 तहसील और 2 उप-तहसील थीं। उपमंडल: लाहौल (केलांग), स्पीति (काज़ा) और उदयपुर; तहसीलें: लाहौल (केलांग) और स्पीति (काज़ा); उप-तहसीलें: ताबो और उदयपुर। भूमि रिकॉर्ड खोजते समय नवीनतम जमाबंदी या पोर्टल में दर्ज राजस्व इकाई चुनें।')}</p>
               <div className="mt-5 flex flex-wrap gap-3">
                 <Link href="/search" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#263e60] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#1d304b]">{t('Find village Jamabandi', 'गाँव की जमाबंदी खोजें')} <ArrowRight className="size-4" /></Link>
-                <Link href="/map?district=Lahaul & Spiti" className="inline-flex min-h-12 items-center justify-center rounded-xl border border-[#cbd5e1] bg-white px-4 py-3 text-sm font-semibold text-[#263e60]">{t('Open Lahaul & Spiti map', 'लाहौल एवं स्पीति नक्शा खोलें')}</Link>
+                <Link href="/map?district=Lahaul%20and%20Spiti" className="inline-flex min-h-12 items-center justify-center rounded-xl border border-[#cbd5e1] bg-white px-4 py-3 text-sm font-semibold text-[#263e60]">{t('Open Lahaul & Spiti map', 'लाहौल एवं स्पीति नक्शा खोलें')}</Link>
               </div>
             </div>
           </div>
@@ -239,7 +239,7 @@ export default async function LahaulSpitiDistrictPage({ params }: Props) {
                 <a href={JAMABANDI_URL} target="_blank" rel="noopener noreferrer" className="shrink-0 font-semibold underline underline-offset-4">{t('Official portal', 'सरकारी पोर्टल')} ↗</a>
               </div>
               <div className="mt-5 flex flex-wrap gap-3">
-                <Link href="/search?districtCode=Lahaul & Spiti" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#174f43] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#103d33]">{t('Search Lahaul & Spiti Jamabandi', 'लाहौल एवं स्पीति जमाबंदी खोजें')} <ArrowRight className="size-4" /></Link>
+                <Link href="/search?districtCode=Lahaul%20and%20Spiti" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#174f43] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#103d33]">{t('Search Lahaul & Spiti Jamabandi', 'लाहौल एवं स्पीति जमाबंदी खोजें')} <ArrowRight className="size-4" /></Link>
                 <Link href="/check" className="inline-flex min-h-12 items-center justify-center rounded-xl border border-[#cbd8d1] bg-white px-4 py-3 text-sm font-semibold text-[#174f43]">{t('Check a downloaded Nakal', 'डाउनलोड की गई नकल जाँचें')}</Link>
               </div>
             </div>
