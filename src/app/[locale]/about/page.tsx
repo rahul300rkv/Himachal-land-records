@@ -3,7 +3,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
 import { pageMetadata } from '@/lib/seo';
-import { SITE, formatLegalDate } from '@/lib/site';
+import { SITE, formatEditorialDate, formatLegalDate } from '@/lib/site';
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -62,6 +62,22 @@ export default async function AboutPage({ params }: Props) {
       <section className="mt-10 border-t pt-8">
         <h2 className="text-2xl">{t('whoRuns.title')}</h2>
         <p className="mt-3 text-lg leading-relaxed">{t('whoRuns.body', { company: SITE.companyName })}</p>
+        <div className="mt-5 rounded-2xl border bg-card p-5">
+          <p className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">{t('editorialProfile.label')}</p>
+          <h3 className="mt-2 text-xl font-semibold">{t('editorialProfile.name')}</h3>
+          <p className="mt-2 leading-relaxed text-muted-foreground">{t('editorialProfile.bio')}</p>
+        </div>
+      </section>
+      <section className="mt-10 border-t pt-8">
+        <h2 className="text-2xl">{t('editorialStandards.title')}</h2>
+        <p className="mt-3 text-lg leading-relaxed">{t('editorialStandards.body')}</p>
+        <ul className="mt-4 list-disc space-y-2 pl-6 leading-relaxed">
+          <li>{t('editorialStandards.sources')}</li>
+          <li>{t('editorialStandards.checking')}</li>
+          <li>{t('editorialStandards.ai')}</li>
+          <li>{t('editorialStandards.updates')}</li>
+        </ul>
+        <p className="mt-4 text-sm text-muted-foreground">{t('editorialStandards.reviewed', { date: formatEditorialDate(locale) })}</p>
       </section>
 
       <section className="mt-10 border-t pt-8">
@@ -76,6 +92,7 @@ export default async function AboutPage({ params }: Props) {
       <section className="mt-10 border-t pt-8">
         <h2 className="text-2xl">{t('contact.title')}</h2>
         <p className="mt-3 text-lg leading-relaxed">{t('contact.body')}</p>
+        <Link href="/contact" className="mt-4 inline-flex min-h-11 items-center rounded-full bg-primary px-5 font-semibold text-primary-foreground hover:bg-primary/90">{t('editorialStandards.correctionLink')}</Link>
       </section>
 
       <nav aria-label={t('related')} className="mt-12 flex flex-wrap gap-x-6 gap-y-2 border-t pt-6 text-sm">

@@ -1433,6 +1433,21 @@
     "limitations": {
       "title": "Known limitations",
       "body": "Coverage and freshness depend on the official source, village digitisation, record year and the date data was last imported or published. Some villages, settlement areas, maps or older entries may be unavailable or incomplete. PDF extraction can omit, misread or misclassify text; it does not independently verify whether an entry is legally current. Circle-rate documents may be uploaded after a notification is issued, so check the Gazette and the schedule's effective date. We do not access unpublished or confidential revenue records. If a result is missing or material information is unclear, contact the relevant Patwari or Tehsil office and obtain the current certified record."
+    },
+    "editorialProfile": {
+      "label": "Founder & editor",
+      "name": "Rahul Verma",
+      "bio": "Rahul maintains HimLand Check and is responsible for its product, explanatory content and correction process. This profile describes the site's operator; it does not claim legal, surveying or government credentials."
+    },
+    "editorialStandards": {
+      "title": "Editorial standards and corrections",
+      "body": "HimLand Check publishes practical explanations to help readers understand public land-record workflows and the limits of online information. We aim to distinguish source facts, interpretation and tool-generated output rather than present them as interchangeable.",
+      "sources": "Prefer primary material: applicable Acts and Rules, government Gazettes, Revenue Department notices and official HimBhoomi, BhuNaksha or MEGH services. Secondary sources are context, not a substitute for current official material.",
+      "checking": "Check dates, jurisdiction, terminology and the scope of each source. Where a rule or procedure may have changed, readers should confirm the current notification and effective date with the competent department.",
+      "ai": "AI-assisted extraction and summaries are aids, not independent verification. They can omit or misread information; compare important details with the original record. We do not describe AI output as expert-reviewed.",
+      "updates": "We review content when a material source or process change is identified and when a specific, substantiated correction is received. A displayed review date records the page's editorial review, not a guarantee that every linked government source is current.",
+      "reviewed": "Editorial process last reviewed: {date}.",
+      "correctionLink": "Send a correction or question"
     }
   },
   "Legal": {

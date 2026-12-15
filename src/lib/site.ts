@@ -14,6 +14,8 @@ export const SITE = {
   jurisdiction: 'Shimla, Himachal Pradesh',
   /** Update this date (YYYY-MM-DD) whenever the legal pages change. */
   legalLastUpdated: '2026-12-15',
+  /** Update when the About page's editorial process is materially reviewed. */
+  editorialReviewedDate: '2026-12-15',
 } as const;
 
 /** Formats the "last updated" date for the visitor's language, e.g. "11 October 2026". */
@@ -24,6 +26,16 @@ export function formatLegalDate(locale: string) {
     year: 'numeric',
     timeZone: 'Asia/Kolkata',
   }).format(new Date(`${SITE.legalLastUpdated}T00:00:00+05:30`));
+}
+
+/** Formats the editorial review date independently from legal-policy dates. */
+export function formatEditorialDate(locale: string) {
+  return new Intl.DateTimeFormat(locale === 'hi' ? 'hi-IN' : 'en-IN', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'Asia/Kolkata',
+  }).format(new Date(`${SITE.editorialReviewedDate}T00:00:00+05:30`));
 }
 
 /** Values substituted into {company}, {email}, {jurisdiction} placeholders in legal copy. */
