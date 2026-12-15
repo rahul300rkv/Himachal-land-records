@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       ? 'ऊना जमाबंदी और भू-नक्शा | तहसील, गाँव व सर्किल रेट'
       : 'Una Jamabandi Nakal & BhuNaksha Map Online (2026 Guide)',
     description: hi
-      ? 'ऊना की 7 तहसीलों और 7 उप-तहसीलों की जानकारी, भू-नक्शा डिजिटलीकरण के दिनांकित आँकड़े और जमाबंदी व सर्किल रेट के आधिकारिक लिंक।'
+      ? 'ऊना की 5 तहसीलों और 7 उप-तहसीलों की जानकारी, भू-नक्शा डिजिटलीकरण के दिनांकित आँकड़े और जमाबंदी व सर्किल रेट के आधिकारिक लिंक।'
       : 'Check Una district Jamabandi Nakal, Shajra Nasb, BhuNaksha cadastral maps, and NGDRS circle rates across all 5 tehsils and 7 sub-tehsils in Himachal Pradesh.',
   });
 }
@@ -190,7 +190,7 @@ export default async function UnaDistrictPage({ params }: Props) {
                   <p className="mt-2 text-sm leading-relaxed text-[#40536b]">{t('Una · Amb · Bangana · Haroli · Ghanari', 'ऊना · अंब · बंगाणा · हरोली · घनारी')}</p>
                 </div>
                 <div className="rounded-xl border border-[#dce4ee] bg-[#f5f7fa] p-4">
-                  <p className="font-semibold text-[#263e60]">{t('Sub-tehsils (7)', 'उप-तहसीलें (5)')}</p>
+                  <p className="font-semibold text-[#263e60]">{t('Sub-tehsils (7)', 'उप-तहसीलें (7)')}</p>
                   <p className="mt-2 text-sm leading-relaxed text-[#40536b]">{t('Basdehra at Mehatpur · Ispur · Dulaher · Jhol · Bihru Kalan · Gagret at Kaloh · Bharwain', 'बसदेहरा एट मेहतपुर · इसपुर · दुलैहर · झोल · बिहरू कलां · गगरेट एट कलोह · भरवाईं')}</p>
                 </div>
               </div>
@@ -315,11 +315,11 @@ export default async function UnaDistrictPage({ params }: Props) {
             <div className="flex items-center gap-3"><BookOpen className="size-6 text-primary" /><h2 className="text-xl font-semibold">{t('Sources and data dates', 'स्रोत और डेटा की तारीखें')}</h2></div>
             <ul className="mt-4 space-y-3 text-sm">
               <li><a href="https://hpuna.nic.in/" target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline underline-offset-4">{t('Una District Administration', 'ऊना जिला प्रशासन')}</a> <span className="text-muted-foreground">— {t('district administration and local notices', 'जिला प्रशासन और स्थानीय सूचनाएँ')}</span></li>
-              <li><a href="https://hpuna.nic.in/tehsils-sub-tehsils/" target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline underline-offset-4">{t('Una tehsils and sub-tehsils', 'ऊना की तहसीलें और उप-तहसीलें')}</a></li>
+              <li><a href="https://hpuna.nic.in/tehsil-sub-tehsil/" target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline underline-offset-4">{t('Una tehsils and sub-tehsils', 'ऊना की तहसीलें और उप-तहसीलें')}</a></li>
               <li><a href="https://hpuna.nic.in/demography/" target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline underline-offset-4">{t('Una district demography', 'ऊना जिले की जनसांख्यिकी')}</a></li>
-              <li><a href="https://hpuna.nic.in/about-district/" target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline underline-offset-4">{t('Una district geography and history', 'ऊना जिले का भूगोल और इतिहास')}</a></li>
+              <li><a href="https://hpuna.nic.in/about-district/" target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline underline-offset-4">{t('Una district homepage and geographic overview', 'ऊना जिला वेबसाइट और भौगोलिक परिचय')}</a></li>
               <li><a href="https://econstats.hp.gov.in/wp-content/uploads/2026/11/Statistical-Year-Book-2025-26.pdf" target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline underline-offset-4">{t('HP Statistical Year Book 2025–26', 'हिमाचल प्रदेश सांख्यिकी वर्ष-पुस्तिका 2025–26')}</a> — {t('administrative position as at 31 March 2026', '31 मार्च 2026 की प्रशासनिक स्थिति')}</li>
-              <li><a href="https://hpuna.nic.in/document/handbook-census-2011-una/" target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline underline-offset-4">{t('Una District Survey Report', 'ऊना जिला सर्वेक्षण रिपोर्ट')}</a></li>
+              <li><a href="https://hpuna.nic.in/document/handbook-census-2011-una/" target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline underline-offset-4">{t('Una District Census Handbook 2011', 'ऊना जिला जनगणना पुस्तिका 2011')}</a></li>
               <li><a href="https://hpsamb.hp.gov.in/una_home" target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline underline-offset-4">{t('Una agriculture and geographic zones', 'ऊना के कृषि और भौगोलिक क्षेत्र')}</a></li>
               <li><a href={MAP_STATUS_URL} target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline underline-offset-4">{t('HimBhoomi map-status dashboard', 'हिमभूमि मैप-स्टेटस डैशबोर्ड')}</a> <span className="text-muted-foreground">— {t('map figures imported 17 January 2026', '17 जनवरी 2026 को आयात किए गए नक्शा आँकड़े')}</span></li>
               <li><a href={JAMABANDI_URL} target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline underline-offset-4">{t('HimBhoomi citizen portal', 'हिमभूमि नागरिक पोर्टल')}</a> <span className="text-muted-foreground">— {t('Jamabandi and Shajra Nasb access', 'जमाबंदी और शजरा-नस्ब उपलब्धता')}</span></li>
