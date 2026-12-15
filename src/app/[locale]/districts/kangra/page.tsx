@@ -83,8 +83,16 @@ export default async function KangraDistrictPage({ params }: Props) {
       a: t('The figures on this page are a historical dashboard snapshot imported on 17 January 2026, not a live count. Check the linked dashboard for the latest village-level status before relying on map availability.', 'इस पृष्ठ के आँकड़े 17 जनवरी 2026 को आयात किए गए पुराने डैशबोर्ड स्नैपशॉट के हैं, लाइव संख्या नहीं। नक्शे की उपलब्धता पर निर्भर होने से पहले नवीनतम गाँव-स्तरीय स्थिति लिंक किए गए डैशबोर्ड पर देखें।'),
     },
     {
+      q: t('How can I find Kangra Jamabandi by Khasra, Khatauni or owner name?', 'खसरा, खतौनी या मालिक के नाम से कांगड़ा जमाबंदी कैसे खोजें?'),
+      a: t('Start with HimLand Check’s Jamabandi search: select Kangra, the tehsil and revenue village, then follow the available record options and complete the official CAPTCHA. Use the Khewat, Khatauni or Khasra details from your papers where requested. On mobile, the official mHimBhoomi app also supports searches by these numbers and owner name; Aadhaar search works only where Aadhaar has been seeded to the land-record account.', 'HimLand Check की जमाबंदी खोज से शुरुआत करें: कांगड़ा, तहसील और राजस्व गाँव चुनें, फिर उपलब्ध रिकॉर्ड विकल्पों का पालन करके सरकारी CAPTCHA पूरा करें। जहाँ पूछा जाए वहाँ अपने कागज़ों के खेवट, खतौनी या खसरा विवरण दें। मोबाइल पर सरकारी mHimBhoomi ऐप इन नंबरों और मालिक के नाम से खोज की सुविधा देता है; आधार खोज केवल वहीं काम करती है जहाँ आधार भूमि रिकॉर्ड खाते से सीड किया गया हो।'),
+    },
+    {
+      q: t('Can I use an online Kangra Jamabandi copy for a bank loan or court?', 'क्या ऑनलाइन कांगड़ा जमाबंदी बैंक ऋण या अदालत में उपयोग कर सकते हैं?'),
+      a: t('Do not assume every screen view or downloaded file is a certified copy. The Himachal Pradesh Gazette notification dated 5 September 2025 states that an updated Jamabandi copy obtained through the e-District Portal is legally valid for all purposes. For a bank or court, confirm the required copy type and verification with the receiving institution. HimLand Check can help you inspect a downloaded Nakal, but it does not certify it.', 'हर स्क्रीन दृश्य या डाउनलोड फ़ाइल को प्रमाणित प्रति न मानें। 5 सितंबर 2025 की हिमाचल प्रदेश राजपत्र अधिसूचना कहती है कि e-District पोर्टल से प्राप्त अद्यतन जमाबंदी प्रति सभी प्रयोजनों के लिए कानूनी रूप से मान्य है। बैंक या अदालत के लिए आवश्यक प्रति और सत्यापन संबंधित संस्था से पूछें। HimLand Check डाउनलोड की गई नकल को समझने में मदद कर सकता है, उसे प्रमाणित नहीं करता।'),
+    },
+    {
       q: t('Where can I check the circle rate for land in Kangra?', 'कांगड़ा में जमीन का सर्किल रेट कहाँ देखें?'),
-      a: t('Use the official Himachal Pradesh MEGH/NGDRS lookup. Select Kangra, the relevant Sub-Registrar Office and the applicable location and land category, then check the schedule’s effective date. A rate for Kangra tehsil should not be assumed to apply across the whole district.', 'हिमाचल प्रदेश के आधिकारिक MEGH/NGDRS पोर्टल पर कांगड़ा, संबंधित उप-पंजीयक कार्यालय, स्थान और भूमि श्रेणी चुनें। इसके बाद दर-सूची की प्रभावी तारीख देखें। कांगड़ा तहसील की दर पूरे जिले पर लागू मानकर न चलें।'),
+      a: t('Use HimLand Check’s circle-rate lookup to select the district, registration office and location and review the available schedule. Confirm the applicable category, unit and effective date against the official MEGH/NGDRS schedule before relying on a rate for a transaction.', 'जिला, पंजीकरण कार्यालय और स्थान चुनने तथा उपलब्ध दर-सूची देखने के लिए HimLand Check की सर्किल-रेट खोज का उपयोग करें। किसी लेन-देन के लिए दर पर निर्भर होने से पहले आधिकारिक MEGH/NGDRS सूची में श्रेणी, इकाई और प्रभावी तारीख की पुष्टि करें।'),
     },
   ];
 
@@ -163,10 +171,16 @@ export default async function KangraDistrictPage({ params }: Props) {
           </div>
           <div className="rounded-2xl border bg-[#f4f6f2] p-5 sm:p-7">
             <div className="flex items-center gap-3"><FileSearch className="size-6 text-primary" /><h2 className="text-2xl font-semibold">{t('Jamabandi for Kangra villages', 'कांगड़ा के गाँवों की जमाबंदी')}</h2></div>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{t('HimBhoomi provides online Jamabandi and Shajra Nasb views for eligible villages. Villages under ongoing settlement operations may not appear in the normal citizen view. There is no verified current district-wide count of villages with public online Jamabandi, so check the village itself rather than relying on an estimated percentage.', 'हिमभूमि पात्र गाँवों की जमाबंदी और शजरा-नस्ब ऑनलाइन दिखाता है। चल रहे सेटलमेंट कार्य वाले गाँव सामान्य नागरिक दृश्य में उपलब्ध न हों। सार्वजनिक ऑनलाइन जमाबंदी वाले गाँवों की जिले-भर की प्रमाणित वर्तमान संख्या उपलब्ध नहीं है; इसलिए अनुमानित प्रतिशत के बजाय संबंधित गाँव की स्थिति जाँचें।')}</p>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{t('Start with HimLand Check’s Kangra-prefilled Jamabandi search. Choose the tehsil and revenue village shown on your existing record, then select the available Jamabandi year and record option. The search helps you reach the HimBhoomi-linked record workflow; you must complete the official CAPTCHA yourself and the record is fetched from the government system. Availability varies by village and settlement status.', 'HimLand Check की कांगड़ा-चयनित जमाबंदी खोज से शुरुआत करें। अपने मौजूदा रिकॉर्ड में दर्ज तहसील और राजस्व गाँव चुनें, फिर उपलब्ध जमाबंदी वर्ष और रिकॉर्ड विकल्प चुनें। यह खोज आपको हिमभूमि से जुड़े रिकॉर्ड वर्कफ़्लो तक पहुँचाती है; सरकारी CAPTCHA आपको स्वयं पूरा करना होगा और रिकॉर्ड सरकारी सिस्टम से प्राप्त होता है। उपलब्धता गाँव और सेटलमेंट स्थिति के अनुसार बदलती है।')}</p>
+            <ol className="mt-4 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-muted-foreground">
+              <li>{t('Open HimLand Check search and select Kangra, the recorded tehsil and the revenue village.', 'HimLand Check खोज खोलें और कांगड़ा, दर्ज तहसील तथा राजस्व गाँव चुनें।')}</li>
+              <li>{t('Choose an available Jamabandi year and record option; use the Khewat, Khatauni or Khasra details from your papers where requested.', 'उपलब्ध जमाबंदी वर्ष और रिकॉर्ड विकल्प चुनें; जहाँ पूछा जाए वहाँ अपने कागज़ों में दिए खेवट, खतौनी या खसरा विवरण का उपयोग करें।')}</li>
+              <li>{t('Complete the official CAPTCHA and load the record. If the village or year is unavailable, confirm availability through the official portal or local revenue office.', 'सरकारी CAPTCHA पूरा करके रिकॉर्ड खोलें। गाँव या वर्ष उपलब्ध न हो तो सरकारी पोर्टल या स्थानीय राजस्व कार्यालय से पुष्टि करें।')}</li>
+            </ol>
             <div className="mt-4 flex flex-wrap gap-4 text-sm font-semibold">
-              <a href={JAMABANDI_URL} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4">{t('Open HimBhoomi citizen portal', 'हिमभूमि नागरिक पोर्टल खोलें')}</a>
-              <Link href="/search" className="text-primary underline underline-offset-4">{t('Use HimLand Check search', 'HimLand Check खोजें')}</Link>
+              <Link href="/search?districtCode=Kangra" className="text-primary underline underline-offset-4">{t('Search Kangra Jamabandi with HimLand Check', 'HimLand Check से कांगड़ा जमाबंदी खोजें')}</Link>
+              <Link href="/check" className="text-primary underline underline-offset-4">{t('Have a downloaded Nakal? Check its contents', 'नकल डाउनलोड है? उसकी जाँच करें')}</Link>
+              <a href={JAMABANDI_URL} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4">{t('Open official HimBhoomi portal if needed', 'ज़रूरत हो तो सरकारी हिमभूमि पोर्टल खोलें')}</a>
             </div>
           </div>
         </section>
@@ -174,7 +188,10 @@ export default async function KangraDistrictPage({ params }: Props) {
         <section className="mt-12 rounded-2xl border bg-card p-5 sm:p-7" aria-labelledby="kangra-circle-rates">
           <div className="flex items-center gap-3"><Building2 className="size-6 text-primary" /><h2 id="kangra-circle-rates" className="text-2xl font-semibold">{t('Circle rates and registration in Kangra', 'कांगड़ा में सर्किल रेट और पंजीकरण')}</h2></div>
           <p className="mt-3 max-w-4xl leading-relaxed text-muted-foreground">{t('There is no single circle rate for the whole Kangra district. The applicable rate depends on the selected location, land category and registration office. In the official MEGH/NGDRS lookup, select Kangra and the relevant Sub-Registrar Office, then verify the location, category and schedule effective date. Do not apply a rate listed for Kangra tehsil to another tehsil without checking its schedule.', 'पूरे कांगड़ा जिले के लिए एक ही सर्किल रेट नहीं है। लागू दर चुने गए स्थान, भूमि श्रेणी और पंजीकरण कार्यालय पर निर्भर करती है। सरकारी MEGH/NGDRS खोज में कांगड़ा और संबंधित उप-पंजीयक कार्यालय चुनें, फिर स्थान, श्रेणी और दर-सूची की प्रभावी तारीख जाँचें। कांगड़ा तहसील की दर दूसरी तहसील पर बिना पुष्टि लागू न करें।')}</p>
-          <a href={MEGH_URL} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold text-primary underline underline-offset-4">{t('Open official MEGH / NGDRS lookup', 'आधिकारिक MEGH / NGDRS खोज खोलें')} <ArrowRight className="size-4" /></a>
+          <div className="mt-4 flex flex-wrap gap-4 text-sm font-semibold">
+            <Link href="/circle-rate" className="inline-flex min-h-11 items-center gap-2 text-primary underline underline-offset-4">{t('Check Kangra circle rates with HimLand Check', 'HimLand Check से कांगड़ा सर्किल रेट देखें')} <ArrowRight className="size-4" /></Link>
+            <a href={MEGH_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-primary underline underline-offset-4">{t('Open official MEGH / NGDRS source', 'सरकारी MEGH / NGDRS स्रोत खोलें')}</a>
+          </div>
         </section>
 
         <section className="mt-12" aria-labelledby="kangra-faq">
