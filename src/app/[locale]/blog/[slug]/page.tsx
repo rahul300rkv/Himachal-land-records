@@ -197,6 +197,8 @@ export default async function GuidePage({ params }: Props) {
           eyebrow: 'भूमि जाँच मार्गदर्शिका',
           takeaway: 'मुख्य निष्कर्ष',
           sources: 'आधिकारिक स्रोत',
+          quickAnswer: 'संक्षिप्त उत्तर',
+          sourceNote: 'लिंक किए गए स्रोत में प्रकाशन तिथि, लागू अवधि, अधिकार-क्षेत्र और बाद के संशोधन अवश्य जाँचें। इस मार्गदर्शिका की समीक्षा के बाद सरकारी पृष्ठ अपडेट हो सकता है।',
           home: 'होम',
           blog: 'ब्लॉग',
           published: 'प्रकाशित',
@@ -214,6 +216,8 @@ export default async function GuidePage({ params }: Props) {
           eyebrow: 'Land due-diligence guide',
           takeaway: 'Key takeaway',
           sources: 'Official sources',
+          quickAnswer: 'Quick answer',
+          sourceNote: 'Check the publication date, effective period, jurisdiction and any later amendments in the linked source. A linked government page may be updated after this guide was reviewed.',
           home: 'Home',
           blog: 'Blog',
           published: 'Published',
@@ -231,13 +235,50 @@ export default async function GuidePage({ params }: Props) {
   const faqSection = guide.sections.find(isFaqSection);
   const faqItems = faqSection ? parseFaq(faqSection.list?.[language] ?? []) : [];
   const modifiedAt = guide.updatedAt ?? guide.publishedAt;
-  const relatedSlugs = showJamabandiWalkthrough
-    ? ['ehimbhoomi-himachal-land-records-guide', 'himachal-land-mutation-intkal-guide', 'tatima-plot-map-boundary-access-check']
-    : slug === 'ehimbhoomi-himachal-land-records-guide'
-      ? ['how-to-read-jamabandi-khewat-khatauni-khasra', 'himachal-land-mutation-intkal-guide', 'tatima-plot-map-boundary-access-check']
-      : slug === 'land-demarcation-nishandehi-himachal-pradesh'
-        ? ['how-to-read-jamabandi-khewat-khatauni-khasra', 'tatima-plot-map-boundary-access-check', '7-documents-before-buying-land']
-        : BLOG_GUIDES.filter((item) => item.slug !== guide.slug).slice(0, 3).map((item) => item.slug);
+  // Keep recommendations topical and limited to guides that exist in BLOG_GUIDES.
+  const relatedBySlug: Record<string, string[]> = {
+    'how-to-read-jamabandi-khewat-khatauni-khasra': [
+      'ehimbhoomi-himachal-land-records-guide',
+      'himachal-land-mutation-intkal-guide',
+      'tatima-plot-map-boundary-access-check',
+    ],
+    'section-118-permission-himachal-land-buyers': [
+      'land-registry-vs-mutation-himachal-pradesh',
+      'stamp-duty-registration-charges-himachal-pradesh-2026',
+      'how-to-read-jamabandi-khewat-khatauni-khasra',
+    ],
+    'tatima-plot-map-boundary-access-check': [
+      'land-demarcation-nishandehi-himachal-pradesh',
+      'how-to-read-jamabandi-khewat-khatauni-khasra',
+      'himachal-land-mutation-intkal-guide',
+    ],
+    'himachal-land-mutation-intkal-guide': [
+      'how-to-read-jamabandi-khewat-khatauni-khasra',
+      'land-registry-vs-mutation-himachal-pradesh',
+      'section-118-permission-himachal-land-buyers',
+    ],
+    'land-registry-vs-mutation-himachal-pradesh': [
+      'himachal-land-mutation-intkal-guide',
+      'stamp-duty-registration-charges-himachal-pradesh-2026',
+      'how-to-read-jamabandi-khewat-khatauni-khasra',
+    ],
+    'land-demarcation-nishandehi-himachal-pradesh': [
+      'tatima-plot-map-boundary-access-check',
+      'how-to-read-jamabandi-khewat-khatauni-khasra',
+      'himachal-land-mutation-intkal-guide',
+    ],
+    'stamp-duty-registration-charges-himachal-pradesh-2026': [
+      'land-registry-vs-mutation-himachal-pradesh',
+      'section-118-permission-himachal-land-buyers',
+      'himachal-land-mutation-intkal-guide',
+    ],
+    'ehimbhoomi-himachal-land-records-guide': [
+      'how-to-read-jamabandi-khewat-khatauni-khasra',
+      'himachal-land-mutation-intkal-guide',
+      'tatima-plot-map-boundary-access-check',
+    ],
+  };
+  const relatedSlugs = relatedBySlug[slug] ?? [];
   const relatedGuides = relatedSlugs.flatMap((relatedSlug) => {
     const related = getBlogGuide(relatedSlug);
     return related ? [related] : [];
@@ -318,6 +359,10 @@ export default async function GuidePage({ params }: Props) {
           <a href={`/${locale}/about`} className="font-semibold text-primary underline underline-offset-4">Renjit Kumar</a>
         </p>
         <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{guide.intro[language]}</p>
+        <section className="mt-5 rounded-xl border border-primary/20 bg-muted/40 p-5" aria-label={labels.quickAnswer}>
+          <h2 className="text-base font-semibold text-foreground">{labels.quickAnswer}</h2>
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{guide.summary[language]}</p>
+        </section>
         {slug === 'land-demarcation-nishandehi-himachal-pradesh' && (
           <a
             href="https://ehimbhoomi.nic.in/Demarcation/frmOnlineDemReq.aspx"
@@ -474,6 +519,7 @@ export default async function GuidePage({ params }: Props) {
       {/* Sources */}
       <section className="mt-8 rounded-xl border bg-muted/50 p-6">
         <h2 className="text-xl">{labels.sources}</h2>
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{labels.sourceNote}</p>
         <ul className="mt-4 space-y-3">
           {guide.sources.map((source) => (
             <li key={source.url}>
