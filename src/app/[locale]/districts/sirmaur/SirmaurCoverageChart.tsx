@@ -81,7 +81,7 @@ export function SirmaurCoverageChart({ locale }: { locale: string }) {
       </div>
       <p className="mt-2 text-center text-sm font-medium text-slate-700">
         {hindi
-          ? '1,348 डैशबोर्ड गाँवों में से 388 जियोरेफरेंस हैं, 13 डिजिटाइज़ लेकिन जियोरेफरेंस नहीं हैं और 946 डिजिटाइज़ नहीं हैं।'
+          ? '1,348 डैशबोर्ड गाँवों में से 388 जियोरेफरेंस हैं, 13 डिजिटाइज़ लेकिन जियोरेफरेंस नहीं हैं और 947 डिजिटाइज़ नहीं हैं।'
           : 'Of 1,348 dashboard villages, 388 are georeferenced, 13 are digitised but not georeferenced, and 947 are not digitised.'}
       </p>
     </>
