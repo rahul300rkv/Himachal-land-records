@@ -81,8 +81,8 @@ export function ChambaCoverageChart({ locale }: { locale: string }) {
       </div>
       <p className="mt-2 text-center text-sm font-medium text-slate-700">
         {hindi
-          ? '1,598 डैशबोर्ड गाँवों में से 1,243 जियोरेफरेंस हैं, 327 डिजिटाइज़ लेकिन जियोरेफरेंस नहीं हैं और 28 डिजिटाइज़ नहीं हैं।'
-          : 'Of 1,598 dashboard villages, 1,243 are georeferenced, 327 are digitised but not georeferenced, and 28 are not digitised.'}
+          ? '1,598 डैशबोर्ड गाँवों में से 1,175 जियोरेफरेंस हैं, 395 डिजिटाइज़ लेकिन जियोरेफरेंस नहीं हैं और 28 डिजिटाइज़ नहीं हैं।'
+          : 'Of 1,598 dashboard villages, 1,175 are georeferenced, 395 are digitised but not georeferenced, and 28 are not digitised.'}
       </p>
     </>
   );
