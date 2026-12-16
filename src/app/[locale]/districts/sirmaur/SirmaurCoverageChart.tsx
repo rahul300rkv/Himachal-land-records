@@ -38,7 +38,7 @@ export function SirmaurCoverageChart({ locale }: { locale: string }) {
           ? ['डिजिटाइज़ और जियोरेफरेंस', 'डिजिटाइज़, जियोरेफरेंस नहीं', 'डिजिटाइज़ नहीं']
           : ['Digitised and georeferenced', 'Digitised, not georeferenced', 'Not digitised'],
         datasets: [{
-          data: [388, 13, 946],
+          data: [388, 13, 947],
           backgroundColor: ['#168653', '#d49a43', '#9aa8b8'],
           borderColor: '#ffffff',
           borderWidth: 3,
@@ -71,18 +71,18 @@ export function SirmaurCoverageChart({ locale }: { locale: string }) {
           ref={canvasRef}
           role="img"
           aria-label={hindi
-            ? 'डिजिटलीकरण चार्ट: 1,347 गाँवों में से 388 जियोरेफरेंस हैं, 13 डिजिटाइज़ लेकिन जियोरेफरेंस नहीं हैं और 946 डिजिटाइज़ नहीं हैं। कुल 401 गाँव डिजिटाइज़ हैं (29.77%)।'
-            : 'Digitisation chart: of 1,347 villages, 388 are digitised and georeferenced, 13 are digitised but not georeferenced, and 946 are not digitised. In total, 401 villages are digitised (29.77%).'}
+            ? 'डिजिटलीकरण चार्ट: 1,348 गाँवों में से 388 जियोरेफरेंस हैं, 13 डिजिटाइज़ लेकिन जियोरेफरेंस नहीं हैं और 946 डिजिटाइज़ नहीं हैं। कुल 401 गाँव डिजिटाइज़ हैं (29.75%)।'
+            : 'Digitisation chart: of 1,348 villages, 388 are digitised and georeferenced, 13 are digitised but not georeferenced, and 947 are not digitised. In total, 401 villages are digitised (29.75%).'}
         />
         <div className="pointer-events-none absolute inset-x-0 top-[34%] text-center">
-          <strong className="block text-3xl font-bold text-[#123b2a]">29.77%</strong>
+          <strong className="block text-3xl font-bold text-[#123b2a]">29.75%</strong>
           <span className="text-xs font-medium text-slate-600">{hindi ? 'गाँव डिजिटाइज़' : 'villages digitised'}</span>
         </div>
       </div>
       <p className="mt-2 text-center text-sm font-medium text-slate-700">
         {hindi
-          ? '1,347 डैशबोर्ड गाँवों में से 388 जियोरेफरेंस हैं, 13 डिजिटाइज़ लेकिन जियोरेफरेंस नहीं हैं और 946 डिजिटाइज़ नहीं हैं।'
-          : 'Of 1,347 dashboard villages, 388 are georeferenced, 13 are digitised but not georeferenced, and 946 are not digitised.'}
+          ? '1,348 डैशबोर्ड गाँवों में से 388 जियोरेफरेंस हैं, 13 डिजिटाइज़ लेकिन जियोरेफरेंस नहीं हैं और 946 डिजिटाइज़ नहीं हैं।'
+          : 'Of 1,348 dashboard villages, 388 are georeferenced, 13 are digitised but not georeferenced, and 947 are not digitised.'}
       </p>
     </>
   );
