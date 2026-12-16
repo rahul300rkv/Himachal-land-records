@@ -1120,8 +1120,8 @@ export const BLOG_GUIDES: BlogGuide[] = [
     updatedAt: '2026-12-16T12:00:00+05:30',
     readTime: { en: '7 minute guide', hi: '7 मिनट की मार्गदर्शिका' },
     title: {
-      en: 'eHimBhoomi Himachal Pradesh Login & Jamabandi Search Guide',
-      hi: 'eHimBhoomi हिमाचल प्रदेश लॉगिन और जमाबंदी खोज गाइड',
+      en: 'eHimBhoomi Himachal Pradesh: Official Jamabandi Search Guide',
+      hi: 'eHimBhoomi हिमाचल प्रदेश: आधिकारिक जमाबंदी खोज गाइड',
     },
     summary: {
       en: 'Learn how to reach the official Himachal Pradesh eHimBhoomi service and search for an available Jamabandi online. Follow the district, tehsil, revenue-village and year steps; understand Khasra and mutation entries; and know when to obtain a certified copy.',
