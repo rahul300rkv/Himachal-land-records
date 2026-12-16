@@ -120,12 +120,12 @@ export default async function SirmaurDistrictPage({ params }: Props) {
           </div>
           <div className="mt-5 grid gap-4 lg:grid-cols-[1.1fr_.9fr]">
             <div className="rounded-2xl border border-border/70 bg-card p-4 sm:p-5">
-              <h3 className="font-semibold text-foreground">{t('Revenue villages by digitisation status (401 of 1,348 villages)', 'डिजिटलीकरण स्थिति के अनुसार राजस्व गाँव (1,347 में से 401 गाँव)')}</h3>
+              <h3 className="font-semibold text-foreground">{t('Revenue villages by digitisation status (401 of 1,348 villages)', 'डिजिटलीकरण स्थिति के अनुसार राजस्व गाँव (1,348 में से 401 गाँव)')}</h3>
               <p className="mb-2 text-xs text-muted-foreground">{t('HimBhoomi dashboard import dated 17 January 2026', 'हिमभूमि डैशबोर्ड आयात: 17 जनवरी 2026')}</p>
               <SirmaurCoverageChart locale={locale} />
             </div>
             <div className="grid content-center gap-3 sm:grid-cols-3 lg:grid-cols-1">
-              <div className="rounded-xl border bg-card p-4"><p className="text-2xl font-semibold text-emerald-700">388</p><p className="mt-1 font-semibold">{t('Georeferenced', 'जियोरेफरेंस किए गए')}</p><p className="mt-1 text-sm text-muted-foreground">{t('28.80% of 1,348 dashboard villages', '1,348 डैशबोर्ड गाँवों का 28.80%')}</p></div>
+              <div className="rounded-xl border bg-card p-4"><p className="text-2xl font-semibold text-emerald-700">388</p><p className="mt-1 font-semibold">{t('Georeferenced', 'जियोरेफरेंस किए गए')}</p><p className="mt-1 text-sm text-muted-foreground">{t('28.78% of 1,348 dashboard villages', '1,348 डैशबोर्ड गाँवों का 28.78%')}</p></div>
               <div className="rounded-xl border bg-card p-4"><p className="text-2xl font-semibold text-amber-700">13</p><p className="mt-1 font-semibold">{t('Digitised, not georeferenced', 'डिजिटाइज़, जियोरेफरेंस नहीं')}</p><p className="mt-1 text-sm text-muted-foreground">{t('3.24% of digitised villages; 0.96% of all 1,348 villages', 'डिजिटाइज़ गाँवों का 3.24%; कुल 1,348 गाँवों का 0.96%')}</p></div>
               <div className="rounded-xl border bg-card p-4"><p className="text-2xl font-semibold text-slate-600">947</p><p className="mt-1 font-semibold">{t('Not digitised in this import', 'इस आयात में डिजिटाइज़ नहीं')}</p></div>
             </div>
