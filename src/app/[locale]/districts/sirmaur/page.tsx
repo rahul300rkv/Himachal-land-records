@@ -36,7 +36,7 @@ export default async function SirmaurDistrictPage({ params }: Props) {
   setRequestLocale(locale as Locale);
   const hi = locale === 'hi';
   const t = (en: string, hindi: string) => hi ? hindi : en;
-  const reviewed = '15 December 2026';
+  const reviewed = '16 December 2026';
 
   const breadcrumbTrail = [
     { name: t('Home', 'होम'), href: '/' },
@@ -53,7 +53,7 @@ export default async function SirmaurDistrictPage({ params }: Props) {
     '@type': 'WebPage',
     name: t('Sirmaur Jamabandi and BhuNaksha', 'सिरमौर जमाबंदी और भू-नक्शा'),
     description,
-    dateModified: '2026-12-15',
+    dateModified: '2026-12-16',
     inLanguage: hi ? 'hi-IN' : 'en-IN',
     about: {
       '@type': 'AdministrativeArea',
