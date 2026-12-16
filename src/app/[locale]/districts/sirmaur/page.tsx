@@ -114,20 +114,20 @@ export default async function SirmaurDistrictPage({ params }: Props) {
             <div>
               <p className="text-sm font-semibold uppercase tracking-[.14em] text-primary">{t('HimBhoomi dashboard snapshot', 'हिमभूमि डैशबोर्ड स्नैपशॉट')}</p>
               <h2 id="sirmaur-coverage" className="mt-2 text-2xl font-semibold sm:text-3xl">{t('Sirmaur BhuNaksha digitisation and georeferencing status (HimBhoomi)', 'हिमभूमि पर सिरमौर भू-नक्शा डिजिटलीकरण और जियोरेफरेंसिंग स्थिति')}</h2>
-              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">{t('The dashboard recorded 401 of 1,347 villages as digitised in this import. Of these, 388 are georeferenced and 13 are digitised but not georeferenced; 946 are not digitised. The dashboard lists 14 map-status units, separate from the district’s 9 tehsils and 5 sub-tehsils.', 'इस डैशबोर्ड आयात में 1,347 गाँवों में से 401 डिजिटाइज़ दर्ज थे। विवरण डिजिटलीकरण और जियोरेफरेंसिंग में अंतर बताता है; डैशबोर्ड की 14 मैप-स्टेटस इकाइयाँ जिले की 9 तहसीलों और 5 उप-तहसीलों से अलग हैं।')}</p>
+              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">{t('The dashboard recorded 401 of 1,348 villages as digitised in this import. Of these, 388 are georeferenced and 13 are digitised but not georeferenced; 947 are not digitised. The dashboard lists 14 map-status units, separate from the district’s 9 tehsils and 5 sub-tehsils.', 'इस डैशबोर्ड आयात में 1,348 गाँवों में से 401 डिजिटाइज़ दर्ज थे। विवरण डिजिटलीकरण और जियोरेफरेंसिंग में अंतर बताता है; डैशबोर्ड की 14 मैप-स्टेटस इकाइयाँ जिले की 9 तहसीलों और 5 उप-तहसीलों से अलग हैं।')}</p>
             </div>
             <p className="rounded-lg border border-amber-500/30 bg-amber-50 px-3 py-2 text-xs font-medium text-amber-950">{t('Historical snapshot · 17 January 2026', 'पुराना स्नैपशॉट · 17 जनवरी 2026')}</p>
           </div>
           <div className="mt-5 grid gap-4 lg:grid-cols-[1.1fr_.9fr]">
             <div className="rounded-2xl border border-border/70 bg-card p-4 sm:p-5">
-              <h3 className="font-semibold text-foreground">{t('Revenue villages by digitisation status (401 of 1,347 villages)', 'डिजिटलीकरण स्थिति के अनुसार राजस्व गाँव (1,347 में से 401 गाँव)')}</h3>
+              <h3 className="font-semibold text-foreground">{t('Revenue villages by digitisation status (401 of 1,348 villages)', 'डिजिटलीकरण स्थिति के अनुसार राजस्व गाँव (1,347 में से 401 गाँव)')}</h3>
               <p className="mb-2 text-xs text-muted-foreground">{t('HimBhoomi dashboard import dated 17 January 2026', 'हिमभूमि डैशबोर्ड आयात: 17 जनवरी 2026')}</p>
               <SirmaurCoverageChart locale={locale} />
             </div>
             <div className="grid content-center gap-3 sm:grid-cols-3 lg:grid-cols-1">
-              <div className="rounded-xl border bg-card p-4"><p className="text-2xl font-semibold text-emerald-700">388</p><p className="mt-1 font-semibold">{t('Georeferenced', 'जियोरेफरेंस किए गए')}</p><p className="mt-1 text-sm text-muted-foreground">{t('28.80% of 1,347 dashboard villages', '1,347 डैशबोर्ड गाँवों का 28.80%')}</p></div>
-              <div className="rounded-xl border bg-card p-4"><p className="text-2xl font-semibold text-amber-700">13</p><p className="mt-1 font-semibold">{t('Digitised, not georeferenced', 'डिजिटाइज़, जियोरेफरेंस नहीं')}</p><p className="mt-1 text-sm text-muted-foreground">{t('3.24% of digitised villages; 0.96% of all 1,347 villages', 'डिजिटाइज़ गाँवों का 3.24%; कुल 1,347 गाँवों का 0.96%')}</p></div>
-              <div className="rounded-xl border bg-card p-4"><p className="text-2xl font-semibold text-slate-600">946</p><p className="mt-1 font-semibold">{t('Not digitised in this import', 'इस आयात में डिजिटाइज़ नहीं')}</p></div>
+              <div className="rounded-xl border bg-card p-4"><p className="text-2xl font-semibold text-emerald-700">388</p><p className="mt-1 font-semibold">{t('Georeferenced', 'जियोरेफरेंस किए गए')}</p><p className="mt-1 text-sm text-muted-foreground">{t('28.80% of 1,348 dashboard villages', '1,348 डैशबोर्ड गाँवों का 28.80%')}</p></div>
+              <div className="rounded-xl border bg-card p-4"><p className="text-2xl font-semibold text-amber-700">13</p><p className="mt-1 font-semibold">{t('Digitised, not georeferenced', 'डिजिटाइज़, जियोरेफरेंस नहीं')}</p><p className="mt-1 text-sm text-muted-foreground">{t('3.24% of digitised villages; 0.96% of all 1,348 villages', 'डिजिटाइज़ गाँवों का 3.24%; कुल 1,348 गाँवों का 0.96%')}</p></div>
+              <div className="rounded-xl border bg-card p-4"><p className="text-2xl font-semibold text-slate-600">947</p><p className="mt-1 font-semibold">{t('Not digitised in this import', 'इस आयात में डिजिटाइज़ नहीं')}</p></div>
             </div>
           </div>
           <p className="mt-4 text-sm text-muted-foreground"><a href={MAP_STATUS_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary underline underline-offset-4">{t('View the village-level status on HimBhoomi', 'हिमभूमि पर गाँव-स्तरीय स्थिति देखें')}</a></p>
