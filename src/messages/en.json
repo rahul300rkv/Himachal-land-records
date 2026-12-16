@@ -2546,7 +2546,7 @@
       "contextTitle": "What the checker reads and what it cannot",
       "contextBody": "The checker extracts text from the uploaded PDF and applies a fixed set of rules: it looks for owner entries and shares, mutation status codes, case-reference patterns and remarks that match known mortgage or charge formats. It does not search external databases — it reads only what is in the document you uploaded. If the PDF was scanned at low resolution, or if the Patwari's handwriting in the remarks column was not captured clearly, the extraction may miss entries that are present on the paper copy. Always compare the checker's output with the original PDF before drawing any conclusions."
     },
-    "title": "Himachal Jamabandi PDF Checker: Review Bhulekh Nakal",
+    "title": "Himachal Jamabandi PDF Review | Owner & Mutation Checks",
     "intro": "Upload a HimBhoomi Jamabandi nakal PDF (up to 4 MB) to review readable owner shares, mutation entries, case references and possible mortgage remarks. The rule-based score is a preliminary document review, not a title check or a search of external court, registry or lender databases.",
     "choose": "Choose a PDF (up to 4 MB)",
     "analyze": "Check this record",
@@ -2650,6 +2650,6 @@
       "status": "Status",
       "notRecorded": "Not read"
     },
-    "metaTitle": "Himachal Jamabandi PDF Checker | Review Bhulekh Nakal"
+    "metaTitle": "Himachal Jamabandi PDF Review | Owner, Mutation & Case Checks"
   }
 }
