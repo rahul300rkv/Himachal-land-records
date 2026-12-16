@@ -1466,6 +1466,30 @@
       "updates": "We review content when a material source or process change is identified and when a specific, substantiated correction is received. A displayed review date records the page's editorial review, not a guarantee that every linked government source is current.",
       "reviewed": "Editorial process last reviewed: {date}.",
       "correctionLink": "Send a correction or question"
+    },
+    "eyebrow": "Independent land-record information",
+    "quickAccess": {
+      "title": "Explore the platform",
+      "intro": "These tools serve different parts of an initial land-record review. Each has its own data source and limitations; none replaces a current certified record or professional verification.",
+      "open": "Open tool",
+      "items": {
+        "search": {
+          "title": "Jamabandi search",
+          "body": "Follow the available HimBhoomi location and record selectors to view public Jamabandi information. Complete the official CAPTCHA yourself."
+        },
+        "check": {
+          "title": "Jamabandi PDF checker",
+          "body": "Upload a Jamabandi PDF for AI-assisted extraction and a structured review of visible record details. Check every result against the original document."
+        },
+        "map": {
+          "title": "BhuNaksha map",
+          "body": "Use available parcel-map references with geographic context to help locate an area. The map is not a cadastral survey or proof of ownership."
+        },
+        "tools": {
+          "title": "Land-record tools",
+          "body": "Find supporting utilities and explanations for land measurements, circle rates and stamp-duty estimates."
+        }
+      }
     }
   },
   "Legal": {
