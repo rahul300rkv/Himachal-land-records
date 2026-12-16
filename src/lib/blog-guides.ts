@@ -1124,11 +1124,11 @@ export const BLOG_GUIDES: BlogGuide[] = [
       hi: 'eHimBhoomi हिमाचल प्रदेश: आधिकारिक जमाबंदी खोज गाइड',
     },
     summary: {
-      en: 'Learn how to reach the official Himachal Pradesh eHimBhoomi service and search for an available Jamabandi online. Follow the district, tehsil, revenue-village and year steps; understand Khasra and mutation entries; and know when to obtain a certified copy.'
+      en: 'Learn how to reach the official Himachal Pradesh eHimBhoomi service and search for an available Jamabandi online. Follow the district, tehsil, revenue-village and year steps; understand Khasra and mutation entries; and know when to obtain a certified copy.',
       hi: 'हिमाचल प्रदेश की आधिकारिक eHimBhoomi सेवा तक कैसे पहुँचें और उपलब्ध जमाबंदी ऑनलाइन कैसे खोजें—यह जानें। जिला, तहसील, राजस्व गाँव और वर्ष चुनने के चरण, खसरा व इंतकाल प्रविष्टियाँ तथा प्रमाणित नकल लेने की स्थिति समझें।',
     },
     intro: {
-      en: 'Looking for the official eHimBhoomi Himachal Pradesh service or trying to check a Jamabandi online? This guide explains how to reach the Revenue Department service, choose the district, tehsil or sub-tehsil, revenue village and available record year, and open the relevant Jamabandi view. It explains Khewat, Khatauni, Khasra and mutation references, how BhuNaksha fits into the record check, and when to obtain a certified copy. Availability depends on the village and digitisation status. HimLand Check is an independent guide and assistance platform—not the government portal, a login service or an issuer of certified records.'
+      en: 'Looking for the official eHimBhoomi Himachal Pradesh service or trying to check a Jamabandi online? This guide explains how to reach the Revenue Department service, choose the district, tehsil or sub-tehsil, revenue village and available record year, and open the relevant Jamabandi view. It explains Khewat, Khatauni, Khasra and mutation references, how BhuNaksha fits into the record check, and when to obtain a certified copy. Availability depends on the village and digitisation status. HimLand Check is an independent guide and assistance platform—not the government portal, a login service or an issuer of certified records.',
       hi: 'हिमाचल प्रदेश में ऑनलाइन जमाबंदी देखने के लिए आधिकारिक eHimBhoomi सेवा तक पहुँचने, जिला, तहसील/उप-तहसील, राजस्व गाँव और उपलब्ध रिकॉर्ड वर्ष चुनने के चरण इस गाइड में समझाए गए हैं। इसमें RoR, खेवट, खतौनी, खसरा, इंतकाल और BhuNaksha की भूमिका तथा प्रमाणित नकल कब लेनी चाहिए, यह भी बताया गया है। रिकॉर्ड की उपलब्धता गाँव और डिजिटलीकरण की स्थिति पर निर्भर करती है। HimLand Check स्वतंत्र सूचना मंच है—सरकारी पोर्टल, लॉगिन सेवा या प्रमाणित नकल जारी करने वाला विभाग नहीं।'
     },
     sections: [
