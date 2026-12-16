@@ -36,15 +36,18 @@ export default async function MapPage({ params }: Props) {
     mainEntity: faqItems,
   };
   return (
-    <article className="container max-w-6xl py-10 sm:py-14">
+    <article className="container max-w-6xl py-8 sm:py-12">
       <Breadcrumbs current="map" className="mb-6" />
-      <header className="max-w-3xl">
+      <header className="relative mb-8 max-w-4xl overflow-hidden rounded-[1.75rem] border border-primary/15 bg-card px-5 py-7 shadow-[0_16px_48px_hsl(var(--shadow-color)/0.07)] sm:px-9 sm:py-10">
+        <div aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-leaf via-accent to-primary" />
         <p className="text-sm font-semibold uppercase tracking-[0.18em] text-leaf">{t('eyebrow')}</p>
-        <h1 className="mt-3 font-sans text-4xl sm:text-5xl">{t('title')}</h1>
-        <p className="mt-4 text-lg text-muted-foreground">{t('intro')}</p>
+        <h1 className="mt-3 max-w-4xl font-sans text-4xl font-medium leading-[1.12] tracking-tight sm:text-5xl lg:text-6xl">{t('title')}</h1>
+        <p className="mt-4 max-w-3xl text-base leading-8 text-foreground/80 sm:text-lg">{t('intro')}</p>
       </header>
-      <PlotMapLookup />
-      <section aria-labelledby="map-overview" className="mt-10 max-w-3xl">
+      <section className="overflow-hidden rounded-[1.75rem] border bg-card p-2 shadow-[0_18px_48px_hsl(var(--shadow-color)/0.1)] sm:p-4" aria-label={t('title')}>
+        <PlotMapLookup />
+      </section>
+      <section aria-labelledby="map-overview" className="mt-10 max-w-4xl rounded-2xl border bg-card p-5 shadow-sm sm:p-7">
         <h2 id="map-overview" className="text-2xl sm:text-3xl">{t('overview.title')}</h2>
         <p className="mt-3 text-muted-foreground">{t('overview.body')}</p>
         <ul className="mt-4 list-disc space-y-2 pl-5 text-muted-foreground">
@@ -52,7 +55,7 @@ export default async function MapPage({ params }: Props) {
           <li>{t('overview.compare')}</li>
         </ul>
       </section>
-      <section aria-labelledby="map-district-examples" className="mt-10 max-w-3xl border-t pt-6">
+      <section aria-labelledby="map-district-examples" className="mt-8 max-w-4xl rounded-2xl border bg-muted/25 p-5 sm:p-7">
         <h2 id="map-district-examples" className="text-2xl sm:text-3xl">{locale === 'hi' ? 'कांगड़ा और हमीरपुर में खसरा नक्शा कैसे खोजें?' : 'How to find a Khasra map in Kangra or Hamirpur'}</h2>
         <ul className="mt-3 space-y-2 leading-relaxed text-muted-foreground">
           <li><strong>{locale === 'hi' ? 'कांगड़ा' : 'Kangra'}</strong>{' '}{locale === 'hi' ? 'अगर जमाबंदी में पालमपुर तहसील दर्ज है, तो कांगड़ा → पालमपुर → नकल में दर्ज राजस्व गाँव चुनें। फिर पूरा खसरा नंबर दर्ज करें, जैसे 128/2।' : 'If the Jamabandi lists Palampur tehsil, select Kangra → Palampur → the revenue village shown on the nakal. Enter the full Khasra number, including any subdivision such as 128/2.'}</li>
@@ -69,7 +72,7 @@ export default async function MapPage({ params }: Props) {
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{t('tatima.body')}</p>
         </div>
       </section>
-      <section aria-labelledby="map-demarcation" className="mt-10 max-w-3xl rounded-2xl border bg-card p-5 sm:p-6">
+      <section aria-labelledby="map-demarcation" className="mt-8 max-w-4xl rounded-2xl border bg-accent/25 p-5 sm:p-7">
         <h2 id="map-demarcation" className="text-2xl sm:text-3xl">
           {locale === 'hi' ? 'नक्शे और मौके की सीमा में अंतर हो तो क्या करें?' : 'What if the map and the boundary on the ground do not match?'}
         </h2>

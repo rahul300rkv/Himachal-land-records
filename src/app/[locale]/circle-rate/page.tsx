@@ -25,18 +25,19 @@ export default async function CircleRatePage({ params }: Props) {
   const t = await getTranslations('CircleRateTool');
 
   return (
-    <article className="container max-w-6xl py-10 sm:py-14">
+    <article className="container max-w-6xl py-8 sm:py-12">
       <Breadcrumbs current="circleRate" className="mb-6" />
       <PageIntro title={t('title')} description={t('intro')} />
-      <section className="mt-8 rounded-xl border bg-card p-5 sm:p-6">
-        <h2 className="text-2xl">{t('lookup')}</h2>
+      <section className="mt-8 overflow-hidden rounded-[1.75rem] border border-primary/15 bg-card p-5 shadow-[0_16px_48px_hsl(var(--shadow-color)/0.07)] sm:p-8">
+        <div aria-hidden="true" className="mb-5 h-1 w-20 rounded-full bg-leaf" />
+        <h2 className="text-2xl font-serif sm:text-3xl">{t('lookup')}</h2>
         <p className="mt-2 text-muted-foreground">{t('lookupHelp')}</p>
         <CircleRateLookup
           districts={meghDistricts.map(([id, name]) => [id, districtLabel(name === 'Lahaul-Spiti' ? 'Lahaul and Spiti' : name, locale)])}
           copy={Object.fromEntries(lookupKeys.map((key) => [key, t(`form.${key}`)])) as Record<(typeof lookupKeys)[number], string>}
         />
       </section>
-      <figure className="mt-8 overflow-hidden rounded-2xl border bg-card">
+      <figure className="mt-8 overflow-hidden rounded-[1.75rem] border bg-card shadow-[0_16px_40px_hsl(var(--shadow-color)/0.08)]">
         <figcaption className="border-b px-5 py-4 text-xl font-semibold">{t('sample.title')}</figcaption>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
@@ -47,7 +48,7 @@ export default async function CircleRatePage({ params }: Props) {
           className="mx-auto block h-auto w-full max-w-3xl"
         />
       </figure>
-      <section aria-labelledby="circle-rate-overview" className="mt-10 max-w-3xl">
+      <section aria-labelledby="circle-rate-overview" className="mt-10 max-w-4xl rounded-2xl border bg-muted/25 p-5 sm:p-7">
         <h2 id="circle-rate-overview" className="text-2xl">{t('overview')}</h2>
         <p className="mt-3 text-muted-foreground">{t('overviewBody')}</p>
         <h3 className="mt-5 text-lg font-semibold">{t('readTitle')}</h3>
@@ -60,18 +61,18 @@ export default async function CircleRatePage({ params }: Props) {
           {t('stampDuty')}
         </Link>
       </section>
-      <section aria-labelledby="circle-rate-faq" className="mt-8 max-w-3xl">
+      <section aria-labelledby="circle-rate-faq" className="mt-8 max-w-4xl rounded-2xl border bg-card p-5 sm:p-7">
         <h2 id="circle-rate-faq" className="text-2xl">{t('faq')}</h2>
         <div className="mt-4 space-y-3">
           {topics.map((topic) => (
-            <details key={topic} className="rounded-xl border bg-card">
+            <details key={topic} className="rounded-xl border bg-muted/20 transition-colors open:bg-card">
               <summary className="min-h-12 cursor-pointer px-4 py-3 font-medium">{t(`questions.${topic}.q`)}</summary>
               <p className="px-4 pb-4 text-muted-foreground">{t(`questions.${topic}.a`)}</p>
             </details>
           ))}
         </div>
       </section>
-      <section aria-labelledby="circle-rate-context" className="mt-10 max-w-3xl">
+      <section aria-labelledby="circle-rate-context" className="mt-8 max-w-4xl rounded-2xl border bg-card p-5 sm:p-7">
         <h2 id="circle-rate-context" className="text-2xl">{t('contextTitle')}</h2>
         <p className="mt-3 leading-relaxed text-muted-foreground">{t('contextBody')}</p>
         <h3 className="mt-6 text-xl">{t('categoryTitle')}</h3>

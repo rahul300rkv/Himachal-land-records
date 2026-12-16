@@ -35,7 +35,7 @@ function parseFaq(items: string[]) {
 
 /** Break long editorial copy into short, readable paragraphs without changing its wording. */
 function splitIntoReadingParagraphs(value: string) {
-  const sentences = value.trim().split(/(?<=[.!?।])\\s+/).filter(Boolean);
+  const sentences = value.trim().split(/(?<=[.!?।])\s+/).filter(Boolean);
   if (sentences.length <= 2) return [value.trim()];
   const paragraphs: string[] = [];
   for (let i = 0; i < sentences.length; i += 2) {
@@ -74,14 +74,14 @@ function renderSectionContent(language: Lang, locale: string, section: Section) 
   const showFaq = faq && faqItems.length > 0;
 
   return (
-    <div className="space-y-4">
-      <h2 className="text-2xl sm:text-3xl font-serif text-foreground">{section.title[language]}</h2>
+    <div className="space-y-5">
+      <h2 className="max-w-3xl text-2xl font-serif tracking-tight text-foreground sm:text-3xl">{section.title[language]}</h2>
       {section.citation && (
         <p className="mt-1 text-xs italic text-muted-foreground/80 border-l-2 border-muted pl-3">
           {section.citation[language]}
         </p>
       )}
-      <div className="space-y-3 text-muted-foreground">
+      <div className="max-w-3xl space-y-3 text-base leading-8 text-foreground/80">
         {splitIntoReadingParagraphs(section.body[language]).map((paragraph, paragraphIndex) => (
           <p key={paragraphIndex} className="leading-7">{paragraph}</p>
         ))}
@@ -131,12 +131,12 @@ function renderSectionContent(language: Lang, locale: string, section: Section) 
       {showFaq && (
         <div className="mt-4 space-y-3">
           {faqItems.map((faqItem, i) => (
-            <details key={i} className="group rounded-lg border bg-background px-4 py-3 open:shadow-sm">
+            <details key={i} className="group rounded-xl border bg-muted/20 px-4 py-4 transition-colors open:border-primary/20 open:bg-card open:shadow-sm">
               <summary className="flex cursor-pointer list-none items-start justify-between gap-3 font-semibold text-foreground [&::-webkit-details-marker]:hidden">
                 <span>{faqItem.question}</span>
                 <ChevronDown className="mt-1 size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
               </summary>
-              <p className="mt-3 leading-relaxed text-muted-foreground">{faqItem.answer}</p>
+              <p className="mt-3 max-w-3xl leading-7 text-foreground/80">{faqItem.answer}</p>
             </details>
           ))}
         </div>
@@ -341,7 +341,7 @@ export default async function GuidePage({ params }: Props) {
     );
 
   return (
-    <article className="container max-w-4xl py-10 sm:py-14">
+    <article className="container max-w-5xl py-8 sm:py-12">
       <JsonLd data={jsonLd} />
 
       {/* Breadcrumb */}
@@ -354,12 +354,13 @@ export default async function GuidePage({ params }: Props) {
         className="mb-6"
       />
 
-      <header>
+      <header className="relative overflow-hidden rounded-[1.75rem] border border-primary/15 bg-card px-5 py-7 shadow-[0_16px_48px_hsl(var(--shadow-color)/0.07)] sm:px-9 sm:py-10">
+        <div aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-leaf via-accent to-primary" />
         <p className="text-sm font-semibold uppercase tracking-[0.18em] text-leaf">{labels.eyebrow}</p>
         <p className="mt-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">{guide.readTime[language]}</p>
-        <h1 className="mt-3 text-4xl leading-tight sm:text-5xl">{guide.title[language]}</h1>
+        <h1 className="mt-3 max-w-4xl text-4xl font-medium leading-[1.12] tracking-tight sm:text-5xl lg:text-6xl">{guide.title[language]}</h1>
 
-        <p className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
+        <p className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs font-medium text-muted-foreground sm:text-sm">
           <span className="inline-flex items-center gap-1.5">
             <CalendarDays className="size-4" aria-hidden="true" />
             {labels.published}: <time dateTime={guide.publishedAt}>{formatDate(guide.publishedAt, language)}</time>
@@ -373,13 +374,13 @@ export default async function GuidePage({ params }: Props) {
           {language === 'hi' ? 'संपादकीय रूप से देखरेख' : 'Editorially maintained by'}{' '}
           <a href={`/${locale}/about`} className="font-semibold text-primary underline underline-offset-4">Renjit Kumar</a>
         </p>
-        <section className="mt-5 rounded-xl border border-primary/20 bg-muted/40 p-5" aria-label={labels.quickAnswer}>
-          <h2 className="text-base font-semibold text-foreground">{labels.quickAnswer}</h2>
-          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{guide.summary[language]}</p>
+        <section className="mt-6 rounded-2xl border border-leaf/30 bg-accent/45 p-5 shadow-sm sm:p-6" aria-label={labels.quickAnswer}>
+          <h2 className="flex items-center gap-2 text-base font-semibold text-foreground"><span aria-hidden="true" className="size-2 rounded-full bg-leaf" />{labels.quickAnswer}</h2>
+          <p className="mt-2 max-w-3xl text-base leading-7 text-foreground/85">{guide.summary[language]}</p>
         </section>
-        <section className="mt-6" aria-label={language === 'hi' ? 'पृष्ठभूमि' : 'Background'}>
+        <section className="mt-7 max-w-3xl border-t border-border/70 pt-5" aria-label={language === 'hi' ? 'पृष्ठभूमि' : 'Background'}>
           <h2 className="text-lg font-semibold text-foreground">{language === 'hi' ? 'संदर्भ' : 'Background'}</h2>
-          <div className="mt-2 space-y-3 text-base leading-7 text-muted-foreground">
+          <div className="mt-3 space-y-3 text-base leading-8 text-foreground/80">
             {splitIntoReadingParagraphs(guide.intro[language]).map((paragraph, paragraphIndex) => (
               <p key={paragraphIndex}>{paragraph}</p>
             ))}
@@ -432,12 +433,12 @@ export default async function GuidePage({ params }: Props) {
         )}
       </header>
 
-      <figure className="concept-card relative mt-9 aspect-[16/9] overflow-hidden rounded-3xl border bg-muted shadow-[8px_9px_0_rgba(42,16,45,0.08)]">
+      <figure className="concept-card relative mt-8 aspect-[16/8] overflow-hidden rounded-[1.75rem] border bg-muted shadow-[0_18px_48px_hsl(var(--shadow-color)/0.12)]">
         <Image src={guide.image} alt={guide.title[language]} fill priority sizes="(min-width: 1024px) 896px, 100vw" className="object-cover" />
       </figure>
 
       {/* Table of contents */}
-      <nav aria-label={labels.toc} className="mt-10 rounded-xl border bg-muted/40 p-5 sm:p-6">
+      <nav aria-label={labels.toc} className="mt-9 rounded-2xl border border-primary/15 bg-muted/45 p-5 shadow-sm sm:p-7">
         <h2 className="flex items-center gap-2 text-lg font-serif text-foreground">
           <ListOrdered className="size-5" aria-hidden="true" />
           {labels.toc}
@@ -448,11 +449,11 @@ export default async function GuidePage({ params }: Props) {
             <li><a className="underline underline-offset-4" href="#jamabandi-share-calculation">{language === 'hi' ? 'हिस्से की गणना' : 'Worked share calculation'}</a></li>
           </ul>
         )}
-        <ol className="mt-3 grid gap-x-8 gap-y-2 text-sm sm:grid-cols-2">
+        <ol className="mt-4 grid gap-2 text-sm sm:grid-cols-2">
           {guide.sections.map((section, index) => (
             <li key={section.title.en} className="flex gap-2">
               <span className="font-semibold text-primary">{index + 1}.</span>
-              <a href={`#section-${index + 1}`} className="text-muted-foreground hover:text-foreground hover:underline">
+              <a href={`#section-${index + 1}`} className="block rounded-lg border border-transparent bg-card/75 px-3 py-2.5 text-foreground/80 transition hover:border-primary/20 hover:bg-card hover:text-primary hover:underline">
                 {section.title[language]}
               </a>
             </li>
@@ -493,16 +494,16 @@ export default async function GuidePage({ params }: Props) {
       {showJamabandiWalkthrough && <JamabandiWalkthrough language={language} />}
 
       {/* Sections */}
-      <div className="mt-10 space-y-8">
+      <div className="mt-12 space-y-6">
         {guide.sections.map((section, index) => (
           <div key={section.title.en} className="contents">
           <section
             key={section.title.en}
             id={`section-${index + 1}`}
-            className="scroll-mt-24 rounded-xl border bg-card p-6 sm:p-8"
+            className={`scroll-mt-24 rounded-2xl border p-5 shadow-[0_10px_32px_hsl(var(--shadow-color)/0.05)] transition-shadow hover:shadow-[0_16px_40px_hsl(var(--shadow-color)/0.09)] sm:p-8 ${index % 2 === 0 ? 'bg-card' : 'bg-muted/25'}`}
           >
             <div className="flex items-start gap-4">
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary font-serif font-semibold text-primary-foreground">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent font-serif text-lg font-semibold text-accent-foreground ring-1 ring-inset ring-primary/10">
                 {index + 1}
               </span>
               <div className="min-w-0 flex-1">{renderSectionContent(language, locale, section)}</div>
@@ -524,13 +525,13 @@ export default async function GuidePage({ params }: Props) {
       </div>
 
       {/* Takeaway */}
-      <section className="mt-10 rounded-xl bg-primary p-6 text-primary-foreground sm:p-8">
+      <section className="mt-12 overflow-hidden rounded-[1.75rem] bg-primary p-6 text-primary-foreground shadow-[0_18px_48px_hsl(var(--shadow-color)/0.16)] sm:p-9">
         <h2 className="text-2xl text-primary-foreground">{labels.takeaway}</h2>
         <p className="mt-3 leading-7 text-primary-foreground/85" dangerouslySetInnerHTML={{ __html: takeawayHtml }} />
       </section>
 
       {/* Disclaimer */}
-      <aside className="mt-8 flex gap-3 rounded-xl border border-amber-200 bg-amber-50/50 p-5" role="note">
+      <aside className="mt-8 flex gap-3 rounded-2xl border border-amber-200 bg-amber-50/70 p-5 sm:p-6" role="note">
         <ShieldAlert className="mt-0.5 size-5 shrink-0 text-amber-700" aria-hidden="true" />
         <div>
           <p className="text-sm font-semibold text-amber-900">{labels.disclaimerTitle}</p>
@@ -539,12 +540,12 @@ export default async function GuidePage({ params }: Props) {
       </aside>
 
       {/* Sources */}
-      <section className="mt-8 rounded-xl border bg-muted/50 p-6">
+      <section className="mt-8 rounded-2xl border bg-card p-5 shadow-sm sm:p-7">
         <h2 className="text-xl">{labels.sources}</h2>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{labels.sourceNote}</p>
-        <ul className="mt-4 space-y-3">
+        <ul className="mt-4 grid gap-2 sm:grid-cols-2">
           {guide.sources.map((source) => (
-            <li key={source.url}>
+            <li key={source.url} className="rounded-xl border bg-muted/20 p-3.5">
               <a
                 href={source.url}
                 target="_blank"
@@ -561,7 +562,7 @@ export default async function GuidePage({ params }: Props) {
 
       {/* Related guides */}
       {relatedGuides.length > 0 && (
-        <section className="mt-12" aria-labelledby="related-guides">
+        <section className="mt-14 rounded-[1.75rem] border bg-muted/30 p-5 sm:p-7" aria-labelledby="related-guides">
           <div className="flex items-end justify-between gap-4">
             <h2 id="related-guides" className="text-2xl font-serif text-foreground">{labels.related}</h2>
             <a href={`/${locale}/blog`} className="text-sm font-semibold text-primary hover:underline">
@@ -573,7 +574,7 @@ export default async function GuidePage({ params }: Props) {
               <a
                 key={related.slug}
                 href={`/${locale}/blog/${related.slug}`}
-                className="group flex flex-col overflow-hidden rounded-xl border bg-card transition-shadow hover:shadow-md"
+                className="group flex flex-col overflow-hidden rounded-2xl border bg-card shadow-sm transition duration-200 hover:-translate-y-1 hover:border-primary/30 hover:shadow-lg"
               >
                 <div className="relative aspect-[16/9] bg-muted">
                   <Image
