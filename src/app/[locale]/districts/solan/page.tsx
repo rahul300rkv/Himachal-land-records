@@ -192,7 +192,7 @@ export default async function SolanDistrictPage({ params }: Props) {
                 </div>
                 <div className="rounded-xl border border-[#dce4ee] bg-[#f5f7fa] p-4">
                   <p className="font-semibold text-[#263e60]">{t('Sub-tehsils (7)', 'उप-तहसीलें (7)')}</p>
-                  <p className="mt-2 text-sm leading-relaxed text-[#40536b]">{t('Darlaghat · Krishangarh · Kunihar · Mamlig (Mamligh) · Panjehra · Parwanoo · Loharghat', 'दारलाघाट · कृष्णानगढ़ · कुनिहार · ममलिग (ममलीग) · पंजेहरा · परवाणू · लोहाघाट')}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-[#40536b]">{t('Darlaghat · Krishangarh · Kunihar · Mamlig (Mamligh) · Panjehra · Parwanoo · Loharghat', 'दारलाघाट · कृष्णगढ़ · कुनिहार · ममलिग (ममलीग) · पंजेहरा · परवाणू · लोहाघाट')}</p>
                 </div>
               </div>
               <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{t('Reported by the Solan district administration directory (updated 6 October 2025). For a land-record search, use the tehsil/revenue unit printed on the latest Jamabandi or shown in the portal.', 'सोलन जिला प्रशासन निर्देशिका के अनुसार (अद्यतन: 6 अक्टूबर 2025)। भूमि रिकॉर्ड खोजते समय नवीनतम जमाबंदी या पोर्टल में दर्ज तहसील/राजस्व इकाई चुनें।')}</p>
