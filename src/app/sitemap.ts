@@ -43,6 +43,7 @@ function lastModified(path: string): Date | undefined {
   const guide = BLOG_GUIDES.find(({ slug }) => path === `/blog/${slug}`);
   if (guide) return new Date(guide.updatedAt ?? guide.publishedAt);
   if (path === '/blog/7-documents-before-buying-land') return new Date('2026-11-15T09:00:00+05:30');
+  if (path === '/districts/chamba' || path === '/districts/kullu' || path === '/districts/sirmaur') return new Date('2026-12-16T00:00:00+05:30');
   if (path.startsWith('/districts/')) return new Date('2026-12-15T00:00:00+05:30');
   // Do not claim that evergreen pages were modified on every build. Only
   // publish lastModified where the content registry has a real editorial date.
