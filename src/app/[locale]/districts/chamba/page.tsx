@@ -36,7 +36,7 @@ export default async function ChambaDistrictPage({ params }: Props) {
   setRequestLocale(locale as Locale);
   const hi = locale === 'hi';
   const t = (en: string, hindi: string) => hi ? hindi : en;
-  const reviewed = '15 December 2026';
+  const reviewed = '16 December 2026';
 
   const breadcrumbTrail = [
     { name: t('Home', 'होम'), href: '/' },
@@ -53,7 +53,7 @@ export default async function ChambaDistrictPage({ params }: Props) {
     '@type': 'WebPage',
     name: t('Chamba Jamabandi and BhuNaksha', 'चंबा जमाबंदी और भू-नक्शा'),
     description,
-    dateModified: '2026-12-15',
+    dateModified: '2026-12-16',
     inLanguage: hi ? 'hi-IN' : 'en-IN',
     about: {
       '@type': 'AdministrativeArea',
@@ -125,8 +125,8 @@ export default async function ChambaDistrictPage({ params }: Props) {
               <ChambaCoverageChart locale={locale} />
             </div>
             <div className="grid content-center gap-3 sm:grid-cols-3 lg:grid-cols-1">
-              <div className="rounded-xl border bg-card p-4"><p className="text-2xl font-semibold text-emerald-700">1,243</p><p className="mt-1 font-semibold">{t('Georeferenced', 'जियोरेफरेंस किए गए')}</p><p className="mt-1 text-sm text-muted-foreground">{t('77.78% of 1,598 dashboard villages', '1,598 डैशबोर्ड गाँवों का 77.78%')}</p></div>
-              <div className="rounded-xl border bg-card p-4"><p className="text-2xl font-semibold text-amber-700">327</p><p className="mt-1 font-semibold">{t('Digitised, not georeferenced', 'डिजिटाइज़, जियोरेफरेंस नहीं')}</p></div>
+              <div className="rounded-xl border bg-card p-4"><p className="text-2xl font-semibold text-emerald-700">1,175</p><p className="mt-1 font-semibold">{t('Georeferenced', 'जियोरेफरेंस किए गए')}</p><p className="mt-1 text-sm text-muted-foreground">{t('73.53% of 1,598 dashboard villages', '1,598 डैशबोर्ड गाँवों का 73.53%')}</p></div>
+              <div className="rounded-xl border bg-card p-4"><p className="text-2xl font-semibold text-amber-700">395</p><p className="mt-1 font-semibold">{t('Digitised, not georeferenced', 'डिजिटाइज़, जियोरेफरेंस नहीं')}</p></div>
               <div className="rounded-xl border bg-card p-4"><p className="text-2xl font-semibold text-slate-600">28</p><p className="mt-1 font-semibold">{t('Not digitised in this import', 'इस आयात में डिजिटाइज़ नहीं')}</p></div>
             </div>
           </div>
