@@ -15,7 +15,7 @@ const faqTopics = ['plotNumber', 'openReport', 'missingReport', 'ownership', 'bo
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale: locale as Locale, namespace: 'MapExplorer' });
-  return pageMetadata({ locale, path: '/map', title: t('title'), description: t('intro') });
+  return pageMetadata({ locale, path: '/map', title: t('metaTitle'), description: t('metaDescription') });
 }
 
 export default async function MapPage({ params }: Props) {
