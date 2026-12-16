@@ -38,7 +38,7 @@ export function ChambaCoverageChart({ locale }: { locale: string }) {
           ? ['डिजिटाइज़ और जियोरेफरेंस', 'डिजिटाइज़, जियोरेफरेंस नहीं', 'डिजिटाइज़ नहीं']
           : ['Digitised and georeferenced', 'Digitised, not georeferenced', 'Not digitised'],
         datasets: [{
-          data: [1243, 327, 28],
+          data: [1175, 395, 28],
           backgroundColor: ['#168653', '#d49a43', '#9aa8b8'],
           borderColor: '#ffffff',
           borderWidth: 3,
@@ -71,8 +71,8 @@ export function ChambaCoverageChart({ locale }: { locale: string }) {
           ref={canvasRef}
           role="img"
           aria-label={hindi
-            ? 'डिजिटलीकरण चार्ट: 1,598 गाँवों में से 1,243 जियोरेफरेंस हैं, 327 डिजिटाइज़ लेकिन जियोरेफरेंस नहीं हैं और 28 डिजिटाइज़ नहीं हैं। कुल 1,570 गाँव डिजिटाइज़ हैं (98.25%)।'
-            : 'Digitisation chart: of 1,598 villages, 1,243 are digitised and georeferenced, 327 are digitised but not georeferenced, and 28 are not digitised. In total, 1,570 villages are digitised (98.25%).'}
+            ? 'डिजिटलीकरण चार्ट: 1,598 गाँवों में से 1,175 जियोरेफरेंस हैं, 395 डिजिटाइज़ लेकिन जियोरेफरेंस नहीं हैं और 28 डिजिटाइज़ नहीं हैं। कुल 1,570 गाँव डिजिटाइज़ हैं (98.25%)।'
+            : 'Digitisation chart: of 1,598 villages, 1,175 are digitised and georeferenced, 395 are digitised but not georeferenced, and 28 are not digitised. In total, 1,570 villages are digitised (98.25%).'}
         />
         <div className="pointer-events-none absolute inset-x-0 top-[34%] text-center">
           <strong className="block text-3xl font-bold text-[#123b2a]">98.25%</strong>
