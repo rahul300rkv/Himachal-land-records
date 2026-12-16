@@ -1117,7 +1117,7 @@ export const BLOG_GUIDES: BlogGuide[] = [
       hi: 'हिमाचल प्रदेश के खसरा भूखंड और ततीमा शैली का चित्रित नक्शा',
     },
     publishedAt: '2026-11-27T16:00:00+05:30',
-    updatedAt: '2026-12-14T12:00:00+05:30',
+    updatedAt: '2026-12-16T12:00:00+05:30',
     readTime: { en: '7 minute guide', hi: '7 मिनट की मार्गदर्शिका' },
     title: {
       en: 'eHimBhoomi Himachal Pradesh: Official Jamabandi Search Guide',
