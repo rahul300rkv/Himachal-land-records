@@ -608,7 +608,9 @@
       "error": "The official map could not be loaded. Check the location and Khasra number, or use the official map report.",
       "retry": "Retry",
       "layerWarning": "Some map tiles could not be loaded. The map may be incomplete."
-    }
+    },
+    "metaTitle": "Bhu Naksha HP Map | Himachal Pradesh Khasra Map Search",
+    "metaDescription": "View the Bhu Naksha HP map and find available Himachal Pradesh Khasra parcels by district, tehsil and revenue village. Enter the full plot number, including subdivisions. Map coverage varies by village; a map does not prove ownership or legal boundaries."
   },
   "Guides": {
     "eyebrow": "Practical guides",
