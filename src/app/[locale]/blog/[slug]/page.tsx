@@ -33,6 +33,17 @@ function parseFaq(items: string[]) {
     .filter((x): x is { question: string; answer: string } => Boolean(x && x.answer));
 }
 
+/** Break long editorial copy into short, readable paragraphs without changing its wording. */
+function splitIntoReadingParagraphs(value: string) {
+  const sentences = value.trim().split(/(?<=[.!?।])\\s+/).filter(Boolean);
+  if (sentences.length <= 2) return [value.trim()];
+  const paragraphs: string[] = [];
+  for (let i = 0; i < sentences.length; i += 2) {
+    paragraphs.push(sentences.slice(i, i + 2).join(' '));
+  }
+  return paragraphs;
+}
+
 function formatDate(iso: string, language: Lang) {
   return new Intl.DateTimeFormat(language === 'hi' ? 'hi-IN' : 'en-IN', {
     day: 'numeric',
@@ -70,7 +81,11 @@ function renderSectionContent(language: Lang, locale: string, section: Section) 
           {section.citation[language]}
         </p>
       )}
-      <p className="leading-relaxed text-muted-foreground">{section.body[language]}</p>
+      <div className="space-y-3 text-muted-foreground">
+        {splitIntoReadingParagraphs(section.body[language]).map((paragraph, paragraphIndex) => (
+          <p key={paragraphIndex} className="leading-7">{paragraph}</p>
+        ))}
+      </div>
 
       {hasTable && (
         <div className="mt-4 overflow-x-auto">
@@ -358,10 +373,17 @@ export default async function GuidePage({ params }: Props) {
           {language === 'hi' ? 'संपादकीय रूप से देखरेख' : 'Editorially maintained by'}{' '}
           <a href={`/${locale}/about`} className="font-semibold text-primary underline underline-offset-4">Renjit Kumar</a>
         </p>
-        <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{guide.intro[language]}</p>
         <section className="mt-5 rounded-xl border border-primary/20 bg-muted/40 p-5" aria-label={labels.quickAnswer}>
           <h2 className="text-base font-semibold text-foreground">{labels.quickAnswer}</h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{guide.summary[language]}</p>
+        </section>
+        <section className="mt-6" aria-label={language === 'hi' ? 'पृष्ठभूमि' : 'Background'}>
+          <h2 className="text-lg font-semibold text-foreground">{language === 'hi' ? 'संदर्भ' : 'Background'}</h2>
+          <div className="mt-2 space-y-3 text-base leading-7 text-muted-foreground">
+            {splitIntoReadingParagraphs(guide.intro[language]).map((paragraph, paragraphIndex) => (
+              <p key={paragraphIndex}>{paragraph}</p>
+            ))}
+          </div>
         </section>
         {slug === 'land-demarcation-nishandehi-himachal-pradesh' && (
           <a
