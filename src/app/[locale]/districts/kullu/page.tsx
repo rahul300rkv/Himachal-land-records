@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       ? 'कुल्लू जमाबंदी और भू-नक्शा | तहसील, गाँव व सर्किल रेट'
       : 'Kullu Jamabandi Nakal & BhuNaksha Map Online (2026 Guide)',
     description: hi
-      ? 'कुल्लू की 5 तहसीलों और 2 उप-तहसीलों की जानकारी, भू-नक्शा डिजिटलीकरण के दिनांकित आँकड़े और जमाबंदी व सर्किल रेट के आधिकारिक लिंक।'
+      ? 'कुल्लू की 7 तहसीलों और 2 उप-तहसीलों की जानकारी, भू-नक्शा डिजिटलीकरण के दिनांकित आँकड़े और जमाबंदी व सर्किल रेट के आधिकारिक लिंक।'
       : 'Check Kullu district Jamabandi Nakal, Shajra Nasb, BhuNaksha cadastral maps, and NGDRS circle rates across 7 tehsils, 2 sub-tehsils and 5 subdivisions in Himachal Pradesh.',
   });
 }
@@ -36,7 +36,7 @@ export default async function KulluDistrictPage({ params }: Props) {
   setRequestLocale(locale as Locale);
   const hi = locale === 'hi';
   const t = (en: string, hindi: string) => hi ? hindi : en;
-  const reviewed = '15 December 2026';
+  const reviewed = '16 December 2026';
 
   const breadcrumbTrail = [
     { name: t('Home', 'होम'), href: '/' },
@@ -53,7 +53,7 @@ export default async function KulluDistrictPage({ params }: Props) {
     '@type': 'WebPage',
     name: t('Kullu Jamabandi and BhuNaksha', 'कुल्लू जमाबंदी और भू-नक्शा'),
     description,
-    dateModified: '2026-12-15',
+    dateModified: '2026-12-16',
     inLanguage: hi ? 'hi-IN' : 'en-IN',
     about: {
       '@type': 'AdministrativeArea',
