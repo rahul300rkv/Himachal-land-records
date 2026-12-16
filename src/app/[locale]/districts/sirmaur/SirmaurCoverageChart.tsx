@@ -71,7 +71,7 @@ export function SirmaurCoverageChart({ locale }: { locale: string }) {
           ref={canvasRef}
           role="img"
           aria-label={hindi
-            ? 'डिजिटलीकरण चार्ट: 1,348 गाँवों में से 388 जियोरेफरेंस हैं, 13 डिजिटाइज़ लेकिन जियोरेफरेंस नहीं हैं और 946 डिजिटाइज़ नहीं हैं। कुल 401 गाँव डिजिटाइज़ हैं (29.75%)।'
+            ? 'डिजिटलीकरण चार्ट: 1,348 गाँवों में से 388 जियोरेफरेंस हैं, 13 डिजिटाइज़ लेकिन जियोरेफरेंस नहीं हैं और 947 डिजिटाइज़ नहीं हैं। कुल 401 गाँव डिजिटाइज़ हैं (29.75%)।'
             : 'Digitisation chart: of 1,348 villages, 388 are digitised and georeferenced, 13 are digitised but not georeferenced, and 947 are not digitised. In total, 401 villages are digitised (29.75%).'}
         />
         <div className="pointer-events-none absolute inset-x-0 top-[34%] text-center">
