@@ -101,12 +101,10 @@ export const BLOG_GUIDES: BlogGuide[] = [
     ],
     takeaway: { en: 'A reliable reading moves from record identity to Khewat ownership, Khatauni possession, Khasra parcel, area and class, and finally remarks. All of those elements must agree with the registered chain, map and site inspection. Any mismatch is a reason to investigate before money moves—not something to “correct later” after registration.', hi: 'विश्वसनीय जाँच क्रम है: अभिलेख पहचान, खेवट स्वामित्व, खतौनी कब्जा, खसरा भूखंड, क्षेत्रफल/किस्म और अंत में टिप्पणी। इन्हें पंजीकृत डीड, नक्शे और मौके की जाँच से मेल खाना चाहिए। असंगति हो तो भुगतान से पहले समाधान लें।' },
     sources: [
-      { label: 'Himachal Pradesh Gazette: notified Jamabandi format dated 19 May 2025 (published 23 May 2025)', url: 'https://rajpatrahimachal.nic.in/OPENFILE1.aspx?ID=39%2FGAZETTE%2F2025-23%2F05%2F2025+&etype=SPECIAL' },
-      { label: 'Himachal Pradesh Gazette: updated Jamabandi copies through e-District, notification dated 5 September 2025', url: 'https://rajpatrahimachal.nic.in/OPENFILE1.aspx?ID=124%2FGAZETTE%2F2025-09%2F09%2F2025+&etype=SPECIAL' },
-      { label: 'Official HimBhoomi Jamabandi format and sample nakal', url: 'https://himbhoomilmk.nic.in/viewNakal.aspx' },
-      { label: 'HimBhoomi public land records', url: 'https://himbhoomilmk.nic.in/viewlandrecords.aspx' },
-      { label: 'Himachal Pradesh Revenue Department', url: 'https://himachal.nic.in/revenue' },
-    ],
+        { label: 'Himachal Pradesh Gazette: notified Jamabandi format dated 19 May 2025 (published 23 May 2025)', url: 'https://rajpatrahimachal.nic.in/OPENFILE1.aspx?ID=39%2FGAZETTE%2F2025-23%2F05%2F2025+&etype=SPECIAL' },
+        { label: 'Official HimBhoomi Jamabandi format and sample nakal', url: 'https://himbhoomilmk.nic.in/viewNakal.aspx' },
+        { label: 'HimBhoomi public land records', url: 'https://himbhoomilmk.nic.in/viewlandrecords.aspx' }
+      ],
   },
   {
     slug: 'section-118-permission-himachal-land-buyers',
@@ -358,14 +356,10 @@ export const BLOG_GUIDES: BlogGuide[] = [
       hi: 'धारा 118 को सामान्य चेकबॉक्स नहीं, बल्कि विशेष लेन-देन की कानूनी शर्त मानें। तय करें कि खरीदार कृषक है या नहीं, हस्तांतरण का वर्गीकरण करें, उसे वैधानिक अपवादों पर परखें, कोई अपवाद लागू न हो तो फॉर्म LR-XIV पर आवेदन करें, आदेश को भूमि और उद्देश्य से मिलाएँ, और एक वर्ष की पंजीकरण अवधि तथा तीन वर्ष की उपयोग-समय सीमा डायरी में दर्ज करें। 2025 का संशोधन विधेयक प्रवर समिति को भेजा गया था; 15 दिसंबर 2026 तक जाँचे गए आधिकारिक रिकॉर्ड में बाद की समिति रिपोर्ट या लागू संशोधन अधिनियम नहीं मिला। किसी प्रस्तावित बदलाव पर भरोसा करने से पहले राजपत्र और लेन-देन से जुड़ी कानूनी स्थिति की पुष्टि करें।',
     },
     sources: [
-      { label: 'Himachal Pradesh Tenancy and Land Reforms Act, 1972 — India Code text', url: 'https://www.indiacode.nic.in/bitstream/123456789/5723/1/the_himachal_pradesh_tenancy_and_land_reforms_act%2C_1972.pdf' },
-      { label: 'Government Section 118 compendium (section, Rules and instructions up to 2012)', url: 'https://himachal.nic.in/WriteReadData/l892s/13_l892s/3618435Section118-Compendium.pdf' },
-      { label: 'Himachal Pradesh Tenancy and Land Reforms (Amendment) Act, 2022 (Act No. 3 of 2023): Section 118 utilisation-period amendment, official Gazette', url: 'https://rajpatra.hp.gov.in/openFile.aspx?etype=Notice&id=40621' },
-      { label: 'Government guidelines for Section 118 permission cases, dated 2 November 2023', url: 'https://dms.hp.gov.in/ViewPDF.aspx?fn=ubJmqS1dbV0hHH8eeIo%2FckLS8oVDu%2BotbRHB%2BTniNDISxMEgoMctWzzeF%2BWWRhRy&ot=2LiD6ggCMIp9mzvYCQJmrg%3D%3D' },
-      { label: 'H.P. Tenancy and Land Reforms (Amendment) Bill, 2025 (official Gazette copy)', url: 'https://rajpatrahimachal.nic.in/OPENFILE1.aspx?ID=192%2FGAZETTE%2F2025-04%2F12%2F2025+&etype=SPECIAL' },
-      { label: 'Himachal Pradesh Vidhan Sabha proceedings and bill status (Winter Session 2025)', url: 'https://cms.neva.gov.in/NeVA/HPVS/FileStructures/Notices/a0767087-defd-469f-a74d-572b88468f7a.pdf' },
-      { label: 'Himachal Pradesh Single Window portal', url: 'https://emerginghimachal.hp.gov.in/' },
-    ],
+        { label: 'Himachal Pradesh Tenancy and Land Reforms Act, 1972 — India Code text', url: 'https://www.indiacode.nic.in/bitstream/123456789/5723/1/the_himachal_pradesh_tenancy_and_land_reforms_act%2C_1972.pdf' },
+        { label: 'Himachal Pradesh Tenancy and Land Reforms (Amendment) Act, 2022 (Act No. 3 of 2023): Section 118 utilisation-period amendment, official Gazette', url: 'https://rajpatra.hp.gov.in/openFile.aspx?etype=Notice&id=40621' },
+        { label: 'Government guidelines for Section 118 permission cases, dated 2 November 2023', url: 'https://dms.hp.gov.in/ViewPDF.aspx?fn=ubJmqS1dbV0hHH8eeIo%2FckLS8oVDu%2BotbRHB%2BTniNDISxMEgoMctWzzeF%2BWWRhRy&ot=2LiD6ggCMIp9mzvYCQJmrg%3D%3D' }
+      ],
   },
   {
     slug: 'tatima-plot-map-boundary-access-check',
@@ -386,10 +380,10 @@ export const BLOG_GUIDES: BlogGuide[] = [
     ],
    takeaway: { en: 'The safest map review uses three layers: the Jamabandi identifies recorded rights and parcel numbers, the official Musavi/Tatima or <a href="/en/map" class="takeaway-link">BhuNaksha view</a> helps interpret the parcel’s mapped relationship to neighbours, and formal Nishandehi resolves the field-boundary question through the competent revenue process. A Tatima is not, by itself, the final demarcation order. Add a separate legal-access investigation and planning review. Do not release substantial payment merely because the seller\'s pins, fence or phone map appear convincing.', hi: 'सुरक्षित जाँच की तीन परतें हैं: जमाबंदी दर्ज अधिकार और खसरा पहचानती है, आधिकारिक मुसावी/ततीमा या <a href="/hi/map" class="takeaway-link">भू-नक्शा दृश्य</a> पड़ोसी भूखंडों के साथ नक्शे का संबंध समझाता है, और सक्षम राजस्व प्रक्रिया से औपचारिक निशानदेही मौके की सीमा पर निर्णय देती है। ततीमा अपने-आप अंतिम निशानदेही आदेश नहीं है। रास्ते और नियोजन की अलग जाँच जोड़ें। केवल खूंटी, बाड़ या फोन नक्शे पर बड़ा भुगतान न करें।' },
     sources: [
-      { label: 'BhuNaksha Himachal Pradesh', url: 'https://bhunakshahp.nic.in/home/' },
-      { label: 'Himachal Pradesh Revenue Department: map availability and digitisation status', url: 'https://himachal.nic.in/revenue' },
-      { label: 'H.P. Land Records Manual, Chapter 10: demarcation, field report and Tatima in disputed cases (2012 notification)', url: 'https://rajpatrahimachal.nic.in/openFile.aspx?etype=Notice&id=13687' },
-    ],
+        { label: 'BhuNaksha Himachal Pradesh', url: 'https://bhunakshahp.nic.in/home/' },
+        { label: 'Himachal Pradesh Revenue Department: map availability and digitisation status', url: 'https://himachal.nic.in/revenue' },
+        { label: 'H.P. Land Records Manual, Chapter 10: demarcation, field report and Tatima in disputed cases (2012 notification)', url: 'https://rajpatrahimachal.nic.in/openFile.aspx?etype=Notice&id=13687' }
+      ],
   },
 {
           slug: 'himachal-land-mutation-intkal-guide',
@@ -433,16 +427,10 @@ export const BLOG_GUIDES: BlogGuide[] = [
           ],
           takeaway: { en: 'Mutation (Intkal) is the revenue process that updates Jamabandi after a change in land rights. It is separate from registration and does not create title. Always verify the mutation has been completed and reflected in the current Jamabandi. Check the updated Jamabandi on HimBhoomi or obtain a certified nakal. For due diligence, also review the mutation history, Section 118 applicability, and boundary records.', hi: 'इंतकाल (म्यूटेशन) वह राजस्व प्रक्रिया है जो भूमि अधिकारों में परिवर्तन के बाद जमाबंदी अद्यतन करती है। यह पंजीकरण से अलग है और शीर्षक सृजित नहीं करती। हमेशा सत्यापित करें कि इंतकाल पूरा हो चुका है और वर्तमान जमाबंदी में प्रतिबिंबित हो रहा है। हिमभूमि पर अद्यतन जमाबंदी जांचें या प्रमाणित नकल प्राप्त करें। उचित जांच के लिए इंतकाल इतिहास, धारा 118 प्रयोज्यता, और सीमा रिकॉर्ड की भी समीक्षा करें।' },
           sources: [
-                    { label: 'HimBhoomi Land Records Portal', url: 'https://himbhoomilmk.nic.in/viewlandrecords.aspx' },
-            { label: 'H.P. Land Revenue Act, 1954', url: 'https://himachal.nic.in/WriteReadData/l892s/13_l892s/3618435HPLandRevenueAct1954.pdf' },
-            { label: 'Revenue Department notification dated 12 June 2023: revised mutation fee schedule under Section 39(1) (official PDF)', url: 'https://rms.hp.gov.in/FeeChart.pdf' },
-      { label: 'Himachal Pradesh Revenue Officers’ Procedure and Village Officers Rules, 2025 (final Gazette, 27 April 2026), rules 45–49 and Forms VII–VIII', url: 'https://rajpatra.hp.gov.in/OPENFILE1.aspx?ID=19%2FGAZETTE%2F2026-27%2F04%2F2026+&etype=SPECIAL' },
-            { label: 'MEGH citizen services: online mutation request, request dashboard and scheduled field visits', url: 'https://ehimbhoomi.nic.in/' },
-            { label: 'Online mutation application – District Una, Government of Himachal Pradesh', url: 'https://hpuna.nic.in/service/apply-for-mutation-of-land/' },
-            { label: 'Revenue Department notification amending the H.P. Land Records Manual, 9 January 2012 (supplementary procedural reference)', url: 'https://himachal.nic.in/WriteReadData/l892s/13_l892s/1661490343.pdf' },
-            { label: 'H.P. Tenancy and Land Reforms Act, 1972', url: 'https://emerginghimachal.hp.gov.in/themes/backend/uploads/landreformAct1972.pdf' },
-           
-          ],
+        { label: 'HimBhoomi Land Records Portal', url: 'https://himbhoomilmk.nic.in/viewlandrecords.aspx' },
+        { label: 'Revenue Department notification dated 12 June 2023: revised mutation fee schedule under Section 39(1) (official PDF)', url: 'https://rms.hp.gov.in/FeeChart.pdf' },
+        { label: 'Himachal Pradesh Revenue Officers’ Procedure and Village Officers Rules, 2025 (final Gazette, 27 April 2026), rules 45–49 and Forms VII–VIII', url: 'https://rajpatra.hp.gov.in/OPENFILE1.aspx?ID=19%2FGAZETTE%2F2026-27%2F04%2F2026+&etype=SPECIAL' }
+      ],
         },
   {
     slug: 'land-registry-vs-mutation-himachal-pradesh',
@@ -606,12 +594,10 @@ export const BLOG_GUIDES: BlogGuide[] = [
       hi: 'पंजीकृत बिक्री विलेख और अद्यतन राजस्व अभिलेख के काम अलग हैं, इसलिए दोनों जाँचें। किसी भी लेन-देन से पहले विक्रेता के अधिकार, भूमि की पहचान, लागू प्रतिबंध और नवीनतम राजस्व अभिलेख की पुष्टि करें। राजस्व पक्ष के लिए हमारी <a href="/hi/blog/himachal-land-mutation-intkal-guide" class="takeaway-link">संपूर्ण इंतकाल मार्गदर्शिका</a> देखें।',
     },
     sources: [
-      { label: 'Himachal Pradesh Revenue Department', url: 'https://himachal.nic.in/revenue' },
-      { label: 'Revenue Department notification amending the H.P. Land Records Manual, 9 January 2012 (mutation entry and documents)', url: 'https://himachal.nic.in/WriteReadData/l892s/13_l892s/1661490343.pdf' },
-      { label: 'HimBhoomi public land records', url: 'https://himbhoomilmk.nic.in/viewlandrecords.aspx' },
-      { label: 'Himachal Pradesh Revenue Management System', url: 'https://rms.hp.gov.in/' },
-      { label: 'Himachal Pradesh e-District Services', url: 'https://himseva.hp.gov.in/pages/staticSite/edistrict.xhtml' },
-    ],
+        { label: 'Himachal Pradesh Revenue Department', url: 'https://himachal.nic.in/revenue' },
+        { label: 'Revenue Department notification amending the H.P. Land Records Manual, 9 January 2012 (mutation entry and documents)', url: 'https://himachal.nic.in/WriteReadData/l892s/13_l892s/1661490343.pdf' },
+        { label: 'HimBhoomi public land records', url: 'https://himbhoomilmk.nic.in/viewlandrecords.aspx' }
+      ],
   },
   {
     slug: 'land-demarcation-nishandehi-himachal-pradesh',
@@ -858,16 +844,10 @@ export const BLOG_GUIDES: BlogGuide[] = [
       { href: '/en/check', label: { en: 'Review a downloaded Jamabandi PDF', hi: 'डाउनलोड की गई जमाबंदी PDF की जाँच करें' } },
     ],
     sources: [
-      { label: 'eHimbhoomi online demarcation request', url: 'https://ehimbhoomi.nic.in/Demarcation/frmOnlineDemReq.aspx' },
-      { label: 'District Una: Apply for demarcation of land', url: 'https://hpuna.nic.in/service/apply-for-demarcation-of-land/' },
-      { label: 'Revenue Department MEGH-Demarcation procedure and checklist (PDF)', url: 'https://emerginghimachal.hp.gov.in/themes/backend/uploads/notification/Notification/new/dem.pdf' },
-      { label: 'Revenue Department instructions dated 5 November 2020: online MEGH demarcation tracking and acknowledgement number', url: 'https://dms.hp.gov.in/ViewPDF.aspx?fn=WbpfMTkuAyAY4kyXzlgAS2Cv3kri33mcaBqUf4iDbm936E7LP5LoqfSupWIb9sAE&ot=2LiD6ggCMIp9mzvYCQJmrg%3D%3D' },
-      { label: 'MEGH citizen services homepage: Demarcation, Jamabandi, BhuNaksha and map digitisation status', url: 'https://ehimbhoomi.nic.in/' },
-      { label: 'H.P. Land Records Manual: demarcation chapter notification (PDF)', url: 'https://rajpatrahimachal.nic.in/openFile.aspx?etype=Notice&id=13687' },
-      { label: 'Himachal Pradesh Land Revenue (Amendment) Act, 2023: Section 107 boundary-demarcation timeline (official Gazette)', url: 'https://rajpatrahimachal.nic.in/OPENFILE1.aspx?ID=191%2FGAZETTE%2F2023-15%2F12%2F2023+&etype=SPECIAL' },
-      { label: 'Himachal Pradesh Land Code, Volume I (2023): consolidated Revenue Acts, Rules and instructions', url: 'https://himachal.nic.in/WriteReadData/l892s/13_l892s/1709276047.pdf' },
-      { label: 'Himachal Pradesh Revenue Department', url: 'https://himachal.nic.in/revenue' },
-    ],
+        { label: 'eHimbhoomi online demarcation request', url: 'https://ehimbhoomi.nic.in/Demarcation/frmOnlineDemReq.aspx' },
+        { label: 'Revenue Department MEGH-Demarcation procedure and checklist (PDF)', url: 'https://emerginghimachal.hp.gov.in/themes/backend/uploads/notification/Notification/new/dem.pdf' },
+        { label: 'Himachal Pradesh Land Revenue (Amendment) Act, 2023: Section 107 boundary-demarcation timeline (official Gazette)', url: 'https://rajpatrahimachal.nic.in/OPENFILE1.aspx?ID=191%2FGAZETTE%2F2023-15%2F12%2F2023+&etype=SPECIAL' }
+      ],
   },
   {
     slug: 'stamp-duty-registration-charges-himachal-pradesh-2026',
@@ -1102,10 +1082,9 @@ export const BLOG_GUIDES: BlogGuide[] = [
       hi: '2026 की अनुसूची में आँका गया मूल्य, खरीदार श्रेणी और एक वर्ष का जुड़े विलेखों का नियम, ये तीन बातें आपका स्टाम्प शुल्क तय करती हैं, और सीमा के पास थोड़ा बदलाव भी बिल को लाखों रुपये से बदल सकता है। <a href="/hi/stamp-duty-calculator" class="takeaway-link">स्टाम्प शुल्क कैलकुलेटर</a> में अनुमान निकालें, मूल्यांकन, पंजीकरण शुल्क और किसी अधिभार की पुष्टि उप-पंजीयक से कराएँ, और फिर देखें कि पंजीकरण के बाद इंतकाल हुआ या नहीं।',
     },
     sources: [
-      { label: 'Himachal Pradesh e-Gazette: Act No. 17 of 2026, Schedule I-A', url: 'https://rajpatra.hp.gov.in/OPENFILE1.aspx?ID=52317+&etype=NSPECIAL' },
-      { label: 'Himachal Pradesh Gazette: Revenue Department registration-fee notification dated 12 January 2012', url: 'https://rajpatrahimachal.nic.in/OPENFILE1.aspx?ID=219%2FGAZETTE%2F2012-27%2F01%2F2012&etype=SPECIAL' },
-      { label: 'Himachal Pradesh Revenue Department', url: 'https://himachal.nic.in/revenue' },
-    ],
+        { label: 'Himachal Pradesh e-Gazette: Act No. 17 of 2026, Schedule I-A', url: 'https://rajpatra.hp.gov.in/OPENFILE1.aspx?ID=52317+&etype=NSPECIAL' },
+        { label: 'Himachal Pradesh Gazette: Revenue Department registration-fee notification dated 12 January 2012', url: 'https://rajpatrahimachal.nic.in/OPENFILE1.aspx?ID=219%2FGAZETTE%2F2012-27%2F01%2F2012&etype=SPECIAL' }
+      ],
   },
 
   {
@@ -1237,14 +1216,10 @@ export const BLOG_GUIDES: BlogGuide[] = [
       { href: '/check', label: { en: 'Review a Jamabandi PDF', hi: 'जमाबंदी PDF की समीक्षा करें' } },
     ],
     sources: [
-      { label: 'Himachal Pradesh Revenue Department: land records, receipt lookup and digitisation status', url: 'https://himachal.nic.in/revenue' },
-      { label: 'Himachal Pradesh Gazette, 5 September 2025: legal validity and service charges for Jamabandi copies', url: 'https://rajpatrahimachal.nic.in/OPENFILE1.aspx?ID=124%2FGAZETTE%2F2025-09%2F09%2F2025+&etype=SPECIAL' },
-      { label: 'eHimBhoomi Citizen Services', url: 'https://trainingehimbhoomi.hp.gov.in/citizen' },
-      { label: 'mHimBhoomi app information (NIC Himachal Pradesh)', url: 'https://mobileappshp.nic.in/assets/pdf/mobile-app-privacy-policy/mHimBhoomi.html' },
-      { label: 'eHimBhoomi Citizen Services', url: 'https://rms.hp.gov.in/citizenservices.aspx' },
-      { label: 'HimBhoomi public land records', url: 'https://himbhoomilmk.nic.in/viewlandrecords.aspx' },
-      { label: 'BhuNaksha HP', url: 'https://bhunakshahp.nic.in/' },
-    ],
+        { label: 'Himachal Pradesh Revenue Department: land records, receipt lookup and digitisation status', url: 'https://himachal.nic.in/revenue' },
+        { label: 'Himachal Pradesh Gazette, 5 September 2025: legal validity and service charges for Jamabandi copies', url: 'https://rajpatrahimachal.nic.in/OPENFILE1.aspx?ID=124%2FGAZETTE%2F2025-09%2F09%2F2025+&etype=SPECIAL' },
+        { label: 'HimBhoomi public land records', url: 'https://himbhoomilmk.nic.in/viewlandrecords.aspx' }
+      ],
   },
 ];
 
