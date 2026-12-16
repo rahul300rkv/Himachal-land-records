@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       : 'Lahaul & Spiti Jamabandi Nakal & BhuNaksha Map Online (2026 Guide)',
     description: hi
       ? 'लाहौल एवं स्पीति की 5 तहसीलों और 2 उप-तहसीलों की जानकारी, भू-नक्शा डिजिटलीकरण के दिनांकित आँकड़े और जमाबंदी व सर्किल रेट के आधिकारिक लिंक।'
-      : 'Check Lahaul & Spiti district Jamabandi Nakal, Shajra Nasb, BhuNaksha cadastral maps, and NGDRS circle rates across 7 tehsils, 2 sub-tehsils and 5 subdivisions in Himachal Pradesh.',
+      : 'Check Lahaul & Spiti district Jamabandi Nakal, Shajra Nasb, BhuNaksha cadastral maps, and NGDRS circle rates across 2 tehsils, 2 sub-tehsils and 3 subdivisions in Himachal Pradesh.',
   });
 }
 
