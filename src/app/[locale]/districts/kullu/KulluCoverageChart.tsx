@@ -100,7 +100,7 @@ export function KulluCoverageChart({ locale }: { locale: string }) {
         <canvas
           ref={canvasRef}
           role="img"
-          aria-label={hindi ? 'डिजिटलीकरण चार्ट: 521 में से 437 राजस्व गाँव डिजिटाइज़ हैं और 84 डिजिटाइज़ नहीं हैं। साथ के आँकड़ों में 358 जियोरेफरेंस और 79 डिजिटाइज़ लेकिन जियोरेफरेंस नहीं किए गए गाँव शामिल हैं।' : 'Digitisation chart: 437 of 521 revenue villages are digitised and 128 are not. The accompanying figures show 358 georeferenced villages and 79 digitised but not georeferenced villages.'}
+          aria-label={hindi ? 'डिजिटलीकरण चार्ट: 521 में से 437 राजस्व गाँव डिजिटाइज़ हैं और 84 डिजिटाइज़ नहीं हैं। साथ के आँकड़ों में 358 जियोरेफरेंस और 79 डिजिटाइज़ लेकिन जियोरेफरेंस नहीं किए गए गाँव शामिल हैं।' : 'Digitisation chart: of 521 dashboard villages, 358 are georeferenced, 79 are digitised but not georeferenced, and 84 are not digitised. In total, 437 villages are digitised (83.88%).'}
         />
         <div className="pointer-events-none absolute inset-x-0 top-[34%] text-center">
           <strong className="block text-3xl font-bold text-[#123b2a]">83.88%</strong>
@@ -108,7 +108,7 @@ export function KulluCoverageChart({ locale }: { locale: string }) {
         </div>
       </div>
       <p className="mt-2 text-center text-sm font-medium text-slate-700">
-        {hindi ? '660 राजस्व गाँवों में से 358 जियोरेफरेंस हैं, 79 डिजिटाइज़ लेकिन जियोरेफरेंस नहीं हैं और 84 डिजिटाइज़ नहीं हैं।' : 'Of 521 dashboard villages, 510 are georeferenced, 22 are digitised but not georeferenced, and 84 are not digitised.'}
+        {hindi ? '521 डैशबोर्ड गाँवों में से 358 जियोरेफरेंस हैं, 79 डिजिटाइज़ लेकिन जियोरेफरेंस नहीं हैं और 84 डिजिटाइज़ नहीं हैं। कुल 437 गाँव डिजिटाइज़ हैं (83.88%)।' : 'Of 521 dashboard villages, 358 are georeferenced, 79 are digitised but not georeferenced, and 84 are not digitised. In total, 437 villages are digitised (83.88%).'}
       </p>
     </>
   );

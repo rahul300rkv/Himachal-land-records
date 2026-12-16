@@ -290,10 +290,10 @@ export default async function MandiDistrictPage({ params }: Props) {
           </div>
         </section>
 
-        <section className="mt-12" aria-labelledby="mandi-regions">
+        <section className="mt-12" aria-labelledby="mandi-revenue-context">
           <div className="mb-5">
             <p className="text-sm font-semibold uppercase tracking-[.14em] text-primary">{t('Mandi district profile', 'मंडी जिले की भौगोलिक और प्रशासनिक पहचान')}</p>
-            <h2 id="mandi-regions" className="mt-2 text-2xl font-semibold sm:text-3xl">{t('Mandi: why the revenue location matters', 'मंडी: राजस्व स्थान की सही पहचान क्यों ज़रूरी है')}</h2>
+            <h2 id="mandi-revenue-context" className="mt-2 text-2xl font-semibold sm:text-3xl">{t('Mandi: why the revenue location matters', 'मंडी: राजस्व स्थान की सही पहचान क्यों ज़रूरी है')}</h2>
             <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">{t('Mandi, known as Chhoti Kashi, includes the Beas valley, the agricultural Balh Valley and remote hill settlements in the Seraj and Janjehli areas. A nearby town, valley or river name is not enough to identify the revenue village or tehsil recorded in a land document.', 'छोटी काशी के नाम से प्रसिद्ध मंडी जिले में ब्यास घाटी, कृषि प्रधान बल्ह घाटी और सराज तथा जंजैहली के दूरस्थ पहाड़ी क्षेत्र शामिल हैं। किसी नज़दीकी कस्बे, घाटी या नदी का नाम भूमि दस्तावेज़ में दर्ज राजस्व गाँव या तहसील की पहचान के लिए पर्याप्त नहीं है।')}</p>
           </div>
           <div className="grid gap-4 md:grid-cols-2">

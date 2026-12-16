@@ -290,10 +290,10 @@ export default async function BilaspurDistrictPage({ params }: Props) {
           </div>
         </section>
 
-        <section className="mt-12" aria-labelledby="bilaspur-regions">
+        <section className="mt-12" aria-labelledby="bilaspur-revenue-context">
           <div className="mb-5">
             <p className="text-sm font-semibold uppercase tracking-[.14em] text-primary">{t('DISTRICT PROFILE', 'जिला परिचय')}</p>
-            <h2 id="bilaspur-regions" className="mt-2 text-2xl font-semibold sm:text-3xl">{t('Bilaspur: why the revenue location matters', 'बिलासपुर: राजस्व स्थान की सही पहचान क्यों ज़रूरी है')}</h2>
+            <h2 id="bilaspur-revenue-context" className="mt-2 text-2xl font-semibold sm:text-3xl">{t('Bilaspur: why the revenue location matters', 'बिलासपुर: राजस्व स्थान की सही पहचान क्यों ज़रूरी है')}</h2>
             <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">{t('Bilaspur district lies in the Sutlej valley and is shaped by the Gobind Sagar reservoir and surrounding outer hills. Familiar names such as the reservoir, Bhakra, Naina Devi or a nearby market are useful location clues, but they are not substitutes for the revenue village and tehsil recorded in a Jamabandi.', 'बिलासपुर जिला सतलुज घाटी और गोबिंद सागर जलाशय के आसपास की बाहरी पहाड़ियों में स्थित है। गोबिंद सागर, भाखड़ा, नैना देवी या किसी नज़दीकी बाज़ार जैसे परिचित नाम स्थान का संकेत दे सकते हैं, लेकिन जमाबंदी में दर्ज राजस्व गाँव और तहसील का विकल्प नहीं हैं।')}</p>
           </div>
           <div className="grid gap-4 md:grid-cols-2">

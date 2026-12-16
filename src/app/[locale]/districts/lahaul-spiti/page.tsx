@@ -290,10 +290,10 @@ export default async function LahaulSpitiDistrictPage({ params }: Props) {
           </div>
         </section>
 
-        <section className="mt-12" aria-labelledby="lahaul-spiti-regions">
+        <section className="mt-12" aria-labelledby="lahaul-spiti-revenue-context">
           <div className="mb-5">
             <p className="text-sm font-semibold uppercase tracking-[.14em] text-primary">{t('Two distinct high-altitude regions', 'दो विशिष्ट उच्च पर्वतीय क्षेत्र')}</p>
-            <h2 id="lahaul-spiti-regions" className="mt-2 text-2xl font-semibold sm:text-3xl">{t('Lahaul and Spiti: why the revenue location matters', 'लाहौल और स्पीति: राजस्व स्थान की सही पहचान क्यों ज़रूरी है')}</h2>
+            <h2 id="lahaul-spiti-revenue-context" className="mt-2 text-2xl font-semibold sm:text-3xl">{t('Lahaul and Spiti: why the revenue location matters', 'लाहौल और स्पीति: राजस्व स्थान की सही पहचान क्यों ज़रूरी है')}</h2>
             <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">{t('The district combines two geographically distinct valleys. A place name, nearby settlement or travel route is not enough to identify the revenue village or tehsil recorded in a land document.', 'इस जिले में भौगोलिक रूप से अलग दो घाटियाँ शामिल हैं। किसी स्थान का नाम, नज़दीकी बस्ती या यात्रा मार्ग भूमि दस्तावेज़ में दर्ज राजस्व गाँव या तहसील की पहचान के लिए पर्याप्त नहीं है।')}</p>
           </div>
           <div className="grid gap-4 md:grid-cols-2">
