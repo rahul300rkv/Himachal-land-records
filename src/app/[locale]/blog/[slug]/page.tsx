@@ -66,12 +66,14 @@ const TABLE_HEADERS: Record<Lang, string[]> = {
 
 /* ---------- section renderer ---------- */
 
-function renderSectionContent(language: Lang, locale: string, section: Section) {
+function renderSectionContent(language: Lang, locale: string, section: Section, compactBullets = false) {
   const items = section.list?.[language] ?? [];
   const faq = isFaqSection(section);
   const hasTable = !faq && items.length > 0 && items.every((item) => item.includes('|'));
   const faqItems = faq ? parseFaq(items) : [];
   const showFaq = faq && faqItems.length > 0;
+  const bodySentences = section.body[language].trim().split(/(?<=[.!?।])\\s+/).filter(Boolean);
+  const useBodyBullets = compactBullets && !faq && bodySentences.length >= 4;
 
   return (
     <div className="space-y-5">
@@ -81,11 +83,19 @@ function renderSectionContent(language: Lang, locale: string, section: Section) 
           {section.citation[language]}
         </p>
       )}
-      <div className="max-w-3xl space-y-3 text-base leading-8 text-foreground/80">
-        {splitIntoReadingParagraphs(section.body[language]).map((paragraph, paragraphIndex) => (
-          <p key={paragraphIndex} className="leading-7">{paragraph}</p>
-        ))}
-      </div>
+      {useBodyBullets ? (
+        <ul className="max-w-3xl space-y-2.5 pl-5 text-base leading-7 text-foreground/80 marker:text-primary">
+          {bodySentences.map((sentence, sentenceIndex) => (
+            <li key={sentenceIndex} className="pl-1">{sentence}</li>
+          ))}
+        </ul>
+      ) : (
+        <div className="max-w-3xl space-y-3 text-base leading-8 text-foreground/80">
+          {splitIntoReadingParagraphs(section.body[language]).map((paragraph, paragraphIndex) => (
+            <p key={paragraphIndex} className="leading-7">{paragraph}</p>
+          ))}
+        </div>
+      )}
 
       {hasTable && (
         <div className="mt-4 overflow-x-auto">
@@ -385,9 +395,9 @@ export default async function GuidePage({ params }: Props) {
             </ul>
           )}
         </section>
-        <section className="mt-7 max-w-3xl border-t border-border/70 pt-5" aria-label={language === 'hi' ? 'पृष्ठभूमि' : 'Background'}>
-          <h2 className="text-lg font-semibold text-foreground">{language === 'hi' ? 'संदर्भ' : 'Background'}</h2>
-          <div className="mt-3 space-y-3 text-base leading-8 text-foreground/80">
+        <section className={slug === 'ehimbhoomi-himachal-land-records-guide' ? "mt-7 max-w-3xl rounded-2xl border border-primary/15 bg-muted/30 p-4 shadow-sm sm:p-5" : "mt-7 max-w-3xl border-t border-border/70 pt-5"} aria-label={language === 'hi' ? 'पृष्ठभूमि' : 'Background'}>
+          <h2 className="text-lg font-semibold text-foreground">{slug === 'ehimbhoomi-himachal-land-records-guide' ? (language === 'hi' ? 'eHimBhoomi एक नज़र में' : 'eHimBhoomi at a glance') : (language === 'hi' ? 'संदर्भ' : 'Background')}</h2>
+          <div className="mt-3 space-y-3 text-base leading-7 text-foreground/85">
             {splitIntoReadingParagraphs(guide.intro[language]).map((paragraph, paragraphIndex) => (
               <p key={paragraphIndex}>{paragraph}</p>
             ))}
@@ -513,7 +523,7 @@ export default async function GuidePage({ params }: Props) {
               <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent font-serif text-lg font-semibold text-accent-foreground ring-1 ring-inset ring-primary/10">
                 {index + 1}
               </span>
-              <div className="min-w-0 flex-1">{renderSectionContent(language, locale, section)}</div>
+              <div className="min-w-0 flex-1">{renderSectionContent(language, locale, section, slug === 'ehimbhoomi-himachal-land-records-guide')}</div>
             </div>
           </section>
           {slug === 'ehimbhoomi-himachal-land-records-guide' && index === 3 && guide.secondaryImage && (
