@@ -537,8 +537,8 @@
     "faq": {
       "title": "Frequently asked questions",
       "plotNumber": {
-        "question": "How do I view the Himachal Pradesh BhuNaksha map online?",
-        "answer": "Open the HimLand Check map tool, select the district, tehsil or sub-tehsil and revenue village shown in your Jamabandi, then enter the complete Khasra number, including a subdivision such as 128/2. The tool checks the available village parcel data and can open the corresponding report on the official Himachal Pradesh BhuNaksha portal. If no parcel is returned, confirm the location and map availability with the Patwari or Tehsil office."
+        "question": "How can I check Bhu Naksha HP online?",
+        "answer": "Select the district, tehsil or sub-tehsil and revenue village shown in your Jamabandi. Enter the complete Khasra number, including any subdivision, to check the available HP BhuNaksha map data and open the official plot report. If no parcel appears, confirm map availability with the Patwari or Tehsil office."
       },
       "openReport": {
         "question": "Where do I find the Khasra number and open its plot map?",
@@ -610,7 +610,7 @@
       "layerWarning": "Some map tiles could not be loaded. The map may be incomplete."
     },
     "metaTitle": "Bhu Naksha HP Map | Himachal Pradesh Khasra Map Search",
-    "metaDescription": "View the Bhu Naksha HP map and find available Himachal Pradesh Khasra parcels by district, tehsil and revenue village. Enter the full plot number, including subdivisions. Map coverage varies by village; a map does not prove ownership or legal boundaries."
+    "metaDescription": "Check Bhu Naksha Himachal Pradesh online. Find available HP Khasra plots by district, tehsil and village, then open the official map report. Coverage varies; the map does not prove ownership or legal boundaries."
   },
   "Guides": {
     "eyebrow": "Practical guides",
