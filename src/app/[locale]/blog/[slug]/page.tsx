@@ -377,6 +377,13 @@ export default async function GuidePage({ params }: Props) {
         <section className="mt-6 rounded-2xl border border-leaf/30 bg-accent/45 p-5 shadow-sm sm:p-6" aria-label={labels.quickAnswer}>
           <h2 className="flex items-center gap-2 text-base font-semibold text-foreground"><span aria-hidden="true" className="size-2 rounded-full bg-leaf" />{labels.quickAnswer}</h2>
           <p className="mt-2 max-w-3xl text-base leading-7 text-foreground/85">{guide.summary[language]}</p>
+          {slug === 'ehimbhoomi-himachal-land-records-guide' && (
+            <ul className="mt-3 flex flex-wrap gap-2 text-xs font-medium text-muted-foreground" aria-label={language === 'hi' ? 'इस गाइड के विषय' : 'Topics covered in this guide'}>
+              <li className="rounded-full border border-border bg-background/70 px-3 py-1">{language === 'hi' ? 'जमाबंदी' : 'Jamabandi'}</li>
+              <li className="rounded-full border border-border bg-background/70 px-3 py-1">BhuNaksha</li>
+              <li className="rounded-full border border-border bg-background/70 px-3 py-1">{language === 'hi' ? 'इंतकाल' : 'Mutation'}</li>
+            </ul>
+          )}
         </section>
         <section className="mt-7 max-w-3xl border-t border-border/70 pt-5" aria-label={language === 'hi' ? 'पृष्ठभूमि' : 'Background'}>
           <h2 className="text-lg font-semibold text-foreground">{language === 'hi' ? 'संदर्भ' : 'Background'}</h2>
