@@ -66,14 +66,13 @@ const TABLE_HEADERS: Record<Lang, string[]> = {
 
 /* ---------- section renderer ---------- */
 
-function renderSectionContent(language: Lang, locale: string, section: Section, compactBullets = false) {
+function renderSectionContent(language: Lang, locale: string, section: Section, isEhimBhoomi = false) {
   const items = section.list?.[language] ?? [];
   const faq = isFaqSection(section);
   const hasTable = !faq && items.length > 0 && items.every((item) => item.includes('|'));
   const faqItems = faq ? parseFaq(items) : [];
   const showFaq = faq && faqItems.length > 0;
-  const bodySentences = section.body[language].trim().split(/(?<=[.!?।])\s+/).filter(Boolean);
-  const useBodyBullets = compactBullets && !faq && bodySentences.length >= 4;
+
 
   return (
     <div className="space-y-5">
@@ -83,19 +82,11 @@ function renderSectionContent(language: Lang, locale: string, section: Section, 
           {section.citation[language]}
         </p>
       )}
-      {useBodyBullets ? (
-        <ul className="max-w-3xl space-y-2.5 pl-5 text-base leading-7 text-foreground/80 marker:text-primary">
-          {bodySentences.map((sentence, sentenceIndex) => (
-            <li key={sentenceIndex} className="pl-1">{sentence}</li>
-          ))}
-        </ul>
-      ) : (
-        <div className="max-w-3xl space-y-3 text-base leading-8 text-foreground/80">
-          {splitIntoReadingParagraphs(section.body[language]).map((paragraph, paragraphIndex) => (
-            <p key={paragraphIndex} className="leading-7">{paragraph}</p>
-          ))}
-        </div>
-      )}
+      <div className="max-w-3xl space-y-4 text-base leading-7 text-foreground/80">
+        {splitIntoReadingParagraphs(section.body[language]).map((paragraph, paragraphIndex) => (
+          <p key={paragraphIndex}>{paragraph}</p>
+        ))}
+      </div>
 
       {hasTable && (
         <div className="mt-4 overflow-x-auto">
@@ -153,17 +144,29 @@ function renderSectionContent(language: Lang, locale: string, section: Section, 
       )}
 
       {!hasTable && !showFaq && items.length > 0 && (
-        <ul className="mt-4 space-y-2 list-disc list-inside text-muted-foreground leading-relaxed sm:text-sm">
-          {items.map((item, itemIndex) => (
-            <li key={itemIndex}>{item}</li>
-          ))}
-        </ul>
+        isEhimBhoomi && section.title.en === 'A safer pre-purchase sequence' ? (
+          <ol className="mt-5 max-w-3xl space-y-3">
+            {items.map((item, itemIndex) => (
+              <li key={itemIndex} className="flex items-start gap-3 rounded-xl border border-primary/10 bg-muted/25 p-3.5 text-sm leading-6 text-foreground/80">
+                <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-semibold text-primary">{itemIndex + 1}</span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <ul className="mt-4 space-y-2 list-disc list-inside text-muted-foreground leading-relaxed sm:text-sm">
+            {items.map((item, itemIndex) => (
+              <li key={itemIndex}>{item}</li>
+            ))}
+          </ul>
+        )
       )}
 
       {section.note && (
-        <div className="mt-4 rounded-lg border border-amber-200 bg-amber-50/50 p-4">
-          <p className="text-sm leading-relaxed text-amber-900/90">{section.note[language]}</p>
-        </div>
+        <aside className={isEhimBhoomi ? "mt-5 flex max-w-3xl items-start gap-3 rounded-xl border border-amber-300/50 bg-amber-50/70 p-4 dark:border-amber-900/50 dark:bg-amber-950/20" : "mt-4 rounded-lg border border-amber-200 bg-amber-50/50 p-4"} role="note">
+          {isEhimBhoomi && <ShieldAlert className="mt-0.5 size-4 shrink-0 text-amber-700 dark:text-amber-400" aria-hidden="true" />}
+          <p className={isEhimBhoomi ? "text-sm leading-relaxed text-amber-950 dark:text-amber-100" : "text-sm leading-relaxed text-amber-900/90"}>{section.note[language]}</p>
+        </aside>
       )}
 
       {section.link && (() => {
