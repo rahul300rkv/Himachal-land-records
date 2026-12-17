@@ -597,7 +597,7 @@ export const BLOG_GUIDES: BlogGuide[] = [
     slug: 'land-demarcation-nishandehi-himachal-pradesh',
     image: '/images/himachal-valley.jpg',
     publishedAt: '2026-11-22T14:00:00+05:30',
-    updatedAt: '2026-12-16T14:00:00+05:30',
+    updatedAt: '2026-12-17T15:30:00+05:30',
     readTime: { en: '9 minute guide', hi: '9 मिनट की मार्गदर्शिका' },
     title: {
       en: 'Land Demarcation (Nishandehi) in Himachal Pradesh 2026: How to Apply Online, Fees, Documents and Status',
