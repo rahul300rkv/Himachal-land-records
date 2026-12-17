@@ -72,7 +72,7 @@ function renderSectionContent(language: Lang, locale: string, section: Section, 
   const hasTable = !faq && items.length > 0 && items.every((item) => item.includes('|'));
   const faqItems = faq ? parseFaq(items) : [];
   const showFaq = faq && faqItems.length > 0;
-  const bodySentences = section.body[language].trim().split(/(?<=[.!?।])\\s+/).filter(Boolean);
+  const bodySentences = section.body[language].trim().split(/(?<=[.!?।])\s+/).filter(Boolean);
   const useBodyBullets = compactBullets && !faq && bodySentences.length >= 4;
 
   return (
