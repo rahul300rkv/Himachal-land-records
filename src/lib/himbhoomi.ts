@@ -1,5 +1,8 @@
+// The NIC host serves the same public form over both protocols. Its TLS edge
+// has intermittently rejected Vercel serverless traffic, so use the working
+// HTTP endpoint on Vercel while retaining HTTPS for local development.
 const BASE_URL = process.env.HIMBHOOMI_BASE_URL
-  ?? 'https://himbhoomilmk.nic.in/';
+  ?? (process.env.VERCEL ? 'http://himbhoomilmk.nic.in/' : 'https://himbhoomilmk.nic.in/');
 const RECORDS_URL = new URL('viewlandrecords.aspx', BASE_URL).toString();
 const POSTBACK_SETTLE_MS = 500;
 const CAPTCHA_SETTLE_MS = 750;
