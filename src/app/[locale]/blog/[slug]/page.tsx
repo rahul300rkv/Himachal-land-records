@@ -33,14 +33,25 @@ function parseFaq(items: string[]) {
     .filter((x): x is { question: string; answer: string } => Boolean(x && x.answer));
 }
 
-/** Break long editorial copy into short, readable paragraphs without changing its wording. */
-function splitIntoReadingParagraphs(value: string) {
+/** Group complete sentences into compact editorial paragraphs without changing wording. */
+function splitIntoReadingParagraphs(value: string, maxWords = 42) {
   const sentences = value.trim().split(/(?<=[.!?।])\s+/).filter(Boolean);
-  if (sentences.length <= 2) return [value.trim()];
   const paragraphs: string[] = [];
-  for (let i = 0; i < sentences.length; i += 2) {
-    paragraphs.push(sentences.slice(i, i + 2).join(' '));
+  let current: string[] = [];
+  let currentWords = 0;
+
+  for (const sentence of sentences) {
+    const sentenceWords = sentence.split(/\s+/).length;
+    if (current.length > 0 && (current.length >= 2 || currentWords + sentenceWords > maxWords)) {
+      paragraphs.push(current.join(' '));
+      current = [];
+      currentWords = 0;
+    }
+    current.push(sentence);
+    currentWords += sentenceWords;
   }
+
+  if (current.length > 0) paragraphs.push(current.join(' '));
   return paragraphs;
 }
 
@@ -82,8 +93,8 @@ function renderSectionContent(language: Lang, locale: string, section: Section, 
           {section.citation[language]}
         </p>
       )}
-      <div className="max-w-3xl space-y-4 text-base leading-7 text-foreground/80">
-        {splitIntoReadingParagraphs(section.body[language]).map((paragraph, paragraphIndex) => (
+      <div className={isEhimBhoomi ? "max-w-[68ch] space-y-5 text-base leading-7 text-foreground/80" : "max-w-3xl space-y-4 text-base leading-7 text-foreground/80"}>
+        {(isEhimBhoomi ? splitIntoReadingParagraphs(section.body[language], 42) : [section.body[language]]).map((paragraph, paragraphIndex) => (
           <p key={paragraphIndex}>{paragraph}</p>
         ))}
       </div>
