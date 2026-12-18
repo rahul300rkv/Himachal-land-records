@@ -6,6 +6,7 @@ import { setRequestLocale } from 'next-intl/server';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { JamabandiWalkthrough } from '@/components/seo/JamabandiWalkthrough';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
+import { GuideReadingTools } from '@/components/blog/GuideReadingTools';
 import type { Locale } from '@/i18n/routing';
 import { BLOG_GUIDES, getBlogGuide, type BlogGuide } from '@/lib/blog-guides';
 import { pageMetadata } from '@/lib/seo';
@@ -93,7 +94,7 @@ function renderSectionContent(language: Lang, locale: string, section: Section, 
           {section.citation[language]}
         </p>
       )}
-      <div className={isEhimBhoomi ? "max-w-[68ch] space-y-5 text-base leading-7 text-foreground/80" : "max-w-3xl space-y-4 text-base leading-7 text-foreground/80"}>
+      <div className={isEhimBhoomi ? "max-w-[68ch] space-y-7 text-base leading-7 text-foreground/80" : "max-w-3xl space-y-4 text-base leading-7 text-foreground/80"}>
         {(isEhimBhoomi ? splitIntoReadingParagraphs(section.body[language], 42) : [section.body[language]]).map((paragraph, paragraphIndex) => (
           <p key={paragraphIndex}>{paragraph}</p>
         ))}
@@ -141,7 +142,7 @@ function renderSectionContent(language: Lang, locale: string, section: Section, 
       )}
 
       {showFaq && (
-        <div className="mt-4 space-y-3">
+        <div id="faq-section" className="mt-4 space-y-3">
           {faqItems.map((faqItem, i) => (
             <details key={i} className="group rounded-xl border bg-muted/20 px-4 py-4 transition-colors open:border-primary/20 open:bg-card open:shadow-sm">
               <summary className="flex cursor-pointer list-none items-start justify-between gap-3 font-semibold text-foreground [&::-webkit-details-marker]:hidden">
@@ -174,7 +175,7 @@ function renderSectionContent(language: Lang, locale: string, section: Section, 
       )}
 
       {section.note && (
-        <aside className={isEhimBhoomi ? "mt-5 flex max-w-3xl items-start gap-3 rounded-xl border border-amber-300/50 bg-amber-50/70 p-4 dark:border-amber-900/50 dark:bg-amber-950/20" : "mt-4 rounded-lg border border-amber-200 bg-amber-50/50 p-4"} role="note">
+        <aside className={isEhimBhoomi ? "mt-5 flex max-w-3xl items-start gap-3 rounded-xl border-l-4 border-amber-500 border-y border-r border-amber-300/50 bg-amber-50/70 p-5 sm:p-6 dark:border-amber-900/50 dark:bg-amber-950/20" : "mt-4 rounded-lg border border-amber-200 bg-amber-50/50 p-4"} role="note">
           {isEhimBhoomi && <ShieldAlert className="mt-0.5 size-4 shrink-0 text-amber-700 dark:text-amber-400" aria-hidden="true" />}
           <p className={isEhimBhoomi ? "text-sm leading-relaxed text-amber-950 dark:text-amber-100" : "text-sm leading-relaxed text-amber-900/90"}>{section.note[language]}</p>
         </aside>
@@ -187,9 +188,12 @@ function renderSectionContent(language: Lang, locale: string, section: Section, 
           <a
             href={href}
             {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-            className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
+            className={external
+              ? 'mt-3 inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground shadow-sm transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2'
+              : 'mt-3 inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-primary/25 bg-background px-4 py-2.5 text-sm font-semibold text-primary transition hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2'}
           >
-            {section.link.label[language]} →
+            {section.link.label[language]}
+            {external ? <ExternalLink className="size-4" aria-hidden="true" /> : <ArrowRight className="size-4" aria-hidden="true" />}
           </a>
         );
       })()}
@@ -249,6 +253,8 @@ export default async function GuidePage({ params }: Props) {
           disclaimer:
             'यह मार्गदर्शिका केवल सामान्य जानकारी के लिए है और कानूनी सलाह नहीं है। कानून और प्रक्रियाएँ बदल सकती हैं। किसी भी लेन-देन से पहले वर्तमान आधिकारिक पाठ की पुष्टि करें और योग्य हिमाचली संपत्ति वकील से सलाह लें।',
           faqJump: 'अक्सर पूछे जाने वाले प्रश्न',
+          progress: 'पढ़ने की प्रगति',
+          backToTop: 'ऊपर जाएँ',
           allGuides: 'सभी मार्गदर्शिकाएँ',
         }
       : {
@@ -268,6 +274,8 @@ export default async function GuidePage({ params }: Props) {
           disclaimer:
             'This guide is for general information only and is not legal advice. Laws and procedures change. Confirm the current official text and consult a qualified Himachal property lawyer before any transaction.',
           faqJump: 'Frequently asked questions',
+          progress: 'Reading progress',
+          backToTop: 'Back to top',
           allGuides: 'All guides',
         };
 
@@ -365,7 +373,7 @@ export default async function GuidePage({ params }: Props) {
     );
 
   return (
-    <article className="container max-w-5xl py-8 sm:py-12">
+    <article id="guide-top" className="container max-w-5xl py-8 sm:py-12">
       <JsonLd data={jsonLd} />
 
       {/* Breadcrumb */}
@@ -398,7 +406,7 @@ export default async function GuidePage({ params }: Props) {
           {language === 'hi' ? 'संपादकीय रूप से देखरेख' : 'Editorially maintained by'}{' '}
           <a href={`/${locale}/about`} className="font-semibold text-primary underline underline-offset-4">Renjit Kumar</a>
         </p>
-        <section className="mt-6 rounded-2xl border border-leaf/30 bg-accent/45 p-5 shadow-sm sm:p-6" aria-label={labels.quickAnswer}>
+        <section id="quick-answer" className="mt-6 rounded-2xl border border-leaf/30 bg-accent/45 p-5 shadow-sm sm:p-6" aria-label={labels.quickAnswer}>
           <h2 className="flex items-center gap-2 text-base font-semibold text-foreground"><span aria-hidden="true" className="size-2 rounded-full bg-leaf" />{labels.quickAnswer}</h2>
           <p className="mt-2 max-w-3xl text-base leading-7 text-foreground/85">{guide.summary[language]}</p>
           {slug === 'ehimbhoomi-himachal-land-records-guide' && (
@@ -468,6 +476,18 @@ export default async function GuidePage({ params }: Props) {
         <Image src={guide.image} alt={guide.title[language]} fill priority sizes="(min-width: 1024px) 896px, 100vw" className="object-cover" />
       </figure>
 
+      {slug === 'ehimbhoomi-himachal-land-records-guide' && (
+        <GuideReadingTools
+          sections={guide.sections.map((section, index) => ({ id: `section-${index + 1}`, title: section.title[language] }))}
+          quickAnswerLabel={labels.quickAnswer}
+          faqLabel={labels.faqJump}
+          faqId={faqSection ? `section-${guide.sections.findIndex(isFaqSection) + 1}` : undefined}
+          sourcesLabel={labels.sources}
+          progressLabel={labels.progress}
+          backToTopLabel={labels.backToTop}
+        />
+      )}
+
       {/* Table of contents */}
       <nav aria-label={labels.toc} className="mt-9 rounded-2xl border border-primary/15 bg-muted/45 p-5 shadow-sm sm:p-7">
         <h2 className="flex items-center gap-2 text-lg font-serif text-foreground">
@@ -525,13 +545,13 @@ export default async function GuidePage({ params }: Props) {
       {showJamabandiWalkthrough && <JamabandiWalkthrough language={language} />}
 
       {/* Sections */}
-      <div className="mt-12 space-y-6">
+      <div className={`mt-12 ${slug === 'ehimbhoomi-himachal-land-records-guide' ? 'space-y-8' : 'space-y-6'}`}>
         {guide.sections.map((section, index) => (
           <div key={section.title.en} className="contents">
           <section
             key={section.title.en}
             id={`section-${index + 1}`}
-            className={`scroll-mt-24 rounded-2xl border p-5 shadow-[0_10px_32px_hsl(var(--shadow-color)/0.05)] transition-shadow hover:shadow-[0_16px_40px_hsl(var(--shadow-color)/0.09)] sm:p-8 ${index % 2 === 0 ? 'bg-card' : 'bg-muted/25'}`}
+            className={`scroll-mt-28 rounded-2xl border ${slug === 'ehimbhoomi-himachal-land-records-guide' ? 'p-6 sm:p-9' : 'p-5 sm:p-8'} shadow-[0_10px_32px_hsl(var(--shadow-color)/0.05)] transition-shadow hover:shadow-[0_16px_40px_hsl(var(--shadow-color)/0.09)] ${index % 2 === 0 ? 'bg-card' : 'bg-muted/25'}`}
           >
             <div className="flex items-start gap-4">
               <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent font-serif text-lg font-semibold text-accent-foreground ring-1 ring-inset ring-primary/10">
@@ -571,7 +591,7 @@ export default async function GuidePage({ params }: Props) {
       </aside>
 
       {/* Sources */}
-      <section className="mt-8 rounded-2xl border bg-card p-5 shadow-sm sm:p-7">
+      <section id="official-sources" className="mt-8 rounded-2xl border bg-card p-5 shadow-sm sm:p-7">
         <h2 className="text-xl">{labels.sources}</h2>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{labels.sourceNote}</p>
         <ul className="mt-4 grid gap-2 sm:grid-cols-2">
