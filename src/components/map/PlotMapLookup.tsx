@@ -368,12 +368,33 @@ export function PlotMapLookup() {
           </div>
         </div>
 
-        <div className="mt-5 min-h-6" aria-live="polite">
-          {locationStatus === 'loading' && <p className="text-sm text-muted-foreground">{t('status.loadingVillage')}</p>}
-          {locationStatus === 'error' && <p className="text-sm text-destructive">{t('status.villageError')}</p>}
-          {viewerStatus === 'plot-found' && <p className="text-sm font-medium text-leaf">{t('status.plotFound')}</p>}
-          {viewerStatus === 'plot-unavailable' && <p className="text-sm text-destructive">{t('status.plotUnavailable')}</p>}
-          {viewerStatus === 'error' && <p className="text-sm text-destructive">{t('status.viewerError')}</p>}
+        <div className="mt-5 space-y-2" aria-live="polite" aria-atomic="true">
+          {locationStatus === 'loading' && (
+            <div role="status" className="flex items-start gap-2 rounded-xl border border-primary/20 bg-primary/5 px-3 py-2.5 text-sm text-muted-foreground">
+              <span aria-hidden="true" className="mt-0.5 animate-pulse">●</span>
+              <span>{t('status.loadingVillage')}</span>
+            </div>
+          )}
+          {locationStatus === 'error' && (
+            <div role="status" className="rounded-xl border border-notice-border bg-notice px-3 py-2.5 text-sm text-notice-foreground">
+              {t('status.villageError')}
+            </div>
+          )}
+          {viewerStatus === 'plot-found' && (
+            <div role="status" className="rounded-xl border border-leaf/35 bg-leaf/10 px-3 py-2.5 text-sm font-semibold text-leaf">
+              ✓ {t('status.plotFound')}
+            </div>
+          )}
+          {viewerStatus === 'plot-unavailable' && (
+            <div role="status" className="rounded-xl border border-notice-border bg-notice px-3 py-2.5 text-sm text-notice-foreground">
+              {t('status.plotUnavailable')}
+            </div>
+          )}
+          {viewerStatus === 'error' && (
+            <div role="status" className="rounded-xl border border-notice-border bg-notice px-3 py-2.5 text-sm text-notice-foreground">
+              {t('status.viewerError')}
+            </div>
+          )}
         </div>
         <div className="mt-5 flex flex-col gap-3 sm:flex-row">
           <Button type="button" size="lg" className="w-full sm:w-auto" onClick={openOfficialMap}>
