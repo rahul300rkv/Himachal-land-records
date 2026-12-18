@@ -413,11 +413,11 @@ export function PlotMapLookup() {
 
       </div>
 
-      {viewerOpen && districtId && tehsilId && villageId && (
+      {viewerOpen && (
         <div id="plot-map-viewer" className="scroll-mt-20">
           <BhunakshaViewer
             key={shareLink || (districtId + tehsilId + villageId + '-' + plot.trim())}
-            gisCode={districtId + tehsilId + villageId}
+            gisCode={districtId && tehsilId && villageId ? districtId + tehsilId + villageId : ''}
             plot={plot.trim()}
             attribution={reference}
             onStateChange={setViewerStatus}
