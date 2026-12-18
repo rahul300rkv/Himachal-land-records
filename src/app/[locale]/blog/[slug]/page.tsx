@@ -484,6 +484,7 @@ export default async function GuidePage({ params }: Props) {
         <GuideReadingTools
           sections={guide.sections.map((section, index) => ({ id: `section-${index + 1}`, title: section.title[language] }))}
           quickAnswerLabel={labels.quickAnswer}
+          navigationLabel={labels.toc}
           faqLabel={labels.faqJump}
           faqId={faqSection ? `section-${guide.sections.findIndex(isFaqSection) + 1}` : undefined}
           sourcesLabel={labels.sources}
