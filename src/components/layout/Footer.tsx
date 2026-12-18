@@ -32,17 +32,18 @@ export async function Footer() {
     .filter((page): page is NonNullable<typeof page> => Boolean(page));
 
   return (
-    <footer className="mt-12 border-t bg-muted/50 pb-[calc(5rem+env(safe-area-inset-bottom))] lg:pb-24">
-      <div className="container py-10">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
+    <footer className="mt-12 border-t border-[#2a102d]/10 bg-[#f1f0ec] pb-[calc(5.25rem+env(safe-area-inset-bottom))] lg:pb-20">
+      <div className="container py-12 sm:py-14">
+        <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-[1.35fr_1fr_1fr_1fr] lg:gap-x-12">
           <div className="max-w-sm space-y-4 sm:col-span-2 lg:col-span-1">
             <Logo />
             <p className="text-sm text-muted-foreground">{t('tagline')}</p>
+            <p className="inline-flex items-center gap-2 text-xs font-semibold text-[#2f665b]"><span className="size-1.5 rounded-full bg-[#2f665b]" aria-hidden="true" />{t('independentEcho')}</p>
           </div>
 
           <nav aria-label={t('company')}>
-            <h2 className="font-sans text-sm font-semibold tracking-normal">{t('company')}</h2>
-            <ul className="mt-3 text-base">
+            <h2 className="font-sans text-sm font-bold tracking-wide text-[#2a102d]">{t('company')}</h2>
+            <ul className="mt-3 space-y-0.5 text-base">
               <li>
                 <Link href="/about" className={linkClass}>
                   {nav('about')}
@@ -103,7 +104,7 @@ export async function Footer() {
         {/* Short legal notice on every page; the banner above the header and /disclaimer carry the rest. */}
         <p
           role="note"
-          className="mt-10 flex items-start gap-3 rounded-lg border border-notice-border bg-notice p-4 text-sm text-notice-foreground"
+          className="mt-12 flex items-start gap-3 rounded-xl border border-notice-border border-l-4 border-l-[#bd8422] bg-notice p-4 text-sm leading-relaxed text-notice-foreground shadow-sm sm:mt-14 sm:p-5"
         >
           <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
           <span>
@@ -114,7 +115,7 @@ export async function Footer() {
           </span>
         </p>
 
-        <div className="mt-8 flex flex-col gap-1 border-t pt-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 flex flex-col gap-2 border-t border-[#2a102d]/10 pt-6 text-xs leading-relaxed text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:text-sm">
           <p>{t('copyright', { year })}</p>
           <p>{t('independentNote')}</p>
         </div>

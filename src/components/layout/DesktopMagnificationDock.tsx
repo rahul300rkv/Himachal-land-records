@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
-import { FileCheck2, Map, Newspaper, Search, Wrench } from 'lucide-react';
+import { useState } from 'react';
+import { FileCheck2, Map, Newspaper, Search, Wrench, X, Zap } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Link, usePathname } from '@/i18n/navigation';
 import { cn } from '@/lib/utils';
@@ -17,61 +17,29 @@ const DOCK_ITEMS = [
 export function DesktopMagnificationDock() {
   const t = useTranslations('Navigation');
   const pathname = usePathname();
-  // Keep article reading surfaces free of fixed navigation overlays.
-  const isBlogArticle = pathname.startsWith('/blog/');
-  const [visible, setVisible] = useState(true);
-  const lastScrollY = useRef(0);
-
-  useEffect(() => {
-    lastScrollY.current = window.scrollY;
-    const handleScroll = () => {
-      const currentY = window.scrollY;
-      const delta = currentY - lastScrollY.current;
-      if (currentY < 80) setVisible(true);
-      else if (Math.abs(delta) > 8) setVisible(delta < 0);
-      lastScrollY.current = currentY;
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  if (isBlogArticle) return null;
+  const [expanded, setExpanded] = useState(false);
 
   return (
-    <nav
-      aria-label={t('mainNavigation')}
-      aria-hidden={!visible}
-      inert={!visible}
-      onFocusCapture={() => setVisible(true)}
-      className={cn(
-        'pointer-events-none fixed inset-x-0 bottom-5 z-40 hidden justify-center px-4 transition-[opacity,transform] duration-200 ease-out lg:flex',
-        visible ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0',
+    <div className="fixed bottom-5 right-5 z-40 hidden flex-col items-end gap-2 lg:flex">
+      {expanded && (
+        <nav aria-label={t('quickAccess')} className="flex flex-col gap-1 rounded-2xl border border-border/80 bg-card/95 p-2 shadow-[0_12px_30px_hsl(var(--shadow-color)/0.18)] backdrop-blur-md">
+          {DOCK_ITEMS.map((item) => {
+            const active = pathname === item.href || pathname.startsWith(item.href + '/');
+            const Icon = item.icon;
+            return <Link key={item.href} href={item.href} aria-current={active ? 'page' : undefined}
+              onClick={() => setExpanded(false)}
+              className={cn('flex min-h-10 min-w-44 items-center gap-3 rounded-xl px-3 text-sm font-medium transition-colors',
+                active ? 'bg-primary-soft text-primary' : 'text-muted-foreground hover:bg-muted hover:text-foreground')}>
+              <Icon className="size-4 shrink-0" strokeWidth={1.9} aria-hidden="true" /> {t(item.key)}
+            </Link>;
+          })}
+        </nav>
       )}
-    >
-      <div className="pointer-events-auto flex items-end gap-2 rounded-2xl border border-border/80 bg-card/95 px-3 py-2 shadow-[0_12px_30px_hsl(var(--shadow-color)/0.14)] backdrop-blur-md">
-        {DOCK_ITEMS.map((item) => {
-          const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
-          const Icon = item.icon;
-
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              aria-current={active ? 'page' : undefined}
-              aria-label={t(item.key)}
-              className={cn(
-                'group relative flex size-14 items-center justify-center rounded-xl text-muted-foreground transition-[transform,background-color,color] duration-200 ease-out hover:z-10 hover:-translate-y-2 hover:scale-125 hover:bg-primary-soft hover:text-primary focus-visible:z-10 focus-visible:bg-primary-soft focus-visible:text-primary',
-                active && 'bg-primary-soft text-primary',
-              )}
-            >
-              <Icon className="size-6" strokeWidth={1.8} aria-hidden="true" />
-              <span className="pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md border border-border bg-card px-2 py-1 text-xs font-medium text-foreground opacity-0 shadow-sm transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100">
-                {t(item.key)}
-              </span>
-            </Link>
-          );
-        })}
-      </div>
-    </nav>
+      <button type="button" aria-expanded={expanded} aria-label={expanded ? t('closeQuickAccess') : t('openQuickAccess')}
+        onClick={() => setExpanded((value) => !value)}
+        className="flex size-12 items-center justify-center rounded-full border border-[#2a102d]/15 bg-[#2a102d] text-white shadow-[0_8px_24px_rgba(42,16,45,0.24)] transition-transform hover:-translate-y-0.5 hover:bg-[#3a1c3d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d49a2d]">
+        {expanded ? <X className="size-5" aria-hidden="true" /> : <Zap className="size-5" aria-hidden="true" />}
+      </button>
+    </div>
   );
 }

@@ -47,7 +47,15 @@
     "shimla": "Shimla",
     "sirmaur": "Sirmaur",
     "solan": "Solan",
-    "una": "Una"
+    "una": "Una",
+    "learn": "Learn",
+    "independent": "Independent",
+    "primaryTools": "Primary tools",
+    "more": "More links",
+    "independentNote": "Independent platform · Not a government website",
+    "quickAccess": "Quick access",
+    "openQuickAccess": "Open quick access",
+    "closeQuickAccess": "Close quick access"
   },
   "Common": {
     "skipToContent": "Skip to main content",
@@ -125,7 +133,8 @@
     "copyright": "© {year} HimLand Check. All rights reserved.",
     "legal": "Legal",
     "disclaimerShort": "HimLand Check is a private platform and not a government website. Information is for reference only and is not an official land record. Verify with the Tehsil / Patwari office before any transaction.",
-    "readDisclaimer": "Read the full disclaimer"
+    "readDisclaimer": "Read the full disclaimer",
+    "independentEcho": "Independent platform · Not a government website"
   },
   "Home": {
     "findJamabandi": "Find your Himachal Jamabandi Nakal",
@@ -608,14 +617,14 @@
       "error": "The official map could not be loaded. Check the location and Khasra number, or use the official map report.",
       "retry": "Retry",
       "layerControls": "Map layer visibility",
-"selectedParcel": "Selected Khasra",
-"otherParcels": "Other parcels",
-"layerWarnings": {
-  "basemap": "Street map tiles are unavailable. Check your connection or switch to satellite imagery.",
-  "cadastral": "BhuNaksha parcel boundaries could not be loaded. The basemap is still available; retry or check the official map report.",
-  "satellite": "Satellite imagery is unavailable from the primary and fallback sources. Switch to the street map."
-},
-"layerWarning": "Some map tiles could not be loaded. The map may be incomplete."
+      "selectedParcel": "Selected Khasra",
+      "otherParcels": "Other parcels",
+      "layerWarnings": {
+        "basemap": "Street map tiles are unavailable. Check your connection or switch to satellite imagery.",
+        "cadastral": "BhuNaksha parcel boundaries could not be loaded. The basemap is still available; retry or check the official map report.",
+        "satellite": "Satellite imagery is unavailable from the primary and fallback sources. Switch to the street map."
+      },
+      "layerWarning": "Some map tiles could not be loaded. The map may be incomplete."
     },
     "metaTitle": "Bhu Naksha HP Map | Himachal Pradesh Khasra Map Search",
     "metaDescription": "Check Bhu Naksha Himachal Pradesh online. Find available HP Khasra plots by district, tehsil and village, then open the official map report. Coverage varies; the map does not prove ownership or legal boundaries."
@@ -1181,18 +1190,18 @@
     },
     "official": {
       "progressTitle": "Choose the revenue location and year",
-"progressComplete": "steps ready",
-"noYearsTitle": "No Jamabandi year was returned for this village",
-"noYearsBody": "Online availability can vary with settlement work, digitisation and the latest data imported to the central server. A missing year here does not mean that no land record exists. Check the official portal or ask the Patwari / Tehsil office about availability and certified-copy options.",
-"selectionReady": "Selected village and Jamabandi year",
-"loadingRecordsShort": "Loading record choices",
-"recordOptionsReady": "Record choices ready",
-"selectionComplete": "Selection complete",
-"needsAttention": "Check the message below",
-"nextChecks": "Next useful checks",
-"nextMap": "View this village on BhuNaksha",
-"nextChecker": "Check a Jamabandi PDF",
-"privacy": "The selectors and record choices below are loaded from HimBhoomi through HimLand Check. You remain on this website throughout the search.",
+      "progressComplete": "steps ready",
+      "noYearsTitle": "No Jamabandi year was returned for this village",
+      "noYearsBody": "Online availability can vary with settlement work, digitisation and the latest data imported to the central server. A missing year here does not mean that no land record exists. Check the official portal or ask the Patwari / Tehsil office about availability and certified-copy options.",
+      "selectionReady": "Selected village and Jamabandi year",
+      "loadingRecordsShort": "Loading record choices",
+      "recordOptionsReady": "Record choices ready",
+      "selectionComplete": "Selection complete",
+      "needsAttention": "Check the message below",
+      "nextChecks": "Next useful checks",
+      "nextMap": "View this village on BhuNaksha",
+      "nextChecker": "Check a Jamabandi PDF",
+      "privacy": "The selectors and record choices below are loaded from HimBhoomi through HimLand Check. You remain on this website throughout the search.",
       "district": "District",
       "districtPlaceholder": "Select district",
       "tehsil": "Tehsil / Sub-tehsil",

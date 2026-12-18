@@ -10,7 +10,7 @@ import { Link, usePathname } from '@/i18n/navigation';
 import { cn } from '@/lib/utils';
 import { NAV_ITEMS } from './nav-items';
 
-// Primary tasks live in the fixed mobile dock; keep secondary tools reachable here.
+// Keep the full information architecture available from the menu as well as the mobile quick dock.
 const DISTRICTS = [
   { href: '/districts/bilaspur', key: 'bilaspur' },
   { href: '/districts/chamba', key: 'chamba' },
@@ -41,9 +41,15 @@ const DISTRICT_IMAGES: Record<(typeof DISTRICTS)[number]['key'], string> = {
   una: '/images/una-district-map.webp',
 };
 
-const MOBILE_MENU_ITEMS = [
-  { href: '/verify', key: 'verify' },
-  ...NAV_ITEMS.filter((item) => item.href === '/guides' || item.href === '/glossary'),
+const MOBILE_PRIMARY_ITEMS = NAV_ITEMS.filter((item) => ['/search', '/check', '/map', '/tools'].includes(item.href));
+const MOBILE_MENU_ITEMS = [...NAV_ITEMS.filter((item) => ['/blog', '/guides', '/glossary'].includes(item.href)), { href: '/verify', key: 'verify' }] as const;
+
+const MOBILE_LEGAL_ITEMS = [
+  { href: '/about', key: 'about' },
+  { href: '/contact', key: 'contact' },
+  { href: '/disclaimer', key: 'disclaimer' },
+  { href: '/privacy', key: 'privacy' },
+  { href: '/terms', key: 'terms' },
 ] as const;
 
 /**
@@ -61,6 +67,14 @@ export function MobileNav({ className }: { className?: string }) {
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
+
+  // Prevent background scrolling while the full-screen menu is open.
+  useEffect(() => {
+    if (!open) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => { document.body.style.overflow = previousOverflow; };
+  }, [open]);
 
   // Close with Escape
   useEffect(() => {
@@ -87,12 +101,22 @@ export function MobileNav({ className }: { className?: string }) {
       </Button>
 
       {open && (
-          <div
-            id="mobile-nav"
-            className="animate-menu-in absolute inset-x-0 top-full border-b bg-background shadow-lg"
-          >
-            <nav aria-label={t('mainNavigation')} className="container flex flex-col py-3">
-              <div className="flex flex-col">
+          <>
+            <button type="button" aria-label={t('closeMenu')} onClick={() => setOpen(false)}
+              className="fixed inset-x-0 bottom-0 top-16 z-40 cursor-default bg-[#211326]/35 backdrop-blur-[2px] sm:top-[4.5rem]" />
+            <div id="mobile-nav"
+              className="animate-menu-in fixed inset-x-0 bottom-0 top-16 z-50 overflow-y-auto overscroll-contain border-t border-[#2a102d]/10 bg-[#f8f7f3] shadow-2xl sm:top-[4.5rem]">
+            <nav aria-label={t('mainNavigation')} className="container flex flex-col gap-1 py-4 pb-8">
+              <p className="px-3 pb-1 text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground">{t('primaryTools')}</p>
+              {MOBILE_PRIMARY_ITEMS.map((item) => {
+                const active = pathname === item.href || pathname.startsWith(item.href + '/');
+                return <Link key={item.href} href={item.href} aria-current={active ? 'page' : undefined}
+                  className={cn('flex min-h-12 items-center rounded-md px-3 text-base font-medium transition-colors',
+                    active ? 'bg-primary-soft text-primary' : 'text-foreground hover:bg-accent')}>
+                  {t(item.key)}
+                </Link>;
+              })}
+              <div className="mt-2 flex flex-col border-t border-border/70 pt-2">
                 <button
                   type="button"
                   aria-expanded={districtsOpen}
@@ -145,6 +169,7 @@ export function MobileNav({ className }: { className?: string }) {
                 )}
               </div>
 
+              <p className="mt-3 px-3 pb-1 text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground">{t('learn')}</p>
               {MOBILE_MENU_ITEMS.map((item) => {
                 const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
                 return (
@@ -164,9 +189,22 @@ export function MobileNav({ className }: { className?: string }) {
                 );
               })}
 
+              <div className="mt-4 border-t border-border/70 pt-4">
+                <p className="px-3 pb-1 text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground">{t('more')}</p>
+                {MOBILE_LEGAL_ITEMS.map((item) => (
+                  <Link key={item.href} href={item.href}
+                    className="flex min-h-11 items-center rounded-md px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground">
+                    {t(item.key)}
+                  </Link>
+                ))}
+              </div>
+              <div className="mt-3 rounded-xl border border-[#2f665b]/15 bg-white/75 px-3 py-3 text-xs font-medium text-[#28594e]">
+                {t('independentNote')}
+              </div>
               <AuthActions variant="mobile" />
             </nav>
           </div>
+          </>
         )}
     </div>
   );

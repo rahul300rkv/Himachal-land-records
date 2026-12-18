@@ -855,3 +855,15 @@
   outline-offset: 3px;
   box-shadow: none;
 }
+
+/* Site chrome refinements: keep fixed navigation clear of page content. */
+@media (max-width: 1023px) {
+  html { scroll-padding-top: 5rem; }
+}
+@media (max-width: 639px) {
+  footer .container { padding-top: 2.5rem; padding-bottom: 1.5rem; }
+  footer nav ul a { overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #mobile-nav, header details summary, header details summary svg { animation: none !important; transition: none !important; }
+}
