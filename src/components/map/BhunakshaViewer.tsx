@@ -211,6 +211,36 @@ export function BhunakshaViewer({ gisCode, plot, attribution, onShare, onStateCh
       setLayerWarning(false);
       setState('loading');
       try {
+        // With no selected village, initialise a useful OSM basemap only.
+        // Official cadastral layers are requested only after a valid GIS code exists.
+        if (!gisCode) {
+          const mod = await import('leaflet');
+          const L = ('default' in mod ? mod.default : mod) as typeof import('leaflet');
+          if (cancelled || !containerRef.current) return;
+          if (mapRef.current) mapRef.current.remove();
+          LRef.current = L;
+          const map = L.map(containerRef.current, { scrollWheelZoom: false, attributionControl: true });
+          mapRef.current = map;
+          const baseLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxNativeZoom: 19,
+            maxZoom: 21,
+            zIndex: 0,
+            attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+          });
+          baseLayerRef.current = baseLayer;
+          baseLayer.on('tileerror', () => { if (!cancelled) setLayerWarning(true); });
+          if (!satellite) baseLayer.addTo(map);
+          map.setView([31.9, 77.2], 8, { animate: false });
+          map.on('moveend', () => {
+            if (!containerRef.current || containerRef.current.clientHeight === 0) return;
+            const c = map.getCenter();
+            viewRef.current = { center: [c.lat, c.lng], zoom: map.getZoom() };
+          });
+          setState('ready');
+          onStateChange?.('ready');
+          return;
+        }
+
         const [response, mod] = await Promise.all([
           fetch(bhunakshaCanvasUrl(gisCode, plot)),
           import('leaflet'),
