@@ -106,7 +106,7 @@ function renderSectionContent(language: Lang, locale: string, section: Section, 
             <thead>
               <tr>
                 {TABLE_HEADERS[language].map((header) => (
-                  <th key={header} className="text-left bg-muted/50 font-semibold text-muted-foreground border-b border-muted p-3">
+                  <th key={header} className="text-left bg-muted/70 font-semibold text-foreground border-b border-muted p-3">
                     {header}
                   </th>
                 ))}
@@ -175,9 +175,9 @@ function renderSectionContent(language: Lang, locale: string, section: Section, 
       )}
 
       {section.note && (
-        <aside className={isEhimBhoomi ? "mt-5 flex max-w-3xl items-start gap-3 rounded-xl border-2 border-l-4 border-amber-600 bg-amber-100 p-5 text-amber-950 shadow-sm sm:p-6 dark:border-amber-400 dark:bg-amber-950 dark:text-amber-50" : "mt-4 rounded-lg border border-amber-200 bg-amber-50/50 p-4"} role="note">
-          {isEhimBhoomi && <ShieldAlert className="mt-0.5 size-5 shrink-0 text-amber-800 dark:text-amber-200" aria-hidden="true" />}
-          <p className={isEhimBhoomi ? "text-base font-medium leading-7 text-amber-950 dark:text-amber-50" : "text-sm leading-relaxed text-amber-900/90"}>{section.note[language]}</p>
+        <aside className="mt-5 flex max-w-3xl items-start gap-3 rounded-xl border border-amber-300 bg-amber-50 p-4 text-amber-950 shadow-sm sm:p-5 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-100" role="note">
+          <ShieldAlert className="mt-0.5 size-5 shrink-0 text-amber-800 dark:text-amber-300" aria-hidden="true" />
+          <p className="text-sm font-medium leading-6 text-amber-950 sm:text-base sm:leading-7 dark:text-amber-100">{section.note[language]}</p>
         </aside>
       )}
 
@@ -587,11 +587,11 @@ export default async function GuidePage({ params }: Props) {
       </section>
 
       {/* Disclaimer */}
-      <aside className={slug === 'ehimbhoomi-himachal-land-records-guide' ? "mt-8 flex gap-3 rounded-2xl border-2 border-amber-600 bg-amber-100 p-5 text-amber-950 shadow-sm sm:p-6 dark:border-amber-400 dark:bg-amber-950 dark:text-amber-50" : "mt-8 flex gap-3 rounded-2xl border border-amber-200 bg-amber-50/70 p-5 sm:p-6"} role="note">
-        <ShieldAlert className={slug === 'ehimbhoomi-himachal-land-records-guide' ? "mt-0.5 size-5 shrink-0 text-amber-800 dark:text-amber-200" : "mt-0.5 size-5 shrink-0 text-amber-700"} aria-hidden="true" />
+      <aside className="mt-8 flex gap-3 rounded-2xl border border-amber-200 bg-amber-50/70 p-5 text-amber-950 shadow-sm sm:p-6 dark:border-amber-900/60 dark:bg-amber-950/25 dark:text-amber-100" role="note">
+        <ShieldAlert className="mt-0.5 size-5 shrink-0 text-amber-800 dark:text-amber-300" aria-hidden="true" />
         <div>
-          <p className={slug === 'ehimbhoomi-himachal-land-records-guide' ? "text-base font-bold text-amber-950 dark:text-amber-50" : "text-sm font-semibold text-amber-900"}>{labels.disclaimerTitle}</p>
-          <p className={slug === 'ehimbhoomi-himachal-land-records-guide' ? "mt-1 text-base leading-7 text-amber-950 dark:text-amber-50" : "mt-1 text-sm leading-relaxed text-amber-900/90"}>{labels.disclaimer}</p>
+          <p className="text-sm font-bold text-amber-950 dark:text-amber-100">{labels.disclaimerTitle}</p>
+          <p className="mt-1 text-sm leading-relaxed text-amber-950 dark:text-amber-100">{labels.disclaimer}</p>
         </div>
       </aside>
 
