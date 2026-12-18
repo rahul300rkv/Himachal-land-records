@@ -154,7 +154,7 @@ function renderSectionContent(language: Lang, locale: string, section: Section, 
                       );
                     }
                     return (
-                      <td key={ci} className={isEhimBhoomi ? "p-3 align-top text-foreground" : "p-3 align-top text-muted-foreground"}>
+                      <td key={ci} className={isEhimBhoomi || improveReadingFlow ? "p-3 align-top text-foreground/90 leading-6" : "p-3 align-top text-muted-foreground"}>
                         {text}
                       </td>
                     );
