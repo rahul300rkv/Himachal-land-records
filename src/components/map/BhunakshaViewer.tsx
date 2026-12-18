@@ -59,7 +59,9 @@ export function BhunakshaViewer({ gisCode, plot, attribution, onShare, onStateCh
   const LRef          = useRef<typeof import('leaflet') | null>(null);
 
   const [state,        setState]        = useState<'loading' | 'ready' | 'error'>('loading');
-  const [layerWarning, setLayerWarning] = useState(false);
+  const [layerWarning, setLayerWarning] = useState<'basemap' | 'cadastral' | 'satellite' | null>(null);
+  const [showOtherParcels, setShowOtherParcels] = useState(true);
+  const [showSelectedParcel, setShowSelectedParcel] = useState(true);
   const [retryKey, setRetryKey] = useState(0);
   const [satellite,    setSatellite]    = useState(false);
   const [cadastralOpacity, setCadastralOpacity] = useState(80);
@@ -198,9 +200,9 @@ export function BhunakshaViewer({ gisCode, plot, attribution, onShare, onStateCh
   /* ─── cadastral opacity: keep official parcel layers adjustable ──── */
   useEffect(() => {
     const opacity = cadastralOpacity / 100;
-    villageLayerRef.current?.setOpacity(opacity * 0.85);
-    selectedLayerRef.current?.setOpacity(opacity);
-  }, [cadastralOpacity]);
+    villageLayerRef.current?.setOpacity(showOtherParcels ? opacity * 0.85 : 0);
+    selectedLayerRef.current?.setOpacity(showSelectedParcel ? opacity : 0);
+  }, [cadastralOpacity, showOtherParcels, showSelectedParcel]);
 
   /* ─── map init: runs once per gisCode+plot change ───────────────── */
   useEffect(() => {
@@ -228,7 +230,7 @@ export function BhunakshaViewer({ gisCode, plot, attribution, onShare, onStateCh
             attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
           });
           baseLayerRef.current = baseLayer;
-          baseLayer.on('tileerror', () => { if (!cancelled) setLayerWarning(true); });
+          baseLayer.on('tileerror', () => { if (!cancelled) setLayerWarning('basemap'); });
           if (!satellite) baseLayer.addTo(map);
           map.setView([31.9, 77.2], 8, { animate: false });
           map.on('moveend', () => {
@@ -381,7 +383,7 @@ export function BhunakshaViewer({ gisCode, plot, attribution, onShare, onStateCh
           attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
         });
         baseLayerRef.current = baseLayer;
-        baseLayer.on('tileerror', () => { if (!cancelled) setLayerWarning(true); });
+        baseLayer.on('tileerror', () => { if (!cancelled) setLayerWarning('basemap'); });
 
         const villageLayer = createWmsGrid(
           'VILLAGE_MAP',
@@ -402,8 +404,8 @@ export function BhunakshaViewer({ gisCode, plot, attribution, onShare, onStateCh
 
         villageLayerRef.current = villageLayer;
         selectedLayerRef.current = selectedLayer;
-        villageLayer.on('tileerror', () => { if (!cancelled) setLayerWarning(true); });
-        selectedLayer?.on('tileerror', () => { if (!cancelled) setLayerWarning(true); });
+        villageLayer.on('tileerror', () => { if (!cancelled) setLayerWarning('cadastral'); });
+        selectedLayer?.on('tileerror', () => { if (!cancelled) setLayerWarning('cadastral'); });
         const validPoint = ([lat, lng]: [number, number]) =>
           Number.isFinite(lat) && Number.isFinite(lng) &&
           lat >= 30 && lat <= 34 && lng >= 74 && lng <= 80;
@@ -459,7 +461,7 @@ export function BhunakshaViewer({ gisCode, plot, attribution, onShare, onStateCh
                 'https://bhuvan-ras2.nrsc.gov.in/tilecache/tilecache.py/1.0.0/bhuvan_imagery2/{z}/{x}/{y}.jpg',
                 { maxZoom: 22, zIndex: 1 },
               );
-              fallback.on('tileerror', () => { if (!cancelled) setLayerWarning(true); });
+              fallback.on('tileerror', () => { if (!cancelled) setLayerWarning('satellite'); });
               fallback.addTo(map);
               satLayerRef.current = fallback;
             }
@@ -571,7 +573,7 @@ export function BhunakshaViewer({ gisCode, plot, attribution, onShare, onStateCh
           )}
           {state === 'ready' && layerWarning && (
             <div role="status" className="inline-flex max-w-full flex-wrap items-center justify-center gap-2 rounded-lg border bg-card/95 px-3 py-2 text-muted-foreground shadow-sm">
-              <span>{t('viewer.layerWarning')}</span>
+              <span>{t(`viewer.layerWarnings.${layerWarning}`)}</span>
               <button type="button" onClick={() => setRetryKey((value) => value + 1)} className="rounded-md border px-3 py-1.5 font-semibold text-foreground hover:bg-muted">{t('viewer.retry')}</button>
             </div>
           )}
@@ -579,17 +581,21 @@ export function BhunakshaViewer({ gisCode, plot, attribution, onShare, onStateCh
       </div>
 
       {/* controls below the map */}
-      <div role="group" aria-label="Map layer controls" className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-border/70 bg-card px-3 py-2.5 text-[11px] text-muted-foreground">
+      <div role="group" aria-label={t('viewer.layerControls')} className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-border/70 bg-card px-3 py-2.5 text-[11px] text-muted-foreground">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-          <span className="inline-flex items-center gap-1.5">
-            <span className="h-0.5 w-5 rounded-full bg-[#7b3f78]" aria-hidden="true" />
-            Selected Khasra
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <span className="h-0.5 w-5 rounded-full bg-[#4aaec4]" aria-hidden="true" />
-            Other boundaries
-          </span>
-          <label className="inline-flex min-h-11 items-center gap-2 border-l border-border/70 pl-3 font-semibold">
+          {gisCode && <>
+            <label className="inline-flex min-h-11 items-center gap-1.5 font-semibold">
+              <input type="checkbox" checked={showSelectedParcel} onChange={(event) => setShowSelectedParcel(event.target.checked)} disabled={!plot} className="size-4 accent-primary" />
+              <span className="h-0.5 w-5 rounded-full bg-[#7b3f78]" aria-hidden="true" />
+              {t('viewer.selectedParcel')}
+            </label>
+            <label className="inline-flex min-h-11 items-center gap-1.5 font-semibold">
+              <input type="checkbox" checked={showOtherParcels} onChange={(event) => setShowOtherParcels(event.target.checked)} className="size-4 accent-primary" />
+              <span className="h-0.5 w-5 rounded-full bg-[#4aaec4]" aria-hidden="true" />
+              {t('viewer.otherParcels')}
+            </label>
+          </>}
+          {gisCode && <label className="inline-flex min-h-11 items-center gap-2 border-l border-border/70 pl-3 font-semibold">
             <span>{t('viewer.opacity')}</span>
             <input
               type="range"
@@ -602,7 +608,7 @@ export function BhunakshaViewer({ gisCode, plot, attribution, onShare, onStateCh
               className="h-8 w-24 touch-manipulation accent-primary"
             />
             <output>{cadastralOpacity}%</output>
-          </label>
+          </label>}
         </div>
       </div>
 
