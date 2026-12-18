@@ -260,6 +260,39 @@ export function PlotMapLookup() {
           </div>
         </div>
 
+        <ol aria-label={locale === 'hi' ? 'खोज की प्रगति' : 'Search progress'} className="mt-5 grid grid-cols-3 gap-2">
+          {[
+            {
+              label: locale === 'hi' ? 'स्थान चुनें' : 'Location',
+              detail: locale === 'hi' ? 'जिला, तहसील और गाँव' : 'District, tehsil and village',
+              complete: Boolean(districtId && tehsilId && villageId),
+              active: Boolean(districtId || tehsilId || villageId),
+            },
+            {
+              label: locale === 'hi' ? 'गाँव का डेटा' : 'Village data',
+              detail: locale === 'hi' ? 'उपलब्ध खसरा सूची' : 'Available Khasra list',
+              complete: locationStatus === 'ready',
+              active: locationStatus === 'loading' || locationStatus === 'ready',
+            },
+            {
+              label: locale === 'hi' ? 'खसरा मिला' : 'Khasra found',
+              detail: locale === 'hi' ? 'नक्शे में मिलान' : 'Matched on the map',
+              complete: viewerStatus === 'plot-found',
+              active: Boolean(plot.trim()),
+            },
+          ].map((step, index) => (
+            <li key={step.label} className={`min-w-0 rounded-xl border px-2.5 py-3 sm:px-3 ${step.complete ? 'border-leaf/40 bg-leaf/10' : step.active ? 'border-primary/30 bg-primary/5' : 'border-border bg-muted/20'}`}>
+              <div className="flex items-center gap-1.5">
+                <span className={`grid size-6 shrink-0 place-items-center rounded-full text-xs font-bold ${step.complete ? 'bg-leaf text-white' : 'bg-muted text-foreground'}`}>
+                  {step.complete ? '✓' : index + 1}
+                </span>
+                <span className="truncate text-xs font-semibold sm:text-sm">{step.label}</span>
+              </div>
+              <p className="mt-1 text-[11px] leading-snug text-muted-foreground sm:text-xs">{step.detail}</p>
+            </li>
+          ))}
+        </ol>
+
         <div className="mt-6 grid gap-5 sm:grid-cols-2">
           <div className="min-w-0">
             <Label htmlFor="map-district">{t('districtLabel')}</Label>
@@ -320,9 +353,17 @@ export function PlotMapLookup() {
             {errors.plot ? (
               <p id="plot-number-error" role="alert" className="mt-1.5 text-sm text-destructive">{errors.plot}</p>
             ) : (
-              <p id="plot-number-hint" className="mt-1.5 text-sm text-muted-foreground">
-                {availablePlots.length > 0 ? t('plotSuggestions', { count: availablePlots.length }) : t('plotHint')}
-              </p>
+              {locationStatus === 'ready' && availablePlots.length > 0 ? (
+                <div className="mt-2 rounded-xl border border-leaf/35 bg-leaf/10 px-3 py-2.5" aria-live="polite">
+                  <p id="plot-number-hint" className="flex items-center gap-2 text-sm font-semibold text-leaf">
+                    <span aria-hidden="true" className="grid size-5 shrink-0 place-items-center rounded-full bg-leaf text-xs text-white">✓</span>
+                    {t('plotSuggestions', { count: availablePlots.length })}
+                  </p>
+                  <p className="mt-1 pl-7 text-xs leading-relaxed text-muted-foreground">{t('plotHint')}</p>
+                </div>
+              ) : (
+                <p id="plot-number-hint" className="mt-1.5 text-sm text-muted-foreground">{t('plotHint')}</p>
+              )}
             )}
           </div>
         </div>
