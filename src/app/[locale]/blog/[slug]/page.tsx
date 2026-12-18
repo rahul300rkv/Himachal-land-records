@@ -86,7 +86,7 @@ function renderSectionContent(language: Lang, locale: string, section: Section, 
   const showFaq = faq && faqItems.length > 0;
   const isOnlineApplication = isNishandehi && section.title.en === 'How to apply for Nishandehi online';
   const processSteps = isOnlineApplication
-    ? (section.body[language].match(/(?:Step|चरण)\\s+\\d+:[\\s\\S]*?(?=(?:Step|चरण)\\s+\\d+:|$)/g) ?? [])
+    ? (section.body[language].match(/(?:Step|चरण)\s+\d+:[\s\S]*?(?=(?:Step|चरण)\s+\d+:|$)/g) ?? [])
     : [];
 
   return (
@@ -101,7 +101,7 @@ function renderSectionContent(language: Lang, locale: string, section: Section, 
         {isOnlineApplication ? (
           <ol className="space-y-3.5">
             {processSteps.map((step, stepIndex) => {
-              const prefix = step.match(/^(Step|चरण)\\s+(\\d+):\\s*/);
+              const prefix = step.match(/^(Step|चरण)\s+(\d+):\s*/);
               const detail = prefix ? step.slice(prefix[0].length) : step;
               const label = language === 'hi' ? `चरण ${stepIndex + 1}` : `Step ${stepIndex + 1}`;
               return (
@@ -123,7 +123,6 @@ function renderSectionContent(language: Lang, locale: string, section: Section, 
             </p>
           );
         })}
-        )}
       </div>
 
       {hasTable && (
