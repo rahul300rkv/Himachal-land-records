@@ -68,20 +68,20 @@ export function JamabandiWalkthrough({ language }: { language: 'en' | 'hi' }) {
   const unit = language === 'hi' ? 'वर्ग मीटर' : 'm²';
 
   return (
-    <div className="mt-10 space-y-10">
+    <div className="mt-10 space-y-12">
       <section id="jamabandi-fields" className="scroll-mt-24" aria-labelledby="jamabandi-fields-title">
         <h2 id="jamabandi-fields-title" className="text-2xl sm:text-3xl">{t.fields}</h2>
         <p className="mt-3 leading-relaxed text-muted-foreground">{t.intro}</p>
         <div className="mt-2 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold"><a className="text-primary underline underline-offset-4" href="https://himbhoomilmk.nic.in/viewNakal.aspx">{t.source}</a><a className="text-primary underline underline-offset-4" href="https://rajpatrahimachal.nic.in/OPENFILE1.aspx?ID=39%2FGAZETTE%2F2025-23%2F05%2F2025+&etype=SPECIAL">{t.gazette}</a></div>
-        <div className="mt-5 grid gap-5 sm:grid-cols-2">
+        <div className="mt-6 grid gap-6 sm:grid-cols-2">
           {examples.map(({ file, [language]: [title, caption] }) => (
-            <figure key={file} className="overflow-hidden rounded-xl border bg-card">
+            <figure key={file} className="overflow-hidden rounded-xl border bg-card shadow-sm">
               <Image src={`/images/jamabandi/${file}.webp`} width={640} height={430}
                 sizes="(min-width: 928px) 430px, (min-width: 640px) calc((100vw - 3.25rem) / 2), calc(100vw - 2rem)" alt={title} className="h-auto w-full" />
-              <figcaption className="border-t p-4">
+              <figcaption className="border-t p-5">
                 <h3 className="text-lg font-semibold">{title}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{caption}</p>
-                <a href={`/images/jamabandi/${file}.webp`} aria-label={`${t.fullSize}: ${title}`} className="mt-2 inline-block text-sm font-semibold text-primary underline underline-offset-4">
+                <p className="mt-2 text-sm leading-7 text-muted-foreground">{caption}</p>
+                <a href={`/images/jamabandi/${file}.webp`} aria-label={`${t.fullSize}: ${title}`} className="mt-3 inline-flex min-h-10 items-center gap-2 rounded-lg border border-primary/25 bg-muted/30 px-3 py-2 text-sm font-semibold text-primary transition hover:border-primary/40 hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
                   {t.fullSize}
                 </a>
               </figcaption>
@@ -93,24 +93,24 @@ export function JamabandiWalkthrough({ language }: { language: 'en' | 'hi' }) {
         <h2 id="jamabandi-share-title" className="text-2xl sm:text-3xl">{t.units}</h2>
         <p className="mt-3 leading-relaxed text-muted-foreground">{t.metric}</p>
         <p className="mt-3 leading-relaxed text-muted-foreground">{t.share}</p>
-        <div className="mt-4 overflow-x-auto">
+        <div className="mt-6 overflow-x-auto rounded-lg border">
           <table className="w-full border-collapse text-left text-sm">
-            <thead className="bg-muted">
-              <tr>{t.headers.map(header => <th key={header} scope="col" className="p-2">{header}</th>)}</tr>
+            <thead className="bg-muted/80 text-foreground">
+              <tr>{t.headers.map(header => <th key={header} scope="col" className="p-3">{header}</th>)}</tr>
             </thead>
             <tbody>
               {[[3, 240, 135, 375], [5, 400, 225, 625]].map(([share, parcelOne, parcelTwo, total]) => (
                 <tr key={share} className="border-b">
-                  <th scope="row" className="p-2">{share}/8</th>
-                  {[parcelOne, parcelTwo, total].map(value => <td key={value} className="p-2">{value} {unit}</td>)}
+                  <th scope="row" className="p-3">{share}/8</th>
+                  {[parcelOne, parcelTwo, total].map(value => <td key={value} className="p-3">{value} {unit}</td>)}
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-        <h3 className="mt-5 text-lg font-semibold">{t.mutationHeading}</h3>
-        <p className="mt-2 leading-relaxed text-muted-foreground">{t.mutation}</p>
-        <p className="mt-4 leading-relaxed text-muted-foreground">{t.limits}</p>
+        <p className="mt-3 rounded-lg border border-amber-200 bg-amber-50/70 p-4 text-sm leading-6 text-amber-950 dark:border-amber-900/60 dark:bg-amber-950/25 dark:text-amber-100">{t.limits}</p>
+        <h3 className="mt-6 text-lg font-semibold">{t.mutationHeading}</h3>
+        <p className="mt-2 leading-7 text-muted-foreground">{t.mutation}</p>
         <div className="mt-4 flex flex-wrap gap-x-5 gap-y-3">
           <Link className="font-semibold text-primary underline underline-offset-4" href="/converter">{t.converter}</Link>
           <Link className="font-semibold text-primary underline underline-offset-4" href="/check">{t.checker}</Link>
