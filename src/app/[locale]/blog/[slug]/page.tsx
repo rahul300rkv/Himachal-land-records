@@ -188,12 +188,16 @@ function renderSectionContent(language: Lang, locale: string, section: Section, 
           <a
             href={href}
             {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-            className={external
-              ? 'mt-3 inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground shadow-sm transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2'
-              : 'mt-3 inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-primary/25 bg-background px-4 py-2.5 text-sm font-semibold text-primary transition hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2'}
+            className={isEhimBhoomi
+              ? external
+                ? 'mt-3 inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground shadow-sm transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2'
+                : 'mt-3 inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-primary/25 bg-background px-4 py-2.5 text-sm font-semibold text-primary transition hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2'
+              : 'mt-3 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline'}
           >
             {section.link.label[language]}
-            {external ? <ExternalLink className="size-4" aria-hidden="true" /> : <ArrowRight className="size-4" aria-hidden="true" />}
+            {isEhimBhoomi
+              ? external ? <ExternalLink className="size-4" aria-hidden="true" /> : <ArrowRight className="size-4" aria-hidden="true" />
+              : ' →'}
           </a>
         );
       })()}
@@ -551,7 +555,7 @@ export default async function GuidePage({ params }: Props) {
           <section
             key={section.title.en}
             id={`section-${index + 1}`}
-            className={`scroll-mt-28 rounded-2xl border ${slug === 'ehimbhoomi-himachal-land-records-guide' ? 'p-6 sm:p-9' : 'p-5 sm:p-8'} shadow-[0_10px_32px_hsl(var(--shadow-color)/0.05)] transition-shadow hover:shadow-[0_16px_40px_hsl(var(--shadow-color)/0.09)] ${index % 2 === 0 ? 'bg-card' : 'bg-muted/25'}`}
+            className={`${slug === 'ehimbhoomi-himachal-land-records-guide' ? 'scroll-mt-28 p-6 sm:p-9' : 'scroll-mt-24 p-5 sm:p-8'} rounded-2xl border shadow-[0_10px_32px_hsl(var(--shadow-color)/0.05)] transition-shadow hover:shadow-[0_16px_40px_hsl(var(--shadow-color)/0.09)] ${index % 2 === 0 ? 'bg-card' : 'bg-muted/25'}`}
           >
             <div className="flex items-start gap-4">
               <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent font-serif text-lg font-semibold text-accent-foreground ring-1 ring-inset ring-primary/10">
