@@ -1,7 +1,7 @@
 'use client';
 
 import { Download, LoaderCircle, RefreshCw, Search, ShieldCheck, X } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -28,6 +28,7 @@ async function callHimBhoomi(payload: Record<string, unknown>): Promise<ApiResul
 
 export function SearchForm({ initialLocation }: SearchFormProps) {
   const t = useTranslations('Search.official');
+  const locale = useLocale();
   const [districts, setDistricts] = useState<Option[]>([]);
   const [tehsils, setTehsils] = useState<Option[]>([]);
   const [villages, setVillages] = useState<Option[]>([]);
@@ -209,6 +210,14 @@ export function SearchForm({ initialLocation }: SearchFormProps) {
     }
   }
 
+  const selectedLabel = (items: Option[], value: string) => items.find((item) => item.value === value)?.label ?? value;
+  const cascadeSteps = [
+    { key: 'district', label: t('district'), done: Boolean(district && districts.some((item) => item.value === district)), active: !district },
+    { key: 'tehsil', label: t('tehsil'), done: Boolean(tehsil && tehsils.some((item) => item.value === tehsil)), active: Boolean(district && !tehsil) },
+    { key: 'village', label: t('village'), done: Boolean(village && villages.some((item) => item.value === village)), active: Boolean(tehsil && !village) },
+    { key: 'year', label: t('year'), done: Boolean(year && years.some((item) => item.value === year)), active: Boolean(village && !year) },
+  ];
+
   // A reserved one-line slot under each field, so a loading message never moves the layout.
   const hint = (show: boolean, message: string) => (
     <p aria-live="polite" className="mt-1 flex min-h-5 items-center gap-1.5 text-xs text-primary">
@@ -224,6 +233,21 @@ export function SearchForm({ initialLocation }: SearchFormProps) {
 
   return <div className="space-y-4" aria-busy={busy}>
         <div className="flex items-start gap-2 rounded-lg border border-primary/20 bg-primary-soft px-3 py-2 text-xs leading-relaxed"><ShieldCheck className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" /><p>{t('privacy')}</p></div>
+    <div className="rounded-lg border bg-muted/30 px-3 py-3">
+      <div className="mb-2 flex items-center justify-between gap-3">
+        <p className="text-xs font-semibold">{t('progressTitle')}</p>
+        <p className="text-xs text-muted-foreground" aria-live="polite">{cascadeSteps.filter((step) => step.done).length}/4 {t('progressComplete')}</p>
+      </div>
+      <ol className="grid grid-cols-2 gap-2 sm:grid-cols-4" aria-label={t('progressTitle')}>
+        {cascadeSteps.map((step, index) => (
+          <li key={step.key} aria-current={step.active ? 'step' : undefined} className={"flex min-h-10 items-center gap-2 rounded-md px-2 py-1.5 text-xs " + (step.done ? "bg-primary/10 font-semibold text-primary" : step.active ? "border border-primary/30 bg-background font-semibold" : "text-muted-foreground")}>
+            <span className={"flex size-5 shrink-0 items-center justify-center rounded-full text-[10px] " + (step.done ? "bg-primary text-primary-foreground" : "bg-muted")}>{step.done ? '✓' : index + 1}</span>
+            <span>{step.label}</span>
+            {step.active && busy && <LoaderCircle className="ml-auto size-3.5 animate-spin" aria-hidden="true" />}
+          </li>
+        ))}
+      </ol>
+    </div>
     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
       <div><Label htmlFor="official-district">{t('district')}</Label><Select id="official-district" value={district} disabled={busy || districts.length === 0} onChange={(event) => { const value = event.target.value; setDistrict(value); setTehsil(''); setVillage(''); setYear(''); setTehsils([]); setVillages([]); setYears([]); resetAfterLocation(); if (value) void load('tehsils', { district: value }); }}><option value="">{t('districtPlaceholder')}</option>{districts.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}</Select>{hint(busy && stage === 'districts', t('loadingDistricts'))}</div>
       <div><Label htmlFor="official-tehsil">{t('tehsil')}</Label><Select id="official-tehsil" value={tehsil} disabled={busy || !district} onChange={(event) => { const value = event.target.value; setTehsil(value); setVillage(''); setYear(''); setVillages([]); setYears([]); resetAfterLocation(); if (value) void load('villages', { district, tehsil: value }); }}><option value="">{busy && stage === 'tehsils' ? t('loadingShort') : t('tehsilPlaceholder')}</option>{tehsils.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}</Select>{hint(busy && stage === 'tehsils', t('loadingTehsils'))}</div>
