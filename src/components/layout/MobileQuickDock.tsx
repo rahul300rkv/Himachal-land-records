@@ -17,6 +17,8 @@ const QUICK_ITEMS = [
 export function MobileQuickDock() {
   const t = useTranslations('Navigation');
   const pathname = usePathname();
+  // Keep article reading surfaces free of fixed navigation overlays.
+  const isBlogArticle = pathname.startsWith('/blog/');
   const [visible, setVisible] = useState(true);
   const lastScrollY = useRef(0);
 
@@ -32,6 +34,8 @@ export function MobileQuickDock() {
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  if (isBlogArticle) return null;
 
   return (
     <nav
