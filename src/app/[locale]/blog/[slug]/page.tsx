@@ -78,13 +78,16 @@ const TABLE_HEADERS: Record<Lang, string[]> = {
 
 /* ---------- section renderer ---------- */
 
-function renderSectionContent(language: Lang, locale: string, section: Section, isEhimBhoomi = false, improveReadingFlow = false) {
+function renderSectionContent(language: Lang, locale: string, section: Section, isEhimBhoomi = false, improveReadingFlow = false, isNishandehi = false) {
   const items = section.list?.[language] ?? [];
   const faq = isFaqSection(section);
   const hasTable = !faq && items.length > 0 && items.every((item) => item.includes('|'));
   const faqItems = faq ? parseFaq(items) : [];
   const showFaq = faq && faqItems.length > 0;
-
+  const isOnlineApplication = isNishandehi && section.title.en === 'How to apply for Nishandehi online';
+  const processSteps = isOnlineApplication
+    ? (section.body[language].match(/(?:Step|चरण)\\s+\\d+:[\\s\\S]*?(?=(?:Step|चरण)\\s+\\d+:|$)/g) ?? [])
+    : [];
 
   return (
     <div className="space-y-5">
@@ -95,7 +98,24 @@ function renderSectionContent(language: Lang, locale: string, section: Section, 
         </p>
       )}
       <div className={isEhimBhoomi ? "max-w-[68ch] space-y-7 text-base leading-7 text-foreground" : "max-w-3xl space-y-4 text-base leading-7 text-foreground/80"}>
-        {(isEhimBhoomi || improveReadingFlow ? splitIntoReadingParagraphs(section.body[language], 42) : [section.body[language]]).map((paragraph, paragraphIndex) => {
+        {isOnlineApplication ? (
+          <ol className="space-y-3.5">
+            {processSteps.map((step, stepIndex) => {
+              const prefix = step.match(/^(Step|चरण)\\s+(\\d+):\\s*/);
+              const detail = prefix ? step.slice(prefix[0].length) : step;
+              const label = language === 'hi' ? `चरण ${stepIndex + 1}` : `Step ${stepIndex + 1}`;
+              return (
+                <li key={stepIndex} className="flex items-start gap-3 rounded-xl border border-primary/10 bg-muted/25 p-4 sm:p-5">
+                  <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">{stepIndex + 1}</span>
+                  <div className="min-w-0">
+                    <h3 className="text-sm font-bold text-foreground">{label}</h3>
+                    <p className="mt-1.5 text-sm leading-7 text-foreground/85 sm:text-base">{detail}</p>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        ) : (isEhimBhoomi || improveReadingFlow ? splitIntoReadingParagraphs(section.body[language], 42) : [section.body[language]]).map((paragraph, paragraphIndex) => {
           const lead = improveReadingFlow ? paragraph.match(/^(.+?[.!?।])\s+([\s\S]+)$/) : null;
           return (
             <p key={paragraphIndex}>
@@ -103,11 +123,12 @@ function renderSectionContent(language: Lang, locale: string, section: Section, 
             </p>
           );
         })}
+        )}
       </div>
 
       {hasTable && (
         <div className="mt-4 overflow-x-auto">
-          <table className="w-full text-sm border-collapse border border-muted">
+          <table className={`w-full text-sm border-collapse border border-muted ${improveReadingFlow ? 'min-w-[760px]' : ''}`}>
             <thead>
               <tr>
                 {TABLE_HEADERS[language].map((header) => (
@@ -241,7 +262,7 @@ export default async function GuidePage({ params }: Props) {
   setRequestLocale(locale as Locale);
   const language: Lang = locale === 'hi' ? 'hi' : 'en';
   const articleUrl = absoluteUrl(`/${locale}/blog/${slug}`);
-  const showJamabandiWalkthrough = slug === 'how-to-read-jamabandi-khewat-khatauni-khasra';
+  const showJamabandiWalkthrough = slug === 'how-to-read-jamabandi-khewat-khasra-khatauni-khasra';
 
   const labels =
     language === 'hi'
@@ -485,7 +506,7 @@ export default async function GuidePage({ params }: Props) {
         <Image src={guide.image} alt={guide.title[language]} fill priority sizes="(min-width: 1024px) 896px, 100vw" className="object-cover" />
       </figure>
 
-      {(slug === 'ehimbhoomi-himachal-land-records-guide' || showJamabandiWalkthrough) && (
+      {(slug === 'ehimbhoomi-himachal-land-records-guide' || showJamabandiWalkthrough || slug === 'land-demarcation-nishandehi-himachal-pradesh') && (
         <GuideReadingTools
           sections={guide.sections.map((section, index) => ({ id: `section-${index + 1}`, title: section.title[language] }))}
           quickAnswerLabel={labels.quickAnswer}
@@ -555,19 +576,19 @@ export default async function GuidePage({ params }: Props) {
       {showJamabandiWalkthrough && <JamabandiWalkthrough language={language} />}
 
       {/* Sections */}
-      <div className={`mt-12 ${slug === 'ehimbhoomi-himachal-land-records-guide' || showJamabandiWalkthrough ? 'space-y-8' : 'space-y-6'}`}>
+      <div className={`mt-12 ${slug === 'ehimbhoomi-himachal-land-records-guide' || showJamabandiWalkthrough || slug === 'land-demarcation-nishandehi-himachal-pradesh' ? 'space-y-8' : 'space-y-6'}`}>
         {guide.sections.map((section, index) => (
           <div key={section.title.en} className="contents">
           <section
             key={section.title.en}
             id={`section-${index + 1}`}
-            className={`${slug === 'ehimbhoomi-himachal-land-records-guide' ? 'scroll-mt-28 p-6 sm:p-9' : 'scroll-mt-24 p-5 sm:p-8'} rounded-2xl border shadow-[0_10px_32px_hsl(var(--shadow-color)/0.05)] transition-shadow hover:shadow-[0_16px_40px_hsl(var(--shadow-color)/0.09)] ${index % 2 === 0 ? 'bg-card' : 'bg-muted/25'}`}
+            className={`${slug === 'ehimbhoomi-himachal-land-records-guide' || slug === 'land-demarcation-nishandehi-himachal-pradesh' ? 'scroll-mt-28 p-6 sm:p-9' : 'scroll-mt-24 p-5 sm:p-8'} rounded-2xl border shadow-[0_10px_32px_hsl(var(--shadow-color)/0.05)] transition-shadow hover:shadow-[0_16px_40px_hsl(var(--shadow-color)/0.09)] ${index % 2 === 0 ? 'bg-card' : 'bg-muted/25'}`}
           >
             <div className="flex items-start gap-4">
               <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent font-serif text-lg font-semibold text-accent-foreground ring-1 ring-inset ring-primary/10">
                 {index + 1}
               </span>
-              <div className="min-w-0 flex-1">{renderSectionContent(language, locale, section, slug === 'ehimbhoomi-himachal-land-records-guide', showJamabandiWalkthrough)}</div>
+              <div className="min-w-0 flex-1">{renderSectionContent(language, locale, section, slug === 'ehimbhoomi-himachal-land-records-guide', showJamabandiWalkthrough || slug === 'land-demarcation-nishandehi-himachal-pradesh', slug === 'land-demarcation-nishandehi-himachal-pradesh')}</div>
             </div>
           </section>
           {slug === 'ehimbhoomi-himachal-land-records-guide' && index === 3 && guide.secondaryImage && (
