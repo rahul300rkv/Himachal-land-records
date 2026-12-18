@@ -95,9 +95,14 @@ function renderSectionContent(language: Lang, locale: string, section: Section, 
         </p>
       )}
       <div className={isEhimBhoomi ? "max-w-[68ch] space-y-7 text-base leading-7 text-foreground" : "max-w-3xl space-y-4 text-base leading-7 text-foreground/80"}>
-        {(isEhimBhoomi || improveReadingFlow ? splitIntoReadingParagraphs(section.body[language], 42) : [section.body[language]]).map((paragraph, paragraphIndex) => (
-          <p key={paragraphIndex}>{paragraph}</p>
-        ))}
+        {(isEhimBhoomi || improveReadingFlow ? splitIntoReadingParagraphs(section.body[language], 42) : [section.body[language]]).map((paragraph, paragraphIndex) => {
+          const lead = improveReadingFlow ? paragraph.match(/^(.+?[.!?।])\s+([\s\S]+)$/) : null;
+          return (
+            <p key={paragraphIndex}>
+              {lead ? <><strong className="font-semibold text-foreground">{lead[1]}</strong> {lead[2]}</> : paragraph}
+            </p>
+          );
+        })}
       </div>
 
       {hasTable && (
