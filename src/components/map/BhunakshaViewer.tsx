@@ -180,6 +180,7 @@ export function BhunakshaViewer({ gisCode, plot, attribution, onShare, onStateCh
             'https://bhuvan-ras2.nrsc.gov.in/tilecache/tilecache.py/1.0.0/bhuvan_imagery2/{z}/{x}/{y}.jpg',
             { maxZoom: 22, zIndex: 1 },
           );
+          fallback.on('tileerror', () => setLayerWarning('satellite'));
           fallback.addTo(map);
           satLayerRef.current = fallback;
         }
