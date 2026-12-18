@@ -78,7 +78,7 @@ const TABLE_HEADERS: Record<Lang, string[]> = {
 
 /* ---------- section renderer ---------- */
 
-function renderSectionContent(language: Lang, locale: string, section: Section, isEhimBhoomi = false) {
+function renderSectionContent(language: Lang, locale: string, section: Section, isEhimBhoomi = false, improveReadingFlow = false) {
   const items = section.list?.[language] ?? [];
   const faq = isFaqSection(section);
   const hasTable = !faq && items.length > 0 && items.every((item) => item.includes('|'));
@@ -95,7 +95,7 @@ function renderSectionContent(language: Lang, locale: string, section: Section, 
         </p>
       )}
       <div className={isEhimBhoomi ? "max-w-[68ch] space-y-7 text-base leading-7 text-foreground" : "max-w-3xl space-y-4 text-base leading-7 text-foreground/80"}>
-        {(isEhimBhoomi ? splitIntoReadingParagraphs(section.body[language], 42) : [section.body[language]]).map((paragraph, paragraphIndex) => (
+        {(isEhimBhoomi || improveReadingFlow ? splitIntoReadingParagraphs(section.body[language], 42) : [section.body[language]]).map((paragraph, paragraphIndex) => (
           <p key={paragraphIndex}>{paragraph}</p>
         ))}
       </div>
@@ -480,7 +480,7 @@ export default async function GuidePage({ params }: Props) {
         <Image src={guide.image} alt={guide.title[language]} fill priority sizes="(min-width: 1024px) 896px, 100vw" className="object-cover" />
       </figure>
 
-      {slug === 'ehimbhoomi-himachal-land-records-guide' && (
+      {(slug === 'ehimbhoomi-himachal-land-records-guide' || showJamabandiWalkthrough) && (
         <GuideReadingTools
           sections={guide.sections.map((section, index) => ({ id: `section-${index + 1}`, title: section.title[language] }))}
           quickAnswerLabel={labels.quickAnswer}
@@ -550,7 +550,7 @@ export default async function GuidePage({ params }: Props) {
       {showJamabandiWalkthrough && <JamabandiWalkthrough language={language} />}
 
       {/* Sections */}
-      <div className={`mt-12 ${slug === 'ehimbhoomi-himachal-land-records-guide' ? 'space-y-8' : 'space-y-6'}`}>
+      <div className={`mt-12 ${slug === 'ehimbhoomi-himachal-land-records-guide' || showJamabandiWalkthrough ? 'space-y-8' : 'space-y-6'}`}>
         {guide.sections.map((section, index) => (
           <div key={section.title.en} className="contents">
           <section
@@ -562,7 +562,7 @@ export default async function GuidePage({ params }: Props) {
               <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent font-serif text-lg font-semibold text-accent-foreground ring-1 ring-inset ring-primary/10">
                 {index + 1}
               </span>
-              <div className="min-w-0 flex-1">{renderSectionContent(language, locale, section, slug === 'ehimbhoomi-himachal-land-records-guide')}</div>
+              <div className="min-w-0 flex-1">{renderSectionContent(language, locale, section, slug === 'ehimbhoomi-himachal-land-records-guide', showJamabandiWalkthrough)}</div>
             </div>
           </section>
           {slug === 'ehimbhoomi-himachal-land-records-guide' && index === 3 && guide.secondaryImage && (
