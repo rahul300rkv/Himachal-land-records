@@ -353,7 +353,7 @@ export function PlotMapLookup() {
             {errors.plot ? (
               <p id="plot-number-error" role="alert" className="mt-1.5 text-sm text-destructive">{errors.plot}</p>
             ) : (
-              {locationStatus === 'ready' && availablePlots.length > 0 ? (
+              locationStatus === 'ready' && availablePlots.length > 0 ? (
                 <div className="mt-2 rounded-xl border border-leaf/35 bg-leaf/10 px-3 py-2.5" aria-live="polite">
                   <p id="plot-number-hint" className="flex items-center gap-2 text-sm font-semibold text-leaf">
                     <span aria-hidden="true" className="grid size-5 shrink-0 place-items-center rounded-full bg-leaf text-xs text-white">✓</span>
@@ -363,7 +363,7 @@ export function PlotMapLookup() {
                 </div>
               ) : (
                 <p id="plot-number-hint" className="mt-1.5 text-sm text-muted-foreground">{t('plotHint')}</p>
-              )}
+              )
             )}
           </div>
         </div>
