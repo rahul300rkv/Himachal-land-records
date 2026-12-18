@@ -8,6 +8,7 @@ type GuideSection = { id: string; title: string };
 type Props = {
   sections: GuideSection[];
   quickAnswerLabel: string;
+  navigationLabel: string;
   faqLabel: string;
   faqId?: string;
   sourcesLabel: string;
@@ -18,6 +19,7 @@ type Props = {
 export function GuideReadingTools({
   sections,
   quickAnswerLabel,
+  navigationLabel,
   faqLabel,
   faqId,
   sourcesLabel,
@@ -49,7 +51,7 @@ export function GuideReadingTools({
   return (
     <>
       <nav
-        aria-label={progressLabel}
+        aria-label={navigationLabel}
         className="sticky top-20 z-30 -mx-2 mt-5 rounded-xl border border-border/80 bg-card/95 px-3 py-2 shadow-sm backdrop-blur-md sm:mx-0 sm:px-4"
       >
         <div
