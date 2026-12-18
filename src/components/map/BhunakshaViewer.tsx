@@ -210,7 +210,7 @@ export function BhunakshaViewer({ gisCode, plot, attribution, onShare, onStateCh
 
     (async () => {
       onStateChange?.('loading');
-      setLayerWarning(false);
+      setLayerWarning(null);
       setState('loading');
       try {
         // With no selected village, initialise a useful OSM basemap only.
