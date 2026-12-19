@@ -83,17 +83,50 @@ export default async function MapPage({ params }: Props) {
         </ul>
       </section>
       <section aria-labelledby="map-district-examples" className="mt-8 max-w-4xl rounded-2xl border bg-muted/25 p-5 sm:p-7">
-        <h2 id="map-district-examples" className="text-2xl sm:text-3xl">{locale === 'hi' ? 'कांगड़ा और हमीरपुर में खसरा नक्शा कैसे खोजें?' : 'How to find a Khasra map in Kangra or Hamirpur'}</h2>
-        <p className="mt-3 leading-relaxed text-muted-foreground">{locale === 'hi' ? 'जमाबंदी में दर्ज स्थान का भू-नक्शा चयन से मिलान करने के लिए ये उदाहरण देखें:' : 'Use these examples to understand how to match your Jamabandi details with the BhuNaksha map:'}</p>
-        <ul className="mt-3 space-y-2 leading-relaxed text-muted-foreground">
-          <li><strong>{locale === 'hi' ? 'कांगड़ा:' : 'Kangra:'}</strong>{' '}{locale === 'hi' ? 'उदाहरण के लिए, यदि आपकी जमाबंदी में पालमपुर तहसील दर्ज है, तो कांगड़ा → पालमपुर → अपने रिकॉर्ड में दर्ज राजस्व गाँव चुनें। फिर पूरा खसरा नंबर, किसी भी उप-विभाजन सहित, जैसे 128/2 दर्ज करें।' : 'For example, if your Jamabandi records Palampur tehsil, select Kangra → Palampur → the revenue village named in your record. Then enter the complete Khasra number, including any subdivision such as 128/2.'}</li>
-          <li><strong>{locale === 'hi' ? 'हमीरपुर:' : 'Hamirpur:'}</strong>{' '}{locale === 'hi' ? 'इसी तरह, यदि आपकी जमाबंदी में नादौन तहसील दर्ज है, तो हमीरपुर → नादौन → अपने रिकॉर्ड में दर्ज राजस्व गाँव चुनें। उसका नक्शा उपलब्ध है या नहीं, यह देखने के लिए पूरा खसरा नंबर दर्ज करें।' : 'Similarly, if your Jamabandi records Nadaun tehsil, select Hamirpur → Nadaun → the revenue village shown in your record. Enter the complete Khasra number to check whether its map is available.'}</li>
-        </ul>
+        <h2 id="map-district-examples" className="text-2xl sm:text-3xl">{locale === 'hi' ? 'कांगड़ा में खसरा नक्शा कैसे खोजें?' : 'Khasra map example: Kangra district'}</h2>
+        <p className="mt-3 leading-relaxed text-muted-foreground">{locale === 'hi' ? 'नीचे दिया गया उदाहरण दिखाता है कि अपनी जमाबंदी में दर्ज स्थान का मिलान भू-नक्शा चयन से कैसे करें।' : 'Use this example to see how the location details in your Jamabandi should match the BhuNaksha selectors.'}</p>
+        <div className="mt-4 overflow-hidden rounded-xl border bg-card shadow-sm">
+          <div className="flex items-center gap-3 border-b bg-primary/5 px-4 py-3">
+            <span aria-hidden="true" className="flex size-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
+              <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></svg>
+            </span>
+            <div>
+              <p className="text-sm font-semibold">{locale === 'hi' ? 'जमाबंदी में दर्ज स्थान' : 'Location recorded in the Jamabandi'}</p>
+              <p className="text-xs text-muted-foreground">{locale === 'hi' ? 'उदाहरण: पालमपुर, कांगड़ा' : 'Example: Palampur, Kangra'}</p>
+            </div>
+          </div>
+          <div className="grid gap-3 p-4 sm:grid-cols-[1fr_auto_1fr_auto_1.2fr] sm:items-center">
+            <div className="rounded-lg border bg-muted/30 px-3 py-3">
+              <p className="text-xs font-medium text-muted-foreground">{locale === 'hi' ? 'जिला' : 'District'}</p>
+              <p className="mt-1 font-semibold">{locale === 'hi' ? 'कांगड़ा' : 'Kangra'}</p>
+            </div>
+            <span aria-hidden="true" className="hidden text-muted-foreground sm:block">→</span>
+            <div className="rounded-lg border bg-muted/30 px-3 py-3">
+              <p className="text-xs font-medium text-muted-foreground">{locale === 'hi' ? 'तहसील' : 'Tehsil'}</p>
+              <p className="mt-1 font-semibold">{locale === 'hi' ? 'पालमपुर' : 'Palampur'}</p>
+            </div>
+            <span aria-hidden="true" className="hidden text-muted-foreground sm:block">→</span>
+            <div className="rounded-lg border border-primary/25 bg-primary/5 px-3 py-3">
+              <p className="text-xs font-medium text-muted-foreground">{locale === 'hi' ? 'राजस्व गाँव' : 'Revenue village'}</p>
+              <p className="mt-1 font-semibold">{locale === 'hi' ? 'अपनी जमाबंदी में दर्ज गाँव' : 'Village named in your record'}</p>
+            </div>
+          </div>
+          <div className="mx-4 mb-4 flex flex-wrap items-center gap-2 rounded-lg border border-primary/15 bg-primary/5 px-3 py-3">
+            <span aria-hidden="true" className="flex size-8 items-center justify-center rounded-md bg-primary/10 text-primary">
+              <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h16v16H4z" /><path d="M8 8h8M8 12h5M8 16h3" /></svg>
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="text-xs font-medium text-muted-foreground">{locale === 'hi' ? 'पूरा खसरा नंबर दर्ज करें' : 'Enter the complete Khasra number'}</p>
+              <p className="font-semibold tracking-wide">128/2</p>
+            </div>
+            <span className="rounded-full bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary">{locale === 'hi' ? 'उप-विभाजन सहित' : 'Including subdivision'}</span>
+          </div>
+        </div>
         <aside role="note" className="mt-4 rounded-xl border border-notice-border bg-notice px-4 py-3 text-sm leading-6 text-notice-foreground">
           <p className="font-semibold">{locale === 'hi' ? 'महत्वपूर्ण' : 'Important'}</p>
-          <p className="mt-1">{locale === 'hi' ? 'ये केवल समझाने के लिए उदाहरण हैं। ये उपलब्ध गाँवों की सूची नहीं हैं और न ही इस बात की गारंटी देते हैं कि हर खसरे का नक्शा उपलब्ध होगा। हमेशा अपनी जमाबंदी में दर्ज स्थान और खसरा विवरण ही इस्तेमाल करें।' : 'These are illustrative examples, not a list of available villages or a guarantee that every Khasra is mapped. Always use the location details from your own Jamabandi.'}</p>
+          <p className="mt-1">{locale === 'hi' ? 'यह केवल समझाने के लिए उदाहरण है, उपलब्ध गाँवों की सूची या नक्शे की उपलब्धता की गारंटी नहीं। अपने रिकॉर्ड में दर्ज सही राजस्व गाँव और पूरा खसरा नंबर इस्तेमाल करें।' : 'This is an illustrative example, not a list of available villages or a guarantee that a map is available. Use the exact revenue village and complete Khasra number recorded in your own Jamabandi.'}</p>
         </aside>
-        <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+        <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
           <Link href="/search" className="inline-flex min-h-10 items-center text-sm font-semibold text-primary underline underline-offset-4">{locale === 'hi' ? 'खसरा नंबर के लिए जमाबंदी खोजें' : 'Find the Khasra number in your Jamabandi'}</Link>
           <Link href="/districts/kangra" className="inline-flex min-h-10 items-center text-sm font-semibold text-primary underline underline-offset-4">{locale === 'hi' ? 'कांगड़ा जिला भूमि रिकॉर्ड मार्गदर्शिका' : 'Kangra district land-record guide'}</Link>
         </div>
