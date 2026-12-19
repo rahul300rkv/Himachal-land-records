@@ -23,9 +23,12 @@ type ProbeResult = {
   response: boolean;
   statusCode?: number;
   error?: string;
+  socketError?: string;
+  tlsVersion?: string;
+  cipher?: string;
 };
 
-function probe(path: string, method: 'GET' | 'POST', body = '', contentType?: string): Promise<ProbeResult> {
+function probe(path: string, method: 'GET' | 'POST', body = '', contentType?: string, tlsVersion: 'default' | 'TLSv1.2' | 'TLSv1.3' = 'default'): Promise<ProbeResult> {
   return new Promise((resolve) => {
     const startedAt = Date.now();
     const result: ProbeResult = {
@@ -38,7 +41,10 @@ function probe(path: string, method: 'GET' | 'POST', body = '', contentType?: st
       requestSent: false,
       response: false,
     };
+    let finished = false;
     const finish = (error?: string) => {
+      if (finished) return;
+      finished = true;
       result.elapsedMs = Date.now() - startedAt;
       if (error) result.error = error;
       console.info('BhuNaksha diagnostic probe result', result);
@@ -53,6 +59,7 @@ function probe(path: string, method: 'GET' | 'POST', body = '', contentType?: st
       headers,
       timeout: 20_000,
       secureOptions: constants.SSL_OP_LEGACY_SERVER_CONNECT,
+      ...(tlsVersion === 'default' ? {} : { minVersion: tlsVersion, maxVersion: tlsVersion }),
     }, (response) => {
       result.response = true;
       result.statusCode = response.statusCode;
@@ -67,9 +74,16 @@ function probe(path: string, method: 'GET' | 'POST', body = '', contentType?: st
         if (error) console.warn('BhuNaksha diagnostic DNS error', (error as NodeJS.ErrnoException).code || error.message);
       });
       socket.on('connect', () => { result.tcp = true; });
+      socket.on('error', (error) => {
+        const err = error as NodeJS.ErrnoException;
+        result.socketError = `${err.code || err.name || 'SOCKET_ERROR'}: ${err.message}`.slice(0, 240);
+        console.warn('BhuNaksha diagnostic socket error', { endpoint: path, tlsVersion, code: err.code || err.name, message: err.message });
+      });
       socket.on('secureConnect', () => {
         result.tls = true;
         const tlsSocket = socket as import('node:tls').TLSSocket;
+        result.tlsVersion = tlsSocket.getProtocol() || undefined;
+        result.cipher = tlsSocket.getCipher()?.name;
         if (!tlsSocket.authorized) {
           console.warn('BhuNaksha diagnostic TLS authorization', tlsSocket.authorizationError || 'UNAUTHORIZED');
         }
@@ -97,8 +111,10 @@ export async function GET(request: NextRequest) {
     gisLevels: `${gisCode.slice(0, 2)},${gisCode.slice(2, 4)},${gisCode.slice(4, 10)}`,
   }).toString();
 
-  // First test basic HTTPS/TLS to the host, then the exact extent POST used by the viewer.
+  // Compare the runtime default with forced TLS 1.2 and 1.3, then repeat the exact viewer POST.
   const hostProbe = await probe('/', 'GET');
+  const tls12Probe = await probe('/', 'GET', '', undefined, 'TLSv1.2');
+  const tls13Probe = await probe('/', 'GET', '', undefined, 'TLSv1.3');
   const extentProbe = await probe(
     '/bhunakshaserver/MapInfo/getVVVVExtentGeoref',
     'POST',
@@ -108,9 +124,13 @@ export async function GET(request: NextRequest) {
 
   return NextResponse.json({
     host: hostProbe,
+    forcedTls12: tls12Probe,
+    forcedTls13: tls13Probe,
     extent: extentProbe,
     interpretation: {
       hostTlsFailed: !hostProbe.tls,
+      tls12Works: tls12Probe.tls,
+      tls13Works: tls13Probe.tls,
       hostResponded: hostProbe.response,
       extentTlsFailed: !extentProbe.tls,
       extentRequestSent: extentProbe.requestSent,
