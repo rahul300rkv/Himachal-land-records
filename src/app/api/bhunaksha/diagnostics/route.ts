@@ -103,7 +103,7 @@ function probe(path: string, method: 'GET' | 'POST', body = '', contentType?: st
 
 export async function GET(request: NextRequest) {
   const gisCode = request.nextUrl.searchParams.get('gisCode')?.trim() ?? '';
-  if (!/^\\d{10}$/.test(gisCode)) {
+  if (!/^\d{10}$/.test(gisCode)) {
     return NextResponse.json({ error: 'Provide a valid 10-digit gisCode' }, { status: 400 });
   }
 
