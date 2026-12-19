@@ -1,4 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
+import https from 'node:https';
+import { constants } from 'node:crypto';
 import { DEFAULT_BHUNAKSHA_GIS_CODE } from '@/lib/bhunaksha-map';
 
 const BASE = 'https://bhunakshahp.nic.in/bhunakshaserver';
@@ -22,32 +24,31 @@ function diagnosticCode(error: unknown): string {
   return message.replace(/[^A-Z0-9_-]/gi, '_').slice(0, 64) || 'UNKNOWN';
 }
 
-async function requestJson<T>(url: string, method: 'GET' | 'POST' = 'GET', body = '', contentType?: string): Promise<T> {
-  const headers: Record<string, string> = { ...BROWSER_HEADERS };
-  if (contentType) headers['Content-Type'] = contentType;
-
-  let response: Response;
-  try {
-    response = await fetch(url, {
+function requestJson<T>(url: string, method: 'GET' | 'POST' = 'GET', body = '', contentType?: string): Promise<T> {
+  return new Promise((resolve, reject) => {
+    const headers: Record<string, string> = { ...BROWSER_HEADERS };
+    if (contentType) headers['Content-Type'] = contentType;
+    if (body) headers['Content-Length'] = String(Buffer.byteLength(body));
+    const request = https.request(url, {
       method,
       headers,
-      body: body || undefined,
-      cache: 'no-store',
-      signal: AbortSignal.timeout(25_000),
+      timeout: 20_000,
+      secureOptions: constants.SSL_OP_LEGACY_SERVER_CONNECT,
+    }, (response) => {
+      let text = '';
+      response.setEncoding('utf8');
+      response.on('data', (chunk) => { text += chunk; });
+      response.on('end', () => {
+        if (!response.statusCode || response.statusCode < 200 || response.statusCode >= 300) {
+          reject(new Error(`HTTP_${response.statusCode ?? 0}`)); return;
+        }
+        try { resolve(JSON.parse(text) as T); } catch { reject(new Error('INVALID_JSON')); }
+      });
     });
-  } catch (error) {
-    if (error instanceof Error && (error.name === 'TimeoutError' || error.name === 'AbortError')) {
-      throw new Error('TIMEOUT');
-    }
-    throw error;
-  }
-
-  if (!response.ok) throw new Error(`HTTP_${response.status}`);
-  try {
-    return await response.json() as T;
-  } catch {
-    throw new Error('INVALID_JSON');
-  }
+    request.on('timeout', () => request.destroy(new Error('TIMEOUT')));
+    request.on('error', reject);
+    request.end(body);
+  });
 }
 
 export async function GET(request: NextRequest) {
