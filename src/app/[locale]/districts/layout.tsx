@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import './districts-sxo.css';
 
 // District profiles contain pre-authored public information. Force static HTML
 // generation so crawlers can read the page without executing client JavaScript.

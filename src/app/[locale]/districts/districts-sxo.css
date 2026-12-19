@@ -1,0 +1,9 @@
+/* Shared reading and anchor behaviour for all district profiles. */
+article[class*="-district-page"] h2[id],
+article[class*="-district-page"] section {
+  scroll-margin-top: 7rem;
+}
+
+article[class*="-district-page"] p {
+  line-height: 1.75;
+}

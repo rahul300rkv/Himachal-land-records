@@ -9,6 +9,7 @@ import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { pageMetadata } from '@/lib/seo';
 import { DistrictInterlinks } from '@/components/seo/DistrictInterlinks';
+import { DistrictSectionNav } from '@/components/districts/DistrictSectionNav';
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -108,6 +109,8 @@ export default async function ChambaDistrictPage({ params }: Props) {
         </div>
       </section>
 
+      <DistrictSectionNav locale={locale} />
+
       <div className="container max-w-7xl py-8 sm:py-12">
         <section aria-labelledby="chamba-coverage">
           <div className="flex flex-wrap items-end justify-between gap-3">
@@ -199,7 +202,7 @@ export default async function ChambaDistrictPage({ params }: Props) {
                 <span className="flex size-11 items-center justify-center rounded-xl bg-[#d2e6dc]"><FileSearch className="size-6" /></span>
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-[.16em] text-[#376b5b]">{t('Start here · Chamba', 'यहाँ से शुरू करें · चंबा')}</p>
-                  <h2 className="mt-1 text-2xl font-semibold">{t('How to check Chamba Jamabandi Nakal and Shajra Nasb online', 'चंबा जमाबंदी नकल और शजरा-नस्ब ऑनलाइन कैसे देखें')}</h2>
+                  <h2 id="chamba-jamabandi-guide" className="mt-1 text-2xl font-semibold">{t('How to check Chamba Jamabandi Nakal and Shajra Nasb online', 'चंबा जमाबंदी नकल और शजरा-नस्ब ऑनलाइन कैसे देखें')}</h2>
                 </div>
               </div>
               <p className="relative mt-3 max-w-xl text-sm leading-relaxed text-[#405f54]">{t('Use HimLand Check to reach the village-level record search, then complete the official record lookup.', 'गाँव-स्तरीय रिकॉर्ड खोज तक पहुँचने के लिए HimLand Check का उपयोग करें, फिर सरकारी रिकॉर्ड खोज पूरी करें।')}</p>
@@ -307,7 +310,7 @@ export default async function ChambaDistrictPage({ params }: Props) {
 
         <section className="mt-12 grid gap-5 lg:grid-cols-[1fr_1fr]">
           <div className="rounded-2xl border bg-card p-5 sm:p-7">
-            <div className="flex items-center gap-3"><BookOpen className="size-6 text-primary" /><h2 className="text-xl font-semibold">{t('Sources and data dates', 'स्रोत और डेटा की तारीखें')}</h2></div>
+            <div className="flex items-center gap-3"><BookOpen className="size-6 text-primary" /><h2 id="chamba-sources" className="text-xl font-semibold">{t('Sources and data dates', 'स्रोत और डेटा की तारीखें')}</h2></div>
             <ul className="mt-4 space-y-3 text-sm">
               <li><a href="https://hpchamba.nic.in/" target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline underline-offset-4">{t('Chamba District Administration', 'चंबा जिला प्रशासन')}</a> <span className="text-muted-foreground">— {t('district administration and local notices', 'जिला प्रशासन और स्थानीय सूचनाएँ')}</span></li>
               <li><a href="https://hpchamba.nic.in/tehsil/" target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline underline-offset-4">{t('Chamba tehsils and sub-tehsils', 'चंबा की तहसीलें और उप-तहसीलें')}</a></li>
@@ -325,7 +328,7 @@ export default async function ChambaDistrictPage({ params }: Props) {
             <div className="mt-4 flex items-center gap-2 border-t pt-4 text-xs text-muted-foreground"><CalendarDays className="size-4" />{t('Page reviewed', 'पृष्ठ समीक्षा')}: {reviewed}</div>
           </div>
           <aside className="rounded-2xl border border-primary/15 bg-primary/[.045] p-5 sm:p-7">
-            <h2 className="text-xl font-semibold">{t('About this information', 'इस जानकारी के बारे में')}</h2>
+            <h2 id="chamba-about" className="text-xl font-semibold">{t('About this information', 'इस जानकारी के बारे में')}</h2>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{t('HimLand Check is an independent information resource, not a Himachal Pradesh Government website. It does not issue certified records, title opinions or official demarcation orders. Confirm current entries and schedules with the relevant Revenue or Registration Office.', 'HimLand Check एक स्वतंत्र सूचना मंच है, हिमाचल प्रदेश सरकार की वेबसाइट नहीं। यह प्रमाणित रिकॉर्ड, टाइटल राय या आधिकारिक निशानदेही आदेश जारी नहीं करता। वर्तमान प्रविष्टियों और दर-सूचियों की पुष्टि संबंधित राजस्व या पंजीकरण कार्यालय से करें।')}</p>
           </aside>
         </section>
