@@ -42,7 +42,14 @@ export default async function MapPage({ params }: Props) {
         <div aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-leaf via-accent to-primary" />
         <p className="text-sm font-semibold uppercase tracking-[0.18em] text-leaf">{t('eyebrow')}</p>
         <h1 className="mt-3 max-w-4xl font-sans text-4xl font-medium leading-[1.12] tracking-tight sm:text-5xl lg:text-6xl">{t('title')}</h1>
-        <p className="mt-4 max-w-3xl text-base leading-8 text-foreground/80 sm:text-lg">{t('intro')}</p>
+        <div className="mt-4 max-w-3xl space-y-3 text-base leading-7 text-foreground/80 sm:text-lg">
+          <p>{locale === 'hi' ? 'हिमाचल प्रदेश भू-नक्शा पर अपना प्लॉट देखने के लिए नीचे दिए गए चरणों का पालन करें:' : 'To view a plot on the Himachal Pradesh BhuNaksha map, follow these steps:'}</p>
+          <p><strong>{locale === 'hi' ? '1. स्थान चुनें' : '1. Select your location'}</strong><br />{locale === 'hi' ? 'जमाबंदी में दिए गए जिले, तहसील या उप-तहसील और राजस्व गाँव को चुनें।' : 'Choose the district, tehsil or sub-tehsil, and revenue village as shown in your Jamabandi.'}</p>
+          <p><strong>{locale === 'hi' ? '2. खसरा नंबर दर्ज करें' : '2. Enter the Khasra number'}</strong><br />{locale === 'hi' ? 'पूरा खसरा नंबर दर्ज करें, जिसमें 128/2 जैसा उप-विभाजन भी शामिल हो।' : <>Enter the complete <strong>Khasra number</strong>, including any subdivision, such as <strong>128/2</strong>.</>}</p>
+          <p><strong>{locale === 'hi' ? '3. उपलब्ध नक्शा देखें' : '3. View the available map'}</strong><br />{locale === 'hi' ? 'HimLand Check उपलब्ध गाँव के प्लॉट डेटा की जाँच करता है और संबंधित रिपोर्ट को आधिकारिक हिमाचल प्रदेश भू-नक्शा पोर्टल पर खोलने में मदद करता है।' : 'HimLand Check checks the available village parcel data and helps you open the corresponding report on the official Himachal Pradesh BhuNaksha portal.'}</p>
+          <p className="text-sm leading-6 text-muted-foreground sm:text-base"><strong>{locale === 'hi' ? 'ध्यान दें:' : 'Please note:'}</strong> {locale === 'hi' ? 'नक्शे की उपलब्धता और प्राप्त विवरण गाँव के अनुसार अलग हो सकते हैं। भू-नक्शा स्थान देखने का संदर्भ है; यह स्वामित्व साबित नहीं करता और न ही कानूनी रूप से तय सीमा स्थापित करता है।' : 'Map coverage and returned details may vary by village. A BhuNaksha map is a location reference; it does not prove ownership or establish a legally settled boundary.'}</p>
+          <p className="text-sm italic text-muted-foreground">{locale === 'hi' ? 'HimLand Check एक स्वतंत्र प्लेटफ़ॉर्म है, सरकारी वेबसाइट नहीं।' : 'HimLand Check is an independent platform, not a government website.'}</p>
+        </div>
       </header>
       <section className="overflow-hidden rounded-[1.75rem] border bg-card p-2 shadow-[0_18px_48px_hsl(var(--shadow-color)/0.1)] sm:p-4" aria-label={t('title')}>
         <PlotMapLookup />
