@@ -59,10 +59,27 @@ export default async function MapPage({ params }: Props) {
       </section>
       <section aria-labelledby="map-overview" className="mt-10 max-w-4xl rounded-2xl border bg-card p-5 shadow-sm sm:p-7">
         <h2 id="map-overview" className="text-2xl sm:text-3xl">{t('overview.title')}</h2>
-        <p className="mt-3 text-muted-foreground">{t('overview.body')}</p>
-        <ul className="mt-4 list-disc space-y-2 pl-5 text-muted-foreground">
-          <li>{t('overview.identify')}</li>
-          <li>{t('overview.compare')}</li>
+        <p className="mt-3 leading-relaxed text-muted-foreground">
+          {locale === 'hi'
+            ? <>HP BhuNaksha Map उन राजस्व गाँवों के लिए <strong>डिजिटल कैडस्ट्रल संदर्भ</strong> है जहाँ भूखंड डेटा उपलब्ध है। यह जमाबंदी में दर्ज विवरणों के आधार पर प्लॉट की पहचान करने और उपलब्ध होने पर उसकी <strong>आधिकारिक प्लॉट रिपोर्ट</strong> देखने में मदद करता है।</>
+            : <>The <strong>HP BhuNaksha map</strong> provides a digital cadastral reference for revenue villages where parcel data is available. It helps you locate a mapped plot using the details recorded in your <strong>Jamabandi</strong> and, where available, view its <strong>official plot report</strong>.</>}
+        </p>
+        <ul className="mt-4 list-disc space-y-3 pl-5 leading-relaxed text-muted-foreground">
+          <li>
+            {locale === 'hi'
+              ? <><strong>अपने भूमि रिकॉर्ड से मिलाएँ:</strong> जमाबंदी में दर्ज सही <strong>जिला, तहसील या उप-तहसील, राजस्व गाँव और पूरा खसरा नंबर</strong> इस्तेमाल करें।</>
+              : <><strong>Match your land details:</strong> Use the exact <strong>district, tehsil or sub-tehsil, revenue village and complete Khasra number</strong>, including any subdivision, as recorded in your Jamabandi.</>}
+          </li>
+          <li>
+            {locale === 'hi'
+              ? <><strong>उपलब्ध नक्शा जाँचें:</strong> गाँव के डेटा के आधार पर आप भूखंड की रूपरेखा देख सकते हैं और उसकी <strong>आधिकारिक प्लॉट रिपोर्ट</strong> खोल सकते हैं। उपलब्धता और नक्शे का विवरण गाँव के अनुसार बदल सकता है।</>
+              : <><strong>Check the available map:</strong> Depending on village-level data availability, you may be able to view the mapped parcel and open its <strong>official plot report</strong>. Coverage and map details can vary by village.</>}
+          </li>
+          <li>
+            {locale === 'hi'
+              ? <><strong>भरोसा करने से पहले पुष्टि करें:</strong> नक्शे को केवल <strong>स्थान पहचानने का संदर्भ</strong> मानें, स्वामित्व या कानूनी रूप से तय सीमा का प्रमाण नहीं। <strong>जमाबंदी, ततीमा और मौके की वास्तविक स्थिति</strong> अलग से मिलाएँ।</>
+              : <><strong>Cross-check before relying on it:</strong> Treat the map as a <strong>location reference</strong>, not proof of ownership or a legally settled boundary. Verify the <strong>Jamabandi, Tatima and actual field position</strong> separately.</>}
+          </li>
         </ul>
       </section>
       <section aria-labelledby="map-district-examples" className="mt-8 max-w-4xl rounded-2xl border bg-muted/25 p-5 sm:p-7">
