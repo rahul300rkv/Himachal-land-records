@@ -84,12 +84,19 @@ export default async function MapPage({ params }: Props) {
       </section>
       <section aria-labelledby="map-district-examples" className="mt-8 max-w-4xl rounded-2xl border bg-muted/25 p-5 sm:p-7">
         <h2 id="map-district-examples" className="text-2xl sm:text-3xl">{locale === 'hi' ? 'कांगड़ा और हमीरपुर में खसरा नक्शा कैसे खोजें?' : 'How to find a Khasra map in Kangra or Hamirpur'}</h2>
+        <p className="mt-3 leading-relaxed text-muted-foreground">{locale === 'hi' ? 'जमाबंदी में दर्ज स्थान का भू-नक्शा चयन से मिलान करने के लिए ये उदाहरण देखें:' : 'Use these examples to understand how to match your Jamabandi details with the BhuNaksha map:'}</p>
         <ul className="mt-3 space-y-2 leading-relaxed text-muted-foreground">
-          <li><strong>{locale === 'hi' ? 'कांगड़ा' : 'Kangra'}</strong>{' '}{locale === 'hi' ? 'अगर जमाबंदी में पालमपुर तहसील दर्ज है, तो कांगड़ा → पालमपुर → नकल में दर्ज राजस्व गाँव चुनें। फिर पूरा खसरा नंबर दर्ज करें, जैसे 128/2।' : 'If the Jamabandi lists Palampur tehsil, select Kangra → Palampur → the revenue village shown on the nakal. Enter the full Khasra number, including any subdivision such as 128/2.'}</li>
-          <li><strong>{locale === 'hi' ? 'हमीरपुर' : 'Hamirpur'}</strong>{' '}{locale === 'hi' ? 'अगर नकल में नादौन तहसील लिखी है, तो हमीरपुर → नादौन → उसी राजस्व गाँव को चुनें। खसरा न दिखे तो पहले गाँव और पूरे खसरा नंबर की पुष्टि करें।' : 'If the nakal lists Nadaun tehsil, select Hamirpur → Nadaun → the same revenue village. If the parcel is missing, first check the village and the complete Khasra number.'}</li>
+          <li><strong>{locale === 'hi' ? 'कांगड़ा:' : 'Kangra:'}</strong>{' '}{locale === 'hi' ? 'उदाहरण के लिए, यदि आपकी जमाबंदी में पालमपुर तहसील दर्ज है, तो कांगड़ा → पालमपुर → अपने रिकॉर्ड में दर्ज राजस्व गाँव चुनें। फिर पूरा खसरा नंबर, किसी भी उप-विभाजन सहित, जैसे 128/2 दर्ज करें।' : 'For example, if your Jamabandi records Palampur tehsil, select Kangra → Palampur → the revenue village named in your record. Then enter the complete Khasra number, including any subdivision such as 128/2.'}</li>
+          <li><strong>{locale === 'hi' ? 'हमीरपुर:' : 'Hamirpur:'}</strong>{' '}{locale === 'hi' ? 'इसी तरह, यदि आपकी जमाबंदी में नादौन तहसील दर्ज है, तो हमीरपुर → नादौन → अपने रिकॉर्ड में दर्ज राजस्व गाँव चुनें। उसका नक्शा उपलब्ध है या नहीं, यह देखने के लिए पूरा खसरा नंबर दर्ज करें।' : 'Similarly, if your Jamabandi records Nadaun tehsil, select Hamirpur → Nadaun → the revenue village shown in your record. Enter the complete Khasra number to check whether its map is available.'}</li>
         </ul>
-        <Link href="/search" className="mt-3 inline-flex min-h-10 items-center text-sm font-semibold text-primary underline underline-offset-4">{locale === 'hi' ? 'खसरा नंबर के लिए जमाबंदी खोजें' : 'Find the Khasra number in your Jamabandi'}</Link>
-        <Link href="/districts/kangra" className="mt-3 ml-4 inline-flex min-h-10 items-center text-sm font-semibold text-primary underline underline-offset-4">{locale === 'hi' ? 'कांगड़ा जिला भूमि रिकॉर्ड मार्गदर्शिका' : 'Kangra district land-record guide'}</Link>
+        <aside role="note" className="mt-4 rounded-xl border border-notice-border bg-notice px-4 py-3 text-sm leading-6 text-notice-foreground">
+          <p className="font-semibold">{locale === 'hi' ? 'महत्वपूर्ण' : 'Important'}</p>
+          <p className="mt-1">{locale === 'hi' ? 'ये केवल समझाने के लिए उदाहरण हैं। ये उपलब्ध गाँवों की सूची नहीं हैं और न ही इस बात की गारंटी देते हैं कि हर खसरे का नक्शा उपलब्ध होगा। हमेशा अपनी जमाबंदी में दर्ज स्थान और खसरा विवरण ही इस्तेमाल करें।' : 'These are illustrative examples, not a list of available villages or a guarantee that every Khasra is mapped. Always use the location details from your own Jamabandi.'}</p>
+        </aside>
+        <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+          <Link href="/search" className="inline-flex min-h-10 items-center text-sm font-semibold text-primary underline underline-offset-4">{locale === 'hi' ? 'खसरा नंबर के लिए जमाबंदी खोजें' : 'Find the Khasra number in your Jamabandi'}</Link>
+          <Link href="/districts/kangra" className="inline-flex min-h-10 items-center text-sm font-semibold text-primary underline underline-offset-4">{locale === 'hi' ? 'कांगड़ा जिला भूमि रिकॉर्ड मार्गदर्शिका' : 'Kangra district land-record guide'}</Link>
+        </div>
       </section>
       <section aria-labelledby="map-context" className="mt-10 max-w-3xl">
         <h2 id="map-context" className="text-2xl sm:text-3xl">{t('contextTitle')}</h2>
