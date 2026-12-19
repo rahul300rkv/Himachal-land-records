@@ -45,6 +45,8 @@ function requestJson<T>(url: string, method: 'GET' | 'POST' = 'GET', body = '', 
       headers,
       timeout: 20_000,
       secureOptions: constants.SSL_OP_LEGACY_SERVER_CONNECT,
+      minVersion: 'TLSv1.2',
+      maxVersion: 'TLSv1.2',
     }, (response) => {
       logStage('response', { statusCode: response.statusCode });
       let text = '';
