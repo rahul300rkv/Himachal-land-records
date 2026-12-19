@@ -86,7 +86,8 @@ export async function GET(request: NextRequest) {
         : Promise.resolve(null),
     ]);
     if (extentResult.status === 'rejected') {
-      const code = extentResult.reason instanceof Error ? extentResult.reason.message : 'UNKNOWN';
+      const code = diagnosticCode(extentResult.reason);
+      console.error('BhuNaksha extent request failed', { stage: 'extent_connection', code });
       return NextResponse.json({ error: 'BhuNaksha extent request failed', stage: 'extent_connection', code }, { status: 502 });
     }
     const extent = extentResult.value;
