@@ -147,30 +147,44 @@ export default async function MapPage({ params }: Props) {
             : <><strong>Remember:</strong> Use BhuNaksha to help locate and understand a mapped parcel. For ownership, legal status and boundary verification, rely on the relevant current official records and proceedings.</>}
         </p>
       </section>
-      <section aria-labelledby="map-tatima" className="mt-8 max-w-3xl">
-        <h2 id="map-tatima" className="sr-only">{t('tatima.title')}</h2>
-        <div className="mt-6 rounded-xl border border-border bg-card p-5 sm:p-6">
-          <h3 className="text-xl">{t('tatima.title')}</h3>
-          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{t('tatima.body')}</p>
+      <section aria-labelledby="map-tatima" className="mt-8 max-w-4xl overflow-hidden rounded-2xl border bg-card shadow-sm">
+        <div className="border-b bg-muted/25 px-5 py-5 sm:px-7">
+          <div className="flex items-start gap-3">
+            <span aria-hidden="true" className="mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+              <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h16v16H4z" /><path d="M8 8h8M8 12h5M8 16h8" /></svg>
+            </span>
+            <div>
+              <h2 id="map-tatima" className="text-2xl font-semibold sm:text-3xl">{t('tatima.title')}</h2>
+              <p className="mt-3 leading-relaxed text-muted-foreground">{t('tatima.body')}</p>
+            </div>
+          </div>
         </div>
-
-      </section>
-      <section aria-labelledby="map-demarcation" className="mt-8 max-w-4xl rounded-2xl border bg-accent/25 p-5 sm:p-7">
-        <h2 id="map-demarcation" className="text-2xl sm:text-3xl">
-          {locale === 'hi' ? 'नक्शे और मौके की सीमा में अंतर हो तो क्या करें?' : 'What if the map and the boundary on the ground do not match?'}
-        </h2>
-        <p className="mt-3 leading-relaxed text-muted-foreground">
-          {locale === 'hi'
-            ? 'BhuNaksha या ततीमा को अंतिम सीमा आदेश न मानें। नवीनतम जमाबंदी, उप-विभाजन का इंतकाल और वर्तमान मुसावी मिलाएँ। सीमा अस्पष्ट या विवादित हो तो MEGH की आधिकारिक निशानदेही सेवा से अनुरोध करें। पावती संख्या सुरक्षित रखें और संबंधित तहसील के दस्तावेज़ व प्रक्रिया की पुष्टि करें।'
-            : 'Do not treat BhuNaksha or a Tatima as the final boundary order. Compare the latest Jamabandi, the mutation sheet for any subdivision and the current Musavi. If the boundary is unclear or disputed, request official Nishandehi through MEGH. Keep the acknowledgement number and confirm the required documents and process with the concerned Tehsil.'}
-        </p>
-        <div className="mt-4 flex flex-wrap gap-4 text-sm font-semibold">
-          <Link href="/blog/land-demarcation-nishandehi-himachal-pradesh" className="underline underline-offset-4">
-            {locale === 'hi' ? 'निशानदेही की चरण-दर-चरण मार्गदर्शिका' : 'Read the step-by-step Nishandehi guide'}
-          </Link>
-          <a href="https://ehimbhoomi.nic.in/Demarcation/frmOnlineDemReq.aspx" target="_blank" rel="noreferrer" className="underline underline-offset-4">
-            {locale === 'hi' ? 'सरकारी निशानदेही अनुरोध खोलें' : 'Open the official demarcation request'}
-          </a>
+        <div className="px-5 py-5 sm:px-7 sm:py-6">
+          <div className="flex items-start gap-3">
+            <span aria-hidden="true" className="mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent text-accent-foreground">
+              <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v18M3 12h18" /><path d="m5 5 14 14M19 5 5 19" /></svg>
+            </span>
+            <div className="min-w-0 flex-1">
+              <h3 className="text-xl font-semibold sm:text-2xl">
+                {locale === 'hi' ? 'नक्शे और मौके की सीमा में अंतर हो तो क्या करें?' : 'What if the map and the boundary on the ground do not match?'}
+              </h3>
+              <p className="mt-3 leading-relaxed text-muted-foreground">
+                {locale === 'hi'
+                  ? 'BhuNaksha या ततीमा को अंतिम सीमा आदेश न मानें। नवीनतम जमाबंदी, उप-विभाजन का इंतकाल और वर्तमान मुसावी मिलाएँ। सीमा अस्पष्ट या विवादित हो तो MEGH की आधिकारिक निशानदेही सेवा से अनुरोध करें। पावती संख्या सुरक्षित रखें और संबंधित तहसील के दस्तावेज़ व प्रक्रिया की पुष्टि करें।'
+                  : 'Do not treat BhuNaksha or a Tatima as the final boundary order. Compare the latest Jamabandi, the mutation sheet for any subdivision and the current Musavi. If the boundary is unclear or disputed, request official Nishandehi through MEGH. Keep the acknowledgement number and confirm the required documents and process with the concerned Tehsil.'}
+              </p>
+              <div className="mt-5 grid gap-3 sm:grid-cols-2">
+                <Link href="/blog/land-demarcation-nishandehi-himachal-pradesh" className="group flex min-h-14 items-center justify-between gap-3 rounded-xl border border-primary/20 bg-primary/5 px-4 py-3 text-sm font-semibold text-primary transition-colors hover:bg-primary/10">
+                  <span>{locale === 'hi' ? 'निशानदेही की चरण-दर-चरण मार्गदर्शिका' : 'Read the step-by-step Nishandehi guide'}</span>
+                  <span aria-hidden="true" className="text-lg">→</span>
+                </Link>
+                <a href="https://ehimbhoomi.nic.in/Demarcation/frmOnlineDemReq.aspx" target="_blank" rel="noreferrer" className="group flex min-h-14 items-center justify-between gap-3 rounded-xl border border-border bg-muted/30 px-4 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-muted/60">
+                  <span>{locale === 'hi' ? 'सरकारी निशानदेही अनुरोध खोलें' : 'Open the official demarcation request'}</span>
+                  <span aria-hidden="true" className="text-lg">↗</span>
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
       <section aria-labelledby="map-faq" className="mt-10 max-w-3xl">
