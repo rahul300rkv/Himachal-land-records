@@ -9,9 +9,17 @@ const BROWSER_HEADERS = {
   'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36',
 };
 
-function diagnosticCode(error: unknown) {
-  const value = error instanceof Error ? error.message : 'UNKNOWN';
-  return value.replace(/[^A-Z0-9_-]/gi, '_').slice(0, 64) || 'UNKNOWN';
+function diagnosticCode(error: unknown): string {
+  let current: unknown = error;
+  for (let depth = 0; depth < 4 && current instanceof Error; depth += 1) {
+    const candidate = current as Error & { code?: unknown; cause?: unknown };
+    if (typeof candidate.code === 'string' && candidate.code) {
+      return candidate.code.replace(/[^A-Z0-9_-]/gi, '_').slice(0, 64);
+    }
+    current = candidate.cause;
+  }
+  const message = error instanceof Error ? error.message : 'UNKNOWN';
+  return message.replace(/[^A-Z0-9_-]/gi, '_').slice(0, 64) || 'UNKNOWN';
 }
 
 async function requestJson<T>(url: string, method: 'GET' | 'POST' = 'GET', body = '', contentType?: string): Promise<T> {
