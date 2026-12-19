@@ -103,7 +103,7 @@ function probe(path: string, method: 'GET' | 'POST', body = '', contentType?: st
 
 export async function GET(request: NextRequest) {
   const gisCode = request.nextUrl.searchParams.get('gisCode')?.trim() ?? '';
-  if (!/^\d{10}$/.test(gisCode)) {
+  if (!/^\\d{10}$/.test(gisCode)) {
     return NextResponse.json({ error: 'Provide a valid 10-digit gisCode' }, { status: 400 });
   }
 
@@ -111,7 +111,7 @@ export async function GET(request: NextRequest) {
     gisLevels: `${gisCode.slice(0, 2)},${gisCode.slice(2, 4)},${gisCode.slice(4, 10)}`,
   }).toString();
 
-  // Compare the runtime default with forced TLS 1.2 and 1.3, then repeat the exact viewer POST.
+  // Compare default and forced TLS versions, then test the exact extent POST over TLS 1.2.
   const hostProbe = await probe('/', 'GET');
   const tls12Probe = await probe('/', 'GET', '', undefined, 'TLSv1.2');
   const tls13Probe = await probe('/', 'GET', '', undefined, 'TLSv1.3');
@@ -121,12 +121,20 @@ export async function GET(request: NextRequest) {
     extentBody,
     'application/x-www-form-urlencoded;charset=UTF-8',
   );
+  const extentTls12Probe = await probe(
+    '/bhunakshaserver/MapInfo/getVVVVExtentGeoref',
+    'POST',
+    extentBody,
+    'application/x-www-form-urlencoded;charset=UTF-8',
+    'TLSv1.2',
+  );
 
   return NextResponse.json({
     host: hostProbe,
     forcedTls12: tls12Probe,
     forcedTls13: tls13Probe,
     extent: extentProbe,
+    extentForcedTls12: extentTls12Probe,
     interpretation: {
       hostTlsFailed: !hostProbe.tls,
       tls12Works: tls12Probe.tls,
@@ -135,6 +143,9 @@ export async function GET(request: NextRequest) {
       extentTlsFailed: !extentProbe.tls,
       extentRequestSent: extentProbe.requestSent,
       extentResponded: extentProbe.response,
+      extentTls12Works: extentTls12Probe.tls,
+      extentTls12RequestSent: extentTls12Probe.requestSent,
+      extentTls12Responded: extentTls12Probe.response,
     },
   }, { headers: { 'Cache-Control': 'no-store' } });
 }
