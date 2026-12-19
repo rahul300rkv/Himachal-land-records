@@ -547,35 +547,35 @@
       "title": "Frequently asked questions",
       "plotNumber": {
         "question": "How can I check Bhu Naksha HP online?",
-        "answer": "To check a Himachal Pradesh BhuNaksha plot online, select the district, tehsil or sub-tehsil and revenue village recorded in your Jamabandi. Enter the complete Khasra number, including any subdivision, to check the available HP BhuNaksha data and open the official plot report. If no parcel appears, confirm the village map availability with the Patwari or Tehsil office."
+        "answer": "Select the district, tehsil or sub-tehsil and revenue village shown in your Jamabandi. Enter the complete Khasra number, including any subdivision, to check the available HP BhuNaksha map data and open the official plot report. If no parcel appears, confirm map availability with the Patwari or Tehsil office."
       },
       "openReport": {
         "question": "Where do I find the Khasra number and open its plot map?",
-        "answer": "The Khasra number is recorded in the current Jamabandi and other relevant revenue records. In the BhuNaksha HP map, select the same district, tehsil and revenue village, enter the complete number and choose Open map report. The official viewer may open in a new tab; use its print option after the report has loaded successfully."
+        "answer": "Find the Khasra number in the current Jamabandi or another revenue record. Select the same district, tehsil and revenue village in the BhuNaksha HP map, enter the complete number and choose Open map report. The official viewer may open in a new tab; use its print option only after the report loads successfully."
       },
       "missingReport": {
         "question": "Why is my Khasra not showing on BhuNaksha?",
-        "answer": "A Khasra may not appear on BhuNaksha HP even when the number is correct, because digitised parcel data may not be available for that village or the government viewer may be temporarily unavailable. First recheck the district, tehsil, village and full Khasra or subdivision number. If the details match, ask the Patwari or Tehsil office about map availability and whether a Tatima is available."
+        "answer": "First check the district, tehsil, village and full Khasra or subdivision number. If they are correct, the village may not yet have digitised or published parcel data, or the government viewer may be temporarily unavailable. Confirm map availability with the Patwari or Tehsil office and ask for a Tatima where necessary."
       },
       "ownership": {
         "question": "What is the difference between BhuNaksha, Jamabandi and Tatima?",
-        "answer": "BhuNaksha, Jamabandi, Tatima and Nishandehi serve different purposes in Himachal Pradesh land records. BhuNaksha displays available digitised cadastral parcel maps, while Jamabandi records revenue rights, shares, area and mutations. A Tatima is a plot-specific revenue map or sketch for a Khasra or subdivision; check its issuing office and purpose. Nishandehi is the formal field-demarcation process in which the competent Revenue Officer considers the field report and objections before passing a final order. A digital map or screenshot alone does not establish possession or a legally settled boundary."
+        "answer": "BhuNaksha displays available digitised cadastral parcel maps. Jamabandi records the revenue rights, shares, area and mutations. A Tatima is a plot-specific revenue map or sketch for a Khasra or subdivision; check its issuing office and purpose. Nishandehi is the formal field-demarcation process in which the competent Revenue Officer considers the report and objections before passing a final order. A digital screenshot alone does not establish a legal boundary or possession."
       },
       "boundary": {
         "question": "Does BhuNaksha prove ownership or show Section 118 eligibility?",
-        "answer": "A BhuNaksha map does not prove land ownership, title, legal access or eligibility under Section 118. Check the current Jamabandi and registered documents, and confirm the applicable legal requirements with the Tehsil office and a qualified advocate before entering into an agreement."
+        "answer": "No. BhuNaksha does not prove ownership, title, access or eligibility under Section 118. Check the current Jamabandi, registered documents and the applicable legal requirements with the Tehsil office and a qualified advocate before entering into an agreement."
       },
       "subdivision": {
         "question": "What if a khasra number has been sub-divided?",
-        "answer": "A subdivided Khasra is recorded in the revenue records through the relevant mutation and appears as a separate parcel on BhuNaksha when the digital cadastral data is updated. If the Jamabandi shows subdivisions such as 128/1 and 128/2 but the map still shows the original parcel, ask the Patwari to confirm the recorded details and the specific sub-plot boundary. Under Section 45 of the Himachal Pradesh Land Revenue Act, entries in records of rights carry a presumption of truth until the contrary is proved or a new entry is lawfully substituted; this is not an absolute guarantee of title. Reconcile the entry with registered documents and relevant orders where applicable."
+        "answer": "Sub-divisions are recorded as mutations in the jamabandi and are reflected in the BhuNaksha map once the digital cadastre is updated. If the revenue record shows a sub-divided khasra (for example, 128/1 and 128/2) and the map only shows the original parcel, ask the Patwari to confirm the boundary of the specific sub-plot. The current Jamabandi is an important revenue record. Under Section 45 of the Himachal Pradesh Land Revenue Act, entries in records of rights carry a presumption of truth until the contrary is proved or a new entry is lawfully substituted; this is not an absolute guarantee of title. Reconcile it with registered documents and relevant orders where applicable."
       },
       "section118map": {
         "question": "Does the map show Section 118 restrictions?",
-        "answer": "The Himachal Pradesh BhuNaksha map shows cadastral parcel information, not restrictions on land transfer under Section 118. Section 118 of the H.P. Tenancy and Land Reforms Act, 1972 generally restricts transfers of land in favour of non-agriculturists, subject to statutory exceptions and State Government permission routes. Whether it applies depends on the person, land and proposed transaction. The map cannot determine eligibility, so verify the specific case with the Tehsil or Revenue Department and a qualified advocate before entering into an agreement."
+        "answer": "No. BhuNaksha shows parcel boundaries, not legal restrictions on transfer. Section 118 of the H.P. Tenancy and Land Reforms Act, 1972 generally bars transfers of land in favour of non-agriculturists, subject to the statutory exceptions and State Government permission routes set out in the Act. Whether it applies depends on the person, land and proposed transaction. The map cannot determine this; verify the specific case with the Tehsil or Revenue Department and a qualified advocate before entering into an agreement."
       },
       "demarcation": {
         "question": "Does BhuNaksha or a Tatima legally fix my boundary?",
-        "answer": "A BhuNaksha map or Tatima is a revenue-map reference, not by itself the final legal determination of a disputed boundary. If the boundary is unclear or disputed, request official Nishandehi through MEGH. Keep the acknowledgement number, submit the required papers to the Tehsil and obtain the competent Revenue Officer’s final order after the field report."
+        "answer": "No. BhuNaksha and a Tatima are revenue-map references. If a boundary is unclear or disputed, request official Nishandehi through MEGH. Save the acknowledgement number, submit the required papers to the Tehsil and obtain the competent Revenue Officer’s final order after the field report."
       }
     },
     "notice": "Always compare the online outline with the official shajra, field book and demarcation on the ground.",
