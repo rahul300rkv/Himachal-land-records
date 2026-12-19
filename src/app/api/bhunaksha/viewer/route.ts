@@ -11,6 +11,11 @@ const BROWSER_HEADERS = {
   'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36',
 };
 
+function diagnosticCode(error: unknown) {
+  const value = error instanceof Error ? error.message : 'UNKNOWN';
+  return value.replace(/[^A-Z0-9_-]/gi, '_').slice(0, 64) || 'UNKNOWN';
+}
+
 function requestJson<T>(url: string, method: 'GET' | 'POST' = 'GET', body = '', contentType?: string): Promise<T> {
   return new Promise((resolve, reject) => {
     const headers: Record<string, string> = { ...BROWSER_HEADERS };
@@ -47,8 +52,18 @@ export async function GET(request: NextRequest) {
   try {
     const plotsUrl = `${BASE}/masterdata/getPlotNosByBhucode?bhucode=${encodeURIComponent(gisCode)}`;
     if (view === 'plots') {
-      const plots = await requestJson<unknown>(plotsUrl);
-      return NextResponse.json({ plots: Array.isArray(plots) ? plots : [] });
+      try {
+        const plots = await requestJson<unknown>(plotsUrl);
+        if (!Array.isArray(plots)) {
+          console.error('BhuNaksha village availability failed', { stage: 'plots_response', code: 'INVALID_PLOTS_SHAPE' });
+          return NextResponse.json({ error: 'BhuNaksha village availability response was invalid', stage: 'plots_response', code: 'INVALID_PLOTS_SHAPE' }, { status: 502 });
+        }
+        return NextResponse.json({ plots });
+      } catch (error) {
+        const code = diagnosticCode(error);
+        console.error('BhuNaksha village availability request failed', { stage: 'plots_request', code });
+        return NextResponse.json({ error: 'BhuNaksha village availability request failed', stage: 'plots_request', code }, { status: 502 });
+      }
     }
 
     const form = new URLSearchParams({ gisLevels: `${gisCode.slice(0, 2)},${gisCode.slice(2, 4)},${gisCode.slice(4, 10)}` });
@@ -80,7 +95,9 @@ export async function GET(request: NextRequest) {
       });
     }
     return NextResponse.json(data);
-  } catch {
-    return NextResponse.json({ error: 'BhuNaksha viewer is temporarily unavailable' }, { status: 502 });
+  } catch (error) {
+    const code = diagnosticCode(error);
+    console.error('BhuNaksha viewer request failed', { stage: 'viewer', code });
+    return NextResponse.json({ error: 'BhuNaksha viewer is temporarily unavailable', stage: 'viewer', code }, { status: 502 });
   }
 }
