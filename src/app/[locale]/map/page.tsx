@@ -36,7 +36,7 @@ export default async function MapPage({ params }: Props) {
     mainEntity: faqItems,
   };
   return (
-    <article className="container max-w-6xl py-8 sm:py-12">
+    <article data-page="map" className="container max-w-6xl pt-8 pb-0 sm:pt-12 sm:pb-0">
       <Breadcrumbs current="map" className="mb-6" />
       <header className="relative mb-8 max-w-4xl overflow-hidden rounded-[1.75rem] border border-primary/15 bg-card px-5 py-7 shadow-[0_16px_48px_hsl(var(--shadow-color)/0.07)] sm:px-9 sm:py-10">
         <div aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-leaf via-accent to-primary" />
