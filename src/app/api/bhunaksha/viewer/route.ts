@@ -29,12 +29,24 @@ function requestJson<T>(url: string, method: 'GET' | 'POST' = 'GET', body = '', 
     const headers: Record<string, string> = { ...BROWSER_HEADERS };
     if (contentType) headers['Content-Type'] = contentType;
     if (body) headers['Content-Length'] = String(Buffer.byteLength(body));
+    const startedAt = Date.now();
+    const endpoint = new URL(url).pathname;
+    const logStage = (event: string, details: Record<string, unknown> = {}) => {
+      console.info('BhuNaksha upstream connection', {
+        endpoint,
+        method,
+        event,
+        elapsedMs: Date.now() - startedAt,
+        ...details,
+      });
+    };
     const request = https.request(url, {
       method,
       headers,
       timeout: 20_000,
       secureOptions: constants.SSL_OP_LEGACY_SERVER_CONNECT,
     }, (response) => {
+      logStage('response', { statusCode: response.statusCode });
       let text = '';
       response.setEncoding('utf8');
       response.on('data', (chunk) => { text += chunk; });
@@ -45,8 +57,38 @@ function requestJson<T>(url: string, method: 'GET' | 'POST' = 'GET', body = '', 
         try { resolve(JSON.parse(text) as T); } catch { reject(new Error('INVALID_JSON')); }
       });
     });
-    request.on('timeout', () => request.destroy(new Error('TIMEOUT')));
-    request.on('error', reject);
+    request.on('socket', (socket) => {
+      socket.on('lookup', (error, address, family) => {
+        logStage('dns_lookup', {
+          error: error ? diagnosticCode(error) : null,
+          address: address || null,
+          family: family || null,
+        });
+      });
+      socket.on('connect', () => {
+        logStage('tcp_connected', {
+          remoteAddress: socket.remoteAddress || null,
+          remoteFamily: socket.remoteFamily || null,
+          remotePort: socket.remotePort || null,
+        });
+      });
+      socket.on('secureConnect', () => {
+        const tlsSocket = socket as import('node:tls').TLSSocket;
+        logStage('tls_connected', {
+          authorized: tlsSocket.authorized,
+          authorizationError: tlsSocket.authorizationError || null,
+          protocol: tlsSocket.getProtocol() || null,
+        });
+      });
+    });
+    request.on('timeout', () => {
+      logStage('timeout');
+      request.destroy(new Error('TIMEOUT'));
+    });
+    request.on('error', (error) => {
+      logStage('request_error', { code: diagnosticCode(error) });
+      reject(error);
+    });
     request.end(body);
   });
 }
