@@ -867,9 +867,3 @@
 @media (prefers-reduced-motion: reduce) {
   #mobile-nav, header details summary, header details summary svg { animation: none !important; transition: none !important; }
 }
-
-
-/* Let the map page footer follow its content instead of stretching a short mobile viewport. */
-#main:has(> article[data-page="map"]) {
-  flex: 0 0 auto;
-}
