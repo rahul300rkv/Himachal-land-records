@@ -254,7 +254,13 @@ export function PlotMapLookup() {
           </span>
           <div>
             <h2 id="plot-map-form-title" className="text-2xl sm:text-3xl">{t('formTitle')}</h2>
-            <p className="mt-1 text-muted-foreground">{t('formIntro')}</p>
+            <p className="mt-1 text-muted-foreground">
+              {locale === 'hi' ? (
+                <>जमाबंदी में दर्ज <strong>जिला</strong>, <strong>तहसील या उप-तहसील</strong> और <strong>राजस्व गाँव</strong> चुनें। फिर उपलब्ध <strong>नक्शा डेटा</strong> जाँचने या <strong>आधिकारिक प्लॉट रिपोर्ट</strong> खोलने के लिए पूरा <strong>खसरा नंबर</strong> दर्ज करें।</>
+              ) : (
+                <>Choose the <strong>district</strong>, <strong>tehsil or sub-tehsil</strong> and <strong>revenue village</strong> exactly as recorded in your <strong>Jamabandi</strong>. Then enter the full <strong>Khasra number</strong> to check <strong>available map data</strong> or open the <strong>official plot report</strong>.</>
+              )}
+            </p>
           </div>
         </div>
 
@@ -400,16 +406,6 @@ export function PlotMapLookup() {
           </Button>
         </div>
       </section>
-
-      <aside className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-7">
-        <p className="text-sm font-semibold uppercase tracking-[0.16em] text-primary">{t('officialEyebrow')}</p>
-        <h2 className="mt-2 text-2xl">{t('officialTitle')}</h2>
-        <ol className="mt-5 list-decimal space-y-3 pl-5 text-sm leading-6 text-muted-foreground">
-          <li>{t('step1')}</li>
-          <li>{t('step2')}</li>
-          <li>{t('step3')}</li>
-        </ol>
-      </aside>
 
       </div>
 
