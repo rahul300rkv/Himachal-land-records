@@ -96,8 +96,6 @@ export default async function CircleRatePage({ params }: Props) {
             <Link href="/stamp-duty-calculator" className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90">
               {t('stampDuty')}
             </Link>
-          </div>
-
         </div>
       </section>
 
