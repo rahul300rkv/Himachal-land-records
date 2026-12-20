@@ -22,7 +22,7 @@ export default async function StampDutyPage({ params }: Props) {
   const copy = getStampDutyCopy(locale);
 
   return (
-    <article className="stamp-duty-page container max-w-6xl py-6 sm:py-10">
+    <article className="container max-w-6xl py-6 sm:py-10">
       <Breadcrumbs current="stampDuty" className="mb-5" />
       <header className="relative overflow-hidden rounded-3xl border border-border bg-card px-5 py-7 shadow-sm sm:px-8 sm:py-9 lg:px-10">
         <div className="mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-primary">
@@ -36,10 +36,10 @@ export default async function StampDutyPage({ params }: Props) {
       <nav aria-label={locale === 'hi' ? 'इस पेज के अनुभाग' : 'On this page'} className="mt-5 rounded-2xl border border-border bg-muted/30 p-3 sm:p-4">
         <div className="mb-3 text-xs font-semibold uppercase tracking-[0.1em] text-muted-foreground">{locale === 'hi' ? 'इस पेज पर' : 'On this page'}</div>
         <div className="flex flex-wrap gap-2 sm:gap-2.5">
-          <a href="#calculator-workspace" className="inline-flex min-h-9 items-center rounded-full border border-border bg-card px-3 py-1.5 text-xs font-semibold leading-tight text-foreground shadow-sm transition-colors hover:border-primary/35 hover:bg-primary/[0.06] hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:min-h-10 sm:px-4 sm:text-sm dark:bg-card">{copy.result}</a>
-          <a href="#rate-schedule" className="inline-flex min-h-9 items-center rounded-full border border-border bg-card px-3 py-1.5 text-xs font-semibold leading-tight text-foreground shadow-sm transition-colors hover:border-primary/35 hover:bg-primary/[0.06] hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:min-h-10 sm:px-4 sm:text-sm dark:bg-card">{copy.ratesTitle}</a>
-          <a href="#worked-examples" className="inline-flex min-h-9 items-center rounded-full border border-border bg-card px-3 py-1.5 text-xs font-semibold leading-tight text-foreground shadow-sm transition-colors hover:border-primary/35 hover:bg-primary/[0.06] hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:min-h-10 sm:px-4 sm:text-sm dark:bg-card">{copy.examplesTitle}</a>
-          <a href="#stamp-faq" className="inline-flex min-h-9 items-center rounded-full border border-border bg-card px-3 py-1.5 text-xs font-semibold leading-tight text-foreground shadow-sm transition-colors hover:border-primary/35 hover:bg-primary/[0.06] hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:min-h-10 sm:px-4 sm:text-sm dark:bg-card">{copy.faqTitle}</a>
+          <a href="#calculator-workspace" className="inline-flex min-h-9 items-center rounded-full border border-sky-300/70 bg-sky-100 px-3 py-1.5 text-xs font-semibold leading-tight text-sky-900 transition-colors hover:bg-sky-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 dark:border-sky-800 dark:bg-sky-950/60 dark:text-sky-200 dark:hover:bg-sky-900/70 sm:min-h-10 sm:px-4 sm:text-sm">{copy.result}</a>
+          <a href="#rate-schedule" className="inline-flex min-h-9 items-center rounded-full border border-emerald-300/70 bg-emerald-100 px-3 py-1.5 text-xs font-semibold leading-tight text-emerald-900 transition-colors hover:bg-emerald-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-200 dark:hover:bg-emerald-900/70 sm:min-h-10 sm:px-4 sm:text-sm">{copy.ratesTitle}</a>
+          <a href="#worked-examples" className="inline-flex min-h-9 items-center rounded-full border border-violet-300/70 bg-violet-100 px-3 py-1.5 text-xs font-semibold leading-tight text-violet-900 transition-colors hover:bg-violet-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600 dark:border-violet-800 dark:bg-violet-950/60 dark:text-violet-200 dark:hover:bg-violet-900/70 sm:min-h-10 sm:px-4 sm:text-sm">{copy.examplesTitle}</a>
+          <a href="#stamp-faq" className="inline-flex min-h-9 items-center rounded-full border border-amber-300/70 bg-amber-100 px-3 py-1.5 text-xs font-semibold leading-tight text-amber-950 transition-colors hover:bg-amber-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600 dark:border-amber-800 dark:bg-amber-950/60 dark:text-amber-200 dark:hover:bg-amber-900/70 sm:min-h-10 sm:px-4 sm:text-sm">{copy.faqTitle}</a>
         </div>
       </nav>
 
@@ -137,16 +137,16 @@ export default async function StampDutyPage({ params }: Props) {
         <div className="mt-5 grid gap-4 sm:grid-cols-2">
           {copy.examples.map((example, index) => {
             const tone = [
-              'border-primary/20 bg-primary/[0.035] dark:border-primary-foreground/15 dark:bg-primary-foreground/[0.045]',
-              'border-primary/20 bg-secondary/45 dark:border-primary-foreground/15 dark:bg-secondary/10',
-              'border-emerald-700/20 bg-emerald-50/70 dark:border-emerald-500/25 dark:bg-emerald-950/25',
-              'border-emerald-700/20 bg-emerald-50/45 dark:border-emerald-500/25 dark:bg-emerald-950/15'
+              'border-sky-200 bg-sky-50/70 dark:border-sky-800/60 dark:bg-sky-950/20',
+              'border-violet-200 bg-violet-50/70 dark:border-violet-800/60 dark:bg-violet-950/20',
+              'border-amber-200 bg-amber-50/70 dark:border-amber-800/60 dark:bg-amber-950/20',
+              'border-emerald-200 bg-emerald-50/70 dark:border-emerald-800/60 dark:bg-emerald-950/20'
             ][index % 4];
             const labelTone = [
-              'bg-primary/10 text-primary dark:bg-primary-foreground/10 dark:text-primary-foreground',
-              'bg-secondary text-secondary-foreground dark:bg-secondary/20 dark:text-foreground',
-              'bg-emerald-100 text-emerald-900 dark:bg-emerald-900/70 dark:text-emerald-100',
-              'bg-emerald-100/75 text-emerald-900 dark:bg-emerald-900/50 dark:text-emerald-100'
+              'bg-sky-100 text-sky-800 dark:bg-sky-900/60 dark:text-sky-200',
+              'bg-violet-100 text-violet-800 dark:bg-violet-900/60 dark:text-violet-200',
+              'bg-amber-100 text-amber-900 dark:bg-amber-900/60 dark:text-amber-200',
+              'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-200'
             ][index % 4];
             return (
               <article key={example.title} className={`rounded-2xl border p-5 shadow-sm transition-shadow hover:shadow-md sm:p-6 ${tone}`}>
@@ -161,7 +161,7 @@ export default async function StampDutyPage({ params }: Props) {
         </div>
       </section>
 
-      <section aria-labelledby="stamp-section118" className="mt-10 rounded-2xl border border-amber-700/20 bg-amber-50/60 p-5 sm:p-7 dark:border-amber-500/20 dark:bg-amber-950/15">
+      <section aria-labelledby="stamp-section118" className="mt-10 rounded-2xl border border-leaf/20 bg-leaf/5 p-5 sm:p-7">
         <h2 id="stamp-section118" className="text-xl font-semibold">{copy.section118Title}</h2>
         <p className="mt-2 max-w-4xl text-sm leading-relaxed text-muted-foreground">{copy.section118Text}</p>
       </section>
