@@ -399,7 +399,7 @@
   },
   "CircleRateTool": {
     "title": "Himachal Pradesh Circle Rates: Find Official District-wise Reports",
-    "intro": "Himachal Pradesh circle rates are notified valuation references used when land or property is registered. Use this lookup to find the official circle-rate schedule published on the MEGH registration portal for the district and Sub-Registrar Office (SRO) covering the property's revenue village. The PDF—not the upload date in the results—sets out the locations, land categories, rate units and effective period to check. HimLand Check provides access to these notices; it does not publish an independently calculated rate or determine the final value of a deed.",
+    "intro": "Find official Himachal Pradesh circle-rate PDFs by district and Sub-Registrar Office (SRO). Select the office for the property's revenue village, then open its MEGH notice to check the applicable location, land category, rate unit and effective period.",
     "lookup": "Find official circle-rate notices",
     "lookupHelp": "Choose the district and the Sub-Registrar Office (SRO) responsible for the property's revenue village. The results are official downloadable notices from MEGH, not extracted village-wise rate figures. Open the relevant PDF and match the revenue estate or locality, land category, road-distance condition, rate unit and effective period to the property and transaction date.",
     "form": {
