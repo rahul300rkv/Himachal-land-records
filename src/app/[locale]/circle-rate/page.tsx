@@ -86,8 +86,7 @@ export default async function CircleRatePage({ params }: Props) {
       </section>
 
       <section aria-labelledby="circle-rate-overview" className="mx-auto mt-12 max-w-5xl border-y border-border/70 py-7 sm:mt-14 sm:py-9">
-        <div className="grid gap-7 lg:grid-cols-5 lg:gap-10">
-          <div className="lg:col-span-2">
+        <div className="max-w-3xl">
             <h2 id="circle-rate-overview" className="text-2xl font-serif sm:text-3xl">{t('overview')}</h2>
             <div className="mt-3 space-y-3 leading-relaxed text-muted-foreground">
               <p>{t.rich('overviewBody1', { strong: (chunks) => <strong className="font-semibold text-foreground">{chunks}</strong> })}</p>
@@ -98,22 +97,7 @@ export default async function CircleRatePage({ params }: Props) {
               {t('stampDuty')}
             </Link>
           </div>
-          <div className="lg:col-span-3">
-            <h2 className="text-xl font-serif sm:text-2xl">{t('readTitle')}</h2>
-            <div className="mt-4 grid gap-3 sm:grid-cols-2">
-              {([
-                ['location', MapPin, 'readLocation'],
-                ['category', Layers3, 'readCategory'],
-                ['unit', Ruler, 'readUnit'],
-                ['period', CalendarCheck, 'readPeriod'],
-              ] as const).map(([key, Icon, copyKey]) => (
-                <div key={key} className="flex h-full gap-3 rounded-xl border border-border bg-card p-4">
-                  <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary"><Icon className="size-4" aria-hidden="true" /></span>
-                  <p className="text-sm leading-relaxed text-muted-foreground">{t(copyKey)}</p>
-                </div>
-              ))}
-            </div>
-          </div>
+
         </div>
       </section>
 
