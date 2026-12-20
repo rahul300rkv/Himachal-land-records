@@ -33,13 +33,13 @@ export default async function StampDutyPage({ params }: Props) {
         <p className="mt-4 max-w-3xl text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">{copy.intro}</p>
       </header>
 
-      <nav aria-label={locale === 'hi' ? 'इस पेज के अनुभाग' : 'On this page'} className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-border pb-4">
-        <p className="shrink-0 text-xs font-semibold uppercase tracking-[0.1em] text-muted-foreground">{locale === 'hi' ? 'इस पेज पर' : 'On this page'}</p>
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-          <a href="#calculator-workspace" className="text-sm font-medium text-foreground underline-offset-4 transition-colors hover:text-primary hover:underline">{copy.result}</a>
-          <a href="#rate-schedule" className="text-sm font-medium text-muted-foreground underline-offset-4 transition-colors hover:text-primary hover:underline">{copy.ratesTitle}</a>
-          <a href="#worked-examples" className="text-sm font-medium text-muted-foreground underline-offset-4 transition-colors hover:text-primary hover:underline">{copy.examplesTitle}</a>
-          <a href="#stamp-faq" className="text-sm font-medium text-muted-foreground underline-offset-4 transition-colors hover:text-primary hover:underline">{copy.faqTitle}</a>
+      <nav aria-label={locale === 'hi' ? 'इस पेज के अनुभाग' : 'On this page'} className="mt-5 rounded-2xl border border-border bg-muted/30 p-3 sm:p-4">
+        <div className="mb-3 text-xs font-semibold uppercase tracking-[0.1em] text-muted-foreground">{locale === 'hi' ? 'इस पेज पर' : 'On this page'}</div>
+        <div className="flex flex-wrap gap-2 sm:gap-2.5">
+          <a href="#calculator-workspace" className="inline-flex min-h-9 items-center rounded-full border border-sky-300/70 bg-sky-100 px-3 py-1.5 text-xs font-semibold leading-tight text-sky-900 transition-colors hover:bg-sky-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 dark:border-sky-800 dark:bg-sky-950/60 dark:text-sky-200 dark:hover:bg-sky-900/70 sm:min-h-10 sm:px-4 sm:text-sm">{copy.result}</a>
+          <a href="#rate-schedule" className="inline-flex min-h-9 items-center rounded-full border border-emerald-300/70 bg-emerald-100 px-3 py-1.5 text-xs font-semibold leading-tight text-emerald-900 transition-colors hover:bg-emerald-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-200 dark:hover:bg-emerald-900/70 sm:min-h-10 sm:px-4 sm:text-sm">{copy.ratesTitle}</a>
+          <a href="#worked-examples" className="inline-flex min-h-9 items-center rounded-full border border-violet-300/70 bg-violet-100 px-3 py-1.5 text-xs font-semibold leading-tight text-violet-900 transition-colors hover:bg-violet-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600 dark:border-violet-800 dark:bg-violet-950/60 dark:text-violet-200 dark:hover:bg-violet-900/70 sm:min-h-10 sm:px-4 sm:text-sm">{copy.examplesTitle}</a>
+          <a href="#stamp-faq" className="inline-flex min-h-9 items-center rounded-full border border-amber-300/70 bg-amber-100 px-3 py-1.5 text-xs font-semibold leading-tight text-amber-950 transition-colors hover:bg-amber-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600 dark:border-amber-800 dark:bg-amber-950/60 dark:text-amber-200 dark:hover:bg-amber-900/70 sm:min-h-10 sm:px-4 sm:text-sm">{copy.faqTitle}</a>
         </div>
       </nav>
 
