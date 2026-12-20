@@ -56,11 +56,11 @@ export function StampDutyCalculator({ copy, locale }: { copy: StampDutyCopy; loc
           </label>
         )}
         <label className="grid content-start gap-2 text-sm font-medium">{copy.market}
-          <Input type="number" min="1" step="any" value={market} onChange={(event) => setMarket(event.target.value)} />
+          <Input type="number" min="1" step="any" value={market} onChange={(event) => setMarket(event.target.value)} />\n          <span className="text-xs font-normal leading-relaxed text-muted-foreground">{copy.marketHelp}</span>
         </label>
         {useConsideration && (
           <label className="grid content-start gap-2 text-sm font-medium">{deed === 'lease' ? copy.leaseAmount : copy.consideration}
-            <Input type="number" min="0" step="any" value={consideration} onChange={(event) => setConsideration(event.target.value)} />
+            <Input type="number" min="0" step="any" value={consideration} onChange={(event) => setConsideration(event.target.value)} />\n            <span className="text-xs font-normal leading-relaxed text-muted-foreground">{copy.considerationHelp}</span>
           </label>
         )}
         {deed === 'lease' && !indefinite && (
@@ -91,11 +91,11 @@ export function StampDutyCalculator({ copy, locale }: { copy: StampDutyCopy; loc
             </Select>
           </label>
           <label className="grid content-start gap-2 text-sm font-medium">{copy.earlier}
-            <Input type="number" min="0" step="any" value={earlierValue} onChange={(event) => setEarlierValue(event.target.value)} />
+            <Input type="number" min="0" step="any" value={earlierValue} onChange={(event) => setEarlierValue(event.target.value)} />\n            <span className="text-xs font-normal leading-relaxed text-muted-foreground">{copy.earlierHelp}</span>
           </label>
         </>}
         <label className="grid content-start gap-2 text-sm font-medium">{copy.fee}
-          <Input type="number" min="0" step="any" value={fee} onChange={(event) => setFee(event.target.value)} />
+          <Input type="number" min="0" step="any" value={fee} onChange={(event) => setFee(event.target.value)} />\n          <span className="text-xs font-normal leading-relaxed text-muted-foreground">{copy.feeHelp}</span>
         </label>
       </div>
       <section className="rounded-xl border bg-primary-soft p-5" aria-live="polite">
