@@ -43,7 +43,7 @@ export default async function CircleRatePage({ params }: Props) {
             <span className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">{t('lookupEyebrow')}</span>
           </div>
           <h2 id="circle-rate-lookup" className="text-xl font-serif sm:text-2xl">{t('lookup')}</h2>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">{t('lookupHelp')}</p>
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">{t.rich('lookupHelp', { strong: (chunks) => <strong className="font-semibold text-foreground">{chunks}</strong> })}</p>
 
           <ol className="mt-5 grid grid-cols-3 gap-2 rounded-xl border border-border bg-muted/45 p-2.5 sm:gap-3 sm:p-3">
             {(['district', 'sro', 'pdf'] as const).map((step, index) => (
@@ -99,7 +99,7 @@ export default async function CircleRatePage({ params }: Props) {
               {([
                 ['location', MapPin, 'readLocation'],
                 ['category', Layers3, 'readCategory'],
-                ['unit', RulerDimensionLine, 'readUnit'],
+                ['unit', Ruler, 'readUnit'],
                 ['period', CalendarCheck, 'readPeriod'],
               ] as const).map(([key, Icon, copyKey]) => (
                 <div key={key} className="flex h-full gap-3 rounded-xl border border-border bg-card p-4">
