@@ -33,13 +33,13 @@ export default async function StampDutyPage({ params }: Props) {
         <p className="mt-4 max-w-3xl text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">{copy.intro}</p>
       </header>
 
-      <nav aria-label={copy.howTitle} className="mt-5 flex flex-col gap-3 rounded-2xl border border-border bg-muted/30 p-3 sm:flex-row sm:items-center sm:justify-between sm:p-4">
-        <p className="shrink-0 text-xs font-bold uppercase tracking-[0.1em] text-muted-foreground">{locale === 'hi' ? 'इस पेज पर जाएँ' : 'Jump to section'}</p>
-        <div className="flex flex-wrap gap-2">
-          <a href="#calculator-workspace" className="inline-flex min-h-10 max-w-full items-center rounded-lg border border-primary/20 bg-primary/5 px-3 py-2 text-left text-sm font-semibold leading-snug text-foreground transition-colors hover:border-primary/50 hover:bg-primary/10">{copy.result}</a>
-          <a href="#rate-schedule" className="inline-flex min-h-10 max-w-full items-center rounded-lg border border-border bg-background px-3 py-2 text-left text-sm font-medium leading-snug text-foreground transition-colors hover:border-primary/40 hover:bg-muted">{copy.ratesTitle}</a>
-          <a href="#worked-examples" className="inline-flex min-h-10 max-w-full items-center rounded-lg border border-border bg-background px-3 py-2 text-left text-sm font-medium leading-snug text-foreground transition-colors hover:border-primary/40 hover:bg-muted">{copy.examplesTitle}</a>
-          <a href="#stamp-faq" className="inline-flex min-h-10 max-w-full items-center rounded-lg border border-border bg-background px-3 py-2 text-left text-sm font-medium leading-snug text-foreground transition-colors hover:border-primary/40 hover:bg-muted">{copy.faqTitle}</a>
+      <nav aria-label={locale === 'hi' ? 'इस पेज के अनुभाग' : 'On this page'} className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-border pb-4">
+        <p className="shrink-0 text-xs font-semibold uppercase tracking-[0.1em] text-muted-foreground">{locale === 'hi' ? 'इस पेज पर' : 'On this page'}</p>
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <a href="#calculator-workspace" className="text-sm font-medium text-foreground underline-offset-4 transition-colors hover:text-primary hover:underline">{copy.result}</a>
+          <a href="#rate-schedule" className="text-sm font-medium text-muted-foreground underline-offset-4 transition-colors hover:text-primary hover:underline">{copy.ratesTitle}</a>
+          <a href="#worked-examples" className="text-sm font-medium text-muted-foreground underline-offset-4 transition-colors hover:text-primary hover:underline">{copy.examplesTitle}</a>
+          <a href="#stamp-faq" className="text-sm font-medium text-muted-foreground underline-offset-4 transition-colors hover:text-primary hover:underline">{copy.faqTitle}</a>
         </div>
       </nav>
 
