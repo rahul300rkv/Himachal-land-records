@@ -420,7 +420,8 @@
       "title": "Sample circle-rate report",
       "alt": "Sample Himachal Pradesh circle-rate schedule.",
       "eyebrow": "Know what the document looks like",
-      "caption": "Illustrative layout only. Use the district and SRO lookup above to open the notice currently published by the official portal."
+      "caption": "Illustrative layout only. Use the district and SRO lookup above to open the notice currently published by the official portal.",
+      "badge": "Illustrative"
     },
     "readTitle": "How to read a Himachal Pradesh circle-rate PDF",
     "readLocation": "Start with the revenue village or estate recorded in the property's revenue documents. A nearby town, panchayat name or postal address may not be the name used in the schedule. Check the tehsil and SRO jurisdiction as well as spelling and alternate estate names before deciding that a village is missing.",
@@ -502,7 +503,14 @@
     },
     "sameVillageTitle": "Why can rates differ within one village?",
     "sameVillageBody": "A revenue village may have more than one entry because plots can fall under different land categories, road classes or distance bands. For example, land beside a National Highway may be listed separately from land beyond the specified road-distance band. This is only an illustration; use the exact category and conditions in the applicable SRO notification.",
-    "lookupEyebrow": "Official district and SRO notices"
+    "lookupEyebrow": "Official district and SRO notices",
+    "steps": {
+      "district": "District",
+      "sro": "SRO office",
+      "pdf": "Open PDF"
+    },
+    "lookupNote": "The upload date shown in the results is not necessarily the date the rates took effect. Check the effective period inside the notice.",
+    "readPeriod": "Check the commencement date or effective period printed in the notice. The MEGH upload date only tells you when the file was uploaded."
   },
   "MapExplorer": {
     "plotCard": {
