@@ -415,7 +415,6 @@
       "download": "Download report"
     },
     "overview": "Circle rate overview",
-    "overviewBody": "A circle-rate schedule is an official notified reference for valuing land or property for registration in Himachal Pradesh. It is different from the negotiated sale price and is not, by itself, a complete valuation of a particular property. The applicable entry may depend on the revenue estate or locality, land category or use, road access or distance band, measurement unit and the schedule's effective period. The registering authority applies the relevant law and valuation rules to the instrument. Use the official notice to identify the potentially relevant entry, then confirm its application with the concerned Sub-Registrar Office (SRO), especially where the description or classification is unclear.",
     "sample": {
       "title": "Sample circle-rate report",
       "alt": "Sample Himachal Pradesh circle-rate schedule.",
@@ -510,7 +509,10 @@
       "pdf": "Open PDF"
     },
     "lookupNote": "The upload date shown in the results is not necessarily the date the rates took effect. Check the effective period inside the notice.",
-    "readPeriod": "Check the commencement date or effective period printed in the notice. The MEGH upload date only tells you when the file was uploaded."
+    "readPeriod": "Check the commencement date or effective period printed in the notice. The MEGH upload date only tells you when the file was uploaded.",
+    "overviewBody1": "A circle-rate schedule is an official notified reference used to assess the value of land or property for registration in Himachal Pradesh. It is different from the negotiated sale price and does not, by itself, determine the final valuation of a property.",
+    "overviewBody2": "The applicable rate may vary by revenue estate or locality, land category, road access or distance band, measurement unit and the schedule’s effective period.",
+    "overviewBody3": "The Sub-Registrar Office (SRO) applies the relevant valuation rules to the transaction. Use the official notice to identify the entry that appears relevant to your property, then confirm its application with the concerned SRO if the location, classification or rate is unclear."
   },
   "MapExplorer": {
     "plotCard": {
