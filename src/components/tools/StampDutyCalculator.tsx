@@ -75,7 +75,7 @@ export function StampDutyCalculator({ copy, locale }: { copy: StampDutyCopy; loc
       <div className="grid items-start gap-5 lg:grid-cols-12 lg:gap-6">
         <div className="overflow-hidden rounded-3xl border border-border bg-card shadow-sm lg:col-span-7">\n          <div className="border-b border-border bg-muted/30 px-4 py-4 sm:px-6 lg:px-7">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="h-0.5 w-7 rounded-full bg-secondary" aria-hidden="true" />
+            <span className="h-0.5 w-7 rounded-full bg-primary" aria-hidden="true" />
             <span className="text-xs font-bold uppercase tracking-[0.12em] text-muted-foreground">
               Schedule I-A · Act No. 17 of 2026
             </span>
@@ -84,7 +84,9 @@ export function StampDutyCalculator({ copy, locale }: { copy: StampDutyCopy; loc
             {copy.deed}
           </h2>
           <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">{copy.marketHelp}</p>
+          </div>
 
+          <div className="px-4 pb-5 sm:px-6 sm:pb-6 lg:px-7">
           <div className="mt-5 grid grid-cols-3 gap-2 rounded-xl border border-border bg-muted/70 p-1" role="group" aria-label={copy.deed}>
             {([
               ['sale', copy.sale, '▤'],
@@ -104,7 +106,7 @@ export function StampDutyCalculator({ copy, locale }: { copy: StampDutyCopy; loc
             ))}
           </div>
 
-          <div className="grid gap-5 px-4 py-5 sm:grid-cols-2 sm:px-6 sm:py-6 lg:px-7">
+          <div className="grid gap-5 pt-5 sm:grid-cols-2">
             {deed === 'lease' && (
               <label className="grid content-start gap-2 text-sm font-semibold text-foreground sm:col-span-2">
                 {copy.term}
@@ -124,7 +126,7 @@ export function StampDutyCalculator({ copy, locale }: { copy: StampDutyCopy; loc
               <span className="text-xs font-normal leading-relaxed text-muted-foreground">{copy.marketHelp}</span>
             </label>
             {useConsideration && (
-              <label className="grid content-start gap-2 text-sm font-medium">
+              <label className="grid content-start gap-2 text-sm font-semibold text-foreground">
                 {deed === 'lease' ? copy.leaseAmount : copy.consideration}
                 <Input type="number" min="0" step="any" inputMode="decimal" value={consideration} onChange={(event) => setConsideration(event.target.value)} />
                 <span className="text-xs font-normal leading-relaxed text-muted-foreground">{copy.considerationHelp}</span>
@@ -143,7 +145,7 @@ export function StampDutyCalculator({ copy, locale }: { copy: StampDutyCopy; loc
               </label>
             )}
             {deed !== 'gift' && (
-              <label className="flex min-h-12 items-start gap-3 rounded-xl border bg-muted/30 p-3 text-sm sm:col-span-2">
+              <label className="flex min-h-14 items-start gap-3 rounded-xl border border-border bg-muted/40 p-4 text-sm leading-relaxed transition-colors hover:bg-muted/70 sm:col-span-2">
                 <input type="checkbox" className="mt-0.5 size-5 shrink-0 accent-primary" checked={section118} onChange={(event) => {
                   setSection118(event.target.checked);
                   if (event.target.checked) setExemptLease(false);
@@ -173,7 +175,7 @@ export function StampDutyCalculator({ copy, locale }: { copy: StampDutyCopy; loc
                 </label>
               </>
             )}
-            <label className="grid content-start gap-2 text-sm font-medium sm:col-span-2">
+            <label className="grid content-start gap-2 text-sm font-semibold text-foreground sm:col-span-2">
               {copy.fee}
               <Input type="number" min="0" step="any" inputMode="decimal" value={fee} onChange={(event) => setFee(event.target.value)} />
               <span className="text-xs font-normal leading-relaxed text-muted-foreground">{copy.feeHelp}</span>
@@ -196,7 +198,7 @@ export function StampDutyCalculator({ copy, locale }: { copy: StampDutyCopy; loc
             </div>
             {estimate && duty !== undefined ? (
               <>
-                <div className="rounded-2xl bg-primary p-5 text-primary-foreground shadow-inner sm:p-6">
+                <div className="mx-5 mt-5 rounded-2xl bg-primary p-5 text-primary-foreground shadow-inner sm:mx-6 sm:p-6">
                   <p className="text-sm font-medium text-primary-foreground/80">{copy.total}</p>
                   <p className="mt-1 text-3xl font-semibold tracking-tight tabular-nums sm:text-4xl">{total === null ? copy.pending : money.format(total)}</p>
                   <p className="mt-2 text-xs leading-relaxed text-primary-foreground/75">{copy.base}: {money.format(estimate.value)}</p>
@@ -220,7 +222,7 @@ export function StampDutyCalculator({ copy, locale }: { copy: StampDutyCopy; loc
                 <p className="mx-5 mt-4 rounded-xl bg-muted/60 p-4 text-xs leading-relaxed text-muted-foreground sm:mx-6">{rateDescription}</p>
                 {estimate.linked && <p className="mx-5 mt-3 text-xs leading-relaxed text-muted-foreground sm:mx-6">{copy.linked}</p>}
               </>
-            ) : <p className="rounded-2xl bg-muted/60 p-5 text-sm leading-relaxed text-muted-foreground">{copy.empty}</p>}
+            ) : <p className="m-5 rounded-2xl border border-dashed border-border bg-muted/50 p-5 text-sm leading-relaxed text-muted-foreground">{copy.empty}</p>}
             <p className="px-5 pb-5 pt-4 text-xs leading-relaxed text-muted-foreground sm:px-6 sm:pb-6">{copy.verify}</p>
           </section>
         </aside>
