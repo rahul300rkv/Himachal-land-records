@@ -183,7 +183,7 @@ export function StampDutyCalculator({ copy, locale }: { copy: StampDutyCopy; loc
           <section className="overflow-hidden rounded-3xl border border-border bg-card shadow-sm" aria-live="polite" aria-atomic="true">
             <div className="flex items-start justify-between gap-3 border-b border-border bg-muted/30 p-5 sm:p-6">
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.12em] text-muted-foreground">{copy.result}</p>
+                <p className="text-xs font-bold uppercase tracking-[0.12em] text-muted-foreground">{locale === 'hi' ? 'लाइव अनुमान' : 'Live estimate'}</p>
                 <h2 className="mt-1 text-2xl font-bold tracking-tight">{copy.result}</h2>
               </div>
               {estimate && (
