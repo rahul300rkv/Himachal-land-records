@@ -8,7 +8,7 @@ import { districtLabel } from '@/lib/data/districts';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { RelatedTools } from '@/components/seo/RelatedTools';
 import { PageIntro } from '@/components/layout/PageIntro';
-import { MapPinned, Route, Ruler, ArrowDownRight, MapPin, Layers3, RulerDimensionLine, CalendarCheck } from 'lucide-react';
+import { MapPinned, Route, Ruler, ArrowDownRight, MapPin, Layers3, CalendarCheck } from 'lucide-react';
 
 const topics = ['meaning', 'update', 'market', 'below', 'stampDuty', 'terminology', 'variation', 'building', 'missing', 'lookup', 'unit'] as const;
 const lookupKeys = ['district', 'office', 'choose', 'submit', 'loading', 'failed', 'empty', 'file', 'uploaded', 'download'] as const;
@@ -68,7 +68,7 @@ export default async function CircleRatePage({ params }: Props) {
           <figcaption className="flex flex-col gap-2 border-b border-border bg-muted/35 p-5 sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">{t('sample.eyebrow')}</span>
-              <span className="rounded-full bg-secondary/10 px-2.5 py-1 text-[11px] font-semibold text-secondary">{t('sample.badge')}</span>
+              <span className="rounded-full bg-primary/10 px-2.5 py-1 text-[11px] font-semibold text-primary">{t('sample.badge')}</span>
             </div>
             <span className="text-xl font-serif font-semibold">{t('sample.title')}</span>
             <span className="text-sm leading-relaxed text-muted-foreground">{t('sample.caption')}</span>
