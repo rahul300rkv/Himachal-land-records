@@ -134,7 +134,7 @@ export function StampDutyCalculator({ copy, locale }: { copy: StampDutyCopy; loc
               </label>
             )}
             {deed === 'gift' && (
-              <label className="flex min-h-14 items-start gap-3 rounded-xl border border-border bg-muted/40 p-4 text-sm leading-relaxed transition-colors hover:bg-muted/70 sm:col-span-2">
+              <label className="flex min-h-14 items-start gap-3 rounded-xl border border-border bg-muted/40 p-4 text-sm font-medium leading-relaxed text-foreground transition-colors hover:bg-muted/70 sm:col-span-2">
                 <input type="checkbox" className="mt-0.5 size-5 shrink-0 accent-primary" checked={familyGift} onChange={(event) => setFamilyGift(event.target.checked)} />
                 <span>{copy.family}</span>
               </label>
@@ -149,7 +149,7 @@ export function StampDutyCalculator({ copy, locale }: { copy: StampDutyCopy; loc
               </label>
             )}
             {deed === 'lease' && !section118 && (
-              <label className="flex min-h-12 items-start gap-3 rounded-xl border bg-muted/30 p-3 text-sm sm:col-span-2">
+              <label className="flex min-h-12 items-start gap-3 rounded-xl border bg-muted/30 p-3 text-sm font-medium leading-relaxed text-foreground sm:col-span-2">
                 <input type="checkbox" className="mt-0.5 size-5 shrink-0 accent-primary" checked={exemptLease} onChange={(event) => setExemptLease(event.target.checked)} />
                 <span>{copy.exempt}</span>
               </label>
