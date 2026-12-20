@@ -88,6 +88,7 @@ export function CircleRateLookup({ districts, copy }: Props) {
         {error && <p className="mt-4 text-sm text-destructive">{copy.failed}</p>}
         {reports?.length === 0 && <p className="mt-4 text-sm">{copy.empty}</p>}
         {reports && reports.length > 0 && (
+          <>
           <div className="mt-6 space-y-3 md:hidden">
             {reports.map((report, index) => (
               <article key={`${report.url}-${index}`} className="rounded-xl border border-border bg-background p-4 shadow-sm">
@@ -140,6 +141,7 @@ export function CircleRateLookup({ districts, copy }: Props) {
               </tbody>
             </table>
           </div>
+          </>
         )}
       </div>
     </div>
