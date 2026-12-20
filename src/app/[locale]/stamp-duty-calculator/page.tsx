@@ -111,9 +111,10 @@ export default async function StampDutyPage({ params }: Props) {
         <h2 id="stamp-examples" className="text-2xl font-semibold tracking-tight">{copy.examplesTitle}</h2>
         <div className="mt-5 grid gap-4 sm:grid-cols-2">
           {copy.examples.map((example) => (
-            <article key={example.title} className="rounded-xl border bg-card p-5">
-              <h3 className="font-semibold">{example.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{example.detail}</p>
+            <article key={example.title} className="rounded-2xl border border-border bg-card p-5 shadow-sm transition-shadow hover:shadow-md sm:p-6">
+              <div className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary"><span className="size-1.5 rounded-full bg-secondary" aria-hidden="true" />{locale === 'hi' ? 'उदाहरण' : 'Worked example'}</div>
+              <h3 className="font-semibold leading-snug">{example.title}</h3>
+              <p className="mt-3 border-t border-border pt-3 text-sm leading-relaxed text-muted-foreground">{example.detail}</p>
             </article>
           ))}
         </div>
