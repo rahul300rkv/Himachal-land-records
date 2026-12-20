@@ -64,8 +64,8 @@ export default async function StampDutyPage({ params }: Props) {
         <h2 id="stamp-how" className="text-2xl font-semibold tracking-tight">{copy.howTitle}</h2>
         <ol className="mt-5 grid gap-3 sm:grid-cols-3">
           {copy.howSteps.map((step, index) => (
-            <li key={step} className="rounded-xl border bg-card p-4 sm:p-5">
-              <span className="text-sm font-semibold text-secondary-foreground">{String(index + 1).padStart(2, '0')}</span>
+            <li key={step} className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6">
+              <span className="inline-flex size-9 items-center justify-center rounded-xl bg-primary/10 text-sm font-bold text-primary">{String(index + 1).padStart(2, '0')}</span>
               <p className="mt-2 text-sm leading-relaxed">{step}</p>
             </li>
           ))}
@@ -151,7 +151,7 @@ export default async function StampDutyPage({ params }: Props) {
         <div className="mt-6 border-t pt-5">
           <h3 className="text-sm font-semibold">{locale === 'hi' ? 'आधिकारिक कानूनी संदर्भ' : 'Official legal references'}</h3>
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
-            <a href="https://rajpatra.hp.gov.in/OPENFILE1.aspx?ID=52317+&etype=NSPECIAL#page=24" className="group flex items-start gap-3 rounded-xl border p-4 transition-colors hover:bg-muted/50" target="_blank" rel="noopener noreferrer">
+            <a href="https://rajpatra.hp.gov.in/OPENFILE1.aspx?ID=52317+&etype=NSPECIAL#page=24" className="group flex min-h-24 items-start gap-3 rounded-2xl border border-border bg-background p-4 transition-colors hover:border-primary/40 hover:bg-muted/40" target="_blank" rel="noopener noreferrer">
               <span className="mt-0.5 text-primary" aria-hidden="true">▤</span>
               <span className="min-w-0">
                 <span className="block text-sm font-medium leading-snug group-hover:underline">{copy.source}</span>
@@ -170,7 +170,7 @@ export default async function StampDutyPage({ params }: Props) {
         </div>
       </section>
 
-      <section id="stamp-faq" aria-labelledby="faq-heading" className="mt-12 scroll-mt-24 border-t pt-8">
+      <section id="stamp-faq" aria-labelledby="faq-heading" className="mt-14 scroll-mt-24 border-t border-border pt-9">
         <h2 id="faq-heading" className="text-2xl font-semibold tracking-tight">{copy.faqTitle}</h2>
         <dl className="mt-5 space-y-2">
           {copy.faq.map(([question, answer]) => (
