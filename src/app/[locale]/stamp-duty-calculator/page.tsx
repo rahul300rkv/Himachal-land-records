@@ -22,20 +22,20 @@ export default async function StampDutyPage({ params }: Props) {
   const copy = getStampDutyCopy(locale);
 
   return (
-    <article className="container max-w-6xl py-8 sm:py-12">
-      <Breadcrumbs current="stampDuty" className="mb-6" />
-      <header className="max-w-4xl">
-        <div className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-secondary-foreground">
+    <article className="container max-w-6xl py-6 sm:py-10">
+      <Breadcrumbs current="stampDuty" className="mb-5" />
+      <header className="relative overflow-hidden rounded-3xl border border-border bg-card px-5 py-7 shadow-sm sm:px-8 sm:py-9 lg:px-10">
+        <div className="mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-primary">
           <span className="h-0.5 w-7 rounded-full bg-secondary" aria-hidden="true" />
           <span>HimLand Check · {locale === 'hi' ? 'भूमि उपकरण' : 'Land tools'}</span>
         </div>
-        <h1 className="text-3xl font-semibold leading-tight tracking-tight text-foreground sm:text-4xl lg:text-5xl">{copy.title}</h1>
-        <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted-foreground sm:text-lg">{copy.intro}</p>
+        <h1 className="max-w-4xl text-3xl font-bold leading-[1.12] tracking-tight text-foreground sm:text-4xl lg:text-[3.25rem]">{copy.title}</h1>
+        <p className="mt-4 max-w-3xl text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">{copy.intro}</p>
       </header>
 
-      <nav aria-label={copy.howTitle} className="mt-7 rounded-2xl border border-border bg-card/80 p-4 sm:p-5">
-        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-secondary-foreground">{copy.howTitle}</p>
-        <div className="mt-3 flex flex-wrap gap-2 sm:gap-3">
+      <nav aria-label={copy.howTitle} className="mt-5 flex flex-col gap-3 rounded-2xl border border-border bg-muted/30 p-3 sm:flex-row sm:items-center sm:justify-between sm:p-4">
+        <p className="shrink-0 text-xs font-bold uppercase tracking-[0.1em] text-muted-foreground">{locale === 'hi' ? 'इस पेज पर जाएँ' : 'Jump to section'}</p>
+        <div className="flex flex-wrap gap-2">
           <a href="#calculator-workspace" className="inline-flex min-h-10 max-w-full items-center rounded-lg border border-primary/20 bg-primary/5 px-3 py-2 text-left text-sm font-semibold leading-snug text-foreground transition-colors hover:border-primary/50 hover:bg-primary/10">{copy.result}</a>
           <a href="#rate-schedule" className="inline-flex min-h-10 max-w-full items-center rounded-lg border border-border bg-background px-3 py-2 text-left text-sm font-medium leading-snug text-foreground transition-colors hover:border-primary/40 hover:bg-muted">{copy.ratesTitle}</a>
           <a href="#worked-examples" className="inline-flex min-h-10 max-w-full items-center rounded-lg border border-border bg-background px-3 py-2 text-left text-sm font-medium leading-snug text-foreground transition-colors hover:border-primary/40 hover:bg-muted">{copy.examplesTitle}</a>
@@ -45,9 +45,9 @@ export default async function StampDutyPage({ params }: Props) {
 
       <StampDutyCalculator copy={copy} locale={locale} />
 
-      <section aria-labelledby="circle-rate-prompt" className="mt-8 scroll-mt-24 rounded-2xl border border-border bg-muted/40 p-5 sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-6">
+      <section aria-labelledby="circle-rate-prompt" className="mt-7 scroll-mt-24 rounded-2xl border border-amber-300/50 bg-amber-50/70 p-5 dark:border-amber-500/20 dark:bg-amber-950/20 sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-6">
         <div className="flex items-start gap-3">
-          <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-secondary/10 text-secondary-foreground" aria-hidden="true">
+          <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200" aria-hidden="true">
             <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
           </span>
           <div>
@@ -60,7 +60,7 @@ export default async function StampDutyPage({ params }: Props) {
         </Link>
       </section>
 
-      <section aria-labelledby="stamp-how" className="mt-12 scroll-mt-24 border-t pt-8">
+      <section aria-labelledby="stamp-how" className="mt-14 scroll-mt-24 border-t border-border pt-9">
         <h2 id="stamp-how" className="text-2xl font-semibold tracking-tight">{copy.howTitle}</h2>
         <ol className="mt-5 grid gap-3 sm:grid-cols-3">
           {copy.howSteps.map((step, index) => (
@@ -72,40 +72,44 @@ export default async function StampDutyPage({ params }: Props) {
         </ol>
       </section>
 
-      <section id="rate-schedule" aria-labelledby="stamp-rates" className="mt-12 scroll-mt-24 border-t pt-8">
+      <section id="rate-schedule" aria-labelledby="stamp-rates" className="mt-14 scroll-mt-24 border-t border-border pt-9">
         <div className="max-w-3xl">
           <p className="text-xs font-semibold uppercase tracking-[0.12em] text-secondary-foreground">Schedule I-A · Act No. 17 of 2026</p>
           <h2 id="stamp-rates" className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">{copy.ratesTitle}</h2>
           <p className="mt-3 leading-relaxed text-muted-foreground">{copy.ratesIntro}</p>
         </div>
-        <div className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
-          {copy.rateRows.map((row, index) => (
-            <article key={row.category} className="rounded-xl border bg-card p-5">
-              <div className="mb-4 flex size-10 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary" aria-hidden="true">%</div>
-              <p className="text-3xl font-semibold tracking-tight tabular-nums">{row.rate.split(' ')[0]}</p>
-              <h3 className="mt-2 font-semibold">{row.category}</h3>
-              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{row.threshold}</p>
+        <div className="mt-6">
+          <div className="grid gap-3 sm:grid-cols-3">
+            {copy.rateRows.map((row) => (
+              <article key={row.category} className="rounded-2xl border border-border bg-card p-5 shadow-sm">
+                <div className="mb-4 flex size-10 items-center justify-center rounded-xl bg-primary/10 text-sm font-bold text-primary" aria-hidden="true">%</div>
+                <p className="text-3xl font-bold tracking-tight tabular-nums text-foreground">{row.rate.split(' ')[0]}</p>
+                <h3 className="mt-2 font-semibold">{row.category}</h3>
+                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{row.threshold}</p>
+              </article>
+            ))}
+          </div>
+          <div className="mt-3 grid gap-3 sm:grid-cols-2">
+            <article className="rounded-2xl border border-leaf/25 bg-leaf/5 p-5">
+              <div className="mb-3 flex size-10 items-center justify-center rounded-xl bg-leaf/10 text-sm font-bold text-leaf" aria-hidden="true">§</div>
+              <p className="text-3xl font-bold tracking-tight tabular-nums text-foreground">12%</p>
+              <h3 className="mt-2 font-semibold">{copy.section118Title}</h3>
+              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{copy.section118Card}</p>
             </article>
-          ))}
-          <article className="rounded-xl border bg-card p-5">
-            <div className="mb-4 flex size-10 items-center justify-center rounded-full bg-leaf/10 text-sm font-bold text-leaf" aria-hidden="true">§</div>
-            <p className="text-3xl font-semibold tracking-tight tabular-nums">12%</p>
-            <h3 className="mt-2 font-semibold">{copy.section118Title}</h3>
-            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{copy.section118Card}</p>
-          </article>
-          <article className="rounded-xl border bg-card p-5">
-            <div className="mb-4 flex size-10 items-center justify-center rounded-full bg-secondary/10 text-sm font-bold text-secondary-foreground" aria-hidden="true">♥</div>
-            <p className="text-3xl font-semibold tracking-tight tabular-nums">0.1%</p>
-            <h3 className="mt-2 font-semibold">{copy.family}</h3>
-            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{copy.familyGiftCard}</p>
-          </article>
+            <article className="rounded-2xl border border-secondary/30 bg-secondary/5 p-5">
+              <div className="mb-3 flex size-10 items-center justify-center rounded-xl bg-secondary/15 text-sm font-bold text-secondary-foreground" aria-hidden="true">♥</div>
+              <p className="text-3xl font-bold tracking-tight tabular-nums text-foreground">0.1%</p>
+              <h3 className="mt-2 font-semibold">{locale === 'hi' ? 'पात्र पारिवारिक उपहार' : 'Qualifying family gift'}</h3>
+              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{copy.familyGiftCard}</p>
+            </article>
+          </div>
         </div>
         <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{copy.rateNote}</p>
       </section>
 
-      <section id="worked-examples" aria-labelledby="stamp-examples" className="mt-12 scroll-mt-24 border-t pt-8">
+      <section id="worked-examples" aria-labelledby="stamp-examples" className="mt-14 scroll-mt-24 border-t border-border pt-9">
         <h2 id="stamp-examples" className="text-2xl font-semibold tracking-tight">{copy.examplesTitle}</h2>
-        <div className="mt-5 grid gap-3 sm:grid-cols-2">
+        <div className="mt-5 grid gap-4 sm:grid-cols-2">
           {copy.examples.map((example) => (
             <article key={example.title} className="rounded-xl border bg-card p-5">
               <h3 className="font-semibold">{example.title}</h3>
@@ -115,12 +119,12 @@ export default async function StampDutyPage({ params }: Props) {
         </div>
       </section>
 
-      <section aria-labelledby="stamp-section118" className="mt-10 rounded-2xl border bg-muted/30 p-5 sm:p-6">
+      <section aria-labelledby="stamp-section118" className="mt-10 rounded-2xl border border-leaf/20 bg-leaf/5 p-5 sm:p-7">
         <h2 id="stamp-section118" className="text-xl font-semibold">{copy.section118Title}</h2>
         <p className="mt-2 max-w-4xl text-sm leading-relaxed text-muted-foreground">{copy.section118Text}</p>
       </section>
 
-      <section aria-labelledby="stamp-overview" className="mt-10 rounded-2xl border bg-card p-5 sm:p-7">
+      <section aria-labelledby="stamp-overview" className="mt-10 rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-7">
         <div className="max-w-3xl">
           <h2 id="stamp-overview" className="text-2xl font-semibold tracking-tight">{copy.overview}</h2>
           <p className="mt-3 leading-relaxed text-muted-foreground">{copy.overviewLead}</p>
