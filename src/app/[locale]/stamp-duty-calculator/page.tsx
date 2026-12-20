@@ -31,6 +31,48 @@ export default async function StampDutyPage({ params }: Props) {
 
       <StampDutyCalculator copy={copy} locale={locale} />
 
+
+      <section aria-labelledby="stamp-how" className="mt-10 border-t pt-8">
+        <h2 id="stamp-how" className="text-2xl">{copy.howTitle}</h2>
+        <ol className="mt-4 grid gap-3 sm:grid-cols-3">
+          {copy.howSteps.map((step, index) => (
+            <li key={step} className="rounded-xl border bg-card p-4">
+              <span className="text-sm font-semibold text-primary">{String(index + 1).padStart(2, '0')}</span>
+              <p className="mt-2 text-sm leading-relaxed">{step}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section aria-labelledby="stamp-rates" className="mt-10 border-t pt-8">
+        <h2 id="stamp-rates" className="text-2xl">{copy.ratesTitle}</h2>
+        <p className="mt-3 leading-relaxed text-muted-foreground">{copy.ratesIntro}</p>
+        <div className="mt-4 overflow-x-auto rounded-xl border">
+          <table className="w-full min-w-[440px] text-left text-sm">
+            <thead className="bg-muted/60"><tr><th className="px-4 py-3">{copy.categoryHead}</th><th className="px-4 py-3">{copy.thresholdHead}</th><th className="px-4 py-3">{copy.rateHead}</th></tr></thead>
+            <tbody>{copy.rateRows.map((row) => <tr key={row.category} className="border-t"><td className="px-4 py-3">{row.category}</td><td className="px-4 py-3">{row.threshold}</td><td className="px-4 py-3 font-medium">{row.rate}</td></tr>)}</tbody>
+          </table>
+        </div>
+        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{copy.rateNote}</p>
+      </section>
+
+      <section aria-labelledby="stamp-examples" className="mt-10 border-t pt-8">
+        <h2 id="stamp-examples" className="text-2xl">{copy.examplesTitle}</h2>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          {copy.examples.map((example) => (
+            <div key={example.title} className="rounded-xl border bg-card p-4">
+              <h3 className="font-semibold">{example.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{example.detail}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section aria-labelledby="stamp-section118" className="mt-10 rounded-xl border bg-muted/30 p-5">
+        <h2 id="stamp-section118" className="text-xl">{copy.section118Title}</h2>
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{copy.section118Text}</p>
+      </section>
+
       <section aria-labelledby="stamp-overview" className="mt-10 border-t pt-8">
         <h2 id="stamp-overview" className="text-2xl">{copy.overview}</h2>
         <p className="mt-3 leading-relaxed text-muted-foreground">{copy.overviewText}</p>
