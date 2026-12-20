@@ -84,6 +84,28 @@ export default async function CircleRatePage({ params }: Props) {
         <a href="https://ngdrshp.gov.in/NGDRS_HP_LIVE/" target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-12 items-center font-medium text-primary underline">{t('officialPortal')}</a>
       </section>
 
+
+      <section aria-labelledby="circle-rate-categories" className="mt-8 max-w-4xl overflow-hidden rounded-2xl border bg-card shadow-[0_12px_36px_hsl(var(--shadow-color)/0.06)]">
+        <div className="border-b bg-muted/35 px-5 py-5 sm:px-7">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">{t('classificationEyebrow')}</p>
+          <h2 id="circle-rate-categories" className="mt-2 text-2xl font-serif sm:text-3xl">{t('classificationTitle')}</h2>
+          <p className="mt-2 max-w-3xl leading-relaxed text-muted-foreground">{t('classificationIntro')}</p>
+        </div>
+        <div className="grid gap-px bg-border sm:grid-cols-3">
+          {(['estate', 'road', 'unit'] as const).map((item, index) => (
+            <div key={item} className="bg-card p-5 sm:p-6">
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary">{index + 1}</span>
+              <h3 className="mt-4 text-base font-semibold">{t(`classificationCards.${item}.title`)}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t(`classificationCards.${item}.body`)}</p>
+            </div>
+          ))}
+        </div>
+        <div className="border-t border-primary/15 bg-primary/[0.045] px-5 py-4 sm:px-7">
+          <h3 className="text-sm font-semibold">{t('sameVillageTitle')}</h3>
+          <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{t('sameVillageBody')}</p>
+        </div>
+      </section>
+
       <section aria-labelledby="circle-rate-faq" className="mt-8 max-w-4xl rounded-2xl border bg-card p-5 sm:p-7">
         <h2 id="circle-rate-faq" className="text-2xl">{t('faq')}</h2>
         <div className="mt-4 space-y-3">
