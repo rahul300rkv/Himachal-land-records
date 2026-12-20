@@ -399,9 +399,9 @@
   },
   "CircleRateTool": {
     "title": "Himachal Pradesh Circle Rates: Find Official District-wise Reports",
-    "intro": "Find Himachal Pradesh land circle-rate notices published on the official MEGH registration portal. Choose the district and Sub-Registrar Office (SRO) for the property's revenue village, then open the report to check the applicable locality, land category, rate unit and effective period. This lookup finds notices; it does not extract a rate or calculate a property valuation.",
+    "intro": "Himachal Pradesh circle rates are notified valuation references used when land or property is registered. Use this lookup to find the official circle-rate schedule published on the MEGH registration portal for the district and Sub-Registrar Office (SRO) covering the property's revenue village. The PDF—not the upload date in the results—sets out the locations, land categories, rate units and effective period to check. HimLand Check provides access to these notices; it does not publish an independently calculated rate or determine the final value of a deed.",
     "lookup": "Find official circle-rate notices",
-    "lookupHelp": "Select the district and SRO that covers the property's revenue village. Results are downloadable notices, not extracted rate figures. Open the report and use its printed effective period—not the file upload date—to identify the schedule for your transaction.",
+    "lookupHelp": "Choose the district and the Sub-Registrar Office (SRO) responsible for the property's revenue village. The results are official downloadable notices from MEGH, not extracted village-wise rate figures. Open the relevant PDF and match the revenue estate or locality, land category, road-distance condition, rate unit and effective period to the property and transaction date.",
     "form": {
       "district": "District",
       "office": "Sub-Registrar Office",
@@ -415,75 +415,75 @@
       "download": "Download report"
     },
     "overview": "Circle rate overview",
-    "overviewBody": "A circle-rate schedule is an official reference used in the valuation of property for registration in Himachal Pradesh. It is not the negotiated market price and does not, by itself, tell you the final value accepted for a particular deed. The applicable entry can depend on the revenue estate or locality, land category, road-distance band, area unit and the schedule's effective period. For registration, the Sub-Registrar applies the relevant law and valuation rules to the instrument. Use this lookup to find the correct notice, then confirm any unclear classification or valuation with the concerned SRO.",
+    "overviewBody": "A circle-rate schedule is an official notified reference for valuing land or property for registration in Himachal Pradesh. It is different from the negotiated sale price and is not, by itself, a complete valuation of a particular property. The applicable entry may depend on the revenue estate or locality, land category or use, road access or distance band, measurement unit and the schedule's effective period. The registering authority applies the relevant law and valuation rules to the instrument. Use the official notice to identify the potentially relevant entry, then confirm its application with the concerned Sub-Registrar Office (SRO), especially where the description or classification is unclear.",
     "sample": {
       "title": "Sample circle-rate report",
       "alt": "Sample Himachal Pradesh circle-rate schedule."
     },
-    "readTitle": "What to check in the notice",
-    "readLocation": "Match the revenue village, estate or locality—not just the nearest town—to the property documents. Confirm that the selected SRO has jurisdiction over that location.",
-    "readCategory": "Use the land category and any sub-category stated in the official schedule. Check notes for orchard, agricultural, residential or commercial classification and road-distance bands; do not choose a category only because it appears in an advertisement.",
-    "readUnit": "Read the numeric rate and its unit together. Convert the recorded area to the same unit before multiplying, and check whether the schedule expresses the rate per square metre, bigha, kanal or another unit.",
+    "readTitle": "How to read a Himachal Pradesh circle-rate PDF",
+    "readLocation": "Start with the revenue village or estate recorded in the property's revenue documents. A nearby town, panchayat name or postal address may not be the name used in the schedule. Check the tehsil and SRO jurisdiction as well as spelling and alternate estate names before deciding that a village is missing.",
+    "readCategory": "Find the exact land category and any sub-category stated in the notice. Depending on the schedule, entries may distinguish agricultural land, orchard, residential or commercial use, or apply additional conditions. Compare the schedule wording with the current Jamabandi classification and the property's documented details; an advertisement or proposed use alone does not establish the notified category.",
+    "readUnit": "Read the rate and its unit together, including any note or condition attached to the row. Before making an indicative calculation, express the recorded area in the same unit used by the notice. Do not assume local units such as bigha have an identical size in every context, and do not multiply until the correct locality, category and effective period have been matched.",
     "stampDuty": "Open the stamp duty calculator",
     "faq": "Circle-rate questions for Himachal Pradesh",
     "questions": {
       "lookup": {
         "q": "How do I download a circle-rate notice?",
-        "a": "Choose your district and Sub-Registrar Office. Select Find reports, then Download report beside the relevant notice. Use the effective period printed in the report to pick the correct file."
+        "a": "Select the district and the SRO responsible for the property's revenue village, then choose Find official reports. Open the matching notice using Download report. Check the PDF itself for the relevant village or estate and effective period; the results table only identifies the file and its upload date."
       },
       "meaning": {
         "q": "Is the circle rate the sale price?",
-        "a": "The circle rate is a registration valuation benchmark. The sale price is the amount the buyer and seller agree to."
+        "a": "No. A circle rate is a notified valuation reference used in the property-registration process. The sale price is the consideration agreed by the buyer and seller; the value adopted for registration is determined under the applicable valuation rules."
       },
       "variation": {
         "q": "Can two plots in the same village have different rates?",
-        "a": "Yes. A schedule may list different rates by land category or distance from a road. Read the row and any notes that apply to your plot."
+        "a": "Yes. A schedule may set different entries for separate revenue estates or localities, land categories, or road-access and distance conditions. Use the exact row and its notes rather than assuming one rate applies to every plot in the village."
       },
       "date": {
         "q": "Which rate should I use?",
-        "a": "Check the effective period in the official schedule for your transaction date. The date shown in the results table is the upload date."
+        "a": "Use the schedule whose stated effective period covers the transaction date. The date displayed beside a PDF in the lookup is its MEGH upload date, which may be different from the date the schedule came into force."
       },
       "unit": {
         "q": "What if my land record uses a different area unit?",
-        "a": "Convert the recorded area into the unit listed in the notice before multiplying. For example, a rate per square metre requires the area in square metres."
+        "a": "Convert the recorded area only after checking the unit printed beside the applicable rate. Keep the unit consistent throughout the calculation and verify the local definition where a unit such as bigha is used; do not assume it has a universal area value."
       },
       "valuation": {
         "q": "How does the circle rate help estimate stamp duty?",
-        "a": "A circle-rate notice helps identify a notified valuation reference for the location and category. The value used for registration can depend on the consideration stated in the deed and the market value determined under applicable rules. Use the stamp-duty calculator only as an estimate, and confirm the current rate and valuation treatment with the Sub-Registrar before execution."
+        "a": "The applicable circle-rate entry can provide a notified valuation reference for the property's location and category. The value adopted for registration and the stamp duty payable depend on the deed and the valuation and duty rules in force. Any calculation from a PDF is indicative; confirm the applicable entry and treatment with the SRO before executing the deed."
       },
       "missing": {
         "q": "What if the report does not list my village?",
-        "a": "Check the SRO jurisdiction and whether the village appears under another spelling or a revenue estate name. Ask the Sub-Registrar which notice and row apply if you still cannot find it."
+        "a": "Check whether the revenue village is listed under an alternate spelling, revenue-estate name or locality, and confirm that you selected the SRO with jurisdiction over it. If it is still not identifiable, ask the concerned SRO to point out the relevant notice or entry rather than using a neighbouring village's rate."
       },
       "update": {
         "q": "How often are circle rates updated?",
-        "a": "Circle-rate schedules are issued or revised by the competent authorities from time to time. There is no safe assumption that every district or SRO changes on the same date. Check the effective period printed in the notice for the relevant office and transaction date; the upload date in the result list is not the effective date."
+        "a": "The competent authorities may issue or revise schedules from time to time, and different SROs need not have the same revision date. Check the effective period printed in the relevant notice for the transaction date instead of assuming that the newest uploaded PDF applies everywhere."
       },
       "convert": {
         "q": "How do I apply the rate to a plot in kanal?",
-        "a": "First convert the land area into the exact unit printed beside the rate in the official schedule. Multiply only after confirming the matching revenue estate, category and effective period. This gives an indicative calculation, not a final government valuation or stamp-duty assessment; the SRO must confirm the applicable entry and rules."
+        "a": "First identify the correct revenue estate, land category and effective schedule. Then convert the recorded area into the exact unit printed beside that rate and multiply consistently. Treat the result as an indicative calculation only—not a final government valuation or stamp-duty assessment—and confirm the applicable entry with the SRO."
       },
       "road": {
         "q": "Does road distance affect circle rates in Himachal Pradesh?",
-        "a": "It can. Some notified schedules distinguish land by distance from a metalled road or by location. Read the exact distance condition and measurement note in the applicable report; do not infer the rate from a nearby road or map image."
+        "a": "Some notified schedules distinguish land by access to or distance from a metalled road. The applicable condition and how distance is measured must come from the wording of that particular notice. A map screenshot or proximity to a road is not enough to select a rate band."
       },
       "jurisdiction": {
         "q": "What if I cannot find my revenue village?",
-        "a": "First confirm the revenue-village name, spelling, tehsil and Sub-Registrar Office jurisdiction from the Jamabandi or local revenue record. A village may appear under a different spelling or estate name. If it is still absent, ask the concerned SRO which notified schedule applies; do not substitute a neighbouring village's rate yourself."
+        "a": "Use the current Jamabandi or local revenue record to confirm the official village name, tehsil and revenue estate. The SRO selected in the lookup must have jurisdiction over that location. If the correct office or estate name is uncertain, confirm it with the local revenue office or SRO before relying on a report."
       },
       "upload": {
         "q": "Is the upload date the date the circle rate became effective?",
-        "a": "No. The upload date in the result list tells you when the file was uploaded to MEGH. Use the effective period or commencement date printed in the official notice and confirm it covers your transaction date."
+        "a": "No. It is the date the PDF was uploaded to MEGH. The schedule's effective date or period is stated inside the official notice; use that period to determine whether the notice covers your transaction date."
       }
     },
-    "contextTitle": "How to use a Himachal land circle-rate notice",
-    "contextBody": "The MEGH portal publishes circle-rate reports for districts and Sub-Registrar Offices in Himachal Pradesh. A report may contain several revenue estates, land categories and location-based rates. Start with the notice covering the property's revenue village and transaction date. The upload date displayed by the lookup is only a file-upload detail; it is not a substitute for the effective date printed in the notice. If a notice is missing, unclear or appears inconsistent with the location, ask the concerned Sub-Registrar which notified schedule and entry should be applied. Do not treat a search result, sample report or indicative multiplication as an official valuation or a guarantee of the stamp duty payable.",
-    "categoryTitle": "Land category, road access and location",
-    "categoryBody": "Himachal schedules may distinguish agricultural land, orchard, residential or commercial use and may further vary rates by revenue estate, locality or distance from a metalled road. Read the current Jamabandi classification and the exact wording and notes in the notified schedule together. Physical access, road frontage and distance bands can affect which row is relevant; do not estimate a road-distance category from a map screenshot alone. If the land-use entry, actual use and proposed transaction do not align, seek written clarification from the SRO before relying on a figure.",
+    "contextTitle": "Find the circle rate that applies to a property",
+    "contextBody": "To identify a potentially applicable circle-rate entry in Himachal Pradesh, first match the property's revenue village or estate to the notice issued for the relevant SRO. Then check the land category, any road-facing or distance condition, the unit in which the rate is quoted and the period for which the schedule is effective. One PDF may contain multiple villages, localities or categories, so the first matching place name is not necessarily the correct row. The upload date shown by this lookup records when the file appeared on MEGH; it does not establish when the rates took effect. If the notice does not clearly cover the property or transaction date, ask the concerned SRO to identify the applicable notification and entry.",
+    "categoryTitle": "Why location, land category and road access matter",
+    "categoryBody": "Circle-rate schedules may differentiate between revenue estates and localities, and may set separate entries for land categories or uses such as agricultural, orchard, residential and commercial. Some notices also specify conditions linked to access to, frontage on or distance from a metalled road. These distinctions are determined by the wording and definitions in the particular notification; they should not be inferred from a map, nearby property advertisement or general assumptions about a village. Compare the current Jamabandi entry and property details with the exact schedule notes. If the recorded classification, actual site conditions and proposed transaction do not clearly match, obtain clarification from the SRO before relying on a figure.",
     "metaTitle": "Himachal Pradesh Land Circle Rates | Official SRO Reports",
-    "metaDescription": "Find and download official Himachal Pradesh land circle-rate notices by district and Sub-Registrar Office (SRO). Check the revenue village, land category, rate unit and effective period in each schedule.",
-    "verificationTitle": "Checks before relying on a circle-rate figure",
-    "verificationBody": "Keep the notice with your transaction papers. Record the SRO, revenue village, land category, rate unit and effective period you used. Compare the location and land classification with the current Jamabandi and ask the SRO to resolve any mismatch, missing village or unclear road-distance condition. A circle-rate lookup does not verify ownership, title, possession, legal access, land-use permission or the seller's authority to transfer the property.",
+    "metaDescription": "Find official Himachal Pradesh circle-rate notices by district and Sub-Registrar Office (SRO) through the MEGH portal. Learn how to match a revenue village, land category, road condition, rate unit and effective period in the PDF schedule.",
+    "verificationTitle": "Checks before using a circle-rate figure",
+    "verificationBody": "Keep a copy of the official notice with the transaction papers and note the issuing SRO, revenue village or estate, applicable category, rate unit and effective period. Match the location and recorded land classification against the current Jamabandi, and read any footnotes or road-distance conditions attached to the selected row. Confirm with the SRO if the village is listed under another name, the schedule is unclear, or more than one entry may apply. A circle-rate notice or lookup does not verify ownership, title, possession, boundaries, legal access, land-use permission or the seller's authority to transfer the property.",
     "officialPortal": "Open the official MEGH registration portal"
   },
   "MapExplorer": {
