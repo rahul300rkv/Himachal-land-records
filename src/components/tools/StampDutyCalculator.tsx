@@ -75,14 +75,8 @@ export function StampDutyCalculator({ copy, locale }: { copy: StampDutyCopy; loc
       <div className="grid items-start gap-5 lg:grid-cols-12 lg:gap-6">
         <div className="overflow-hidden rounded-3xl border border-border bg-card shadow-sm lg:col-span-7">
           <div className="border-b border-border bg-muted/30 px-4 py-4 sm:px-6 lg:px-7">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="h-0.5 w-7 rounded-full bg-primary" aria-hidden="true" />
-            <span className="text-xs font-bold uppercase tracking-[0.12em] text-muted-foreground">
-              Schedule I-A · Act No. 17 of 2026
-            </span>
-          </div>
-          <h2 id="calculator-heading" className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
-            {copy.deed}
+          <h2 id="calculator-heading" className="text-2xl font-bold tracking-tight sm:text-3xl">
+            {locale === 'hi' ? 'विलेख का विवरण दर्ज करें' : 'Enter deed details'}
           </h2>
           <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">{copy.marketHelp}</p>
           </div>
