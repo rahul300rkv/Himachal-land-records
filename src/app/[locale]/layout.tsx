@@ -3,6 +3,7 @@ import { Hind, Noto_Serif, Noto_Serif_Devanagari } from 'next/font/google';
 import { NextIntlClientProvider, hasLocale } from 'next-intl';
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
+import Script from 'next/script';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { Footer } from '@/components/layout/Footer';
 import { DesktopMagnificationDock } from '@/components/layout/DesktopMagnificationDock';
@@ -163,8 +164,26 @@ export default async function LocaleLayout({ children, params }: Props) {
       className={`${hind.variable} ${serifLatin.variable} ${serifDeva.variable}`}
       suppressHydrationWarning
     >
-      <head><JsonLd data={structuredData} /></head>
+      <head>
+        <JsonLd data={structuredData} />
+        <Script
+          id="google-tag-manager"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!=='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PFF37C2L');`,
+          }}
+        />
+      </head>
       <body className="flex min-h-screen flex-col font-sans antialiased">
+        <noscript>
+          <iframe
+            src="https://www.googletagmanager.com/ns.html?id=GTM-PFF37C2L"
+            height="0"
+            width="0"
+            style={{ display: 'none', visibility: 'hidden' }}
+            title="Google Tag Manager"
+          />
+        </noscript>
         <NextIntlClientProvider locale={locale} messages={messages}>
           <AuthSessionHandler />
           <a
