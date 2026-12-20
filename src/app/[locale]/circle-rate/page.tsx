@@ -9,7 +9,7 @@ import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { RelatedTools } from '@/components/seo/RelatedTools';
 import { PageIntro } from '@/components/layout/PageIntro';
 
-const topics = ['lookup', 'meaning', 'variation', 'date', 'unit', 'valuation', 'missing', 'update', 'convert', 'road', 'jurisdiction', 'upload'] as const;
+const topics = ['meaning', 'update', 'market', 'below', 'stampDuty', 'terminology', 'variation', 'building', 'missing', 'lookup', 'unit'] as const;
 const lookupKeys = ['district', 'office', 'choose', 'submit', 'loading', 'failed', 'empty', 'file', 'uploaded', 'download'] as const;
 type Props = { params: Promise<{ locale: Locale }> };
 
