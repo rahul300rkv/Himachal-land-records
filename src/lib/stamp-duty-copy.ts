@@ -26,10 +26,10 @@ const en = {
   rateNote: 'Once the applicable threshold is crossed, 8% applies to the entire value, not only the amount above the threshold. The one-year linked-deed provision can also affect the rate where the same purchaser and seller execute further sale deeds.',
   examplesTitle: 'Illustrative stamp duty and registration fee examples',
   examples: [
-    { title: '₹35 lakh ordinary sale to an other-category buyer', detail: 'Stamp duty at 6%: ₹2,10,000. Estimated registration fee at 2%: ₹70,000. Combined estimate: ₹2,80,000.' },
-    { title: '₹1.2 crore ordinary sale to a woman', detail: 'The threshold is crossed, so 8% applies to the full value: ₹9,60,000 stamp duty. Estimated registration fee: ₹2,40,000. Combined estimate: ₹12,00,000.' },
-    { title: '₹35 lakh qualifying family gift', detail: '0.1% is ₹3,500, but the ₹5,000 minimum applies. Estimated registration fee: ₹70,000. Combined estimate: ₹75,000.' },
-    { title: '₹1.2 crore qualifying family gift', detail: '0.1% is ₹12,000, but the ₹10,000 maximum applies. Estimated registration fee: ₹2,40,000. Combined estimate: ₹2,50,000.' }
+    { label: 'Ordinary sale · Other-category buyer', title: '₹35 lakh ordinary sale to an other-category buyer', detail: 'Stamp duty at 6%: ₹2,10,000. Estimated registration fee at 2%: ₹70,000. Combined estimate: ₹2,80,000.' },
+    { label: 'Ordinary sale · Woman buyer', title: '₹1.2 crore ordinary sale to a woman', detail: 'The threshold is crossed, so 8% applies to the full value: ₹9,60,000 stamp duty. Estimated registration fee: ₹2,40,000. Combined estimate: ₹12,00,000.' },
+    { label: 'Family gift · Minimum duty', title: '₹35 lakh qualifying family gift', detail: '0.1% is ₹3,500, but the ₹5,000 minimum applies. Estimated registration fee: ₹70,000. Combined estimate: ₹75,000.' },
+    { label: 'Family gift · Maximum duty', title: '₹1.2 crore qualifying family gift', detail: '0.1% is ₹12,000, but the ₹10,000 maximum applies. Estimated registration fee: ₹2,40,000. Combined estimate: ₹2,50,000.' }
   ],
   section118Title: 'What does Section 118(2)(h) mean for stamp duty?',
   section118Text: 'This special treatment concerns a conveyance or lease for which the State Government has granted permission under Section 118(2)(h) of the Himachal Pradesh Tenancy and Land Reforms Act. The applicable 12% rate replaces the ordinary gender-based sale slabs for that permitted transaction. For a fixed-term lease, the statutory duration formula still applies. Select this option only when the relevant permission has actually been granted.',
@@ -105,10 +105,10 @@ const hi: StampDutyCopy = {
   rateNote: 'लागू सीमा पार होने पर 8% केवल अतिरिक्त राशि पर नहीं, बल्कि पूरे मूल्य पर लगता है। एक वर्ष के भीतर उसी खरीदार और विक्रेता के बीच हुए आगे के बिक्री विलेख भी दर को प्रभावित कर सकते हैं।',
   examplesTitle: 'स्टाम्प शुल्क और पंजीकरण शुल्क के उदाहरण',
   examples: [
-    { title: 'अन्य श्रेणी के खरीदार को ₹35 लाख की सामान्य बिक्री', detail: '6% स्टाम्प शुल्क: ₹2,10,000। 2% अनुमानित पंजीकरण शुल्क: ₹70,000। कुल अनुमान: ₹2,80,000।' },
-    { title: 'महिला को ₹1.2 करोड़ की सामान्य बिक्री', detail: 'सीमा पार होने पर पूरे मूल्य पर 8%: ₹9,60,000 स्टाम्प शुल्क। अनुमानित पंजीकरण शुल्क: ₹2,40,000। कुल अनुमान: ₹12,00,000।' },
-    { title: '₹35 लाख का पात्र पारिवारिक उपहार', detail: '0.1% की राशि ₹3,500 है, लेकिन ₹5,000 न्यूनतम लागू होगा। अनुमानित पंजीकरण शुल्क: ₹70,000। कुल अनुमान: ₹75,000।' },
-    { title: '₹1.2 करोड़ का पात्र पारिवारिक उपहार', detail: '0.1% की राशि ₹12,000 है, लेकिन ₹10,000 अधिकतम सीमा लागू होगी। अनुमानित पंजीकरण शुल्क: ₹2,40,000। कुल अनुमान: ₹2,50,000।' }
+    { label: 'सामान्य बिक्री · अन्य श्रेणी का खरीदार', title: 'अन्य श्रेणी के खरीदार को ₹35 लाख की सामान्य बिक्री', detail: '6% स्टाम्प शुल्क: ₹2,10,000। 2% अनुमानित पंजीकरण शुल्क: ₹70,000। कुल अनुमान: ₹2,80,000।' },
+    { label: 'सामान्य बिक्री · महिला खरीदार', title: 'महिला को ₹1.2 करोड़ की सामान्य बिक्री', detail: 'सीमा पार होने पर पूरे मूल्य पर 8%: ₹9,60,000 स्टाम्प शुल्क। अनुमानित पंजीकरण शुल्क: ₹2,40,000। कुल अनुमान: ₹12,00,000।' },
+    { label: 'पारिवारिक उपहार · न्यूनतम शुल्क', title: '₹35 लाख का पात्र पारिवारिक उपहार', detail: '0.1% की राशि ₹3,500 है, लेकिन ₹5,000 न्यूनतम लागू होगा। अनुमानित पंजीकरण शुल्क: ₹70,000। कुल अनुमान: ₹75,000।' },
+    { label: 'पारिवारिक उपहार · अधिकतम शुल्क', title: '₹1.2 करोड़ का पात्र पारिवारिक उपहार', detail: '0.1% की राशि ₹12,000 है, लेकिन ₹10,000 अधिकतम सीमा लागू होगी। अनुमानित पंजीकरण शुल्क: ₹2,40,000। कुल अनुमान: ₹2,50,000।' }
   ],
   section118Title: 'स्टाम्प शुल्क में धारा 118(2)(h) का क्या अर्थ है?',
   section118Text: 'यह विशेष प्रावधान उस हस्तांतरण या पट्टे पर लागू होता है जिसके लिए हिमाचल प्रदेश टेनेंसी एंड लैंड रिफॉर्म्स एक्ट की धारा 118(2)(h) के तहत राज्य सरकार ने अनुमति दी हो। ऐसी अनुमति वाले लेन-देन पर 12% की दर सामान्य लिंग-आधारित बिक्री दरों के स्थान पर लागू होती है। निश्चित अवधि के पट्टे में अवधि का वैधानिक सूत्र लागू रहता है। यह विकल्प तभी चुनें जब संबंधित अनुमति वास्तव में मिली हो।',
