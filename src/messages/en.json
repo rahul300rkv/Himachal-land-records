@@ -401,7 +401,7 @@
     "title": "Himachal Pradesh Circle Rates: Find Official District-wise Reports",
     "intro": "Find official Himachal Pradesh circle-rate PDFs by district and Sub-Registrar Office (SRO). Select the office for the property's revenue village, then open its MEGH notice to check the applicable location, land category, rate unit and effective period.",
     "lookup": "Find official circle-rate notices",
-    "lookupHelp": "Choose the district and the Sub-Registrar Office (SRO) responsible for the property's revenue village. The results are official downloadable notices from MEGH, not extracted village-wise rate figures. Open the relevant PDF and match the revenue estate or locality, land category, road-distance condition, rate unit and effective period to the property and transaction date.",
+    "lookupHelp": "Choose the <strong>district</strong> and the <strong>Sub-Registrar Office (SRO)</strong> responsible for the property's <strong>revenue village</strong>. The results are <strong>official downloadable notices from MEGH</strong>, not extracted village-wise rate figures. Open the relevant PDF and match the <strong>revenue estate or locality</strong>, <strong>land category</strong>, <strong>road-distance condition</strong>, <strong>rate unit</strong> and <strong>effective period</strong> to the property and <strong>transaction date</strong>.",
     "form": {
       "district": "District",
       "office": "Sub-Registrar Office",
