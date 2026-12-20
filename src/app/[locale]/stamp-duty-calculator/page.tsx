@@ -123,13 +123,29 @@ export default async function StampDutyPage({ params }: Props) {
       <section id="worked-examples" aria-labelledby="stamp-examples" className="mt-14 scroll-mt-24 border-t border-border pt-9">
         <h2 id="stamp-examples" className="text-2xl font-semibold tracking-tight">{copy.examplesTitle}</h2>
         <div className="mt-5 grid gap-4 sm:grid-cols-2">
-          {copy.examples.map((example) => (
-            <article key={example.title} className="rounded-2xl border border-border bg-card p-5 shadow-sm transition-shadow hover:shadow-md sm:p-6">
-              <div className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary"><span className="size-1.5 rounded-full bg-secondary" aria-hidden="true" />{locale === 'hi' ? 'उदाहरण' : 'Worked example'}</div>
-              <h3 className="font-semibold leading-snug">{example.title}</h3>
-              <p className="mt-3 border-t border-border pt-3 text-sm leading-relaxed text-muted-foreground">{example.detail}</p>
-            </article>
-          ))}
+          {copy.examples.map((example, index) => {
+            const tone = [
+              'border-sky-200 bg-sky-50/70 dark:border-sky-800/60 dark:bg-sky-950/20',
+              'border-violet-200 bg-violet-50/70 dark:border-violet-800/60 dark:bg-violet-950/20',
+              'border-amber-200 bg-amber-50/70 dark:border-amber-800/60 dark:bg-amber-950/20',
+              'border-emerald-200 bg-emerald-50/70 dark:border-emerald-800/60 dark:bg-emerald-950/20'
+            ][index % 4];
+            const labelTone = [
+              'bg-sky-100 text-sky-800 dark:bg-sky-900/60 dark:text-sky-200',
+              'bg-violet-100 text-violet-800 dark:bg-violet-900/60 dark:text-violet-200',
+              'bg-amber-100 text-amber-900 dark:bg-amber-900/60 dark:text-amber-200',
+              'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-200'
+            ][index % 4];
+            return (
+              <article key={example.title} className={`rounded-2xl border p-5 shadow-sm transition-shadow hover:shadow-md sm:p-6 ${tone}`}>
+                <div className="mb-3">
+                  <span className={`inline-flex rounded-full px-2.5 py-1 text-[11px] font-semibold leading-tight ${labelTone}`}>{example.label}</span>
+                </div>
+                <h3 className="font-semibold leading-snug text-foreground">{example.title}</h3>
+                <p className="mt-3 border-t border-current/10 pt-3 text-sm leading-relaxed text-muted-foreground">{example.detail}</p>
+              </article>
+            );
+          })}
         </div>
       </section>
 
