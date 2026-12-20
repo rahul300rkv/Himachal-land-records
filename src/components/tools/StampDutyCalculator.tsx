@@ -59,9 +59,11 @@ export function StampDutyCalculator({ copy, locale }: { copy: StampDutyCopy; loc
   };
 
   const rateDescription = deed === 'gift' && familyGift
-    ? copy.faq[3][0]
-    : section118
-      ? copy.section118Title
+    ? copy.faq[3][1]
+    : deed === 'lease' && exemptLease
+        ? copy.exempt
+        : section118
+          ? copy.section118Title
       : estimate?.linked
         ? copy.linked
         : estimate && estimate.rate === 8
@@ -188,7 +190,7 @@ export function StampDutyCalculator({ copy, locale }: { copy: StampDutyCopy; loc
               </div>
               {estimate && (
                 <span className="shrink-0 rounded-full bg-leaf/10 px-3 py-1.5 text-xs font-semibold text-leaf">
-                  {deed === 'gift' && familyGift ? '0.1%' : section118 ? '12%' : `${estimate.rate}%`}
+                  {deed === 'lease' && exemptLease ? copy.exempt : deed === 'gift' && familyGift ? '0.1%' : section118 ? '12%' : `${estimate.rate}%`}
                 </span>
               )}
             </div>
@@ -204,7 +206,7 @@ export function StampDutyCalculator({ copy, locale }: { copy: StampDutyCopy; loc
                     <dt className="text-muted-foreground">{copy.base}</dt><dd className="text-right font-semibold tabular-nums">{money.format(estimate.value)}</dd>
                   </div>
                   <div className="flex items-center justify-between gap-3 px-4 py-3 text-sm">
-                    <dt className="text-muted-foreground">{copy.rate}</dt><dd className="text-right font-semibold tabular-nums">{deed === 'gift' && familyGift ? '0.1%' : `${estimate.rate}%`}</dd>
+                    <dt className="text-muted-foreground">{copy.rate}</dt><dd className="text-right font-semibold tabular-nums">{deed === 'lease' && exemptLease ? copy.exempt : deed === 'gift' && familyGift ? '0.1%' : `${estimate.rate}%`}</dd>
                   </div>
                   <div className="flex items-center justify-between gap-3 px-4 py-3 text-sm">
                     <dt className="text-muted-foreground">{copy.duty}</dt><dd className="text-right font-semibold tabular-nums">{money.format(duty)}</dd>

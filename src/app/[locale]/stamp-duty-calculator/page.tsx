@@ -83,20 +83,19 @@ export default async function StampDutyPage({ params }: Props) {
               <p className="text-3xl font-semibold tracking-tight tabular-nums">{row.rate.split(' ')[0]}</p>
               <h3 className="mt-2 font-semibold">{row.category}</h3>
               <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{row.threshold}</p>
-              {index === 2 && <p className="mt-2 text-xs font-medium leading-relaxed text-secondary">{copy.rateNote}</p>}
             </article>
           ))}
           <article className="rounded-xl border bg-card p-5">
             <div className="mb-4 flex size-10 items-center justify-center rounded-full bg-leaf/10 text-sm font-bold text-leaf" aria-hidden="true">§</div>
             <p className="text-3xl font-semibold tracking-tight tabular-nums">12%</p>
             <h3 className="mt-2 font-semibold">{copy.section118Title}</h3>
-            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{copy.section118Text}</p>
+            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{copy.section118Card}</p>
           </article>
           <article className="rounded-xl border bg-card p-5">
             <div className="mb-4 flex size-10 items-center justify-center rounded-full bg-secondary/10 text-sm font-bold text-secondary" aria-hidden="true">♥</div>
             <p className="text-3xl font-semibold tracking-tight tabular-nums">0.1%</p>
             <h3 className="mt-2 font-semibold">{copy.family}</h3>
-            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{copy.faq[3][1]}</p>
+            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{copy.familyGiftCard}</p>
           </article>
         </div>
         <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{copy.rateNote}</p>

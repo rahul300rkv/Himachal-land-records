@@ -7,6 +7,8 @@ const en = {
   circleRateTitle: 'Need the notified circle rate?',
   circleRateText: 'Find the official district and Sub-Registrar Office notice on the MEGH circle-rate page. Check the applicable village, land category, rate unit and effective period before entering an assessed value.',
   circleRateLink: 'Find official circle-rate notices',
+  section118Card: '12% applies to a conveyance or lease only when the State Government has actually granted permission under Section 118(2)(h).',
+  familyGiftCard: '0.1% of market value, subject to a ₹5,000 minimum and ₹10,000 maximum for qualifying blood relatives or spouses.',
   howTitle: 'How to use this calculator',
   howSteps: [
     'Choose the deed type: sale, gift or lease. Lease deeds also require a fixed-term or indefinite-term selection.',
@@ -84,6 +86,8 @@ const hi: StampDutyCopy = {
   circleRateTitle: 'अधिसूचित सर्किल रेट चाहिए?',
   circleRateText: 'MEGH सर्किल रेट पेज पर जिले और उप-पंजीयक कार्यालय की आधिकारिक अधिसूचना खोजें। आकलित मूल्य दर्ज करने से पहले लागू गाँव, भूमि श्रेणी, दर की इकाई और प्रभावी अवधि जाँचें।',
   circleRateLink: 'आधिकारिक सर्किल रेट नोटिस खोजें',
+  section118Card: '12% की दर तभी लागू होती है जब राज्य सरकार ने धारा 118(2)(h) के तहत हस्तांतरण या पट्टे के लिए वास्तव में अनुमति दी हो।',
+  familyGiftCard: 'पात्र रक्त संबंधियों या पति-पत्नी के बीच उपहार पर बाजार मूल्य का 0.1%; न्यूनतम ₹5,000 और अधिकतम ₹10,000।'
   howTitle: 'इस कैलकुलेटर का उपयोग कैसे करें',
   howSteps: [
     'विलेख का प्रकार चुनें: बिक्री, उपहार या पट्टा। पट्टे के लिए निश्चित या अनिश्चित अवधि भी चुनें।',
