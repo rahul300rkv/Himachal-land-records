@@ -11,7 +11,7 @@ import { RelatedTools } from '@/components/seo/RelatedTools';
 import { PageIntro } from '@/components/layout/PageIntro';
 import { MapPinned, Route, Ruler, ArrowDownRight, MapPin, Layers3, CalendarCheck, FileCheck2, ShieldAlert, Sprout } from 'lucide-react';
 
-const topics = ['meaning', 'update', 'market', 'below', 'stampDuty', 'terminology', 'variation', 'building', 'missing', 'lookup', 'unit'] as const;
+const topics = ['meaning', 'market', 'stampDuty', 'variation', 'missing', 'lookup'] as const;
 const lookupKeys = ['district', 'office', 'choose', 'submit', 'loading', 'failed', 'empty', 'file', 'uploaded', 'download'] as const;
 type Props = { params: Promise<{ locale: Locale }> };
 
