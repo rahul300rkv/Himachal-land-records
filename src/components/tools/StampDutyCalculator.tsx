@@ -73,7 +73,7 @@ export function StampDutyCalculator({ copy, locale }: { copy: StampDutyCopy; loc
       <div className="grid items-start gap-5 lg:grid-cols-12">
         <div className="lg:col-span-7 rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-6 lg:p-7">
           <div className="mb-6 flex flex-wrap items-center gap-2">
-            <span className="h-0.5 w-7 rounded-full bg-accent-ochre" aria-hidden="true" />
+            <span className="h-0.5 w-7 rounded-full bg-secondary" aria-hidden="true" />
             <span className="text-xs font-semibold uppercase tracking-[0.12em] text-secondary">
               Schedule I-A · Act No. 17 of 2026
             </span>
@@ -180,14 +180,14 @@ export function StampDutyCalculator({ copy, locale }: { copy: StampDutyCopy; loc
         </div>
 
         <aside className="lg:col-span-5 lg:sticky lg:top-24">
-          <section className="rounded-2xl border border-outline-variant bg-card p-5 shadow-sm sm:p-6" aria-live="polite" aria-atomic="true">
+          <section className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6" aria-live="polite" aria-atomic="true">
             <div className="flex items-start justify-between gap-3">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.12em] text-secondary">{copy.result}</p>
                 <h2 className="mt-1 text-2xl font-semibold tracking-tight">{copy.result}</h2>
               </div>
               {estimate && (
-                <span className="shrink-0 rounded-full bg-tertiary/10 px-3 py-1.5 text-xs font-semibold text-tertiary">
+                <span className="shrink-0 rounded-full bg-leaf/10 px-3 py-1.5 text-xs font-semibold text-leaf">
                   {deed === 'gift' && familyGift ? '0.1%' : section118 ? '12%' : `${estimate.rate}%`}
                 </span>
               )}

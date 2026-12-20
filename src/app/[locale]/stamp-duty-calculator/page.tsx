@@ -26,7 +26,7 @@ export default async function StampDutyPage({ params }: Props) {
       <Breadcrumbs current="stampDuty" className="mb-6" />
       <header className="max-w-4xl">
         <div className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-secondary">
-          <span className="h-0.5 w-7 rounded-full bg-accent-ochre" aria-hidden="true" />
+          <span className="h-0.5 w-7 rounded-full bg-secondary" aria-hidden="true" />
           <span>HimLand Check · {locale === 'hi' ? 'भूमि उपकरण' : 'Land tools'}</span>
         </div>
         <h1 className="text-3xl font-semibold leading-tight tracking-tight text-foreground sm:text-4xl lg:text-5xl">{copy.title}</h1>
@@ -43,9 +43,9 @@ export default async function StampDutyPage({ params }: Props) {
 
       <StampDutyCalculator copy={copy} locale={locale} />
 
-      <section aria-labelledby="circle-rate-prompt" className="mt-8 scroll-mt-24 rounded-2xl border border-outline-variant bg-surface-header p-5 sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-6">
+      <section aria-labelledby="circle-rate-prompt" className="mt-8 scroll-mt-24 rounded-2xl border border-border bg-muted/40 p-5 sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-6">
         <div className="flex items-start gap-3">
-          <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-secondary-container text-secondary" aria-hidden="true">
+          <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-secondary/10 text-secondary" aria-hidden="true">
             <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
           </span>
           <div>
@@ -87,13 +87,13 @@ export default async function StampDutyPage({ params }: Props) {
             </article>
           ))}
           <article className="rounded-xl border bg-card p-5">
-            <div className="mb-4 flex size-10 items-center justify-center rounded-full bg-tertiary/10 text-sm font-bold text-tertiary" aria-hidden="true">§</div>
+            <div className="mb-4 flex size-10 items-center justify-center rounded-full bg-leaf/10 text-sm font-bold text-leaf" aria-hidden="true">§</div>
             <p className="text-3xl font-semibold tracking-tight tabular-nums">12%</p>
             <h3 className="mt-2 font-semibold">{copy.section118Title}</h3>
             <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{copy.section118Text}</p>
           </article>
           <article className="rounded-xl border bg-card p-5">
-            <div className="mb-4 flex size-10 items-center justify-center rounded-full bg-secondary-container text-sm font-bold text-secondary" aria-hidden="true">♥</div>
+            <div className="mb-4 flex size-10 items-center justify-center rounded-full bg-secondary/10 text-sm font-bold text-secondary" aria-hidden="true">♥</div>
             <p className="text-3xl font-semibold tracking-tight tabular-nums">0.1%</p>
             <h3 className="mt-2 font-semibold">{copy.family}</h3>
             <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{copy.faq[3][1]}</p>
