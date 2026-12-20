@@ -81,26 +81,26 @@ export default async function StampDutyPage({ params }: Props) {
         <div className="mt-6">
           <div className="grid gap-3 sm:grid-cols-3">
             {copy.rateRows.map((row) => (
-              <article key={row.category} className="flex h-full min-h-[190px] flex-col rounded-2xl border border-border bg-card p-5 shadow-sm">
-                <div className="mb-4 flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-sm font-bold text-primary" aria-hidden="true">%</div>
-                <p className="text-3xl font-bold tracking-tight tabular-nums text-foreground">{row.rate.split(' ')[0]}</p>
+              <article key={row.category} className="flex h-full flex-col rounded-2xl border border-border bg-card p-4 shadow-sm">
+                <div className="mb-3 flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-sm font-bold text-primary" aria-hidden="true">%</div>
+                <p className="text-2xl font-bold tracking-tight tabular-nums text-foreground">{row.rate.split(' ')[0]}</p>
                 <h3 className="mt-2 font-semibold leading-snug">{row.category}</h3>
-                <p className="mt-1 flex-1 text-sm leading-relaxed text-muted-foreground">{row.threshold}</p>
+                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{row.threshold}</p>
               </article>
             ))}
           </div>
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
-            <article className="flex h-full min-h-[190px] flex-col rounded-2xl border border-leaf/25 bg-leaf/5 p-5">
-              <div className="mb-4 flex size-10 shrink-0 items-center justify-center rounded-xl bg-leaf/10 text-sm font-bold text-leaf" aria-hidden="true">§</div>
-              <p className="text-3xl font-bold tracking-tight tabular-nums text-foreground">12%</p>
+            <article className="flex h-full flex-col rounded-2xl border border-leaf/25 bg-leaf/5 p-4">
+              <div className="mb-3 flex size-8 shrink-0 items-center justify-center rounded-lg bg-leaf/10 text-sm font-bold text-leaf" aria-hidden="true">§</div>
+              <p className="text-2xl font-bold tracking-tight tabular-nums text-foreground">12%</p>
               <h3 className="mt-2 font-semibold">{copy.section118Title}</h3>
-              <p className="mt-1 flex-1 text-sm leading-relaxed text-muted-foreground">{copy.section118Card}</p>
+              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{copy.section118Card}</p>
             </article>
-            <article className="flex h-full min-h-[190px] flex-col rounded-2xl border border-secondary/30 bg-secondary/5 p-5">
-              <div className="mb-4 flex size-10 shrink-0 items-center justify-center rounded-xl bg-secondary/15 text-sm font-bold text-secondary-foreground" aria-hidden="true">♥</div>
-              <p className="text-3xl font-bold tracking-tight tabular-nums text-foreground">0.1%</p>
+            <article className="flex h-full flex-col rounded-2xl border border-secondary/30 bg-secondary/5 p-4">
+              <div className="mb-3 flex size-8 shrink-0 items-center justify-center rounded-lg bg-secondary/15 text-sm font-bold text-secondary-foreground" aria-hidden="true">♥</div>
+              <p className="text-2xl font-bold tracking-tight tabular-nums text-foreground">0.1%</p>
               <h3 className="mt-2 font-semibold">{locale === 'hi' ? 'पात्र पारिवारिक उपहार' : 'Qualifying family gift'}</h3>
-              <p className="mt-1 flex-1 text-sm leading-relaxed text-muted-foreground">{copy.familyGiftCard}</p>
+              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{copy.familyGiftCard}</p>
             </article>
           </div>
         </div>
