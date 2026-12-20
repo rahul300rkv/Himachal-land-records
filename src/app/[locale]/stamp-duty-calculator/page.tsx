@@ -25,7 +25,7 @@ export default async function StampDutyPage({ params }: Props) {
     <article className="container max-w-6xl py-8 sm:py-12">
       <Breadcrumbs current="stampDuty" className="mb-6" />
       <header className="max-w-4xl">
-        <div className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-secondary">
+        <div className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-secondary-foreground">
           <span className="h-0.5 w-7 rounded-full bg-secondary" aria-hidden="true" />
           <span>HimLand Check · {locale === 'hi' ? 'भूमि उपकरण' : 'Land tools'}</span>
         </div>
@@ -33,19 +33,21 @@ export default async function StampDutyPage({ params }: Props) {
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted-foreground sm:text-lg">{copy.intro}</p>
       </header>
 
-      <nav aria-label={copy.howTitle} className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 border-y py-4 text-sm">
-        <span className="text-xs font-semibold uppercase tracking-wider text-secondary">{copy.howTitle}</span>
-        <a href="#calculator-workspace" className="font-medium text-foreground underline-offset-4 hover:text-primary hover:underline">{copy.result}</a>
-        <a href="#rate-schedule" className="text-muted-foreground underline-offset-4 hover:text-primary hover:underline">{copy.ratesTitle}</a>
-        <a href="#worked-examples" className="text-muted-foreground underline-offset-4 hover:text-primary hover:underline">{copy.examplesTitle}</a>
-        <a href="#stamp-faq" className="text-muted-foreground underline-offset-4 hover:text-primary hover:underline">{copy.faqTitle}</a>
+      <nav aria-label={copy.howTitle} className="mt-7 rounded-2xl border border-border bg-card/80 p-4 sm:p-5">
+        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-secondary-foreground">{copy.howTitle}</p>
+        <div className="mt-3 flex flex-wrap gap-2 sm:gap-3">
+          <a href="#calculator-workspace" className="inline-flex min-h-10 max-w-full items-center rounded-lg border border-primary/20 bg-primary/5 px-3 py-2 text-left text-sm font-semibold leading-snug text-foreground transition-colors hover:border-primary/50 hover:bg-primary/10">{copy.result}</a>
+          <a href="#rate-schedule" className="inline-flex min-h-10 max-w-full items-center rounded-lg border border-border bg-background px-3 py-2 text-left text-sm font-medium leading-snug text-foreground transition-colors hover:border-primary/40 hover:bg-muted">{copy.ratesTitle}</a>
+          <a href="#worked-examples" className="inline-flex min-h-10 max-w-full items-center rounded-lg border border-border bg-background px-3 py-2 text-left text-sm font-medium leading-snug text-foreground transition-colors hover:border-primary/40 hover:bg-muted">{copy.examplesTitle}</a>
+          <a href="#stamp-faq" className="inline-flex min-h-10 max-w-full items-center rounded-lg border border-border bg-background px-3 py-2 text-left text-sm font-medium leading-snug text-foreground transition-colors hover:border-primary/40 hover:bg-muted">{copy.faqTitle}</a>
+        </div>
       </nav>
 
       <StampDutyCalculator copy={copy} locale={locale} />
 
       <section aria-labelledby="circle-rate-prompt" className="mt-8 scroll-mt-24 rounded-2xl border border-border bg-muted/40 p-5 sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-6">
         <div className="flex items-start gap-3">
-          <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-secondary/10 text-secondary" aria-hidden="true">
+          <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-secondary/10 text-secondary-foreground" aria-hidden="true">
             <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
           </span>
           <div>
@@ -63,7 +65,7 @@ export default async function StampDutyPage({ params }: Props) {
         <ol className="mt-5 grid gap-3 sm:grid-cols-3">
           {copy.howSteps.map((step, index) => (
             <li key={step} className="rounded-xl border bg-card p-4 sm:p-5">
-              <span className="text-sm font-semibold text-secondary">{String(index + 1).padStart(2, '0')}</span>
+              <span className="text-sm font-semibold text-secondary-foreground">{String(index + 1).padStart(2, '0')}</span>
               <p className="mt-2 text-sm leading-relaxed">{step}</p>
             </li>
           ))}
@@ -72,7 +74,7 @@ export default async function StampDutyPage({ params }: Props) {
 
       <section id="rate-schedule" aria-labelledby="stamp-rates" className="mt-12 scroll-mt-24 border-t pt-8">
         <div className="max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-secondary">Schedule I-A · Act No. 17 of 2026</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-secondary-foreground">Schedule I-A · Act No. 17 of 2026</p>
           <h2 id="stamp-rates" className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">{copy.ratesTitle}</h2>
           <p className="mt-3 leading-relaxed text-muted-foreground">{copy.ratesIntro}</p>
         </div>
@@ -92,7 +94,7 @@ export default async function StampDutyPage({ params }: Props) {
             <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{copy.section118Card}</p>
           </article>
           <article className="rounded-xl border bg-card p-5">
-            <div className="mb-4 flex size-10 items-center justify-center rounded-full bg-secondary/10 text-sm font-bold text-secondary" aria-hidden="true">♥</div>
+            <div className="mb-4 flex size-10 items-center justify-center rounded-full bg-secondary/10 text-sm font-bold text-secondary-foreground" aria-hidden="true">♥</div>
             <p className="text-3xl font-semibold tracking-tight tabular-nums">0.1%</p>
             <h3 className="mt-2 font-semibold">{copy.family}</h3>
             <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{copy.familyGiftCard}</p>
