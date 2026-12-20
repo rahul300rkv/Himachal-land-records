@@ -117,15 +117,15 @@ export default async function StampDutyPage({ params }: Props) {
             </article>
           </div>
         </div>
-        <aside aria-label={locale === 'hi' ? 'महत्वपूर्ण दर नियम' : 'Important rate rules'} className="mt-4 rounded-xl border border-sky-200/80 bg-sky-50/60 px-4 py-3 dark:border-sky-800/50 dark:bg-sky-950/20">
-          <div className="flex items-center gap-2 text-sm font-semibold !text-sky-950 dark:!text-sky-100">
+        <aside aria-label={locale === 'hi' ? 'महत्वपूर्ण दर नियम' : 'Important rate rules'} className="mt-4 rounded-xl border border-sky-200/80 bg-sky-50/60 px-4 py-3">
+          <div className="flex items-center gap-2 text-sm font-semibold text-sky-950">
             <svg viewBox="0 0 24 24" className="size-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="9" />
               <path d="M12 11v5M12 8h.01" />
             </svg>
             {locale === 'hi' ? 'महत्वपूर्ण दर नियम' : 'Important rate rules'}
           </div>
-          <ul className="mt-2 grid gap-2 text-sm leading-relaxed !text-sky-950 dark:!text-sky-100 sm:grid-cols-2">
+          <ul className="mt-2 grid gap-2 text-sm leading-relaxed text-sky-950 sm:grid-cols-2">
             <li>{copy.thresholdNote}</li>
             <li>{copy.linkedDeedNote}</li>
           </ul>
