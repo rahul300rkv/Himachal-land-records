@@ -187,7 +187,7 @@ export function StampDutyCalculator({ copy, locale }: { copy: StampDutyCopy; loc
                 <h2 className="mt-1 text-2xl font-bold tracking-tight">{copy.result}</h2>
               </div>
               {estimate && (
-                <span className="shrink-0 rounded-full bg-leaf/10 px-3 py-1.5 text-xs font-bold text-leaf">
+                <span className="shrink-0 rounded-full bg-emerald-100 px-3 py-1.5 text-xs font-bold text-emerald-900 dark:bg-emerald-950/70 dark:text-emerald-100">
                   {deed === 'lease' && exemptLease ? copy.exempt : deed === 'gift' && familyGift ? '0.1%' : section118 ? '12%' : `${estimate.rate}%`}
                 </span>
               )}
