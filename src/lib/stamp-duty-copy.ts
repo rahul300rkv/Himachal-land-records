@@ -1,4 +1,32 @@
 const en = {
+
+  howTitle: 'How to use this calculator',
+  howSteps: [
+    'Choose the deed type: sale, gift or lease. Lease deeds also require a fixed-term or indefinite-term selection.',
+    'Enter the assessed market value. Add the agreed price for a sale or the total lease amount for an indefinite lease.',
+    'Complete only the details shown for that deed, such as buyer category, qualifying family gift, Section 118 permission, lease duration or linked earlier deeds.'
+  ],
+  ratesTitle: 'Himachal Pradesh stamp duty rates for sale and gift deeds',
+  ratesIntro: 'For ordinary sale and gift deeds, the applicable rate depends on the buyer or recipient category and the value threshold.',
+  categoryHead: 'Buyer category', thresholdHead: 'Value threshold', rateHead: 'Stamp duty rate',
+  rateRows: [
+    { category: 'Woman', threshold: 'Up to ₹1 crore', rate: '4%' },
+    { category: 'Other buyer', threshold: 'Up to ₹40 lakh', rate: '6%' },
+    { category: 'Either category', threshold: 'Above the applicable threshold', rate: '8% on the full value' }
+  ],
+  rateNote: 'Once the applicable threshold is crossed, 8% applies to the entire value, not only the amount above the threshold. The one-year linked-deed provision can also affect the rate where the same purchaser and seller execute further sale deeds.',
+  examplesTitle: 'Illustrative stamp duty and registration fee examples',
+  examples: [
+    { title: '₹35 lakh ordinary sale to an other-category buyer', detail: 'Stamp duty at 6%: ₹2,10,000. Estimated registration fee at 2%: ₹70,000. Combined estimate: ₹2,80,000.' },
+    { title: '₹1.2 crore ordinary sale to a woman', detail: 'The threshold is crossed, so 8% applies to the full value: ₹9,60,000 stamp duty. Estimated registration fee: ₹2,40,000. Combined estimate: ₹12,00,000.' },
+    { title: '₹35 lakh qualifying family gift', detail: '0.1% is ₹3,500, but the ₹5,000 minimum applies. Estimated registration fee: ₹70,000. Combined estimate: ₹75,000.' },
+    { title: '₹1.2 crore qualifying family gift', detail: '0.1% is ₹12,000, but the ₹10,000 maximum applies. Estimated registration fee: ₹2,40,000. Combined estimate: ₹2,50,000.' }
+  ],
+  section118Title: 'What does Section 118(2)(h) mean for stamp duty?',
+  section118Text: 'This special treatment concerns a conveyance or lease for which the State Government has granted permission under Section 118(2)(h) of the Himachal Pradesh Tenancy and Land Reforms Act. The applicable 12% rate replaces the ordinary gender-based sale slabs for that permitted transaction. For a fixed-term lease, the statutory duration formula still applies. Select this option only when the relevant permission has actually been granted.',
+  reviewed: 'Legal references reviewed: 20 December 2026. Rates and fee treatment should be reconfirmed with the Sub-Registrar before execution or payment.',
+  registrationSource: 'Revenue Department notification dated 12 January 2012 — registration fee schedule',
+
   title: 'Himachal Pradesh Stamp Duty & Registration Charges Calculator',
   intro: 'Calculate Himachal Pradesh stamp duty and registration charges for a sale, gift or lease. For sale and gift deeds, the registration fee is estimated at 2% of the property value.',
   deed: 'Deed type', sale: 'Sale deed', gift: 'Gift deed', lease: 'Lease deed',
@@ -9,15 +37,15 @@ const en = {
   section118: 'State permission granted under Section 118(2)(h)',
   exempt: 'Qualifying cultivation lease exempt under Article 35',
   recipient: 'Buyer or recipient category', woman: 'Woman', other: 'Other',
-  earlier: 'Value of earlier same-party deeds within one year (₹, optional)',
-  fee: 'Registration fee quoted by the Sub-Registrar (₹, optional, replaces the estimate)',
+  earlier: 'Earlier sale-deed value between the same buyer and seller in the previous 12 months (₹, optional)',
+  fee: 'Registration fee quoted by the Sub-Registrar (₹, optional; replaces the estimate)',
   result: 'Estimated charges', base: 'Value used', rate: 'Schedule rate', duty: 'Stamp duty',
   registration: 'Registration fee (2% of value)', registrationLease: 'Registration fee (2% estimate)', pending: 'Confirm with the Sub-Registrar or enter the quoted fee', registrationQuoted: 'Registration fee (quoted)', total: 'Combined estimate',
   linked: 'The one-year rule may also reprice earlier deeds at 8%. This estimate shows duty on the current deed. Ask the Sub-Registrar to calculate the adjustment.',
   empty: 'Enter a valid market value and complete the fields for your deed.',
   verify: 'Confirm the valuation, registration fee and any local surcharge or special treatment with the Sub-Registrar before payment.',
   overview: 'Stamp duty overview',
-  overviewText: 'Market value depends on the property’s location, classification and applicable valuation. Enter the assessed amount for the whole property. On an ordinary sale, the calculator applies the rate to the higher of that amount and the agreed price. The Revenue Department notification also sets a 2% registration fee for sale, gift and immovable-property lease deeds, with a minimum of ₹100 and rounding to the nearest ₹10. Qualifying cultivation leases exempt from stamp duty need a Sub-Registrar quote.',
+  overviewText: 'The value used depends on the deed. For a sale, the calculator uses the higher of assessed market value and agreed price; for a gift or fixed-term lease, it uses market value; for an indefinite lease, it uses the higher of market value and total lease amount. The Revenue Department notification sets a 2% registration fee for sale, gift and immovable-property lease deeds, subject to a ₹100 minimum and rounding to the nearest ₹10. For sale and gift deeds, the fee is calculated on the applicable higher value; for leases, it follows the amount used to assess stamp duty. Qualifying cultivation leases exempt from stamp duty need a Sub-Registrar quote.',
   source: 'Himachal Pradesh e-Gazette, Act No. 17 of 2026, Schedule I-A',
   faqTitle: 'Frequently asked questions',
   faq: [
@@ -32,6 +60,34 @@ const en = {
 export type StampDutyCopy = typeof en;
 
 const hi: StampDutyCopy = {
+
+  howTitle: 'इस कैलकुलेटर का उपयोग कैसे करें',
+  howSteps: [
+    'विलेख का प्रकार चुनें: बिक्री, उपहार या पट्टा। पट्टे के लिए निश्चित या अनिश्चित अवधि भी चुनें।',
+    'आकलित बाजार मूल्य दर्ज करें। बिक्री के लिए तय कीमत या अनिश्चित पट्टे के लिए कुल पट्टा राशि भी भरें।',
+    'केवल उसी विलेख पर लागू विवरण भरें—जैसे खरीदार की श्रेणी, पात्र पारिवारिक उपहार, धारा 118 की अनुमति, पट्टे की अवधि या पहले के जुड़े विलेख।'
+  ],
+  ratesTitle: 'हिमाचल प्रदेश में बिक्री और उपहार विलेख पर स्टाम्प शुल्क',
+  ratesIntro: 'सामान्य बिक्री और उपहार विलेखों में दर खरीदार या प्राप्तकर्ता की श्रेणी और मूल्य सीमा पर निर्भर करती है।',
+  categoryHead: 'खरीदार की श्रेणी', thresholdHead: 'मूल्य सीमा', rateHead: 'स्टाम्प शुल्क दर',
+  rateRows: [
+    { category: 'महिला', threshold: '₹1 करोड़ तक', rate: '4%' },
+    { category: 'अन्य खरीदार', threshold: '₹40 लाख तक', rate: '6%' },
+    { category: 'दोनों श्रेणियाँ', threshold: 'लागू सीमा से अधिक', rate: 'पूरे मूल्य पर 8%' }
+  ],
+  rateNote: 'लागू सीमा पार होने पर 8% केवल अतिरिक्त राशि पर नहीं, बल्कि पूरे मूल्य पर लगता है। एक वर्ष के भीतर उसी खरीदार और विक्रेता के बीच हुए आगे के बिक्री विलेख भी दर को प्रभावित कर सकते हैं।',
+  examplesTitle: 'स्टाम्प शुल्क और पंजीकरण शुल्क के उदाहरण',
+  examples: [
+    { title: 'अन्य श्रेणी के खरीदार को ₹35 लाख की सामान्य बिक्री', detail: '6% स्टाम्प शुल्क: ₹2,10,000। 2% अनुमानित पंजीकरण शुल्क: ₹70,000। कुल अनुमान: ₹2,80,000।' },
+    { title: 'महिला को ₹1.2 करोड़ की सामान्य बिक्री', detail: 'सीमा पार होने पर पूरे मूल्य पर 8%: ₹9,60,000 स्टाम्प शुल्क। अनुमानित पंजीकरण शुल्क: ₹2,40,000। कुल अनुमान: ₹12,00,000।' },
+    { title: '₹35 लाख का पात्र पारिवारिक उपहार', detail: '0.1% की राशि ₹3,500 है, लेकिन ₹5,000 न्यूनतम लागू होगा। अनुमानित पंजीकरण शुल्क: ₹70,000। कुल अनुमान: ₹75,000।' },
+    { title: '₹1.2 करोड़ का पात्र पारिवारिक उपहार', detail: '0.1% की राशि ₹12,000 है, लेकिन ₹10,000 अधिकतम सीमा लागू होगी। अनुमानित पंजीकरण शुल्क: ₹2,40,000। कुल अनुमान: ₹2,50,000।' }
+  ],
+  section118Title: 'स्टाम्प शुल्क में धारा 118(2)(h) का क्या अर्थ है?',
+  section118Text: 'यह विशेष प्रावधान उस हस्तांतरण या पट्टे पर लागू होता है जिसके लिए हिमाचल प्रदेश टेनेंसी एंड लैंड रिफॉर्म्स एक्ट की धारा 118(2)(h) के तहत राज्य सरकार ने अनुमति दी हो। ऐसी अनुमति वाले लेन-देन पर 12% की दर सामान्य लिंग-आधारित बिक्री दरों के स्थान पर लागू होती है। निश्चित अवधि के पट्टे में अवधि का वैधानिक सूत्र लागू रहता है। यह विकल्प तभी चुनें जब संबंधित अनुमति वास्तव में मिली हो।',
+  reviewed: 'कानूनी संदर्भों की समीक्षा: 20 दिसंबर 2026। विलेख या भुगतान से पहले दरों और शुल्क की उप-पंजीयक से पुष्टि करें।',
+  registrationSource: 'राजस्व विभाग की 12 जनवरी 2012 की अधिसूचना — पंजीकरण शुल्क अनुसूची',
+
   title: 'हिमाचल प्रदेश स्टाम्प शुल्क और पंजीकरण शुल्क कैलकुलेटर',
   intro: 'बिक्री, उपहार या पट्टे के लिए हिमाचल प्रदेश का स्टाम्प शुल्क और पंजीकरण शुल्क निकालें। बिक्री और उपहार विलेख पर पंजीकरण शुल्क संपत्ति मूल्य के 2% पर अनुमानित है।',
   deed: 'दस्तावेज़ का प्रकार', sale: 'बिक्री विलेख', gift: 'उपहार विलेख', lease: 'पट्टा विलेख',
@@ -42,15 +98,15 @@ const hi: StampDutyCopy = {
   section118: 'धारा 118(2)(h) के तहत राज्य की अनुमति मिली है',
   exempt: 'अनुच्छेद 35 के तहत छूट वाला कृषि पट्टा',
   recipient: 'खरीदार या प्राप्तकर्ता की श्रेणी', woman: 'महिला', other: 'अन्य',
-  earlier: 'एक वर्ष में उन्हीं पक्षों के पिछले विलेखों का मूल्य (₹, वैकल्पिक)',
-  fee: 'उप-पंजीयक द्वारा बताया गया पंजीकरण शुल्क (₹, वैकल्पिक, अनुमान को बदल देता है)',
+  earlier: 'पिछले 12 महीनों में उसी खरीदार और विक्रेता के बीच हुए पुराने बिक्री विलेखों का मूल्य (₹, वैकल्पिक)',
+  fee: 'उप-पंजीयक द्वारा बताया गया पंजीकरण शुल्क (₹, वैकल्पिक; अनुमान के स्थान पर लागू)',
   result: 'अनुमानित शुल्क', base: 'गणना का आधार', rate: 'अनुसूची की दर', duty: 'स्टाम्प शुल्क',
   registration: 'पंजीकरण शुल्क (मूल्य का 2%)', registrationLease: 'पंजीकरण शुल्क (2% अनुमान)', pending: 'उप-पंजीयक से पुष्टि करें या बताया गया शुल्क दर्ज करें', registrationQuoted: 'पंजीकरण शुल्क (बताया गया)', total: 'कुल अनुमान',
   linked: 'एक वर्ष के नियम के तहत पुराने विलेखों पर भी 8% लग सकता है। यहां केवल मौजूदा विलेख का शुल्क दिखाया गया है। समायोजन की गणना उप-पंजीयक से कराएं।',
   empty: 'सही बाजार मूल्य और विलेख के लिए जरूरी विवरण दर्ज करें।',
   verify: 'भुगतान से पहले मूल्यांकन, पंजीकरण शुल्क और स्थानीय अधिभार या विशेष नियम की पुष्टि उप-पंजीयक से करें।',
   overview: 'स्टाम्प शुल्क का परिचय',
-  overviewText: 'बाजार मूल्य संपत्ति के स्थान, श्रेणी और लागू मूल्यांकन पर निर्भर करता है। पूरी संपत्ति का आकलित मूल्य दर्ज करें। सामान्य बिक्री में तय कीमत और बाजार मूल्य में से जो अधिक हो, उस पर दर लगती है। राजस्व विभाग की अधिसूचना बिक्री, उपहार और अचल संपत्ति के पट्टा विलेख पर 2% पंजीकरण शुल्क निर्धारित करती है, न्यूनतम ₹100 और निकटतम ₹10 तक पूर्णांकित। स्टाम्प शुल्क से छूट वाले पात्र कृषि पट्टे का शुल्क उप-पंजीयक से पुष्ट करें।',
+  overviewText: 'गणना का आधार विलेख के प्रकार पर निर्भर करता है। बिक्री में आकलित बाजार मूल्य और तय कीमत में से अधिक राशि; उपहार या निश्चित अवधि के पट्टे में बाजार मूल्य; और अनिश्चित पट्टे में बाजार मूल्य तथा कुल पट्टा राशि में से अधिक राशि ली जाती है। राजस्व विभाग की अधिसूचना बिक्री, उपहार और अचल संपत्ति के पट्टा विलेख पर 2% पंजीकरण शुल्क निर्धारित करती है; न्यूनतम ₹100 और निकटतम ₹10 तक पूर्णांकित। बिक्री और उपहार में लागू अधिक मूल्य पर तथा पट्टे में स्टाम्प शुल्क के आकलन वाले मूल्य पर पंजीकरण शुल्क लगता है। स्टाम्प शुल्क से छूट वाले पात्र कृषि पट्टे का शुल्क उप-पंजीयक से पुष्ट करें।',
   source: 'हिमाचल प्रदेश ई-राजपत्र, 2026 का अधिनियम संख्या 17, अनुसूची I-A',
   faqTitle: 'अक्सर पूछे जाने वाले सवाल',
   faq: [
