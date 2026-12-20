@@ -81,8 +81,13 @@ export default async function StampDutyPage({ params }: Props) {
         <div className="mt-6">
           <div className="grid gap-3 sm:grid-cols-3">
             {copy.rateRows.map((row) => (
-              <article key={row.category} className="flex h-full flex-col rounded-2xl border border-border bg-card p-4 shadow-sm">
-                <div className="mb-3 flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-sm font-bold text-primary" aria-hidden="true">%</div>
+              <article key={row.category} className="flex h-full flex-col rounded-2xl border border-primary/15 bg-primary/[0.025] p-4 shadow-sm">
+                <span className="mb-3 flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" className="size-[18px]" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" />
+                    <path d="M14 3v5h5M9 13h6M9 17h6" />
+                  </svg>
+                </span>
                 <p className="text-2xl font-bold tracking-tight tabular-nums text-foreground">{row.rate.split(' ')[0]}</p>
                 <h3 className="mt-2 font-semibold leading-snug">{row.category}</h3>
                 <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{row.threshold}</p>
@@ -90,14 +95,22 @@ export default async function StampDutyPage({ params }: Props) {
             ))}
           </div>
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
-            <article className="flex h-full flex-col rounded-2xl border border-leaf/25 bg-leaf/5 p-4">
-              <div className="mb-3 flex size-8 shrink-0 items-center justify-center rounded-lg bg-leaf/10 text-sm font-bold text-leaf" aria-hidden="true">§</div>
+            <article className="flex h-full flex-col rounded-2xl border border-amber-700/20 bg-amber-50/50 p-4 dark:border-amber-500/20 dark:bg-amber-950/10">
+              <span className="mb-3 flex size-8 shrink-0 items-center justify-center rounded-lg bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200" aria-hidden="true">
+                <svg viewBox="0 0 24 24" className="size-[18px]" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6M8 10h.01M16 10h.01" />
+                </svg>
+              </span>
               <p className="text-2xl font-bold tracking-tight tabular-nums text-foreground">12%</p>
               <h3 className="mt-2 font-semibold">{copy.section118Title}</h3>
               <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{copy.section118Card}</p>
             </article>
-            <article className="flex h-full flex-col rounded-2xl border border-secondary/30 bg-secondary/5 p-4">
-              <div className="mb-3 flex size-8 shrink-0 items-center justify-center rounded-lg bg-secondary/15 text-sm font-bold text-secondary-foreground" aria-hidden="true">♥</div>
+            <article className="flex h-full flex-col rounded-2xl border border-emerald-700/20 bg-emerald-50/50 p-4 dark:border-emerald-500/20 dark:bg-emerald-950/10">
+              <span className="mb-3 flex size-8 shrink-0 items-center justify-center rounded-lg bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-200" aria-hidden="true">
+                <svg viewBox="0 0 24 24" className="size-[18px]" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 8v6M23 11h-6" />
+                </svg>
+              </span>
               <p className="text-2xl font-bold tracking-tight tabular-nums text-foreground">0.1%</p>
               <h3 className="mt-2 font-semibold">{locale === 'hi' ? 'पात्र पारिवारिक उपहार' : 'Qualifying family gift'}</h3>
               <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{copy.familyGiftCard}</p>
