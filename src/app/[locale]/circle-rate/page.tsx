@@ -8,7 +8,7 @@ import { districtLabel } from '@/lib/data/districts';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { RelatedTools } from '@/components/seo/RelatedTools';
 import { PageIntro } from '@/components/layout/PageIntro';
-import { MapPinned, Route, Ruler, ArrowDownRight, MapPin, Layers3, CalendarCheck } from 'lucide-react';
+import { MapPinned, Route, Ruler, ArrowDownRight, MapPin, Layers3, CalendarCheck, FileCheck2, ShieldAlert, Sprout } from 'lucide-react';
 
 const topics = ['meaning', 'update', 'market', 'below', 'stampDuty', 'terminology', 'variation', 'building', 'missing', 'lookup', 'unit'] as const;
 const lookupKeys = ['district', 'office', 'choose', 'submit', 'loading', 'failed', 'empty', 'file', 'uploaded', 'download'] as const;
@@ -116,36 +116,90 @@ export default async function CircleRatePage({ params }: Props) {
         </div>
       </section>
 
-      <section aria-labelledby="circle-rate-context" className="mx-auto mt-12 max-w-4xl">
-        <h2 id="circle-rate-context" className="text-2xl font-serif sm:text-3xl">{t('contextTitle')}</h2>
-        <p className="mt-3 leading-relaxed text-muted-foreground">{t('contextBody')}</p>
-        <h3 className="mt-6 text-xl font-semibold">{t('categoryTitle')}</h3>
-        <p className="mt-3 leading-relaxed text-muted-foreground">{t('categoryBody')}</p>
-        <h3 className="mt-6 text-xl font-semibold">{t('verificationTitle')}</h3>
-        <p className="mt-3 leading-relaxed text-muted-foreground">{t('verificationBody')}</p>
-        <a href="https://ngdrshp.gov.in/NGDRS_HP_LIVE/" target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-12 items-center font-medium text-primary underline">{t('officialPortal')}</a>
+      <section aria-labelledby="circle-rate-context" className="mx-auto mt-12 max-w-5xl">
+        <div className="mb-5 flex items-start gap-3">
+          <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
+            <MapPinned className="size-5" aria-hidden="true" />
+          </span>
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">{t('guideEyebrow')}</p>
+            <h2 id="circle-rate-context" className="mt-1 text-2xl font-serif sm:text-3xl">{t('contextTitle')}</h2>
+          </div>
+        </div>
+        <div className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6">
+          <div className="grid gap-5 md:grid-cols-[1fr_auto_1fr_auto_1fr] md:items-center">
+            {([
+              ['location', MapPin],
+              ['category', Layers3],
+              ['validity', CalendarCheck],
+            ] as const).map(([step, Icon], index) => (
+              <div key={step} className="flex min-w-0 items-start gap-3">
+                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary"><Icon className="size-5" aria-hidden="true" /></span>
+                <div>
+                  <p className="text-sm font-semibold">{t(`guideSteps.${step}.title`)}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{t(`guideSteps.${step}.body`)}</p>
+                </div>
+              </div>
+            ))}
+            <ArrowDownRight className="hidden size-4 text-muted-foreground md:block" aria-hidden="true" />
+            <ArrowDownRight className="hidden size-4 text-muted-foreground md:block" aria-hidden="true" />
+          </div>
+          <p className="mt-5 border-t border-border pt-4 text-sm leading-relaxed text-muted-foreground">
+            {t.rich('uploadDateNote', { strong: (chunks) => <strong className="font-semibold text-foreground">{chunks}</strong> })}
+          </p>
+        </div>
       </section>
 
-      <section aria-labelledby="circle-rate-categories" className="mx-auto mt-10 max-w-5xl overflow-hidden rounded-2xl border border-primary/15 bg-card shadow-[0_14px_40px_hsl(var(--shadow-color)/0.07)]">
-        <div className="border-b bg-muted/35 px-5 py-5 sm:px-7">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">{t('classificationEyebrow')}</p>
-          <h2 id="circle-rate-categories" className="mt-2 text-2xl font-serif sm:text-3xl">{t('classificationTitle')}</h2>
-          <p className="mt-2 max-w-3xl leading-relaxed text-muted-foreground">{t('classificationIntro')}</p>
+      <section aria-labelledby="circle-rate-conditions" className="mx-auto mt-12 max-w-5xl">
+        <div className="mb-5 flex items-start gap-3">
+          <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
+            <Route className="size-5" aria-hidden="true" />
+          </span>
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">{t('conditionsEyebrow')}</p>
+            <h2 id="circle-rate-conditions" className="mt-1 text-2xl font-serif sm:text-3xl">{t('categoryTitle')}</h2>
+            <p className="mt-2 max-w-3xl leading-relaxed text-muted-foreground">{t('conditionsIntro')}</p>
+          </div>
         </div>
-        <div className="grid gap-px bg-border sm:grid-cols-3">
-          {(['estate', 'road', 'unit'] as const).map((item) => (
-            <div key={item} className="bg-card p-5 sm:p-6">
-              <span className="inline-flex size-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                {item === 'estate' ? <MapPinned className="size-5" aria-hidden="true" /> : item === 'road' ? <Route className="size-5" aria-hidden="true" /> : <Ruler className="size-5" aria-hidden="true" />}
-              </span>
-              <h3 className="mt-4 text-base font-semibold">{t(`classificationCards.${item}.title`)}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t(`classificationCards.${item}.body`)}</p>
-            </div>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {([
+            ['land', Sprout],
+            ['road', Route],
+            ['locality', MapPin],
+            ['unit', Ruler],
+          ] as const).map(([item, Icon]) => (
+            <article key={item} className="flex gap-3 rounded-xl border border-border bg-card p-4 sm:p-5">
+              <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-muted text-primary"><Icon className="size-5" aria-hidden="true" /></span>
+              <div>
+                <h3 className="text-sm font-semibold">{t(`conditionCards.${item}.title`)}</h3>
+                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{t(`conditionCards.${item}.body`)}</p>
+              </div>
+            </article>
           ))}
         </div>
-        <div className="border-t border-primary/15 bg-primary/[0.045] px-5 py-4 sm:px-7">
-          <h3 className="text-sm font-semibold">{t('sameVillageTitle')}</h3>
-          <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{t('sameVillageBody')}</p>
+        <p className="mt-4 rounded-xl bg-muted/50 px-4 py-3 text-sm leading-relaxed text-muted-foreground">
+          <strong className="font-semibold text-foreground">{t('sameVillageTitle')}</strong> {t('sameVillageBody')}
+        </p>
+      </section>
+
+      <section aria-labelledby="circle-rate-verification" className="mx-auto mt-12 max-w-5xl overflow-hidden rounded-2xl border border-border bg-card">
+        <div className="grid md:grid-cols-2">
+          <div className="p-5 sm:p-7">
+            <div className="flex items-center gap-2 text-primary">
+              <FileCheck2 className="size-5" aria-hidden="true" />
+              <p className="text-xs font-semibold uppercase tracking-[0.14em]">{t('verificationEyebrow')}</p>
+            </div>
+            <h2 id="circle-rate-verification" className="mt-3 text-2xl font-serif sm:text-3xl">{t('verificationTitle')}</h2>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{t('verificationBody')}</p>
+            <a href="https://ngdrshp.gov.in/NGDRS_HP_LIVE/" target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold text-primary underline underline-offset-4">{t('officialPortal')} <ArrowDownRight className="size-4 -rotate-45" aria-hidden="true" /></a>
+          </div>
+          <div className="border-t border-border bg-muted/30 p-5 sm:border-l sm:border-t-0 sm:p-7">
+            <div className="flex items-center gap-2 text-primary">
+              <ShieldAlert className="size-5" aria-hidden="true" />
+              <h3 className="text-base font-semibold">{t('limitsTitle')}</h3>
+            </div>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{t('limitsBody')}</p>
+          </div>
         </div>
       </section>
 
