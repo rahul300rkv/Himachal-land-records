@@ -71,21 +71,21 @@ export function StampDutyCalculator({ copy, locale }: { copy: StampDutyCopy; loc
           : copy.ratesIntro;
 
   return (
-    <section id="calculator-workspace" aria-labelledby="calculator-heading" className="scroll-mt-24 mt-8">
-      <div className="grid items-start gap-5 lg:grid-cols-12">
-        <div className="lg:col-span-7 rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-6 lg:p-7">
-          <div className="mb-6 flex flex-wrap items-center gap-2">
+    <section id="calculator-workspace" aria-labelledby="calculator-heading" className="scroll-mt-24 mt-7">
+      <div className="grid items-start gap-5 lg:grid-cols-12 lg:gap-6">
+        <div className="overflow-hidden rounded-3xl border border-border bg-card shadow-sm lg:col-span-7">\n          <div className="border-b border-border bg-muted/30 px-4 py-4 sm:px-6 lg:px-7">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="h-0.5 w-7 rounded-full bg-secondary" aria-hidden="true" />
-            <span className="text-xs font-semibold uppercase tracking-[0.12em] text-secondary">
+            <span className="text-xs font-bold uppercase tracking-[0.12em] text-muted-foreground">
               Schedule I-A · Act No. 17 of 2026
             </span>
           </div>
-          <h2 id="calculator-heading" className="text-2xl font-semibold tracking-tight sm:text-3xl">
+          <h2 id="calculator-heading" className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
             {copy.deed}
           </h2>
-          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{copy.marketHelp}</p>
+          <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">{copy.marketHelp}</p>
 
-          <div className="mt-6 grid grid-cols-3 gap-2 rounded-xl bg-muted/70 p-1" role="group" aria-label={copy.deed}>
+          <div className="mt-5 grid grid-cols-3 gap-2 rounded-xl border border-border bg-muted/70 p-1" role="group" aria-label={copy.deed}>
             {([
               ['sale', copy.sale, '▤'],
               ['gift', copy.gift, '♡'],
@@ -104,9 +104,9 @@ export function StampDutyCalculator({ copy, locale }: { copy: StampDutyCopy; loc
             ))}
           </div>
 
-          <div className="mt-6 grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-5 px-4 py-5 sm:grid-cols-2 sm:px-6 sm:py-6 lg:px-7">
             {deed === 'lease' && (
-              <label className="grid content-start gap-2 text-sm font-medium sm:col-span-2">
+              <label className="grid content-start gap-2 text-sm font-semibold text-foreground sm:col-span-2">
                 {copy.term}
                 <Select value={indefinite ? 'indefinite' : 'fixed'} onChange={(event) => {
                   setIndefinite(event.target.value === 'indefinite');
@@ -118,7 +118,7 @@ export function StampDutyCalculator({ copy, locale }: { copy: StampDutyCopy; loc
                 </Select>
               </label>
             )}
-            <label className="grid content-start gap-2 text-sm font-medium">
+            <label className="grid content-start gap-2 text-sm font-semibold text-foreground">
               {copy.market}
               <Input type="number" min="1" step="any" inputMode="decimal" value={market} onChange={(event) => setMarket(event.target.value)} />
               <span className="text-xs font-normal leading-relaxed text-muted-foreground">{copy.marketHelp}</span>
@@ -137,7 +137,7 @@ export function StampDutyCalculator({ copy, locale }: { copy: StampDutyCopy; loc
               </label>
             )}
             {deed === 'gift' && (
-              <label className="flex min-h-12 items-start gap-3 rounded-xl border bg-muted/30 p-3 text-sm sm:col-span-2">
+              <label className="flex min-h-14 items-start gap-3 rounded-xl border border-border bg-muted/40 p-4 text-sm leading-relaxed transition-colors hover:bg-muted/70 sm:col-span-2">
                 <input type="checkbox" className="mt-0.5 size-5 shrink-0 accent-primary" checked={familyGift} onChange={(event) => setFamilyGift(event.target.checked)} />
                 <span>{copy.family}</span>
               </label>
@@ -182,26 +182,26 @@ export function StampDutyCalculator({ copy, locale }: { copy: StampDutyCopy; loc
         </div>
 
         <aside className="lg:col-span-5 lg:sticky lg:top-24">
-          <section className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6" aria-live="polite" aria-atomic="true">
-            <div className="flex items-start justify-between gap-3">
+          <section className="overflow-hidden rounded-3xl border border-border bg-card shadow-sm" aria-live="polite" aria-atomic="true">
+            <div className="flex items-start justify-between gap-3 border-b border-border bg-muted/30 p-5 sm:p-6">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-secondary">{copy.result}</p>
-                <h2 className="mt-1 text-2xl font-semibold tracking-tight">{copy.result}</h2>
+                <p className="text-xs font-bold uppercase tracking-[0.12em] text-muted-foreground">{copy.result}</p>
+                <h2 className="mt-1 text-2xl font-bold tracking-tight">{copy.result}</h2>
               </div>
               {estimate && (
-                <span className="shrink-0 rounded-full bg-leaf/10 px-3 py-1.5 text-xs font-semibold text-leaf">
+                <span className="shrink-0 rounded-full bg-leaf/10 px-3 py-1.5 text-xs font-bold text-leaf">
                   {deed === 'lease' && exemptLease ? copy.exempt : deed === 'gift' && familyGift ? '0.1%' : section118 ? '12%' : `${estimate.rate}%`}
                 </span>
               )}
             </div>
             {estimate && duty !== undefined ? (
               <>
-                <div className="mt-5 rounded-xl bg-primary p-5 text-primary-foreground">
+                <div className="rounded-2xl bg-primary p-5 text-primary-foreground shadow-inner sm:p-6">
                   <p className="text-sm font-medium text-primary-foreground/80">{copy.total}</p>
                   <p className="mt-1 text-3xl font-semibold tracking-tight tabular-nums sm:text-4xl">{total === null ? copy.pending : money.format(total)}</p>
                   <p className="mt-2 text-xs leading-relaxed text-primary-foreground/75">{copy.base}: {money.format(estimate.value)}</p>
                 </div>
-                <dl className="mt-5 divide-y divide-border rounded-xl border">
+                <dl className="mx-5 mt-5 divide-y divide-border rounded-xl border sm:mx-6">
                   <div className="flex items-center justify-between gap-3 px-4 py-3 text-sm">
                     <dt className="text-muted-foreground">{copy.base}</dt><dd className="text-right font-semibold tabular-nums">{money.format(estimate.value)}</dd>
                   </div>
@@ -217,11 +217,11 @@ export function StampDutyCalculator({ copy, locale }: { copy: StampDutyCopy; loc
                   </div>
                   {total !== null && <div className="flex items-center justify-between gap-3 bg-muted/40 px-4 py-3 text-sm"><dt className="font-semibold">{copy.total}</dt><dd className="text-right font-semibold tabular-nums">{money.format(total)}</dd></div>}
                 </dl>
-                <p className="mt-4 rounded-lg bg-muted/60 p-3 text-xs leading-relaxed text-muted-foreground">{rateDescription}</p>
-                {estimate.linked && <p className="mt-3 text-xs leading-relaxed text-muted-foreground">{copy.linked}</p>}
+                <p className="mx-5 mt-4 rounded-xl bg-muted/60 p-4 text-xs leading-relaxed text-muted-foreground sm:mx-6">{rateDescription}</p>
+                {estimate.linked && <p className="mx-5 mt-3 text-xs leading-relaxed text-muted-foreground sm:mx-6">{copy.linked}</p>}
               </>
-            ) : <p className="mt-5 rounded-xl bg-muted/60 p-4 text-sm leading-relaxed text-muted-foreground">{copy.empty}</p>}
-            <p className="mt-4 text-xs leading-relaxed text-muted-foreground">{copy.verify}</p>
+            ) : <p className="rounded-2xl bg-muted/60 p-5 text-sm leading-relaxed text-muted-foreground">{copy.empty}</p>}
+            <p className="px-5 pb-5 pt-4 text-xs leading-relaxed text-muted-foreground sm:px-6 sm:pb-6">{copy.verify}</p>
           </section>
         </aside>
       </div>
