@@ -1,4 +1,5 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import React from 'react';
 import { CircleRateLookup } from '@/components/tools/CircleRateLookup';
 import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
@@ -133,16 +134,17 @@ export default async function CircleRatePage({ params }: Props) {
               ['category', Layers3],
               ['validity', CalendarCheck],
             ] as const).map(([step, Icon], index) => (
-              <div key={step} className="flex min-w-0 items-start gap-3">
-                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary"><Icon className="size-5" aria-hidden="true" /></span>
-                <div>
-                  <p className="text-sm font-semibold">{t(`guideSteps.${step}.title`)}</p>
-                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{t(`guideSteps.${step}.body`)}</p>
+              <React.Fragment key={step}>
+                <div className="flex min-w-0 items-start gap-3">
+                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary"><Icon className="size-5" aria-hidden="true" /></span>
+                  <div>
+                    <p className="text-sm font-semibold">{t(`guideSteps.${step}.title`)}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{t(`guideSteps.${step}.body`)}</p>
+                  </div>
                 </div>
-              </div>
+                {index < 2 && <ArrowDownRight className="hidden size-4 text-muted-foreground md:block" aria-hidden="true" />}
+              </React.Fragment>
             ))}
-            <ArrowDownRight className="hidden size-4 text-muted-foreground md:block" aria-hidden="true" />
-            <ArrowDownRight className="hidden size-4 text-muted-foreground md:block" aria-hidden="true" />
           </div>
           <p className="mt-5 border-t border-border pt-4 text-sm leading-relaxed text-muted-foreground">
             {t.rich('uploadDateNote', { strong: (chunks) => <strong className="font-semibold text-foreground">{chunks}</strong> })}
