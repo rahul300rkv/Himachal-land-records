@@ -49,7 +49,14 @@ const en = {
   empty: 'Enter a valid market value and complete the fields for your deed.',
   verify: 'Confirm the valuation, registration fee and any local surcharge or special treatment with the Sub-Registrar before payment.',
   overview: 'How stamp duty and registration fees are calculated in Himachal Pradesh',
-  overviewText: 'Stamp duty and the registration fee are separate charges, and the value used to calculate them must be identified for the type of deed being registered. For a sale deed, this calculator uses the higher of the assessed market value and agreed consideration. For a gift deed or a fixed-term lease, it uses the assessed market value; for a perpetual or indefinite lease, it uses the higher of the assessed market value and the total amount payable under the lease. The registration fee is then estimated separately under the Revenue Department schedule: 2% for the covered sale, gift and immovable-property lease deeds, subject to a minimum of ₹100 and rounding to the nearest ₹10. For sale and gift deeds, the fee is based on the applicable higher value; for leases, it follows the value on which stamp duty is assessed. If the deed falls under a special exemption, including a qualifying cultivation lease under Article 35, do not rely on the ordinary estimate—confirm the applicable fee with the Sub-Registrar. The calculator provides an estimate from the details entered; the registering office determines the final assessment.',
+  overviewLead: 'The amount payable depends on two things: the type of deed and the value used for its assessment. The calculator separates stamp duty from the registration fee so you can see how each part is estimated.',
+  overviewPoints: [
+    { title: 'Value used for a sale deed', detail: 'The higher of the assessed market value and the agreed consideration is used.' },
+    { title: 'Value used for a gift or lease', detail: 'A gift deed or fixed-term lease uses the assessed market value. A perpetual or indefinite lease uses the higher of the assessed market value and the total amount payable under the lease.' },
+    { title: 'Registration fee', detail: 'For covered sale, gift and immovable-property lease deeds, the fee is 2%, subject to a ₹100 minimum and rounding to the nearest ₹10. Sale and gift fees use the applicable higher value; lease fees follow the value used to assess stamp duty.' },
+    { title: 'Special cases', detail: 'A qualifying cultivation lease exempt under Article 35 may not follow the ordinary estimate. Confirm the applicable treatment and fee with the Sub-Registrar.' }
+  ],
+  overviewNote: 'This calculator provides an estimate based on the details entered. The registering office determines the final assessment and amount payable.',
   source: 'Himachal Pradesh e-Gazette, Act No. 17 of 2026, Schedule I-A',
   faqTitle: 'Frequently asked questions',
   faq: [
@@ -116,7 +123,14 @@ const hi: StampDutyCopy = {
   empty: 'सही बाजार मूल्य और विलेख के लिए जरूरी विवरण दर्ज करें।',
   verify: 'भुगतान से पहले मूल्यांकन, पंजीकरण शुल्क और स्थानीय अधिभार या विशेष नियम की पुष्टि उप-पंजीयक से करें।',
   overview: 'हिमाचल प्रदेश में स्टाम्प शुल्क और पंजीकरण शुल्क की गणना कैसे होती है',
-  overviewText: 'स्टाम्प शुल्क और पंजीकरण शुल्क दो अलग-अलग शुल्क हैं। इनकी गणना के लिए पहले विलेख के प्रकार के अनुसार लागू मूल्य तय किया जाता है। बिक्री विलेख में यह कैलकुलेटर आकलित बाजार मूल्य और तय प्रतिफल में से अधिक राशि लेता है। उपहार विलेख या निश्चित अवधि के पट्टे में आकलित बाजार मूल्य लिया जाता है; स्थायी या अनिश्चित अवधि के पट्टे में आकलित बाजार मूल्य और पट्टे के तहत कुल देय राशि में से अधिक राशि ली जाती है। इसके बाद राजस्व विभाग की अनुसूची के अनुसार पंजीकरण शुल्क अलग से अनुमानित होता है: संबंधित बिक्री, उपहार और अचल संपत्ति के पट्टा विलेखों पर 2%, न्यूनतम ₹100 और निकटतम ₹10 तक पूर्णांकित। बिक्री और उपहार में यह लागू अधिक मूल्य पर तथा पट्टे में स्टाम्प शुल्क के आकलन वाले मूल्य पर आधारित होता है। अनुच्छेद 35 के तहत छूट वाले पात्र कृषि पट्टे जैसे विशेष मामलों में सामान्य अनुमान पर निर्भर न रहें; लागू शुल्क उप-पंजीयक से पुष्ट करें। यह कैलकुलेटर दर्ज विवरण के आधार पर अनुमान देता है; अंतिम आकलन पंजीकरण कार्यालय करता है।',
+  overviewLead: 'देय राशि विलेख के प्रकार और उसके मूल्यांकन के आधार पर तय होती है। यह कैलकुलेटर स्टाम्प शुल्क और पंजीकरण शुल्क को अलग-अलग दिखाता है, ताकि दोनों की गणना समझना आसान हो।',
+  overviewPoints: [
+    { title: 'बिक्री विलेख का मूल्यांकन', detail: 'आकलित बाजार मूल्य और तय प्रतिफल में से अधिक राशि ली जाती है।' },
+    { title: 'उपहार और पट्टा विलेख का मूल्यांकन', detail: 'उपहार विलेख या निश्चित अवधि के पट्टे में आकलित बाजार मूल्य लिया जाता है। स्थायी या अनिश्चित अवधि के पट्टे में आकलित बाजार मूल्य और कुल देय पट्टा राशि में से अधिक राशि ली जाती है।' },
+    { title: 'पंजीकरण शुल्क', detail: 'संबंधित बिक्री, उपहार और अचल संपत्ति के पट्टा विलेखों पर शुल्क 2% है; न्यूनतम ₹100 और निकटतम ₹10 तक पूर्णांकित। बिक्री और उपहार में लागू अधिक मूल्य तथा पट्टे में स्टाम्प शुल्क के आकलन वाला मूल्य आधार होता है।' },
+    { title: 'विशेष मामले', detail: 'अनुच्छेद 35 के तहत छूट वाला पात्र कृषि पट्टा सामान्य अनुमान से अलग हो सकता है। लागू नियम और शुल्क उप-पंजीयक से पुष्ट करें।' }
+  ],
+  overviewNote: 'यह कैलकुलेटर दर्ज विवरण के आधार पर अनुमान देता है। अंतिम आकलन और देय राशि पंजीकरण कार्यालय निर्धारित करता है.',
   source: 'हिमाचल प्रदेश ई-राजपत्र, 2026 का अधिनियम संख्या 17, अनुसूची I-A',
   faqTitle: 'अक्सर पूछे जाने वाले सवाल',
   faq: [
