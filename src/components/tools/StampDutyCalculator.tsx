@@ -73,7 +73,8 @@ export function StampDutyCalculator({ copy, locale }: { copy: StampDutyCopy; loc
   return (
     <section id="calculator-workspace" aria-labelledby="calculator-heading" className="scroll-mt-24 mt-7">
       <div className="grid items-start gap-5 lg:grid-cols-12 lg:gap-6">
-        <div className="overflow-hidden rounded-3xl border border-border bg-card shadow-sm lg:col-span-7">\n          <div className="border-b border-border bg-muted/30 px-4 py-4 sm:px-6 lg:px-7">
+        <div className="overflow-hidden rounded-3xl border border-border bg-card shadow-sm lg:col-span-7">
+          <div className="border-b border-border bg-muted/30 px-4 py-4 sm:px-6 lg:px-7">
           <div className="flex flex-wrap items-center gap-2">
             <span className="h-0.5 w-7 rounded-full bg-primary" aria-hidden="true" />
             <span className="text-xs font-bold uppercase tracking-[0.12em] text-muted-foreground">
@@ -180,6 +181,7 @@ export function StampDutyCalculator({ copy, locale }: { copy: StampDutyCopy; loc
               <Input type="number" min="0" step="any" inputMode="decimal" value={fee} onChange={(event) => setFee(event.target.value)} />
               <span className="text-xs font-normal leading-relaxed text-muted-foreground">{copy.feeHelp}</span>
             </label>
+          </div>
           </div>
         </div>
 
