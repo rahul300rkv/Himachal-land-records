@@ -128,7 +128,7 @@ export function StampDutyCalculator({ copy, locale }: { copy: StampDutyCopy; loc
               </label>
             )}
             {deed === 'lease' && !indefinite && (
-              <label className="grid content-start gap-2 text-sm font-medium">
+              <label className="grid content-start gap-2 text-sm font-semibold text-foreground">
                 {copy.years}
                 <Input type="number" min="1" step="1" inputMode="numeric" value={years} onChange={(event) => setYears(event.target.value)} />
               </label>
@@ -140,7 +140,7 @@ export function StampDutyCalculator({ copy, locale }: { copy: StampDutyCopy; loc
               </label>
             )}
             {deed !== 'gift' && (
-              <label className="flex min-h-14 items-start gap-3 rounded-xl border border-border bg-muted/40 p-4 text-sm leading-relaxed transition-colors hover:bg-muted/70 sm:col-span-2">
+              <label className="flex min-h-14 items-start gap-3 rounded-xl border border-border bg-muted/40 p-4 text-sm font-medium leading-relaxed text-foreground transition-colors hover:bg-muted/70 sm:col-span-2">
                 <input type="checkbox" className="mt-0.5 size-5 shrink-0 accent-primary" checked={section118} onChange={(event) => {
                   setSection118(event.target.checked);
                   if (event.target.checked) setExemptLease(false);
@@ -156,14 +156,14 @@ export function StampDutyCalculator({ copy, locale }: { copy: StampDutyCopy; loc
             )}
             {standardTransfer && (
               <>
-                <label className="grid content-start gap-2 text-sm font-medium">
+                <label className="grid content-start gap-2 text-sm font-semibold text-foreground">
                   {copy.recipient}
                   <Select value={woman ? 'woman' : 'other'} onChange={(event) => setWoman(event.target.value === 'woman')}>
                     <option value="other">{copy.other}</option>
                     <option value="woman">{copy.woman}</option>
                   </Select>
                 </label>
-                <label className="grid content-start gap-2 text-sm font-medium">
+                <label className="grid content-start gap-2 text-sm font-semibold text-foreground">
                   {copy.earlier}
                   <Input type="number" min="0" step="any" inputMode="decimal" value={earlierValue} onChange={(event) => setEarlierValue(event.target.value)} />
                   <span className="text-xs font-normal leading-relaxed text-muted-foreground">{copy.earlierHelp}</span>
