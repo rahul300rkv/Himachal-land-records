@@ -4,6 +4,9 @@ const en = {
   considerationHelp: 'For a sale, the calculator uses the higher of market value and agreed price. For an indefinite lease, it uses the higher of market value and total lease amount.',
   earlierHelp: 'Enter the combined value of earlier sale deeds registered between this same purchaser and seller during the preceding 12 months, if applicable. Leave blank if none.',
   feeHelp: 'Leave blank to use the 2% estimate. Enter a Sub-Registrar quote only when you have one; it replaces the estimated registration fee in the result.',
+  circleRateTitle: 'Need the notified circle rate?',
+  circleRateText: 'Find the official district and Sub-Registrar Office notice on the MEGH circle-rate page. Check the applicable village, land category, rate unit and effective period before entering an assessed value.',
+  circleRateLink: 'Find official circle-rate notices',
   howTitle: 'How to use this calculator',
   howSteps: [
     'Choose the deed type: sale, gift or lease. Lease deeds also require a fixed-term or indefinite-term selection.',
@@ -78,6 +81,9 @@ const hi: StampDutyCopy = {
   considerationHelp: 'बिक्री में बाजार मूल्य और तय कीमत में से अधिक राशि ली जाती है। अनिश्चित पट्टे में बाजार मूल्य और कुल पट्टा राशि में से अधिक राशि ली जाती है।',
   earlierHelp: 'यदि लागू हो, तो पिछले 12 महीनों में इसी खरीदार और विक्रेता के बीच पंजीकृत पुराने बिक्री विलेखों का संयुक्त मूल्य दर्ज करें। कोई पुराना विलेख न हो तो खाली छोड़ें।',
   feeHelp: '2% अनुमान के लिए खाली छोड़ें। उप-पंजीयक द्वारा बताया गया शुल्क तभी दर्ज करें जब उपलब्ध हो; इससे परिणाम में अनुमानित पंजीकरण शुल्क बदल जाएगा।',
+  circleRateTitle: 'अधिसूचित सर्किल रेट चाहिए?',
+  circleRateText: 'MEGH सर्किल रेट पेज पर जिले और उप-पंजीयक कार्यालय की आधिकारिक अधिसूचना खोजें। आकलित मूल्य दर्ज करने से पहले लागू गाँव, भूमि श्रेणी, दर की इकाई और प्रभावी अवधि जाँचें।',
+  circleRateLink: 'आधिकारिक सर्किल रेट नोटिस खोजें',
   howTitle: 'इस कैलकुलेटर का उपयोग कैसे करें',
   howSteps: [
     'विलेख का प्रकार चुनें: बिक्री, उपहार या पट्टा। पट्टे के लिए निश्चित या अनिश्चित अवधि भी चुनें।',

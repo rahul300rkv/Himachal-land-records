@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { setRequestLocale } from 'next-intl/server';
 import { StampDutyCalculator } from '@/components/tools/StampDutyCalculator';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
@@ -21,69 +22,113 @@ export default async function StampDutyPage({ params }: Props) {
   const copy = getStampDutyCopy(locale);
 
   return (
-    <article className="container max-w-3xl py-10 sm:py-14">
+    <article className="container max-w-6xl py-8 sm:py-12">
       <Breadcrumbs current="stampDuty" className="mb-6" />
-
-      <header>
-        <h1 className="text-4xl sm:text-5xl">{copy.title}</h1>
-        <p className="mt-4 text-lg text-muted-foreground">{copy.intro}</p>
+      <header className="max-w-4xl">
+        <div className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-secondary">
+          <span className="h-0.5 w-7 rounded-full bg-accent-ochre" aria-hidden="true" />
+          <span>HimLand Check · {locale === 'hi' ? 'भूमि उपकरण' : 'Land tools'}</span>
+        </div>
+        <h1 className="text-3xl font-semibold leading-tight tracking-tight text-foreground sm:text-4xl lg:text-5xl">{copy.title}</h1>
+        <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted-foreground sm:text-lg">{copy.intro}</p>
       </header>
+
+      <nav aria-label={copy.howTitle} className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 border-y py-4 text-sm">
+        <span className="text-xs font-semibold uppercase tracking-wider text-secondary">{copy.howTitle}</span>
+        <a href="#calculator-workspace" className="font-medium text-foreground underline-offset-4 hover:text-primary hover:underline">{copy.result}</a>
+        <a href="#rate-schedule" className="text-muted-foreground underline-offset-4 hover:text-primary hover:underline">{copy.ratesTitle}</a>
+        <a href="#worked-examples" className="text-muted-foreground underline-offset-4 hover:text-primary hover:underline">{copy.examplesTitle}</a>
+        <a href="#stamp-faq" className="text-muted-foreground underline-offset-4 hover:text-primary hover:underline">{copy.faqTitle}</a>
+      </nav>
 
       <StampDutyCalculator copy={copy} locale={locale} />
 
+      <section aria-labelledby="circle-rate-prompt" className="mt-8 scroll-mt-24 rounded-2xl border border-outline-variant bg-surface-header p-5 sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-6">
+        <div className="flex items-start gap-3">
+          <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-secondary-container text-secondary" aria-hidden="true">
+            <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          </span>
+          <div>
+            <h2 id="circle-rate-prompt" className="text-lg font-semibold">{copy.circleRateTitle}</h2>
+            <p className="mt-1 max-w-3xl text-sm leading-relaxed text-muted-foreground">{copy.circleRateText}</p>
+          </div>
+        </div>
+        <Link href={`/${locale}/circle-rate`} className="mt-4 inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:mt-0">
+          {copy.circleRateLink}<span aria-hidden="true">→</span>
+        </Link>
+      </section>
 
-      <section aria-labelledby="stamp-how" className="mt-10 border-t pt-8">
-        <h2 id="stamp-how" className="text-2xl">{copy.howTitle}</h2>
-        <ol className="mt-4 grid gap-3 sm:grid-cols-3">
+      <section aria-labelledby="stamp-how" className="mt-12 scroll-mt-24 border-t pt-8">
+        <h2 id="stamp-how" className="text-2xl font-semibold tracking-tight">{copy.howTitle}</h2>
+        <ol className="mt-5 grid gap-3 sm:grid-cols-3">
           {copy.howSteps.map((step, index) => (
-            <li key={step} className="rounded-xl border bg-card p-4">
-              <span className="text-sm font-semibold text-primary">{String(index + 1).padStart(2, '0')}</span>
+            <li key={step} className="rounded-xl border bg-card p-4 sm:p-5">
+              <span className="text-sm font-semibold text-secondary">{String(index + 1).padStart(2, '0')}</span>
               <p className="mt-2 text-sm leading-relaxed">{step}</p>
             </li>
           ))}
         </ol>
       </section>
 
-      <section aria-labelledby="stamp-rates" className="mt-10 border-t pt-8">
-        <h2 id="stamp-rates" className="text-2xl">{copy.ratesTitle}</h2>
-        <p className="mt-3 leading-relaxed text-muted-foreground">{copy.ratesIntro}</p>
-        <div className="mt-4 overflow-x-auto rounded-xl border">
-          <table className="w-full min-w-[440px] text-left text-sm">
-            <thead className="bg-muted/60"><tr><th className="px-4 py-3">{copy.categoryHead}</th><th className="px-4 py-3">{copy.thresholdHead}</th><th className="px-4 py-3">{copy.rateHead}</th></tr></thead>
-            <tbody>{copy.rateRows.map((row) => <tr key={row.category} className="border-t"><td className="px-4 py-3">{row.category}</td><td className="px-4 py-3">{row.threshold}</td><td className="px-4 py-3 font-medium">{row.rate}</td></tr>)}</tbody>
-          </table>
+      <section id="rate-schedule" aria-labelledby="stamp-rates" className="mt-12 scroll-mt-24 border-t pt-8">
+        <div className="max-w-3xl">
+          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-secondary">Schedule I-A · Act No. 17 of 2026</p>
+          <h2 id="stamp-rates" className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">{copy.ratesTitle}</h2>
+          <p className="mt-3 leading-relaxed text-muted-foreground">{copy.ratesIntro}</p>
         </div>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{copy.rateNote}</p>
+        <div className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
+          {copy.rateRows.map((row, index) => (
+            <article key={row.category} className="rounded-xl border bg-card p-5">
+              <div className="mb-4 flex size-10 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary" aria-hidden="true">%</div>
+              <p className="text-3xl font-semibold tracking-tight tabular-nums">{row.rate.split(' ')[0]}</p>
+              <h3 className="mt-2 font-semibold">{row.category}</h3>
+              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{row.threshold}</p>
+              {index === 2 && <p className="mt-2 text-xs font-medium leading-relaxed text-secondary">{copy.rateNote}</p>}
+            </article>
+          ))}
+          <article className="rounded-xl border bg-card p-5">
+            <div className="mb-4 flex size-10 items-center justify-center rounded-full bg-tertiary/10 text-sm font-bold text-tertiary" aria-hidden="true">§</div>
+            <p className="text-3xl font-semibold tracking-tight tabular-nums">12%</p>
+            <h3 className="mt-2 font-semibold">{copy.section118Title}</h3>
+            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{copy.section118Text}</p>
+          </article>
+          <article className="rounded-xl border bg-card p-5">
+            <div className="mb-4 flex size-10 items-center justify-center rounded-full bg-secondary-container text-sm font-bold text-secondary" aria-hidden="true">♥</div>
+            <p className="text-3xl font-semibold tracking-tight tabular-nums">0.1%</p>
+            <h3 className="mt-2 font-semibold">{copy.family}</h3>
+            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{copy.faq[3][1]}</p>
+          </article>
+        </div>
+        <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{copy.rateNote}</p>
       </section>
 
-      <section aria-labelledby="stamp-examples" className="mt-10 border-t pt-8">
-        <h2 id="stamp-examples" className="text-2xl">{copy.examplesTitle}</h2>
-        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+      <section id="worked-examples" aria-labelledby="stamp-examples" className="mt-12 scroll-mt-24 border-t pt-8">
+        <h2 id="stamp-examples" className="text-2xl font-semibold tracking-tight">{copy.examplesTitle}</h2>
+        <div className="mt-5 grid gap-3 sm:grid-cols-2">
           {copy.examples.map((example) => (
-            <div key={example.title} className="rounded-xl border bg-card p-4">
+            <article key={example.title} className="rounded-xl border bg-card p-5">
               <h3 className="font-semibold">{example.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{example.detail}</p>
-            </div>
+            </article>
           ))}
         </div>
       </section>
 
-      <section aria-labelledby="stamp-section118" className="mt-10 rounded-xl border bg-muted/30 p-5">
-        <h2 id="stamp-section118" className="text-xl">{copy.section118Title}</h2>
-        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{copy.section118Text}</p>
+      <section aria-labelledby="stamp-section118" className="mt-10 rounded-2xl border bg-muted/30 p-5 sm:p-6">
+        <h2 id="stamp-section118" className="text-xl font-semibold">{copy.section118Title}</h2>
+        <p className="mt-2 max-w-4xl text-sm leading-relaxed text-muted-foreground">{copy.section118Text}</p>
       </section>
 
       <section aria-labelledby="stamp-overview" className="mt-10 rounded-2xl border bg-card p-5 sm:p-7">
-        <div className="max-w-2xl">
+        <div className="max-w-3xl">
           <h2 id="stamp-overview" className="text-2xl font-semibold tracking-tight">{copy.overview}</h2>
           <p className="mt-3 leading-relaxed text-muted-foreground">{copy.overviewLead}</p>
         </div>
-
         <ul className="mt-6 grid gap-3 sm:grid-cols-2">
           {copy.overviewPoints.map((point, index) => (
             <li key={point.title} className="flex gap-3 rounded-xl border bg-background p-4">
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-                <svg className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary" aria-hidden="true">
+                <svg className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                   {index === 0 && <><path d="M12 3 3 7l9 4 9-4-9-4Z" /><path d="M3 12l9 4 9-4M3 17l9 4 9-4" /></>}
                   {index === 1 && <><path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" /><path d="M14 3v5h5M9 13h6M9 17h6" /></>}
                   {index === 2 && <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 10h18M7 15h4" /></>}
@@ -97,31 +142,19 @@ export default async function StampDutyPage({ params }: Props) {
             </li>
           ))}
         </ul>
-
         <p className="mt-5 rounded-lg bg-muted/60 px-4 py-3 text-sm leading-relaxed text-muted-foreground">{copy.overviewNote}</p>
-
         <div className="mt-6 border-t pt-5">
           <h3 className="text-sm font-semibold">{locale === 'hi' ? 'आधिकारिक कानूनी संदर्भ' : 'Official legal references'}</h3>
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
-            <a
-              href="https://rajpatra.hp.gov.in/OPENFILE1.aspx?ID=52317+&amp;etype=NSPECIAL"
-              className="group flex items-start gap-3 rounded-xl border p-4 transition-colors hover:bg-muted/50"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span className="mt-0.5 text-primary"><svg className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" /><path d="M14 2v6h6M8 13h8M8 17h8" /></svg></span>
+            <a href="https://rajpatra.hp.gov.in/OPENFILE1.aspx?ID=52317+&etype=NSPECIAL#page=24" className="group flex items-start gap-3 rounded-xl border p-4 transition-colors hover:bg-muted/50" target="_blank" rel="noopener noreferrer">
+              <span className="mt-0.5 text-primary" aria-hidden="true">▤</span>
               <span className="min-w-0">
                 <span className="block text-sm font-medium leading-snug group-hover:underline">{copy.source}</span>
                 <span className="mt-1 block text-xs text-muted-foreground">{locale === 'hi' ? 'स्टाम्प शुल्क की अनुसूची' : 'Stamp duty schedule'}</span>
               </span>
             </a>
-            <a
-              href="https://rajpatrahimachal.nic.in/OPENFILE1.aspx?ID=219%2FGAZETTE%2F2012-27%2F01%2F2012&amp;etype=SPECIAL"
-              className="group flex items-start gap-3 rounded-xl border p-4 transition-colors hover:bg-muted/50"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span className="mt-0.5 text-primary"><svg className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z" /><path d="M8 8h8M8 12h8M8 16h5" /></svg></span>
+            <a href="https://rajpatrahimachal.nic.in/OPENFILE1.aspx?ID=219%2FGAZETTE%2F2012-27%2F01%2F2012&etype=SPECIAL#page=2" className="group flex items-start gap-3 rounded-xl border p-4 transition-colors hover:bg-muted/50" target="_blank" rel="noopener noreferrer">
+              <span className="mt-0.5 text-primary" aria-hidden="true">▤</span>
               <span className="min-w-0">
                 <span className="block text-sm font-medium leading-snug group-hover:underline">{copy.registrationSource}</span>
                 <span className="mt-1 block text-xs text-muted-foreground">{locale === 'hi' ? 'पंजीकरण शुल्क की अनुसूची' : 'Registration fee schedule'}</span>
@@ -132,25 +165,15 @@ export default async function StampDutyPage({ params }: Props) {
         </div>
       </section>
 
-      <section aria-labelledby="stamp-faq" className="mt-10 border-t pt-8">
-        <h2 id="stamp-faq" className="text-2xl">{copy.faqTitle}</h2>
+      <section id="stamp-faq" aria-labelledby="faq-heading" className="mt-12 scroll-mt-24 border-t pt-8">
+        <h2 id="faq-heading" className="text-2xl font-semibold tracking-tight">{copy.faqTitle}</h2>
         <dl className="mt-5 space-y-2">
           {copy.faq.map(([question, answer]) => (
             <details key={question} className="group rounded-xl border border-border bg-card">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-medium">
                 <span>{question}</span>
-                <svg
-                  className="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180"
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 20 20"
-                  fill="currentColor"
-                  aria-hidden="true"
-                >
-                  <path
-                    fillRule="evenodd"
-                    d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z"
-                    clipRule="evenodd"
-                  />
+                <svg className="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fillRule="evenodd" d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z" clipRule="evenodd" />
                 </svg>
               </summary>
               <p className="px-5 pb-5 text-sm leading-relaxed text-muted-foreground">{answer}</p>
@@ -158,8 +181,7 @@ export default async function StampDutyPage({ params }: Props) {
           ))}
         </dl>
       </section>
-
-      <RelatedTools current="stampDuty" />
+      <div className="mt-12"><RelatedTools current="stampDuty" /></div>
     </article>
   );
 }
