@@ -1,6 +1,10 @@
 const en = {
 
-  marketHelp: 'Enter the assessed value for the whole property. The value used in the estimate varies by deed type; see the valuation explanation below.',\n  considerationHelp: 'For a sale, the calculator uses the higher of market value and agreed price. For an indefinite lease, it uses the higher of market value and total lease amount.',\n  earlierHelp: 'Enter the combined value of earlier sale deeds registered between this same purchaser and seller during the preceding 12 months, if applicable. Leave blank if none.',\n  feeHelp: 'Leave blank to use the 2% estimate. Enter a Sub-Registrar quote only when you have one; it replaces the estimated registration fee in the result.',\n  howTitle: 'How to use this calculator',
+  marketHelp: 'Enter the assessed value for the whole property. The value used in the estimate varies by deed type; see the valuation explanation below.',
+  considerationHelp: 'For a sale, the calculator uses the higher of market value and agreed price. For an indefinite lease, it uses the higher of market value and total lease amount.',
+  earlierHelp: 'Enter the combined value of earlier sale deeds registered between this same purchaser and seller during the preceding 12 months, if applicable. Leave blank if none.',
+  feeHelp: 'Leave blank to use the 2% estimate. Enter a Sub-Registrar quote only when you have one; it replaces the estimated registration fee in the result.',
+  howTitle: 'How to use this calculator',
   howSteps: [
     'Choose the deed type: sale, gift or lease. Lease deeds also require a fixed-term or indefinite-term selection.',
     'Enter the assessed market value. Add the agreed price for a sale or the total lease amount for an indefinite lease.',
@@ -28,7 +32,7 @@ const en = {
   registrationSource: 'Revenue Department notification dated 12 January 2012 — registration fee schedule',
 
   title: 'Himachal Pradesh Stamp Duty & Registration Charges Calculator',
-  intro: 'Calculate Himachal Pradesh stamp duty and registration charges for a sale, gift or lease. For sale and gift deeds, the registration fee is estimated at 2% of the property value.',
+  intro: 'Calculate Himachal Pradesh stamp duty and registration charges for sale, gift and lease deeds. Estimate stamp duty under the applicable schedule and the 2% registration fee, subject to deed-specific rules.',
   deed: 'Deed type', sale: 'Sale deed', gift: 'Gift deed', lease: 'Lease deed',
   term: 'Lease term', fixed: 'Fixed term', indefinite: 'Perpetual or indefinite',
   market: 'Assessed market value (₹)', consideration: 'Agreed purchase price (₹)',
@@ -61,7 +65,11 @@ export type StampDutyCopy = typeof en;
 
 const hi: StampDutyCopy = {
 
-  marketHelp: 'पूरी संपत्ति का आकलित मूल्य दर्ज करें। गणना में लिया जाने वाला मूल्य विलेख के प्रकार के अनुसार बदलता है; नीचे मूल्यांकन का विवरण देखें।',\n  considerationHelp: 'बिक्री में बाजार मूल्य और तय कीमत में से अधिक राशि ली जाती है। अनिश्चित पट्टे में बाजार मूल्य और कुल पट्टा राशि में से अधिक राशि ली जाती है।',\n  earlierHelp: 'यदि लागू हो, तो पिछले 12 महीनों में इसी खरीदार और विक्रेता के बीच पंजीकृत पुराने बिक्री विलेखों का संयुक्त मूल्य दर्ज करें। कोई पुराना विलेख न हो तो खाली छोड़ें।',\n  feeHelp: '2% अनुमान के लिए खाली छोड़ें। उप-पंजीयक द्वारा बताया गया शुल्क तभी दर्ज करें जब उपलब्ध हो; इससे परिणाम में अनुमानित पंजीकरण शुल्क बदल जाएगा।',\n  howTitle: 'इस कैलकुलेटर का उपयोग कैसे करें',
+  marketHelp: 'पूरी संपत्ति का आकलित मूल्य दर्ज करें। गणना में लिया जाने वाला मूल्य विलेख के प्रकार के अनुसार बदलता है; नीचे मूल्यांकन का विवरण देखें।',
+  considerationHelp: 'बिक्री में बाजार मूल्य और तय कीमत में से अधिक राशि ली जाती है। अनिश्चित पट्टे में बाजार मूल्य और कुल पट्टा राशि में से अधिक राशि ली जाती है।',
+  earlierHelp: 'यदि लागू हो, तो पिछले 12 महीनों में इसी खरीदार और विक्रेता के बीच पंजीकृत पुराने बिक्री विलेखों का संयुक्त मूल्य दर्ज करें। कोई पुराना विलेख न हो तो खाली छोड़ें।',
+  feeHelp: '2% अनुमान के लिए खाली छोड़ें। उप-पंजीयक द्वारा बताया गया शुल्क तभी दर्ज करें जब उपलब्ध हो; इससे परिणाम में अनुमानित पंजीकरण शुल्क बदल जाएगा।',
+  howTitle: 'इस कैलकुलेटर का उपयोग कैसे करें',
   howSteps: [
     'विलेख का प्रकार चुनें: बिक्री, उपहार या पट्टा। पट्टे के लिए निश्चित या अनिश्चित अवधि भी चुनें।',
     'आकलित बाजार मूल्य दर्ज करें। बिक्री के लिए तय कीमत या अनिश्चित पट्टे के लिए कुल पट्टा राशि भी भरें।',
@@ -89,7 +97,7 @@ const hi: StampDutyCopy = {
   registrationSource: 'राजस्व विभाग की 12 जनवरी 2012 की अधिसूचना — पंजीकरण शुल्क अनुसूची',
 
   title: 'हिमाचल प्रदेश स्टाम्प शुल्क और पंजीकरण शुल्क कैलकुलेटर',
-  intro: 'बिक्री, उपहार या पट्टे के लिए हिमाचल प्रदेश का स्टाम्प शुल्क और पंजीकरण शुल्क निकालें। बिक्री और उपहार विलेख पर पंजीकरण शुल्क संपत्ति मूल्य के 2% पर अनुमानित है।',
+  intro: 'बिक्री, उपहार और पट्टा विलेख के लिए हिमाचल प्रदेश का स्टाम्प शुल्क और पंजीकरण शुल्क अनुमानित करें। लागू अनुसूची के अनुसार स्टाम्प शुल्क और विलेख-विशिष्ट नियमों के अधीन 2% पंजीकरण शुल्क देखें।',
   deed: 'दस्तावेज़ का प्रकार', sale: 'बिक्री विलेख', gift: 'उपहार विलेख', lease: 'पट्टा विलेख',
   term: 'पट्टे की अवधि', fixed: 'निश्चित अवधि', indefinite: 'स्थायी या अनिश्चित अवधि',
   market: 'आकलित बाजार मूल्य (₹)', consideration: 'तय बिक्री मूल्य (₹)',
