@@ -88,7 +88,11 @@ export default async function CircleRatePage({ params }: Props) {
         <div className="grid gap-7 lg:grid-cols-5 lg:gap-10">
           <div className="lg:col-span-2">
             <h2 id="circle-rate-overview" className="text-2xl font-serif sm:text-3xl">{t('overview')}</h2>
-            <p className="mt-3 leading-relaxed text-muted-foreground">{t('overviewBody')}</p>
+            <div className="mt-3 space-y-3 leading-relaxed text-muted-foreground">
+              <p>{t('overviewBody1')}</p>
+              <p>{t('overviewBody2')}</p>
+              <p>{t('overviewBody3')}</p>
+            </div>
             <Link href="/stamp-duty-calculator" className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90">
               {t('stampDuty')}
             </Link>
