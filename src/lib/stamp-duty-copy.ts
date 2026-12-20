@@ -23,7 +23,7 @@ const en = {
     { category: 'Other buyer', threshold: 'Up to ₹40 lakh', rate: '6%' },
     { category: 'Either category', threshold: 'Above the applicable threshold', rate: '8% on the full value' }
   ],
-  rateNote: 'Once the applicable threshold is crossed, 8% applies to the entire value, not only the amount above the threshold. The one-year linked-deed provision can also affect the rate where the same purchaser and seller execute further sale deeds.',
+  rateNote: 'Once the applicable threshold is crossed, 8% applies to the entire value, not only the amount above the threshold. The one-year linked-deed provision can also affect the rate where the same purchaser and seller execute further sale deeds.',\n  thresholdNote: 'When the applicable ₹1 crore or ₹40 lakh threshold is crossed, 8% applies to the full value used for assessment.',\n  linkedDeedNote: 'Further sale deeds between the same purchaser and seller within the statutory one-year period may also affect the rate applied to earlier deeds.',
   examplesTitle: 'Illustrative stamp duty and registration fee examples',
   examples: [
     { label: 'Ordinary sale · Other-category buyer', title: '₹35 lakh ordinary sale to an other-category buyer', detail: 'Stamp duty at 6%: ₹2,10,000. Estimated registration fee at 2%: ₹70,000. Combined estimate: ₹2,80,000.' },
@@ -102,7 +102,7 @@ const hi: StampDutyCopy = {
     { category: 'अन्य खरीदार', threshold: '₹40 लाख तक', rate: '6%' },
     { category: 'दोनों श्रेणियाँ', threshold: 'लागू सीमा से अधिक', rate: 'पूरे मूल्य पर 8%' }
   ],
-  rateNote: 'लागू सीमा पार होने पर 8% केवल अतिरिक्त राशि पर नहीं, बल्कि पूरे मूल्य पर लगता है। एक वर्ष के भीतर उसी खरीदार और विक्रेता के बीच हुए आगे के बिक्री विलेख भी दर को प्रभावित कर सकते हैं।',
+  rateNote: 'लागू सीमा पार होने पर 8% केवल अतिरिक्त राशि पर नहीं, बल्कि पूरे मूल्य पर लगता है। एक वर्ष के भीतर उसी खरीदार और विक्रेता के बीच हुए आगे के बिक्री विलेख भी दर को प्रभावित कर सकते हैं।',\n  thresholdNote: 'लागू ₹1 करोड़ या ₹40 लाख की सीमा पार होने पर आकलन के पूरे मूल्य पर 8% दर लागू होती है।',\n  linkedDeedNote: 'एक वर्ष की वैधानिक अवधि में उसी खरीदार और विक्रेता के बीच हुए आगे के बिक्री विलेख, पुराने विलेखों पर लागू दर को भी प्रभावित कर सकते हैं।'
   examplesTitle: 'स्टाम्प शुल्क और पंजीकरण शुल्क के उदाहरण',
   examples: [
     { label: 'सामान्य बिक्री · अन्य श्रेणी का खरीदार', title: 'अन्य श्रेणी के खरीदार को ₹35 लाख की सामान्य बिक्री', detail: '6% स्टाम्प शुल्क: ₹2,10,000। 2% अनुमानित पंजीकरण शुल्क: ₹70,000। कुल अनुमान: ₹2,80,000।' },
