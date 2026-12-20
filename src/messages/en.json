@@ -510,9 +510,9 @@
     },
     "lookupNote": "The upload date shown in the results is not necessarily the date the rates took effect. Check the effective period inside the notice.",
     "readPeriod": "Check the commencement date or effective period printed in the notice. The MEGH upload date only tells you when the file was uploaded.",
-    "overviewBody1": "A circle-rate schedule is an official notified reference used to assess the value of land or property for registration in Himachal Pradesh. It is different from the negotiated sale price and does not, by itself, determine the final valuation of a property.",
-    "overviewBody2": "The applicable rate may vary by revenue estate or locality, land category, road access or distance band, measurement unit and the schedule’s effective period.",
-    "overviewBody3": "The Sub-Registrar Office (SRO) applies the relevant valuation rules to the transaction. Use the official notice to identify the entry that appears relevant to your property, then confirm its application with the concerned SRO if the location, classification or rate is unclear."
+    "overviewBody1": "A <strong>circle-rate schedule</strong> is an <strong>official notified reference</strong> used to assess the value of land or property for registration in Himachal Pradesh. It is different from the <strong>negotiated sale price</strong> and does not, by itself, determine the final valuation of a property.",
+    "overviewBody2": "The applicable rate may vary by <strong>revenue estate or locality</strong>, <strong>land category</strong>, <strong>road access or distance band</strong>, <strong>measurement unit</strong> and the schedule’s <strong>effective period</strong>.",
+    "overviewBody3": "The <strong>Sub-Registrar Office (SRO)</strong> applies the relevant valuation rules to the transaction. Use the official notice to identify the entry that appears relevant to your property, then confirm its application with the concerned SRO if the <strong>location, classification or rate</strong> is unclear."
   },
   "MapExplorer": {
     "plotCard": {
