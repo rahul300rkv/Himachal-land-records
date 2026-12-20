@@ -88,7 +88,21 @@ export function CircleRateLookup({ districts, copy }: Props) {
         {error && <p className="mt-4 text-sm text-destructive">{copy.failed}</p>}
         {reports?.length === 0 && <p className="mt-4 text-sm">{copy.empty}</p>}
         {reports && reports.length > 0 && (
-          <div className="mt-6 overflow-x-auto rounded-xl border border-border bg-background shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" tabIndex={0} role="region" aria-label={copy.submit}>
+          <div className="mt-6 space-y-3 md:hidden">
+            {reports.map((report, index) => (
+              <article key={`${report.url}-${index}`} className="rounded-xl border border-border bg-background p-4 shadow-sm">
+                <p className="text-sm font-semibold leading-snug">{report.file}</p>
+                <dl className="mt-3 grid grid-cols-2 gap-3 text-sm">
+                  <div className="min-w-0"><dt className="text-xs text-muted-foreground">{copy.office}</dt><dd className="mt-1 break-words font-medium">{report.office}</dd></div>
+                  <div><dt className="text-xs text-muted-foreground">{copy.uploaded}</dt><dd className="mt-1 font-medium tabular-nums">{report.uploaded}</dd></div>
+                </dl>
+                <Button asChild className="mt-4 w-full gap-2 rounded-full">
+                  <a href={report.url} target="_blank" rel="noopener noreferrer" aria-label={`${copy.download} — ${report.file}`}><Download className="size-4" aria-hidden="true" />{copy.download}</a>
+                </Button>
+              </article>
+            ))}
+          </div>
+          <div className="mt-6 hidden overflow-x-auto rounded-xl border border-border bg-background shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:block" tabIndex={0} role="region" aria-label={copy.submit}>
             <table className="w-full min-w-[40rem] text-left text-sm">
               <thead className="border-b border-border bg-primary/5 text-primary">
                 <tr>
