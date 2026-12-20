@@ -82,6 +82,8 @@ export default async function StampDutyPage({ params }: Props) {
         >
           {copy.source}
         </a>
+        <p className="mt-3 text-xs text-muted-foreground">{copy.reviewed}</p>
+        <a href="https://rajpatrahimachal.nic.in/OPENFILE1.aspx?ID=219%2FGAZETTE%2F2012-27%2F01%2F2012&amp;etype=SPECIAL" className="mt-2 inline-block font-medium text-primary underline underline-offset-4">{copy.registrationSource}</a>
       </section>
 
       <section aria-labelledby="stamp-faq" className="mt-10 border-t pt-8">
