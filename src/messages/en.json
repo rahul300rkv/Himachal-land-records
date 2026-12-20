@@ -480,7 +480,26 @@
     "metaDescription": "Find official Himachal Pradesh circle-rate notices by district and Sub-Registrar Office (SRO) through the MEGH portal. Learn how to match a revenue village, land category, road condition, rate unit and effective period in the PDF schedule.",
     "verificationTitle": "Checks before using a circle-rate figure",
     "verificationBody": "Keep a copy of the official notice with the transaction papers and note the issuing SRO, revenue village or estate, applicable category, rate unit and effective period. Match the location and recorded land classification against the current Jamabandi, and read any footnotes or road-distance conditions attached to the selected row. Confirm with the SRO if the village is listed under another name, the schedule is unclear, or more than one entry may apply. A circle-rate notice or lookup does not verify ownership, title, possession, boundaries, legal access, land-use permission or the seller's authority to transfer the property.",
-    "officialPortal": "Open the official MEGH registration portal"
+    "officialPortal": "Open the official MEGH registration portal",
+    "classificationEyebrow": "Reading a Himachal schedule",
+    "classificationTitle": "What changes the applicable circle rate?",
+    "classificationIntro": "Himachal Pradesh schedules identify rates using the details stated in each notification. Check all three before choosing a row; categories and thresholds can vary between schedules.",
+    "classificationCards": {
+      "estate": {
+        "title": "Revenue estate and land category",
+        "body": "Start with the revenue village or estate in the Jamabandi. Then match the land category or sub-category printed in that SRO's notice; do not assume a nearby locality or proposed use is equivalent."
+      },
+      "road": {
+        "title": "Road type and distance",
+        "body": "Some Himachal notifications distinguish National Highway, State Highway and other roads, along with distance bands. Read the exact definitions and limits in the current notice—do not carry a distance rule over from an older schedule."
+      },
+      "unit": {
+        "title": "Rate unit and effective period",
+        "body": "Check whether the rate is quoted per square metre, bigha, biswa, centiare or another stated unit, and note the dates for which the notice applies. Match the recorded area to that unit before calculating."
+      }
+    },
+    "sameVillageTitle": "Why can rates differ within one village?",
+    "sameVillageBody": "A revenue village may have more than one entry because plots can fall under different land categories, road classes or distance bands. For example, land beside a National Highway may be listed separately from land beyond the specified road-distance band. This is only an illustration; use the exact category and conditions in the applicable SRO notification."
   },
   "MapExplorer": {
     "plotCard": {
