@@ -330,12 +330,12 @@ const LOCAL_FAQS: Record<string, LocalFaq[]> = {
   ],
   'himachal-mutation-intkal-status': [
     {
-      question: 'How can I understand a mutation entry for land in Kangra or Mandi?',
-      answer: 'Read the mutation number, acceptance date, recorded parties, transferred share or area and the revenue officer’s note in sequence. Then compare the entry with the registered deed, inheritance document or order and obtain the latest certified Jamabandi for the relevant village.',
+      question: 'What should I do if the MEGH lookup does not find my request?',
+      answer: 'Check the request number, applicant name and registered mobile number against the acknowledgement, then retry the lookup. If it still does not appear, contact the concerned Tehsil Revenue Office with the receipt, submission date and village details and ask the office to trace the application.',
     },
     {
-      question: 'Where should I verify an unclear Himachal mutation note?',
-      answer: 'Verify it with the Patwari and the competent Tehsil or sub-tehsil revenue office for the village named in the record. Online extraction can help organise a long note, but it cannot replace the original mutation register, deed or certified revenue record.',
+      question: 'How do I find out which officer is holding up a pending intkal?',
+      answer: 'Give the request number to the Patwari / Kanungo or Tehsil office and ask which action is outstanding, which office or officer is responsible for the next step, and whether a notice, field visit or hearing has been scheduled. Note the date and response so your next follow-up is specific.',
     },
   ],
   'documents-before-buying-land-himachal': [
@@ -383,12 +383,12 @@ const LOCAL_HI_FAQS: Record<string, LocalFaq[]> = {
   ],
   'himachal-mutation-intkal-status': [
     {
-      question: 'कांगड़ा या मंडी की भूमि के इंतकाल को कैसे समझें?',
-      answer: 'इंतकाल नंबर, स्वीकृति तारीख, दर्ज पक्षों, हस्तांतरित हिस्से या क्षेत्रफल और राजस्व टिप्पणी को क्रम से पढ़ें। फिर उसे registered deed, विरासत दस्तावेज़ या आदेश और संबंधित गाँव की नवीनतम प्रमाणित जमाबंदी से मिलाएँ।',
+      question: 'MEGH lookup में मेरा आवेदन न मिले तो क्या करें?',
+      answer: 'पावती से अनुरोध नंबर, आवेदक का नाम और पंजीकृत मोबाइल नंबर मिलाकर दोबारा खोजें। फिर भी परिणाम न मिले तो रसीद, आवेदन की तारीख और गाँव के विवरण के साथ संबंधित तहसील राजस्व कार्यालय से आवेदन trace करने को कहें।',
     },
     {
-      question: 'हिमाचल की अस्पष्ट इंतकाल टिप्पणी की पुष्टि कहाँ करें?',
-      answer: 'रिकॉर्ड में दिए गाँव के संबंधित पटवारी और सक्षम तहसील या उप-तहसील राजस्व कार्यालय से पुष्टि करें। ऑनलाइन extraction लंबी टिप्पणी व्यवस्थित करने में सहायता कर सकता है, लेकिन मूल रजिस्टर, deed या प्रमाणित रिकॉर्ड का विकल्प नहीं है।',
+      question: 'लंबित इंतकाल किस अधिकारी या कार्यालय के पास है, यह कैसे पता करें?',
+      answer: 'अनुरोध नंबर देकर पटवारी / कानूनगो या तहसील कार्यालय से पूछें कि कौन-सी कार्रवाई बाकी है, अगला कदम किस अधिकारी या कार्यालय को करना है और नोटिस, मौके की जाँच या सुनवाई तय हुई है या नहीं। अगली बार स्पष्ट follow-up के लिए तारीख और जवाब नोट करें।',
     },
   ],
   'documents-before-buying-land-himachal': [
