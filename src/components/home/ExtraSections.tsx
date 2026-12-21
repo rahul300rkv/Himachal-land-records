@@ -18,8 +18,8 @@ const GUIDES = [
   {
     href: '/land-records/himachal-mutation-intkal-status',
     icon: ScrollText,
-    en: ['Mutation / Intkal status', 'Understand mutation entries, their purpose and what they do not establish.'],
-    hi: ['इंतकाल की स्थिति', 'इंतकाल प्रविष्टियों का उद्देश्य और उनसे क्या सिद्ध नहीं होता, समझें।'],
+    en: ['Mutation / Intkal status', 'Track an existing mutation request and find out what to do if it is pending or objected.'],
+    hi: ['इंतकाल की स्थिति', 'पहले से जमा इंतकाल आवेदन की स्थिति देखें और लंबित या आपत्ति वाले मामले में अगला कदम जानें।'],
   },
   {
     href: '/land-records/documents-before-buying-land-himachal',
