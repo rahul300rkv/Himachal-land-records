@@ -44,16 +44,16 @@ export async function Breadcrumbs({ current, trail, className }: Props) {
 
   return (
     <nav aria-label={t('breadcrumb.label')} className={className}>
-      <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
+      <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs text-muted-foreground">
         {items.map((item, index) => {
           const isLast = index === items.length - 1;
           return (
-            <li key={item.href + index} className="flex items-center gap-2">
+            <li key={item.href + index} className="flex min-w-0 items-center gap-1.5">
               {index > 0 && <ChevronRight className="size-4 shrink-0" aria-hidden="true" />}
               {isLast ? (
-                <span aria-current="page" className="font-medium text-foreground">{item.name}</span>
+                <span aria-current="page" title={item.name} className="block max-w-[min(58vw,18rem)] truncate font-medium text-foreground sm:max-w-[22rem]">{item.name}</span>
               ) : (
-                <Link href={item.href as Parameters<typeof Link>[0]['href']} className="inline-flex min-h-10 items-center underline-offset-4 hover:text-foreground hover:underline">
+                <Link href={item.href as Parameters<typeof Link>[0]['href']} title={item.name} className="inline-flex min-h-8 max-w-[min(30vw,9rem)] items-center truncate whitespace-nowrap underline-offset-4 hover:text-foreground hover:underline sm:max-w-[14rem]">
                   {item.name}
                 </Link>
               )}
