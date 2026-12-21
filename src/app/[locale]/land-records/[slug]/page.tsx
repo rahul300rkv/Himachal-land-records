@@ -40,8 +40,12 @@ export default async function BottomFunnelPage({ params }: Props) {
   const howTo = {
     '@context': 'https://schema.org',
     '@type': 'HowTo',
-    name: page.h1,
-    description: page.answer,
+    name: slug === 'himachal-jamabandi-checker-online'
+      ? (hi ? 'जमाबंदी PDF की समीक्षा कैसे करें' : 'How to review an existing Jamabandi PDF')
+      : page.h1,
+    description: slug === 'himachal-jamabandi-checker-online'
+      ? (hi ? 'PDF में पढ़े जा सकने वाले विवरण देखें और उन्हें मूल नकल से मिलाएँ।' : 'Review readable fields from an uploaded PDF and compare them with the original Nakal.')
+      : page.answer,
     step: page.steps.map((step, index) => ({ '@type': 'HowToStep', position: index + 1, name: `Step ${index + 1}`, text: step })),
   };
   const hi = locale === 'hi';
@@ -429,11 +433,22 @@ export default async function BottomFunnelPage({ params }: Props) {
             <ul className="mt-4 flex flex-col gap-3 text-sm font-semibold text-primary sm:flex-row sm:flex-wrap sm:gap-x-7">
               <li><a href="https://himachal.nic.in/revenue" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{hi ? 'हिमाचल प्रदेश राजस्व विभाग' : 'Himachal Pradesh Revenue Department'} ↗</a></li>
               <li><a href="https://himbhoomilmk.nic.in/viewlandrecords.aspx" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{hi ? 'HimBhoomi सार्वजनिक रिकॉर्ड पोर्टल' : 'HimBhoomi public record portal'} ↗</a></li>
+              <li><a href="https://himseva.hp.gov.in/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{hi ? 'HimSeva नागरिक सेवा पोर्टल' : 'HimSeva citizen services portal'} ↗</a></li>
               <li><a href="https://rajpatrahimachal.nic.in/OPENFILE1.aspx?ID=124%2FGAZETTE%2F2025-09%2F09%2F2025+&etype=SPECIAL" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{hi ? '5 सितंबर 2025 की राजपत्र अधिसूचना' : 'Gazette notification dated 5 September 2025'} ↗</a></li>
             </ul>
             <p className="mt-5 text-sm leading-7 text-muted-foreground">{hi
               ? 'लेखक: HimLand Check संपादकीय टीम। यह मार्गदर्शिका सार्वजनिक सरकारी स्रोतों और पोर्टल पर उपलब्ध जानकारी के आधार पर तैयार की गई है; इसे किसी अधिवक्ता की कानूनी समीक्षा के रूप में प्रस्तुत नहीं किया जा रहा। अंतिम अपडेट: 21 दिसंबर 2026।'
               : 'Author: HimLand Check editorial team. This guide is based on publicly available government sources and information displayed on the official portal; it is not presented as a legal review by an advocate. Last updated: 21 December 2026.'}</p>
+            <div className="mt-5 border-t border-border pt-4">
+              <p className="text-sm font-semibold">{hi ? 'आगे पढ़ें' : 'Related HimLand Check guides'}</p>
+              <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-primary">
+                <li><Link href={`/${locale}/search`} className="underline underline-offset-4">{hi ? 'हिमाचल जमाबंदी खोज' : 'Search Himachal Jamabandi'}</Link></li>
+                <li><Link href={`/${locale}/glossary`} className="underline underline-offset-4">{hi ? 'भूमि रिकॉर्ड शब्दावली' : 'Land-record glossary'}</Link></li>
+                <li><Link href={`/${locale}/land-records/himachal-mutation-intkal-status`} className="underline underline-offset-4">{hi ? 'इंतकाल और म्यूटेशन गाइड' : 'Mutation and Intkal guide'}</Link></li>
+                <li><Link href={`/${locale}/blog/ehimbhoomi-himachal-land-records-guide`} className="underline underline-offset-4">{hi ? 'eHimBhoomi की विस्तृत गाइड' : 'Detailed eHimBhoomi guide'}</Link></li>
+                <li><Link href={`/${locale}/blog/7-documents-before-buying-land`} className="underline underline-offset-4">{hi ? 'जमीन खरीद दस्तावेज़ चेकलिस्ट' : 'Land-purchase document checklist'}</Link></li>
+              </ul>
+            </div>
             <p className="mt-2 text-xs leading-6 text-muted-foreground">{copy.disclaimer}</p>
           </div>
         </section>
