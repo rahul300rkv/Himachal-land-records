@@ -10,7 +10,7 @@ export async function RelatedTools({ current }: { current: ToolKey }) {
   const landingSlugs: Partial<Record<ToolKey, string[]>> = {
     search: ['himachal-jamabandi-checker-online', 'himachal-bhunaksha-khasra-map'],
     map: ['himachal-bhunaksha-khasra-map', 'documents-before-buying-land-himachal'],
-    nakal: ['himachal-mutation-intkal-status', 'documents-before-buying-land-himachal'],
+    nakal: ['himachal-jamabandi-checker-online', 'documents-before-buying-land-himachal'],
     verify: ['documents-before-buying-land-himachal', 'section-118-land-purchase-himachal'],
   };
   const landingPages = (landingSlugs[current] ?? [])
