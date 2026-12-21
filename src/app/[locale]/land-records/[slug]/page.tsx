@@ -101,7 +101,7 @@ export default async function BottomFunnelPage({ params }: Props) {
       relatedTitle: 'संबंधित गाइड और टूल',
       related: [
         ['जमाबंदी पढ़ने की चित्रयुक्त गाइड', '/blog/how-to-read-jamabandi-khewat-khatauni-khasra'],
-        ['इंतकाल और mutation समझें', '/land-records/himachal-mutation-intkal-status'],
+        ['इंतकाल आवेदन की स्थिति देखें', '/land-records/himachal-mutation-intkal-status'],
         ['उपलब्ध रिकॉर्ड खोजें', '/search'],
         ['अपनी PDF की समीक्षा करें', '/check']
       ],
@@ -140,7 +140,7 @@ export default async function BottomFunnelPage({ params }: Props) {
       relatedTitle: 'Related guides and tools',
       related: [
         ['Illustrated guide to reading a Jamabandi', '/blog/how-to-read-jamabandi-khewat-khatauni-khasra'],
-        ['Understand mutation and Intkal', '/land-records/himachal-mutation-intkal-status'],
+        ['Check mutation application status', '/land-records/himachal-mutation-intkal-status'],
         ['Search available records', '/search'],
         ['Review your PDF', '/check']
       ],
