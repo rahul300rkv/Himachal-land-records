@@ -20,10 +20,10 @@ export type LandingPage = {
 export const LANDING_PAGES: LandingPage[] = [
   {
     slug: 'himachal-jamabandi-checker-online',
-    title: 'Himachal Jamabandi Online – Find Nakal & Check Records | HimLand Check',
-    description: 'Find available Himachal Jamabandi records through HimBhoomi, understand what to verify in a Nakal, and learn how to obtain an issued copy.',
-    h1: 'Find Himachal Jamabandi Online',
-    answer: 'Use the official HimBhoomi service to locate an available Jamabandi by revenue location and record year. This page is a concise starting point for finding a Nakal, understanding the key entries to compare and distinguishing a public online view from an issued copy. For detailed field explanations, use the illustrated Jamabandi guide; for PDF review, use the separate HimLand Check checker.',
+    title: 'Himachal Pradesh Jamabandi Online – Check Bhulekh & Nakal | HimLand Check',
+    description: 'Check Himachal Pradesh Jamabandi and Bhulekh Himachal records through the official HimBhoomi portal. Find available land records by district, tehsil and revenue village, and understand how to obtain an issued Nakal.',
+    h1: 'Check Himachal Pradesh Jamabandi Online',
+    answer: 'Looking for Himachal land records or Bhulekh Himachal? Use the official HimBhoomi public-record service to find an available Jamabandi by district, tehsil, revenue village and record year. This page explains where to start, what details to keep ready and how an online view differs from an issued Nakal. Use the separate HimLand Check PDF checker only after you have a record file.',
     audience: 'For people who need to find an available Himachal Jamabandi Nakal and know which official service or guide to use next.',
     localGuide: {
       title: 'Match the exact revenue location',
@@ -140,10 +140,10 @@ type HindiCopy = Omit<LandingPage, 'slug'>;
 
 const HI_COPY: Record<string, HindiCopy> = {
   'himachal-jamabandi-checker-online': {
-    title: 'हिमाचल जमाबंदी ऑनलाइन – नकल खोजें | HimLand Check',
-    description: 'HimBhoomi पर हिमाचल जमाबंदी खोजें, नकल में जरूरी प्रविष्टियाँ पहचानें और जारी प्रति पाने की प्रक्रिया समझें।',
-    h1: 'हिमाचल जमाबंदी ऑनलाइन खोजें',
-    answer: 'आधिकारिक HimBhoomi सेवा में राजस्व स्थान और उपलब्ध रिकॉर्ड वर्ष चुनकर जमाबंदी खोजें। यह पेज नकल खोजने, मुख्य प्रविष्टियों को समझने और सार्वजनिक ऑनलाइन दृश्य तथा जारी प्रति के अंतर को पहचानने का संक्षिप्त शुरुआती मार्ग है। विस्तृत फ़ील्ड व्याख्या के लिए चित्रयुक्त जमाबंदी गाइड और PDF समीक्षा के लिए अलग HimLand Check checker उपयोग करें।',
+    title: 'हिमाचल प्रदेश जमाबंदी ऑनलाइन – भुलेख और नकल खोजें | HimLand Check',
+    description: 'आधिकारिक HimBhoomi पोर्टल पर हिमाचल प्रदेश जमाबंदी और भुलेख रिकॉर्ड खोजें। जिला, तहसील और राजस्व गाँव से उपलब्ध रिकॉर्ड देखें और जारी नकल पाने की प्रक्रिया समझें।',
+    h1: 'हिमाचल प्रदेश जमाबंदी ऑनलाइन खोजें',
+    answer: 'हिमाचल प्रदेश की जमाबंदी या भुलेख रिकॉर्ड खोजने के लिए आधिकारिक HimBhoomi public-record सेवा का उपयोग करें। जिला, तहसील, राजस्व गाँव और उपलब्ध रिकॉर्ड वर्ष चुनकर नकल देखें। यह पेज खोज की तैयारी और ऑनलाइन दृश्य तथा जारी प्रति का अंतर समझाता है। PDF मिलने के बाद ही अलग HimLand Check checker का उपयोग करें।',
     audience: 'उन लोगों के लिए जिन्हें हिमाचल की उपलब्ध जमाबंदी नकल खोजनी है और अगली आधिकारिक सेवा या गाइड चुननी है।',
     localGuide: {
       title: 'सही राजस्व स्थान चुनें',
