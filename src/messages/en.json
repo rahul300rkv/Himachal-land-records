@@ -603,7 +603,7 @@
     },
     "notice": "Always compare the online outline with the official shajra, field book and demarcation on the ground.",
     "contextTitle": "What the Himachal BhuNaksha map shows—and what it cannot confirm",
-    "contextBody": "The BhuNaksha viewer displays digital cadastral parcel information made available for revenue villages in Himachal Pradesh. Depending on the data returned, it may show mapped parcel outlines, Khasra identifiers and neighbouring parcels. The viewer does not establish current ownership, mutation status, encumbrances, court orders, legal access or the exact boundary on the ground. Check those matters separately against current revenue records and, where relevant, registered documents and official proceedings. Availability and detail can vary by village; an empty result may mean parcel data is not available in the viewer or the service is temporarily unavailable. Confirm with the Patwari or Tehsil office and request the current shajra or Tatima where needed.",
+    "contextBody": "The BhuNaksha viewer displays digital cadastral parcel information made available for revenue villages in Himachal Pradesh. People searching for a Himachal Bhulekh map should note that Bhulekh and BhuNaksha serve different purposes: Jamabandi (Bhulekh) records revenue rights, shares, area and mutations, while BhuNaksha displays available mapped parcel outlines and Khasra identifiers. Use the Jamabandi to identify the recorded parcel, then match its district, tehsil, village and Khasra number on the HP land map. The viewer does not establish current ownership, mutation status, encumbrances, court orders, legal access or the exact boundary on the ground. Check those matters separately against current revenue records and, where relevant, registered documents and official proceedings. Availability and detail can vary by village; an empty result may mean parcel data is not available in the viewer or the service is temporarily unavailable. Confirm with the Patwari or Tehsil office and request the current shajra or Tatima where needed.",
     "tatima": {
       "title": "BhuNaksha and the Tatima",
       "body": "A Tatima is a plot-specific revenue map or sketch for a particular Khasra or subdivision. Check who issued it, when and for what purpose: not every Tatima is a final demarcation order or proof of possession. BhuNaksha displays available digitised cadastral maps; a Tatima may be a separate map extract for a particular parcel or subdivision. If shape, area or boundary points differ, reconcile the records with the concerned Patwari or Tehsil before proceeding."
@@ -649,8 +649,8 @@
       },
       "layerWarning": "Some map tiles could not be loaded. The map may be incomplete."
     },
-    "metaTitle": "Bhu Naksha HP Map | Himachal Pradesh Khasra Map Search",
-    "metaDescription": "Check Bhu Naksha Himachal Pradesh online. Find available HP Khasra plots by district, tehsil and village, then open the official map report. Coverage varies; the map does not prove ownership or legal boundaries."
+    "metaTitle": "HP Land Map & Bhulekh Map | Himachal Pradesh BhuNaksha",
+    "metaDescription": "Explore the Himachal Pradesh HP land map and Bhulekh map. Find available BhuNaksha Khasra plots by district, tehsil and village, then open the official map report. Coverage varies; the map does not prove ownership or legal boundaries."
   },
   "Guides": {
     "eyebrow": "Practical guides",
