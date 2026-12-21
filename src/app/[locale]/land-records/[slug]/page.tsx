@@ -52,6 +52,8 @@ export default async function BottomFunnelPage({ params }: Props) {
   const officialSources = [
     ...(slug === 'himachal-mutation-intkal-status' ? [
       { label: hi ? 'MEGH ऑनलाइन इंतकाल अनुरोध / स्थिति' : 'MEGH online mutation request / status lookup', url: 'https://ehimbhoomi.nic.in/OMR/frmOnlineMutReq.aspx' },
+      { label: hi ? 'जिला-वार ऑनलाइन इंतकाल अनुरोध डैशबोर्ड' : 'District-wise online mutation request dashboard', url: 'https://ehimbhoomi.nic.in/ehimbhoomidashboard.aspx' },
+      { label: hi ? 'तहसीलदार के इंतकाल फील्ड-विजिट का कार्यक्रम' : 'Scheduled Tehsildar field visits for mutations', url: 'https://ehimbhoomi.nic.in/OMR/frmScheduleMutation_Teh_Pub.aspx' },
       { label: hi ? 'राजस्व अधिकारी प्रक्रिया एवं ग्राम अधिकारी नियम, 2025' : 'Revenue Officers’ Procedure and Village Officers Rules, 2025', url: 'https://rajpatra.hp.gov.in/OPENFILE1.aspx?ID=19%2FGAZETTE%2F2026-27%2F04%2F2026+&etype=SPECIAL' },
     ] : []),
     { label: hi ? 'हिमाचल राजस्व विभाग' : 'Himachal Pradesh Revenue Department', url: 'https://himachal.nic.in/revenue' },
