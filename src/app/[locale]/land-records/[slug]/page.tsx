@@ -167,7 +167,7 @@ export default async function BottomFunnelPage({ params }: Props) {
         <section className="bg-background text-foreground">
           <div className="container max-w-6xl py-7 sm:py-10">
             <Breadcrumbs className="mb-8" trail={[
-              { name: ui.home, href: '/' }, { name: ui.tools, href: '/tools' }, { name: copy.title, href: `/land-records/${slug}` }
+              { name: ui.home, href: '/' }, { name: copy.title, href: `/land-records/${slug}` }
             ]} />
             <div className="grid items-start gap-9 lg:grid-cols-2 lg:gap-12">
               <div className="flex flex-col items-start">
