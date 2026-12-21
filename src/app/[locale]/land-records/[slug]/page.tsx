@@ -80,11 +80,11 @@ export default async function BottomFunnelPage({ params }: Props) {
       troubleBody: 'कुछ राजस्व गाँवों का रिकॉर्ड settlement operations, digitisation या data import में देरी के कारण उपलब्ध नहीं हो सकता। पोर्टल पर दिखाई गई अंतिम data/import तारीख नोट करें और नवीनतम जमाबंदी या इंतकाल की पुष्टि पटवारी/तहसील कार्यालय से करें। पहले किए गए अनुरोध की receipt number हो तो HimBhoomi की receipt lookup सेवा से उसकी स्थिति देखें।',
       faqTitle: 'अक्सर पूछे जाने वाले प्रश्न',
       faqs: [
-        ['क्या HimLand Check सरकारी जमाबंदी जारी करता है?', 'नहीं। आधिकारिक रिकॉर्ड और जारी प्रति के लिए HimBhoomi/HimSeva सेवा का उपयोग करें। HimLand Check केवल उपलब्ध जानकारी समझने और PDF की समीक्षा व्यवस्थित करने में मदद करता है।'],
-        ['क्या मालिक के नाम से पूरे हिमाचल में जमीन खोज सकते हैं?', 'ऐसी statewide owner-name search की गारंटी नहीं है। उपलब्ध lookup विकल्प चुने गए रिकॉर्ड और पोर्टल workflow पर निर्भर करते हैं; गाँव और खाता/खसरा विवरण से परिणाम की पुष्टि करें।'],
-        ['क्या ऑनलाइन रिकॉर्ड दृश्य प्रमाणित प्रति है?', 'साधारण public view को अपने आप जारी प्रति न मानें। जहाँ लेन-देन या आधिकारिक काम के लिए प्रति चाहिए, संबंधित HimSeva/LMK प्रक्रिया से जारी प्रति प्राप्त करें।'],
-        ['जमाबंदी में दर्ज इंतकाल टिप्पणी क्या अंतिम प्रमाण है?', 'टिप्पणी एक mutation या आदेश का संदर्भ दे सकती है। उसकी स्थिति और मूल आदेश/दस्तावेज़ संबंधित राजस्व कार्यालय से प्राप्त करके जाँचें।'],
-        ['खसरा नक्शा और जमाबंदी में अंतर हो तो?', 'दोनों को स्वयं निर्णायक न मानें। संबंधित गाँव, खसरा, क्षेत्रफल और ततीमा मिलाकर पटवारी/तहसील कार्यालय से लिखित स्पष्टीकरण लें।']
+        ['हिमाचल में जमाबंदी ऑनलाइन कैसे खोजें?', 'आधिकारिक HimBhoomi public-record सेवा खोलें और जिला, तहसील/उप-तहसील, राजस्व गाँव तथा उपलब्ध रिकॉर्ड वर्ष चुनें। सही राजस्व गाँव चुनना जरूरी है; आसपास के शहर का नाम पर्याप्त नहीं हो सकता।'],
+        ['क्या Bhulekh Himachal में मालिक के नाम से हर जमीन खोज सकते हैं?', 'पूरे हिमाचल के लिए statewide owner-name search की गारंटी नहीं है। उपलब्ध विकल्प पोर्टल के workflow पर निर्भर करते हैं; गाँव और खाता/खसरा पहचान से रिकॉर्ड की पुष्टि करें।'],
+        ['क्या HimLand Check सरकारी जमाबंदी जारी करता है?', 'नहीं। आधिकारिक रिकॉर्ड और जारी प्रति के लिए HimBhoomi/HimSeva सेवा का उपयोग करें। HimLand Check स्वतंत्र सहायता है; यह सरकारी रिकॉर्ड जारी नहीं करता।'],
+        ['क्या ऑनलाइन जमाबंदी दृश्य प्रमाणित नकल है?', 'साधारण public view को अपने आप जारी या प्रमाणित प्रति न मानें। जहाँ आधिकारिक काम के लिए प्रति चाहिए, संबंधित HimSeva/लोकमित्र केंद्र प्रक्रिया से प्राप्त करें।'],
+        ['गाँव या रिकॉर्ड वर्ष ऑनलाइन न मिले तो क्या करें?', 'कुछ गाँव settlement operations, अधूरी digitisation या data import में देरी के कारण उपलब्ध नहीं हो सकते। संबंधित पटवारी या तहसील राजस्व कार्यालय से वर्तमान रिकॉर्ड की पुष्टि करें।']
       ],
       relatedTitle: 'आगे की जाँच',
       related: [
@@ -111,11 +111,11 @@ export default async function BottomFunnelPage({ params }: Props) {
       troubleBody: 'A revenue village may be missing because settlement operations, digitisation or data import are incomplete. Note the last data/import date shown by the portal and ask the Patwari or Tehsil office to confirm the latest Jamabandi or mutation entry. If you have a receipt number from an earlier request, use HimBhoomi’s receipt lookup service.',
       faqTitle: 'Frequently asked questions',
       faqs: [
-        ['Does HimLand Check issue government Jamabandi copies?', 'No. Use HimBhoomi/HimSeva for official records and issued copies. HimLand Check helps explain available information and organise a review of a PDF you provide.'],
-        ['Can I search every land parcel in Himachal by owner name?', 'A statewide owner-name search is not guaranteed. Available lookup options depend on the selected record and portal workflow; confirm the result using the revenue village and Khata/Khasra details.'],
-        ['Is an online record view a certified copy?', 'Do not automatically treat an ordinary public view as an issued copy. Where an issued copy is required for an official purpose or transaction, obtain it through the relevant HimSeva/LMK process.'],
-        ['Is a mutation remark conclusive proof of a change?', 'A remark may refer to a mutation or order. Obtain the underlying order/document and confirm its status with the relevant revenue office.'],
-        ['What if the Khasra map and Jamabandi do not match?', 'Do not treat either display as conclusive on its own. Compare the village, Khasra, area and Tatima, then seek an explanation from the Patwari or Tehsil office.']
+        ['How do I check Jamabandi online in Himachal Pradesh?', 'Open the official HimBhoomi public-record service and select the district, tehsil or sub-tehsil, revenue village and an available record year. Choose the revenue village used in the land record, not just a nearby town.'],
+        ['Can I search every Himachal land record by owner name?', 'A statewide owner-name search is not guaranteed. Available options depend on the portal workflow; confirm the record using its revenue village and Khata/Khasra identifiers.'],
+        ['Does HimLand Check issue government Jamabandi copies?', 'No. Use HimBhoomi or HimSeva for official records and issued copies. HimLand Check is an independent aid and does not issue government records.'],
+        ['Is an online Jamabandi view a certified Nakal?', 'Do not automatically treat an ordinary public view as an issued or certified copy. Where an official copy is required, obtain it through the relevant HimSeva or Lok Mitra Kendra process.'],
+        ['What if my village or record year is unavailable online?', 'Some villages may be missing because settlement operations, digitisation or data import are incomplete. Confirm the current record with the local Patwari or Tehsil Revenue Office.']
       ],
       relatedTitle: 'Continue your checks',
       related: [
