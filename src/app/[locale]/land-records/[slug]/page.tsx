@@ -182,12 +182,15 @@ export default async function BottomFunnelPage({ params }: Props) {
                 </div>
                 <p className="mt-4 text-xs leading-6 text-primary-foreground/70">{copy.note}</p>
               </div>
-              <div className="mx-auto w-full max-w-md rounded-[1.75rem] border border-white/15 bg-white/[0.08] p-5 shadow-2xl backdrop-blur-sm">
-                <div className="flex items-center gap-3 border-b border-white/15 pb-4"><div className="rounded-xl bg-white/10 p-2.5"><FileSearch className="h-5 w-5" /></div><div><p className="text-sm font-semibold">{hi ? 'जमाबंदी नकल' : 'Jamabandi Nakal'}</p><p className="text-xs text-primary-foreground/60">{hi ? 'रिकॉर्ड का सांकेतिक नमूना' : 'Illustrative record preview'}</p></div></div>
-                <div className="space-y-3 py-5">
-                  {(hi ? [['राजस्व गाँव','उदाहरण'],['जमाबंदी वर्ष','उपलब्ध रिकॉर्ड'],['खाता / खसरा','पहचान विवरण'],['कैफियत','टिप्पणी / आदेश']] : [['Revenue village','Example only'],['Jamabandi year','Record period'],['Khata / Khasra','Record identifiers'],['Remarks','Notes / orders']]).map(([label,value]) => <div key={label} className="flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-black/10 px-4 py-3"><span className="text-sm font-medium">{label}</span><span className="text-right text-xs text-primary-foreground/65">{value}</span></div>)}
+              <div className="mx-auto w-full max-w-md rounded-[1.75rem] border border-white/15 bg-white/[0.08] p-6 shadow-2xl backdrop-blur-sm">
+                <div className="flex items-center gap-3 border-b border-white/15 pb-4">
+                  <FileSearch className="h-5 w-5 shrink-0 text-primary-foreground/80" />
+                  <p className="text-sm font-semibold">{hi ? 'जमाबंदी रिकॉर्ड का सांकेतिक नमूना' : 'Illustrative Jamabandi record'}</p>
                 </div>
-                <p className="rounded-xl bg-amber-300/10 px-4 py-3 text-xs leading-5 text-amber-100">{hi ? 'सांकेतिक उदाहरण — किसी वास्तविक भूमि रिकॉर्ड का परिणाम नहीं।' : 'Illustrative only — not a result for a real record.'}</p>
+                <div className="py-2">
+                  {(hi ? [['राजस्व गाँव','उदाहरण'],['जमाबंदी वर्ष','उपलब्ध रिकॉर्ड'],['खाता / खसरा','पहचान विवरण'],['कैफियत','टिप्पणी / आदेश']] : [['Revenue village','Example only'],['Jamabandi year','Record period'],['Khata / Khasra','Record identifiers'],['Remarks','Notes / orders']]).map(([label,value]) => <div key={label} className="flex items-center justify-between gap-4 border-b border-white/10 py-3 last:border-b-0"><span className="text-sm font-medium">{label}</span><span className="text-right text-xs text-primary-foreground/65">{value}</span></div>)}
+                </div>
+                <p className="border-t border-white/10 pt-3 text-xs leading-5 text-amber-100/90">{hi ? 'सांकेतिक उदाहरण — किसी वास्तविक भूमि रिकॉर्ड का परिणाम नहीं।' : 'Illustrative only — not a result for a real record.'}</p>
               </div>
             </div>
           </div>
