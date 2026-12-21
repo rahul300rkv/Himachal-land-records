@@ -78,6 +78,14 @@ export default async function BottomFunnelPage({ params }: Props) {
       feesBody: '5 सितंबर 2025 की राजपत्र अधिसूचना के अनुसार HimSeva (पूर्व e-District) से अद्यतन जमाबंदी प्रति के लिए ₹50 प्रति आवेदन (एक Khata तक) और सीधे Lok Mitra Kendra से प्रति के लिए ₹20 प्रति पृष्ठ सेवा शुल्क अधिसूचित है। आवेदन से पहले आधिकारिक सेवा पर वर्तमान शुल्क और उपलब्धता जाँचें।',
       troubleTitle: 'जमाबंदी ऑनलाइन न मिले या पुरानी दिखे तो?',
       troubleBody: 'कुछ राजस्व गाँवों का रिकॉर्ड settlement operations, digitisation या data import में देरी के कारण उपलब्ध नहीं हो सकता। पोर्टल पर दिखाई गई अंतिम data/import तारीख नोट करें और नवीनतम जमाबंदी या इंतकाल की पुष्टि पटवारी/तहसील कार्यालय से करें। पहले किए गए अनुरोध की receipt number हो तो HimBhoomi की receipt lookup सेवा से उसकी स्थिति देखें।',
+      searchIntentTitle: 'आप जमाबंदी में क्या खोज रहे हैं?',
+      searchIntentIntro: 'लोग आम तौर पर हिमाचल जमाबंदी खोजते समय इनमें से किसी एक काम के लिए आते हैं। सही रास्ता इस बात पर निर्भर करता है कि आपके पास कौन-सी जानकारी है और आपको किस तरह की प्रति चाहिए।',
+      searchIntentItems: [
+        ['Bhulekh Himachal पर ऑनलाइन रिकॉर्ड देखना', 'जिला, तहसील और राजस्व गाँव चुनकर उपलब्ध जमाबंदी देखें। रिकॉर्ड न दिखे तो पहले गाँव के सही राजस्व नाम और उपलब्ध रिकॉर्ड वर्ष की पुष्टि करें।'],
+        ['Jamabandi HP की नकल या PDF पाना', 'ऑनलाइन public view और आधिकारिक रूप से जारी नकल एक ही चीज़ नहीं हैं। आधिकारिक उपयोग के लिए HimSeva या लोकमित्र केंद्र से लागू प्रक्रिया के अनुसार प्रति लें।'],
+        ['मालिक के नाम से जमाबंदी खोजना', 'पूरे राज्य में हर जमीन के लिए एक समान owner-name search उपलब्ध होने की गारंटी नहीं है। नाम के साथ राजस्व गाँव, खाता/खेवट या खसरा नंबर से पहचान की पुष्टि करें।'],
+        ['पुरानी जमाबंदी या इंतकाल की स्थिति समझना', 'रिकॉर्ड वर्ष और अंतिम data/import तारीख देखें। बाद का इंतकाल या आदेश जानने के लिए संबंधित राजस्व कार्यालय से नवीनतम प्रविष्टि और मूल आदेश की पुष्टि करें।']
+      ],
       faqTitle: 'अक्सर पूछे जाने वाले प्रश्न',
       faqs: [
         ['हिमाचल में जमाबंदी ऑनलाइन कैसे खोजें?', 'आधिकारिक HimBhoomi public-record सेवा खोलें और जिला, तहसील/उप-तहसील, राजस्व गाँव तथा उपलब्ध रिकॉर्ड वर्ष चुनें। सही राजस्व गाँव चुनना जरूरी है; आसपास के शहर का नाम पर्याप्त नहीं हो सकता।'],
@@ -109,6 +117,14 @@ export default async function BottomFunnelPage({ params }: Props) {
       feesBody: 'Under the Gazette notification dated 5 September 2025, the notified service charge for an updated Jamabandi copy through HimSeva (formerly e-District) is ₹50 per application (one Khata), while a copy obtained directly through a Lok Mitra Kendra is ₹20 per page. Confirm current charges and availability with the official service before applying.',
       troubleTitle: 'Jamabandi not appearing or looking outdated?',
       troubleBody: 'A revenue village may be missing because settlement operations, digitisation or data import are incomplete. Note the last data/import date shown by the portal and ask the Patwari or Tehsil office to confirm the latest Jamabandi or mutation entry. If you have a receipt number from an earlier request, use HimBhoomi’s receipt lookup service.',
+      searchIntentTitle: 'What are you trying to find?',
+      searchIntentIntro: 'People searching for Himachal Jamabandi usually want to complete one of these tasks. The right route depends on the details you have and whether you need an online view or an officially issued copy.',
+      searchIntentItems: [
+        ['View a record through Bhulekh Himachal', 'Select the district, tehsil and revenue village to view an available Jamabandi. If it does not appear, first confirm the exact revenue-village name and available record year.'],
+        ['Get a Jamabandi HP Nakal or PDF', 'An online public view is not the same as an officially issued copy. For official use, request the copy through the applicable HimSeva or Lok Mitra Kendra process.'],
+        ['Find Jamabandi by owner name', 'A single statewide owner-name search for every land parcel is not guaranteed. Confirm the identity using the revenue village and, where available, Khata/Khewat or Khasra number as well as the name.'],
+        ['Check an older Jamabandi or mutation', 'Check the record year and last data/import date shown by the portal. For a later mutation or order, confirm the latest entry and obtain the underlying order from the relevant revenue office.']
+      ],
       faqTitle: 'Frequently asked questions',
       faqs: [
         ['How do I check Jamabandi online in Himachal Pradesh?', 'Open the official HimBhoomi public-record service and select the district, tehsil or sub-tehsil, revenue village and an available record year. Choose the revenue village used in the land record, not just a nearby town.'],
@@ -194,6 +210,21 @@ export default async function BottomFunnelPage({ params }: Props) {
           <div className="container max-w-6xl grid gap-6 lg:grid-cols-2">
             <div><p className="text-xs font-bold uppercase tracking-[0.18em] text-leaf">{hi ? 'जारी प्रति' : 'ISSUED COPY'}</p><h2 className="mt-3 text-2xl font-semibold">{copy.feesTitle}</h2><p className="mt-4 leading-7 text-muted-foreground">{copy.feesBody}</p><a href="https://rajpatrahimachal.nic.in/OPENFILE1.aspx?ID=124%2FGAZETTE%2F2025-09%2F09%2F2025+&etype=SPECIAL" target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex text-sm font-semibold text-primary hover:underline">{hi ? '5 सितंबर 2025 की राजपत्र अधिसूचना देखें' : 'Read the 5 September 2025 Gazette notification'}<ArrowRight className="ml-1 h-4 w-4" /></a></div>
             <div><p className="text-xs font-bold uppercase tracking-[0.18em] text-leaf">{hi ? 'सीमाएँ' : 'LIMITATIONS'}</p><h2 className="mt-3 text-2xl font-semibold">{copy.troubleTitle}</h2><p className="mt-4 leading-7 text-muted-foreground">{copy.troubleBody}</p><p className="mt-4 text-sm leading-7 text-muted-foreground">{copy.disclaimer}</p></div>
+          </div>
+        </section>
+        <section className="border-y border-border bg-muted/35 py-14">
+          <div className="container max-w-6xl">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-leaf">{hi ? 'खोज का उद्देश्य' : 'SEARCH INTENT'}</p>
+            <h2 className="mt-3 text-2xl font-semibold sm:text-3xl">{copy.searchIntentTitle}</h2>
+            <p className="mt-4 max-w-3xl leading-7 text-muted-foreground">{copy.searchIntentIntro}</p>
+            <div className="mt-7 grid gap-4 sm:grid-cols-2">
+              {copy.searchIntentItems.map(([title, body]) => (
+                <div key={title} className="rounded-2xl border border-border bg-card p-5">
+                  <h3 className="font-semibold">{title}</h3>
+                  <p className="mt-2 text-sm leading-7 text-muted-foreground">{body}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
         <section className="container max-w-6xl py-14">
