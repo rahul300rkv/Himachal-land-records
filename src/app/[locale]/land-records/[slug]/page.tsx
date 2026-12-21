@@ -138,6 +138,17 @@ export default async function BottomFunnelPage({ params }: Props) {
       closingBody: 'Choose the correct revenue village and available year on official HimBhoomi first. Once you have the PDF, compare its entries with the original record.',
       disclaimer: 'HimLand Check is an independent private platform, not a government portal. Results are for general reference and are not a certified record, title opinion or legal advice.',
     };
+    const article = {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: page.h1,
+      description: page.description,
+      dateModified: '2026-12-21',
+      inLanguage: locale,
+      author: { '@type': 'Organization', name: 'HimLand Check editorial team' },
+      publisher: { '@type': 'Organization', name: 'HimLand Check' },
+      mainEntityOfPage: `https://himachal-land-records.vercel.app/${locale}/land-records/${slug}`,
+    };
     const iconCards = [
       { icon: Landmark, title: copy.fields[0][0], body: copy.fields[0][1] },
       { icon: ScanText, title: copy.fields[1][0], body: copy.fields[1][1] },
@@ -456,7 +467,7 @@ export default async function BottomFunnelPage({ params }: Props) {
             <p className="mt-2 text-xs leading-6 text-muted-foreground">{copy.disclaimer}</p>
           </div>
         </section>
-        <JsonLd data={[faq, howTo]} />
+        <JsonLd data={[faq, howTo, article]} />
       </article>
     );
   }
