@@ -97,7 +97,7 @@ export const LANDING_PAGES: LandingPage[] = [
       { label: 'Accepted', meaning: 'The dashboard counts this as an accepted request. Do not treat this label alone as proof that the mutation order is attested or the Jamabandi has been updated; confirm the order and record entry.' },
       { label: 'Decided', meaning: 'The dashboard records the request as decided. Obtain or inspect the actual order to understand the decision and any conditions, then verify the resulting revenue entry separately.' },
     ],
-    timeline: 'The applicable rules prescribe procedural periods for particular stages, including the Patwari entry, Kanungo verification and notice / objection process. These are not a guaranteed end-to-end disposal date. Incomplete documents, objections, disputed heirship, hearings, field verification and office workload can affect completion. This page does not claim a universal six-month deadline.',
+    timeline: 'MEGH’s public dashboard separately counts requests pending for more than 30 days. Treat this as a practical follow-up signal, not a statutory disposal deadline or proof that the request has been rejected. Check the published field-visit schedule, then ask the Patwari / Kanungo or Tehsil office which exact step is outstanding and when it is expected to move. The mutation guide covers the underlying rules and stage-specific procedure.',
     troubleshooting: [
       { title: 'Application has been pending for a long time', body: 'Ask the Patwari / Kanungo whether the entry, verification, notice or order is outstanding. Keep the request number and receipt ready.' },
       { title: 'An objection has been filed', body: 'Obtain the objection, notice, hearing date and list of documents submitted. Attend the hearing and present your response and evidence.' },
@@ -242,7 +242,7 @@ const HI_COPY: Record<string, HindiCopy> = {
       { label: 'Accepted', meaning: 'डैशबोर्ड अनुरोध को स्वीकृत श्रेणी में गिनता है। केवल इस शब्द को इंतकाल आदेश के प्रमाणित होने या जमाबंदी अपडेट होने का प्रमाण न मानें; आदेश और रिकॉर्ड प्रविष्टि की पुष्टि करें।' },
       { label: 'Decided', meaning: 'डैशबोर्ड में अनुरोध पर निर्णय दर्ज है। वास्तविक आदेश प्राप्त करें या देखें ताकि निर्णय और शर्तें स्पष्ट हों; इसके बाद राजस्व रिकॉर्ड की प्रविष्टि अलग से जाँचें।' },
     ],
-    timeline: 'लागू नियमों में पटवारी की प्रविष्टि, कानूनगो के सत्यापन और नोटिस / आपत्ति जैसे अलग-अलग चरणों के लिए प्रक्रियात्मक समय दिए गए हैं। ये हर मामले के अंतिम निपटारे की निश्चित गारंटी नहीं हैं। अधूरे दस्तावेज़, आपत्ति, वारिसों का विवाद, सुनवाई, मौके की जाँच और कार्यालय का काम पूरा होने का समय बदल सकते हैं। यहाँ छह महीने की कोई सार्वभौमिक समय-सीमा बताने का दावा नहीं किया गया है।',
+    timeline: 'MEGH का सार्वजनिक डैशबोर्ड 30 दिन से अधिक लंबित अनुरोधों की अलग गिनती दिखाता है। इसे अनुवर्ती कार्रवाई का व्यावहारिक संकेत मानें, वैधानिक निपटारा-समय या अस्वीकृति का प्रमाण नहीं। प्रकाशित फील्ड-विजिट कार्यक्रम देखें और फिर पटवारी / कानूनगो या तहसील कार्यालय से पूछें कि ठीक कौन-सा चरण बाकी है और अगली कार्रवाई कब होगी। मूल नियमों और अलग-अलग चरणों की प्रक्रिया के लिए पूरी इंतकाल मार्गदर्शिका देखें।',
     troubleshooting: [
       { title: 'आवेदन लंबे समय से लंबित है', body: 'पटवारी / कानूनगो से पूछें कि प्रविष्टि, सत्यापन, नोटिस या आदेश में से कौन-सा चरण बाकी है। अनुरोध नंबर और रसीद साथ रखें।' },
       { title: 'आपत्ति दर्ज हुई है', body: 'आपत्ति की प्रति, नोटिस, सुनवाई की तारीख और जमा किए गए दस्तावेज़ लें। सुनवाई में अपना पक्ष और प्रमाण प्रस्तुत करें।' },
