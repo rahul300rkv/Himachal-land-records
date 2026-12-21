@@ -242,11 +242,11 @@ export default async function BottomFunnelPage({ params }: Props) {
         </section>
         <section className="container max-w-6xl py-4 sm:py-6">
           <div className="grid gap-5 lg:grid-cols-2">
-            <div className="rounded-3xl border border-amber-300/50 bg-amber-50/80 p-7 dark:border-amber-400/20 dark:bg-amber-950/20 sm:p-8">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-amber-800 dark:text-amber-200"><FileText className="h-4 w-4" />{hi ? 'जारी प्रति और शुल्क' : 'ISSUED COPY & FEES'}</div>
-              <h2 className="mt-3 text-2xl font-semibold text-slate-900 dark:text-white">{copy.feesTitle}</h2>
-              <p className="mt-4 text-sm leading-7 text-slate-700 dark:text-slate-200">{copy.feesBody}</p>
-              <a href="https://rajpatrahimachal.nic.in/OPENFILE1.aspx?ID=124%2FGAZETTE%2F2025-09%2F09%2F2025+&etype=SPECIAL" target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-amber-900 underline underline-offset-4 dark:text-amber-200">{hi ? 'राजपत्र अधिसूचना देखें' : 'Read the Gazette notification'}<ArrowRight className="h-4 w-4" /></a>
+            <div className="rounded-3xl border border-amber-800/40 bg-amber-950 p-7 text-white sm:p-8">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-amber-200"><FileText className="h-4 w-4" />{hi ? 'जारी प्रति और शुल्क' : 'ISSUED COPY & FEES'}</div>
+              <h2 className="mt-3 text-2xl font-semibold text-white">{copy.feesTitle}</h2>
+              <p className="mt-4 text-sm leading-7 text-amber-50">{copy.feesBody}</p>
+              <a href="https://rajpatrahimachal.nic.in/OPENFILE1.aspx?ID=124%2FGAZETTE%2F2025-09%2F09%2F2025+&etype=SPECIAL" target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-amber-200 underline underline-offset-4 hover:text-white">{hi ? 'राजपत्र अधिसूचना देखें' : 'Read the Gazette notification'}<ArrowRight className="h-4 w-4" /></a>
             </div>
             <div className="rounded-3xl border border-border bg-card p-7 sm:p-8">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-leaf"><ShieldCheck className="h-4 w-4" />{hi ? 'उपलब्धता और सीमाएँ' : 'AVAILABILITY & LIMITATIONS'}</div>
