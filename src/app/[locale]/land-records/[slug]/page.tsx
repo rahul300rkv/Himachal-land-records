@@ -302,7 +302,6 @@ export default async function BottomFunnelPage({ params }: Props) {
         className="mb-8"
         trail={[
           { name: ui.home, href: '/' },
-          { name: ui.tools, href: '/tools' },
           { name: page.h1, href: `/land-records/${slug}` },
         ]}
       />
