@@ -873,3 +873,111 @@
 #main:has(> article[data-page="map"]) {
   flex: 0 0 auto;
 }
+
+
+/* Jamabandi landing page: explicit foreground/background pairs.
+   Keep text contrast independent of inherited theme and global heading rules. */
+.jamabandi-landing {
+  color: #2a102d;
+  background: #fffefa;
+}
+.jamabandi-landing .jl-hero,
+.jamabandi-landing .jl-decision > div > div:first-child,
+.jamabandi-landing .jl-closing > div {
+  color: #ffffff;
+  background-color: #2a102d;
+}
+.jamabandi-landing .jl-hero h1,
+.jamabandi-landing .jl-hero h2,
+.jamabandi-landing .jl-hero h3,
+.jamabandi-landing .jl-hero p,
+.jamabandi-landing .jl-hero nav,
+.jamabandi-landing .jl-hero a,
+.jamabandi-landing .jl-hero span {
+  color: #ffffff;
+}
+.jamabandi-landing .jl-hero a:first-of-type {
+  color: #2a102d;
+  background: #ffffff;
+}
+.jamabandi-landing .jl-hero a:nth-of-type(2) {
+  color: #ffffff;
+}
+.jamabandi-landing .jl-content {
+  color: #2a102d;
+  background: #fffefa;
+}
+.jamabandi-landing .jl-content h2,
+.jamabandi-landing .jl-content h3,
+.jamabandi-landing .jl-process h2,
+.jamabandi-landing .jl-process h3,
+.jamabandi-landing .jl-faq h2,
+.jamabandi-landing .jl-faq summary {
+  color: #2a102d;
+}
+.jamabandi-landing .jl-content p,
+.jamabandi-landing .jl-process p,
+.jamabandi-landing .jl-faq p {
+  color: #514653;
+}
+.jamabandi-landing .jl-content .text-leaf,
+.jamabandi-landing .jl-process .text-leaf {
+  color: #76500d;
+}
+.jamabandi-landing .jl-content .bg-card,
+.jamabandi-landing .jl-process .bg-card,
+.jamabandi-landing .jl-faq > div {
+  color: #2a102d;
+  background-color: #ffffff;
+}
+.jamabandi-landing .jl-process {
+  color: #2a102d;
+  background: #f2f0eb;
+}
+.jamabandi-landing .jl-process .text-muted-foreground,
+.jamabandi-landing .jl-faq .text-muted-foreground {
+  color: #514653;
+}
+.jamabandi-landing .jl-decision {
+  color: #2a102d;
+  background: #fffefa;
+}
+.jamabandi-landing .jl-decision > div > div:first-child h2,
+.jamabandi-landing .jl-decision > div > div:first-child p,
+.jamabandi-landing .jl-decision > div > div:first-child span,
+.jamabandi-landing .jl-decision > div > div:first-child a {
+  color: #ffffff;
+}
+.jamabandi-landing .jl-decision > div > div:first-child a:last-child {
+  color: #2a102d;
+  background: #ffffff;
+}
+.jamabandi-landing .jl-decision > div > div:last-child {
+  color: #2a102d;
+  background: #fff5df;
+}
+.jamabandi-landing .jl-decision > div > div:last-child h2,
+.jamabandi-landing .jl-decision > div > div:last-child p,
+.jamabandi-landing .jl-decision > div > div:last-child li {
+  color: #382a35;
+}
+.jamabandi-landing .jl-faq {
+  color: #2a102d;
+  background: #fffefa;
+}
+.jamabandi-landing .jl-faq summary {
+  color: #2a102d;
+}
+.jamabandi-landing .jl-closing > div {
+  color: #ffffff;
+  background: #2a102d;
+}
+.jamabandi-landing .jl-closing h2,
+.jamabandi-landing .jl-closing p,
+.jamabandi-landing .jl-closing a {
+  color: #ffffff;
+}
+.jamabandi-landing .jl-closing a {
+  color: #2a102d;
+  background: #ffffff;
+}
