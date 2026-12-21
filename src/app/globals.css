@@ -892,15 +892,14 @@
 .jamabandi-landing .jl-hero h3,
 .jamabandi-landing .jl-hero p,
 .jamabandi-landing .jl-hero nav,
-.jamabandi-landing .jl-hero a,
-.jamabandi-landing .jl-hero span {
+.jamabandi-landing .jl-hero a {
   color: #ffffff;
 }
-.jamabandi-landing .jl-hero a:first-of-type {
+.jamabandi-landing .jl-hero a.bg-white {
   color: #2a102d;
   background: #ffffff;
 }
-.jamabandi-landing .jl-hero a:nth-of-type(2) {
+.jamabandi-landing .jl-hero a[class*="border-white/25"] {
   color: #ffffff;
 }
 .jamabandi-landing .jl-content {
