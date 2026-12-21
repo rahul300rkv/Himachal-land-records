@@ -94,7 +94,7 @@ export default async function BottomFunnelPage({ params }: Props) {
         ['क्या ऑनलाइन जमाबंदी दृश्य प्रमाणित नकल है?', 'साधारण public view को अपने आप जारी या प्रमाणित प्रति न मानें। जहाँ आधिकारिक काम के लिए प्रति चाहिए, संबंधित HimSeva/लोकमित्र केंद्र प्रक्रिया से प्राप्त करें।'],
         ['गाँव या रिकॉर्ड वर्ष ऑनलाइन न मिले तो क्या करें?', 'कुछ गाँव settlement operations, अधूरी digitisation या data import में देरी के कारण उपलब्ध नहीं हो सकते। संबंधित पटवारी या तहसील राजस्व कार्यालय से वर्तमान रिकॉर्ड की पुष्टि करें।']
       ],
-      relatedTitle: 'आगे की जाँच',
+      relatedTitle: 'संबंधित गाइड और टूल',
       related: [
         ['जमाबंदी पढ़ने की चित्रयुक्त गाइड', '/blog/how-to-read-jamabandi-khewat-khatauni-khasra'],
         ['इंतकाल और mutation समझें', '/land-records/himachal-mutation-intkal-status'],
@@ -133,7 +133,7 @@ export default async function BottomFunnelPage({ params }: Props) {
         ['Is an online Jamabandi view a certified Nakal?', 'Do not automatically treat an ordinary public view as an issued or certified copy. Where an official copy is required, obtain it through the relevant HimSeva or Lok Mitra Kendra process.'],
         ['What if my village or record year is unavailable online?', 'Some villages may be missing because settlement operations, digitisation or data import are incomplete. Confirm the current record with the local Patwari or Tehsil Revenue Office.']
       ],
-      relatedTitle: 'Continue your checks',
+      relatedTitle: 'Related guides and tools',
       related: [
         ['Illustrated guide to reading a Jamabandi', '/blog/how-to-read-jamabandi-khewat-khatauni-khasra'],
         ['Understand mutation and Intkal', '/land-records/himachal-mutation-intkal-status'],
@@ -211,7 +211,6 @@ export default async function BottomFunnelPage({ params }: Props) {
                 <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-leaf"><Landmark className="h-4 w-4" />{hi ? 'आधिकारिक पोर्टल' : 'OFFICIAL PORTAL'}</p>
                 <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">{copy.lookupTitle}</h2>
                 <p className="mt-3 text-sm leading-7 text-muted-foreground sm:text-base">{copy.lookupBody}</p>
-                <p className="mt-3 text-xs text-muted-foreground">{hi ? 'आप सरकारी पोर्टल पर जाएँगे।' : 'You will continue on the government portal.'}</p>
               </div>
               <a href="https://himbhoomilmk.nic.in/viewlandrecords.aspx" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-primary px-6 py-3 text-sm font-bold text-primary-foreground shadow-sm transition hover:opacity-90">{hi ? 'आधिकारिक HimBhoomi खोलें' : 'Open official HimBhoomi'}<ArrowRight className="h-4 w-4" /></a>
             </div>
@@ -266,7 +265,6 @@ export default async function BottomFunnelPage({ params }: Props) {
         <section className="container max-w-6xl py-14 sm:py-16">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div><p className="text-xs font-bold uppercase tracking-[0.18em] text-leaf">{hi ? 'सहायता' : 'HELP & CLARITY'}</p><h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">{copy.faqTitle}</h2></div>
-            <p className="text-sm text-muted-foreground">{hi ? 'उत्तर देखने के लिए प्रश्न चुनें' : 'Select a question to see the answer'}</p>
           </div>
           <div className="mt-7 divide-y divide-border overflow-hidden rounded-3xl border border-border bg-card">{copy.faqs.map(([question, answer]) => <details key={question} className="group px-5 sm:px-7"><summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-semibold marker:content-none [&::-webkit-details-marker]:hidden"><span>{question}</span><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground transition group-open:rotate-180"><ChevronDown className="h-4 w-4" /></span></summary><p className="max-w-4xl pb-5 pr-10 text-sm leading-7 text-muted-foreground">{answer}</p></details>)}</div>
         </section>
@@ -274,7 +272,6 @@ export default async function BottomFunnelPage({ params }: Props) {
           <div className="border-t border-border pt-8">
             <div className="flex flex-wrap items-baseline justify-between gap-3">
               <h2 className="text-lg font-semibold sm:text-xl">{copy.relatedTitle}</h2>
-              <p className="text-xs text-muted-foreground">{hi ? 'संबंधित गाइड और टूल' : 'Related guides and tools'}</p>
             </div>
             <nav aria-label={hi ? 'संबंधित पेज' : 'Related pages'} className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
               {copy.related.map(([label, href]) => <Link key={href} href={`/${locale}${href}`} className="group flex min-h-14 items-center justify-between gap-3 rounded-xl border border-border/80 bg-card px-4 py-3 text-sm font-medium transition hover:border-primary/40 hover:bg-muted/40"><span className="leading-5">{label}</span><ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground transition group-hover:translate-x-1 group-hover:text-primary" /></Link>)}
