@@ -1089,3 +1089,18 @@
 .jamabandi-landing .jl-process {
   background: #f1f2ed;
 }
+
+
+/* CTA contrast safeguard: every plum-filled action uses white text. */
+.jamabandi-landing .jl-hero a.bg-white,
+.jamabandi-landing .jl-decision > div > div:first-child a:last-child,
+.jamabandi-landing .jl-closing a {
+  color: #ffffff !important;
+  background-color: #56345b !important;
+  border-color: #56345b !important;
+}
+.jamabandi-landing .jl-hero a.bg-white *,
+.jamabandi-landing .jl-decision > div > div:first-child a:last-child *,
+.jamabandi-landing .jl-closing a * {
+  color: #ffffff !important;
+}
