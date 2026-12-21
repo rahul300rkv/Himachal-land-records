@@ -211,6 +211,162 @@ export default async function BottomFunnelPage({ params }: Props) {
           </div>
         </section>
 
+        <section className="jl-definition container max-w-6xl py-14 sm:py-16" aria-labelledby="jl-what-is-jamabandi">
+          <div className="max-w-3xl">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-leaf">{hi ? 'मूल जानकारी' : 'THE BASICS'}</p>
+            <h2 id="jl-what-is-jamabandi" className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">{hi ? 'हिमाचल प्रदेश में जमाबंदी क्या है?' : 'What is Jamabandi in Himachal Pradesh?'}</h2>
+            <p className="mt-4 leading-8 text-muted-foreground">{hi
+              ? 'जमाबंदी भूमि का रिकॉर्ड ऑफ राइट्स (Record of Rights / RoR) है। इसमें राजस्व गाँव के खातों, दर्ज मालिकों, काश्तकार या कब्जाधारक, खसरा नंबर, क्षेत्रफल, भूमि की किस्म और टिप्पणियों का विवरण होता है। हिमाचल प्रदेश में राजस्व विभाग और उसके स्थानीय राजस्व अधिकारी इन अभिलेखों को तैयार और अद्यतन करते हैं। जमाबंदी किसी विशेष रिकॉर्ड वर्ष की स्थिति दिखाती है; बाद के बदलाव इंतकाल या अन्य आदेशों में दर्ज हो सकते हैं।'
+              : 'Jamabandi is the Record of Rights (RoR) for a revenue estate. It records holding and ownership details alongside entries such as cultivators or occupants, field numbers, area, land classification and remarks. In Himachal Pradesh, these records are maintained through the Revenue Department and its local revenue administration. A Jamabandi represents the record for a stated period; later changes may appear through mutation entries or other orders.'}</p>
+            <p className="mt-4 leading-8 text-muted-foreground">{hi
+              ? 'इसे शजरा नस्ब से अलग समझें: शजरा नस्ब वंशावली या पारिवारिक उत्तराधिकार संबंध दिखाता है, जबकि जमाबंदी राजस्व खाते और भूमि प्रविष्टियाँ दिखाती है। खरीदार रिकॉर्ड और हिस्से समझने के लिए, वारिस उत्तराधिकार की कड़ी जाँचने के लिए और किसान भूमि की किस्म तथा खेती/कब्जे से जुड़ी प्रविष्टियाँ देखने के लिए इसका उपयोग करते हैं।'
+              : 'Do not confuse it with Shajra Nasb: Shajra Nasb is a genealogy or lineage record, while Jamabandi records revenue holdings and land entries. Buyers use it to examine recorded interests and shares, heirs use it alongside succession documents, and farmers may need it to understand land classification and cultivation-related entries.'}</p>
+          </div>
+        </section>
+
+        <section className="jl-official border-y border-border bg-muted/35 py-14 sm:py-16" aria-labelledby="jl-how-to-check">
+          <div className="container max-w-6xl">
+            <div className="max-w-3xl">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-leaf">{hi ? 'सरकारी रिकॉर्ड खोजें' : 'OFFICIAL RECORD LOOKUP'}</p>
+              <h2 id="jl-how-to-check" className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">{hi ? 'हिमाचल में जमाबंदी ऑनलाइन कैसे देखें' : 'How to check Jamabandi online in Himachal Pradesh'}</h2>
+              <p className="mt-4 leading-7 text-muted-foreground">{hi
+                ? 'HimBhoomi का सार्वजनिक इंटरफ़ेस उपलब्ध राजस्व रिकॉर्ड देखने और पहले किए गए अनुरोध की स्थिति/कॉपी पाने की सुविधा देता है। उपलब्ध गाँव और वर्ष अलग-अलग हो सकते हैं।'
+                : 'The public HimBhoomi interface lets visitors view available revenue records and retrieve or check a previous request using its receipt number. Village and year availability can vary.'}</p>
+              <a href="https://himbhoomilmk.nic.in/viewlandrecords.aspx" target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:opacity-90">
+                {hi ? 'आधिकारिक HimBhoomi पोर्टल खोलें' : 'Open the official HimBhoomi portal'} <ArrowRight className="h-4 w-4" />
+              </a>
+            </div>
+            <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {(hi ? [
+                ['जिला और तहसील चुनें', 'अपने रिकॉर्ड का जिला और संबंधित तहसील/उप-तहसील चुनें।'],
+                ['राजस्व गाँव और वर्ष चुनें', 'गाँव (हदबस्त नंबर सहित, जहाँ दिखे) और उपलब्ध जमाबंदी वर्ष चुनें।'],
+                ['खोज विकल्प भरें', 'पोर्टल पर उपलब्ध खाता/खसरा या नाम-आधारित विकल्प का उपयोग करें और CAPTCHA पूरा करें।'],
+                ['रिकॉर्ड देखें और सुरक्षित रखें', 'नकल पढ़ें। उपलब्ध विकल्पों के अनुसार प्रिंट/सेव करें और अनुरोध की रसीद संख्या संभालें।'],
+              ] : [
+                ['Choose district and tehsil', 'Select the district and the relevant tehsil or sub-tehsil for the record.'],
+                ['Choose village and year', 'Select the revenue village (including Hadbast number where shown) and an available Jamabandi year.'],
+                ['Enter the lookup details', 'Use the account/parcel or name-based option actually displayed, then complete the portal CAPTCHA.'],
+                ['View and keep the record', 'Review the Nakal. Use the available print/save option and keep the receipt number for a previous request.'],
+              ]).map(([title, body], i) => (
+                <li key={title} className="rounded-2xl border border-border bg-card p-5">
+                  <span className="text-sm font-bold text-primary">0{i + 1}</span>
+                  <h3 className="mt-3 text-lg font-semibold">{title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-muted-foreground">{body}</p>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-5 max-w-4xl text-sm leading-7 text-muted-foreground">{hi
+              ? 'ध्यान दें: सार्वजनिक फॉर्म में जिला, तहसील, गाँव और जमाबंदी वर्ष के चयन दिखते हैं; नकल के शीर्ष भाग में कानूनगो वृत और पटवार वृत जैसी जानकारी भी आ सकती है। इन्हें अलग-अलग अनिवार्य dropdown न मानें। नाम से खोज का विकल्प और उसका दायरा चुने गए रिकॉर्ड/फॉर्म पर निर्भर है—यह पूरे राज्य में किसी व्यक्ति की सभी जमीन खोजने की गारंटी नहीं है।'
+              : 'Important: the public form shows district, tehsil, village and Jamabandi-year selectors; the resulting Nakal header may also display Kanungo and Patwar circles. Do not assume those circles are separate mandatory dropdowns. Name-based lookup depends on the form and record option selected; it is not a guaranteed statewide search for every parcel owned by a person.'}</p>
+          </div>
+        </section>
+
+        <section className="jl-record-fields container max-w-6xl py-14 sm:py-16" aria-labelledby="jl-fields-title">
+          <div className="max-w-3xl">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-leaf">{hi ? 'नकल को पढ़ें' : 'READ THE NAKAL'}</p>
+            <h2 id="jl-fields-title" className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">{hi ? 'हिमाचल जमाबंदी में कौन-सी जानकारी होती है?' : 'What information appears in a Himachal Jamabandi?'}</h2>
+            <p className="mt-4 leading-7 text-muted-foreground">{hi
+              ? 'प्रविष्टियों के नाम और क्रम रिकॉर्ड के वर्ष तथा प्रारूप के अनुसार बदल सकते हैं। अपने दस्तावेज़ पर छपे वास्तविक heading को प्राथमिकता दें।'
+              : 'Column labels and their order can vary by record year and format. Always follow the headings printed on the copy you are reading.'}</p>
+          </div>
+          <div className="mt-7 overflow-x-auto rounded-2xl border border-border bg-card">
+            <table className="w-full min-w-[620px] text-left text-sm">
+              <thead className="bg-muted/60"><tr><th className="px-4 py-3 font-semibold">{hi ? 'फ़ील्ड' : 'Record field'}</th><th className="px-4 py-3 font-semibold">{hi ? 'क्या देखें' : 'What to examine'}</th></tr></thead>
+              <tbody className="divide-y divide-border">
+                {(hi ? [
+                  ['मालिक और सह-मालिक', 'दर्ज नाम, पहचान विवरण और संबंधित हिस्से।'],
+                  ['खाता / खेवट और खतौनी', 'खाते तथा काश्तकार/कब्जाधारक से जुड़े identifiers; पुराने और नए प्रारूप में labels अलग हो सकते हैं।'],
+                  ['खसरा नंबर', 'प्रत्येक खेत/पार्सल का पूरा नंबर, उप-विभाजन सहित।'],
+                  ['क्षेत्रफल और भूमि की किस्म', 'दर्ज क्षेत्रफल, इकाई और भूमि वर्गीकरण।'],
+                  ['काश्तकार, कब्जा और सिंचाई', 'जहाँ दर्ज हों, खेती/कब्जे और सिंचाई से जुड़े विवरण।'],
+                  ['इंतकाल और टिप्पणी/कैफियत', 'बिक्री, विरासत, बंधक या अन्य बदलावों के संदर्भ; संबंधित आदेश अलग से देखें।'],
+                  ['वर्ष और राजस्व स्थान', 'जिला, तहसील, गाँव, हदबस्त नंबर और जमाबंदी वर्ष।'],
+                ] : [
+                  ['Owner and co-owner entries', 'Recorded names, identifying details and the shares attributed to them.'],
+                  ['Khata / Khewat and Khatauni', 'Holding-account and cultivator/tenant-related identifiers; labels can differ between older and newer formats.'],
+                  ['Khasra number', 'The complete field or parcel number, including any subdivision.'],
+                  ['Area and land classification', 'Recorded area, its unit and the land category shown in the entry.'],
+                  ['Cultivator, possession and irrigation', 'Cultivation/occupancy and irrigation details where those columns are present.'],
+                  ['Mutation and remarks/Kaifiyat', 'References to sale, inheritance, mortgage or other changes; obtain the underlying order separately.'],
+                  ['Year and revenue location', 'District, tehsil, village, Hadbast number and Jamabandi year.'],
+                ]).map(([field, meaning]) => <tr key={field}><th scope="row" className="px-4 py-3 align-top font-semibold">{field}</th><td className="px-4 py-3 leading-6 text-muted-foreground">{meaning}</td></tr>)}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section className="jl-copy-validity border-y border-border bg-muted/35 py-14 sm:py-16" aria-labelledby="jl-copy-title">
+          <div className="container max-w-6xl grid gap-8 lg:grid-cols-2">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-leaf">{hi ? 'प्रति प्राप्त करें' : 'OBTAIN AN ISSUED COPY'}</p>
+              <h2 id="jl-copy-title" className="mt-3 text-3xl font-semibold tracking-tight">{hi ? 'जमाबंदी नकल की फीस और प्रक्रिया' : 'Jamabandi copy fees and process'}</h2>
+              <p className="mt-4 leading-7 text-muted-foreground">{hi
+                ? '5 सितंबर 2025 की राजस्व विभाग अधिसूचना के अनुसार e-District पोर्टल से updated Jamabandi की प्रति के लिए ₹50 प्रति आवेदन सेवा शुल्क है; एक आवेदन एक Khata तक सीमित है। सीधे Lok Mitra Kendra से प्राप्त प्रति के लिए सेवा शुल्क ₹20 प्रति पृष्ठ है। आवेदन करने से पहले वर्तमान शुल्क और उपलब्धता आधिकारिक सेवा पर जाँचें।'
+                : 'Under the Revenue Department notification dated 5 September 2025, the service charge for an updated Jamabandi copy through the e-District portal is ₹50 per application, limited to one Khata per application. A copy obtained directly from a Lok Mitra Kendra carries a service charge of ₹20 per page. Confirm current availability and charges with the official service before applying.'}</p>
+              <p className="mt-3 leading-7 text-muted-foreground">{hi
+                ? 'ऑनलाइन रिकॉर्ड देखना और जारी की गई प्रति के लिए आवेदन करना अलग प्रक्रियाएँ हैं। सभी आवेदनों के लिए एक समान processing time प्रकाशित नहीं है; यदि रसीद संख्या दी गई है, तो HimBhoomi पर उसी से अनुरोध/कॉपी की स्थिति देखें।'
+                : 'Viewing an online record and applying for an issued copy are different processes. A single processing-time promise is not published for every request. If the service gives you a receipt number, use it on HimBhoomi to retrieve or check the status of that request where supported.'}</p>
+            </div>
+            <div className="rounded-2xl border border-amber-400/30 bg-amber-50/70 p-6 dark:bg-amber-950/15">
+              <h2 className="text-2xl font-semibold">{hi ? 'क्या ऑनलाइन जमाबंदी कानूनी रूप से मान्य है?' : 'Is an online Jamabandi copy legally valid?'}</h2>
+              <p className="mt-4 text-sm leading-7 text-muted-foreground">{hi
+                ? 'साधारण सार्वजनिक रिकॉर्ड-view को अपने आप प्रमाणित प्रति न मानें। 5 सितंबर 2025 की अधिसूचना e-District से प्राप्त updated Jamabandi प्रतियों को सभी प्रयोजनों के लिए कानूनी रूप से मान्य बताती है। HimBhoomi का LMK सिस्टम Section 45 के तहत LMK द्वारा जारी प्रति को तब तक सही मानने की presumption बताता है जब तक विपरीत सिद्ध न हो या नया entry कानूनन न आ जाए।'
+                : 'Do not treat an ordinary public record view as automatically equivalent to an issued copy. The 5 September 2025 notification states that updated Jamabandi copies obtained through e-District are legally valid for all purposes. HimBhoomi also states the Section 45 presumption for a Jamabandi copy issued through an LMK, until the contrary is proved or a new entry is lawfully substituted.'}</p>
+              <p className="mt-3 text-sm leading-7 text-muted-foreground">{hi
+                ? 'संपत्ति पंजीकरण या भुगतान से पहले नवीनतम प्रति, mutation orders और संबंधित दस्तावेज़ों की जाँच करें। जमाबंदी अकेले हर title dispute, बंधक या मुकदमे का अंतिम उत्तर नहीं देती।'
+                : 'Before registration or payment, check the latest issued copy, mutation orders and related documents. A Jamabandi alone does not conclusively resolve every title dispute, mortgage or court matter.'}</p>
+            </div>
+          </div>
+        </section>
+
+        <section className="jl-comparison container max-w-6xl py-14 sm:py-16" aria-labelledby="jl-comparison-title">
+          <h2 id="jl-comparison-title" className="text-3xl font-semibold tracking-tight sm:text-4xl">{hi ? 'जमाबंदी और अन्य हिमाचल भूमि रिकॉर्ड में अंतर' : 'Jamabandi vs other Himachal land records'}</h2>
+          <div className="mt-6 overflow-x-auto rounded-2xl border border-border bg-card">
+            <table className="w-full min-w-[620px] text-left text-sm">
+              <thead className="bg-muted/60"><tr><th className="px-4 py-3 font-semibold">{hi ? 'रिकॉर्ड' : 'Record'}</th><th className="px-4 py-3 font-semibold">{hi ? 'क्या दिखाता है' : 'What it shows'}</th><th className="px-4 py-3 font-semibold">{hi ? 'सामान्य उपयोग' : 'Typical use'}</th></tr></thead>
+              <tbody className="divide-y divide-border">
+                {(hi ? [
+                  ['जमाबंदी', 'राजस्व अधिकार, खाते, मालिक, हिस्से और भूमि प्रविष्टियाँ', 'दर्ज अधिकारों और भूमि विवरण की समीक्षा'],
+                  ['शजरा नस्ब', 'वंशावली/परिवार की lineage और उत्तराधिकार संबंध', 'विरासत की कड़ी को समझना'],
+                  ['खसरा गिरदावरी', 'मौसमी निरीक्षण में फसल/खेती और कब्जे से जुड़े विवरण', 'कृषि और मौजूदा खेती की प्रविष्टियाँ देखना'],
+                  ['इंतकाल रजिस्टर', 'बिक्री, विरासत या अन्य बदलाव के लिए mutation प्रक्रिया/आदेश', 'रिकॉर्ड में बदलाव का कारण और स्थिति ढूँढना'],
+                ] : [
+                  ['Jamabandi', 'Revenue rights, holdings, owners, shares and land entries', 'Reviewing recorded interests and land particulars'],
+                  ['Shajra Nasb', 'Genealogy/lineage and family succession relationships', 'Understanding the recorded family or succession chain'],
+                  ['Khasra Girdawari', 'Seasonal inspection entries about crops/cultivation and possession', 'Checking agricultural and cultivation-related entries'],
+                  ['Mutation register', 'The process/order recording sale, inheritance or another change', 'Tracing why and how a revenue entry changed'],
+                ]).map(([record, shows, use]) => <tr key={record}><th scope="row" className="px-4 py-3 align-top font-semibold">{record}</th><td className="px-4 py-3 leading-6 text-muted-foreground">{shows}</td><td className="px-4 py-3 leading-6 text-muted-foreground">{use}</td></tr>)}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section className="jl-troubleshooting border-y border-border bg-muted/35 py-14 sm:py-16" aria-labelledby="jl-troubleshooting-title">
+          <div className="container max-w-6xl">
+            <h2 id="jl-troubleshooting-title" className="text-3xl font-semibold tracking-tight sm:text-4xl">{hi ? 'जमाबंदी खोजते समय आम समस्याएँ' : 'Common problems when checking Jamabandi'}</h2>
+            <div className="mt-7 grid gap-4 md:grid-cols-2">
+              {(hi ? [
+                ['गाँव सूची में नहीं है', 'जिला और तहसील दोबारा जाँचें; पुराने रिकॉर्ड पर दिया गाँव का नाम/हदबस्त नंबर देखें। कुछ गाँव settlement operations या अधूरी digitisation के कारण उपलब्ध नहीं हो सकते।'],
+                ['नाम से परिणाम नहीं मिलता', 'नाम की हिंदी वर्तनी और पिता/पति विवरण जाँचें। नाम-आधारित विकल्प का दायरा चुने गए record type तक सीमित हो सकता है; इसे statewide ownership search न मानें।'],
+                ['CAPTCHA या session error', 'नया CAPTCHA लें, पेज refresh करके फिर कोशिश करें और session समाप्त होने पर चयन दोबारा करें। CAPTCHA को bypass करने का प्रयास न करें।'],
+                ['चुने वर्ष का रिकॉर्ड नहीं मिलता', 'गाँव के लिए उपलब्ध अन्य वर्ष देखें और latest data/import date की पुष्टि करें। पुराना रिकॉर्ड वर्तमान बदलाव नहीं दिखा सकता।'],
+                ['ऑनलाइन और कागज़ी रिकॉर्ड अलग हैं', 'दोनों के गाँव, वर्ष, खाता और खसरा identifiers मिलाएँ; नवीनतम certified copy और संबंधित mutation order के लिए पटवारी/तहसील से संपर्क करें।'],
+                ['पोर्टल या PDF नहीं खुलती', 'बाद में पुनः प्रयास करें, दूसरा browser/PDF viewer आज़माएँ और receipt number सुरक्षित रखें। जारी प्रति/स्थिति के लिए LMK या संबंधित तहसील से पूछें।'],
+              ] : [
+                ['Village is missing from the list', 'Recheck the district and tehsil, then compare the village spelling and Hadbast number on an older record. Some villages may be unavailable during settlement operations or while digitisation is incomplete.'],
+                ['Name search returns no result', 'Check the Hindi spelling and parent/spouse details. A name field may be limited to the selected record type; it is not a statewide ownership search.'],
+                ['CAPTCHA or session error', 'Request a fresh CAPTCHA, refresh and try again; if the session has expired, repeat the selections. Do not attempt to bypass the official CAPTCHA.'],
+                ['The selected year has no record', 'Check other years offered for that village and confirm the latest data/import date. An older record may not reflect later changes.'],
+                ['Online and paper records differ', 'Compare the village, year, Khata and Khasra identifiers first. Ask the Patwari or Tehsil Revenue Office for the latest issued copy and the relevant mutation order.'],
+                ['Portal or PDF will not load', 'Try again later, use another browser/PDF viewer and retain the receipt number. Contact the LMK or relevant Tehsil office about an issued copy or request status.'],
+              ]).map(([title, body]) => <article key={title} className="rounded-2xl border border-border bg-card p-5"><h3 className="font-semibold">{title}</h3><p className="mt-2 text-sm leading-6 text-muted-foreground">{body}</p></article>)}
+            </div>
+            <p className="mt-5 text-sm leading-7 text-muted-foreground">{hi
+              ? 'संपर्क के लिए पहले संबंधित गाँव के पटवारी या तहसील/उप-तहसील राजस्व कार्यालय से पूछें। राज्य स्तर पर Directorate of Land Records, Shimla की संपर्क जानकारी राजस्व विभाग की वेबसाइट पर उपलब्ध है।'
+              : 'For help, start with the Patwari for the relevant village or the Tehsil/sub-tehsil Revenue Office. The Revenue Department website also publishes contact details for the Directorate of Land Records in Shimla.'}</p>
+          </div>
+        </section>
+
         <section className="jl-process border-y border-border bg-muted/35">
           <div className="container max-w-6xl py-16 sm:py-20">
             <div className="max-w-2xl">
@@ -265,6 +421,20 @@ export default async function BottomFunnelPage({ params }: Props) {
             <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-primary-foreground/75">{copy.closingBody}</p>
             <Link href={`/${locale}/check`} className="mt-7 inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 font-semibold text-primary shadow-lg transition hover:-translate-y-0.5 hover:bg-white/90">{copy.primary}<ArrowRight className="h-4 w-4" /></Link>
             <p className="mt-5 text-xs leading-6 text-primary-foreground/55">{copy.disclaimer}</p>
+          </div>
+        </section>
+        <section className="jl-sources container max-w-6xl py-10" aria-labelledby="jl-sources-title">
+          <div className="rounded-2xl border border-border bg-card p-6 sm:p-8">
+            <h2 id="jl-sources-title" className="text-2xl font-semibold">{hi ? 'आधिकारिक स्रोत और संपादकीय जानकारी' : 'Official sources and editorial information'}</h2>
+            <ul className="mt-4 flex flex-col gap-3 text-sm font-semibold text-primary sm:flex-row sm:flex-wrap sm:gap-x-7">
+              <li><a href="https://himachal.nic.in/revenue" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{hi ? 'हिमाचल प्रदेश राजस्व विभाग' : 'Himachal Pradesh Revenue Department'} ↗</a></li>
+              <li><a href="https://himbhoomilmk.nic.in/viewlandrecords.aspx" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{hi ? 'HimBhoomi सार्वजनिक रिकॉर्ड पोर्टल' : 'HimBhoomi public record portal'} ↗</a></li>
+              <li><a href="https://rajpatrahimachal.nic.in/OPENFILE1.aspx?ID=124%2FGAZETTE%2F2025-09%2F09%2F2025+&etype=SPECIAL" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{hi ? '5 सितंबर 2025 की राजपत्र अधिसूचना' : 'Gazette notification dated 5 September 2025'} ↗</a></li>
+            </ul>
+            <p className="mt-5 text-sm leading-7 text-muted-foreground">{hi
+              ? 'लेखक: HimLand Check संपादकीय टीम। यह मार्गदर्शिका सार्वजनिक सरकारी स्रोतों और पोर्टल पर उपलब्ध जानकारी के आधार पर तैयार की गई है; इसे किसी अधिवक्ता की कानूनी समीक्षा के रूप में प्रस्तुत नहीं किया जा रहा। अंतिम अपडेट: 21 दिसंबर 2026।'
+              : 'Author: HimLand Check editorial team. This guide is based on publicly available government sources and information displayed on the official portal; it is not presented as a legal review by an advocate. Last updated: 21 December 2026.'}</p>
+            <p className="mt-2 text-xs leading-6 text-muted-foreground">{copy.disclaimer}</p>
           </div>
         </section>
         <JsonLd data={[faq, howTo]} />
