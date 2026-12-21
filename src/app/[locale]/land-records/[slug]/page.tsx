@@ -310,6 +310,10 @@ export default async function BottomFunnelPage({ params }: Props) {
               <p className="mt-3 leading-7 text-muted-foreground">{hi
                 ? 'ऑनलाइन रिकॉर्ड देखना और जारी की गई प्रति के लिए आवेदन करना अलग प्रक्रियाएँ हैं। सभी आवेदनों के लिए एक समान processing time प्रकाशित नहीं है; यदि रसीद संख्या दी गई है, तो HimBhoomi पर उसी से अनुरोध/कॉपी की स्थिति देखें।'
                 : 'Viewing an online record and applying for an issued copy are different processes. A single processing-time promise is not published for every request. If the service gives you a receipt number, use it on HimBhoomi to retrieve or check the status of that request where supported.'}</p>
+              <h3 className="mt-5 font-semibold">{hi ? 'आवेदन से पहले क्या तैयार रखें' : 'What to keep ready before applying'}</h3>
+              <p className="mt-2 text-sm leading-7 text-muted-foreground">{hi
+                ? 'जिला, तहसील, राजस्व गाँव, Khata/Khatauni या Khasra विवरण और पिछली रसीद (यदि हो) तैयार रखें। पहचान-पत्र, आवेदन फॉर्म या प्रतिनिधि के लिए authority letter सेवा और आवेदनकर्ता के अनुसार माँगे जा सकते हैं। सटीक दस्तावेज़ सूची HimSeva सेवा पृष्ठ या नज़दीकी LMK से पुष्टि करें।'
+                : 'Keep the district, tehsil, revenue village, Khata/Khatauni or Khasra details and any previous receipt ready. Identity proof, an application form or an authority letter for a representative may be requested depending on the service and applicant. Confirm the exact document checklist on the HimSeva service page or with the LMK.'}</p>
             </div>
             <div className="rounded-2xl border border-amber-400/30 bg-amber-50/70 p-6 dark:bg-amber-950/15">
               <h2 className="text-2xl font-semibold">{hi ? 'क्या ऑनलाइन जमाबंदी कानूनी रूप से मान्य है?' : 'Is an online Jamabandi copy legally valid?'}</h2>
