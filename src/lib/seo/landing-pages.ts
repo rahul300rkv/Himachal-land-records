@@ -20,18 +20,18 @@ export type LandingPage = {
 export const LANDING_PAGES: LandingPage[] = [
   {
     slug: 'himachal-jamabandi-checker-online',
-    title: 'Check Himachal Jamabandi Online | HimLand Check',
-    description: 'Check a Himachal Pradesh Jamabandi nakal, owners, khasra parcels, mutations and litigation notes before relying on a land record.',
-    h1: 'Check Himachal Pradesh Jamabandi online',
-    answer: 'To check a Himachal Jamabandi, use the official location details to identify the district, tehsil and village, then review the nakal for the khata, khasra, recorded owners, area, land classification, mutation entries and litigation notes. HimLand Check helps organise the record and highlights items that should be verified with the Revenue Department.',
-    audience: 'For buyers, owners, heirs and professionals who already have a Jamabandi PDF or want to locate the correct record.',
+    title: 'Himachal Jamabandi Checker – Check Nakal PDF | HimLand Check',
+    description: 'Understand a Himachal Pradesh Jamabandi PDF. Review recorded owners and shares, Khasra details, mutation remarks and references that need verification.',
+    h1: 'Understand what your Himachal Jamabandi records',
+    answer: 'Have a Himachal Pradesh Jamabandi nakal in PDF format? HimLand Check helps read the document and organise recorded owners and shares, Khasra details, mutation remarks and other fields that can be read from the uploaded record. The report is a reading aid: compare every important detail with the original PDF and latest certified nakal before relying on it.',
+    audience: 'For buyers, owners, heirs and professionals who already have a Jamabandi PDF and want a structured way to review the details recorded in it.',
     localGuide: {
-      title: 'Use the Himachal location hierarchy carefully',
-      body: 'A Jamabandi search is tied to the revenue location, not only to the name of a nearby town. A property described as being in Palampur, Dharamshala or Mandi may be recorded under a particular village and tehsil. Select the district, tehsil or sub-tehsil and village exactly as shown in the official record before comparing a khata or khasra number.',
+      title: 'Match the PDF to the correct revenue location',
+      body: 'The location printed on the Jamabandi is part of the record identity. A property described as being in Palampur, Dharamshala or Mandi may be recorded under a particular revenue village and tehsil. Match the district, tehsil or sub-tehsil, village and record year before comparing a khata or khasra number.',
       checks: ['District and tehsil match the nakal', 'Revenue village is not confused with a nearby town or colony', 'Khata, khasra and record year are copied exactly', 'Differences are confirmed with the Patwari or Tehsil office'],
     },
-    steps: ['Locate the record using the official district, tehsil and village sequence.', 'Upload the Jamabandi PDF to read its record fields and mutation remarks.', 'Compare the extracted owner and khasra information with the certified nakal before acting.'],
-    checks: ['Recorded owner groups and shares', 'Khasra number, area and land classification', 'Inheritance, sale, mortgage and other mutation remarks', 'Pending litigation references and Section 118 questions'],
+    steps: ['Obtain the correct Jamabandi nakal PDF for the district, tehsil and revenue village.', 'Upload the PDF to review the readable record fields and mutation remarks.', 'Compare the extracted details with the original PDF and latest certified nakal before acting.'],
+    checks: ['Recorded owner groups and shares', 'Khasra numbers and recorded area', 'Readable sale, inheritance, mortgage and other mutation remarks', 'Case references or possible charges appearing in the uploaded record'],
     cta: { label: 'Check a Jamabandi', href: '/check' },
     related: [{ label: 'Search Himachal records', href: '/search' }, { label: 'Verify a plot before purchase', href: '/verify' }, { label: 'Open the BhuNaksha map', href: '/map' }, { label: 'Read the illustrated Jamabandi guide', href: '/blog/how-to-read-jamabandi-khewat-khatauni-khasra' }],
     faq: [
@@ -133,18 +133,18 @@ type HindiCopy = Omit<LandingPage, 'slug'>;
 
 const HI_COPY: Record<string, HindiCopy> = {
   'himachal-jamabandi-checker-online': {
-    title: 'हिमाचल जमाबंदी ऑनलाइन जाँचें | HimLand Check',
-    description: 'हिमाचल प्रदेश की जमाबंदी नकल में मालिक, खसरा, क्षेत्रफल, इंतकाल और मुकदमे से जुड़ी प्रविष्टियाँ जाँचें।',
-    h1: 'हिमाचल प्रदेश की जमाबंदी ऑनलाइन जाँचें',
-    answer: 'हिमाचल की जमाबंदी जाँचने के लिए जिला, तहसील और गाँव की सही जानकारी से रिकॉर्ड पहचानें। इसके बाद खाता, खसरा, दर्ज मालिक, क्षेत्रफल, भूमि की किस्म, इंतकाल और मुकदमे से जुड़ी प्रविष्टियाँ देखें। HimLand Check रिकॉर्ड को व्यवस्थित करने और जाँच योग्य बिंदु पहचानने में सहायता करता है; कानूनी उपयोग के लिए प्रमाणित नकल आवश्यक है।',
-    audience: 'यह उन खरीदारों, मालिकों, वारिसों और पेशेवरों के लिए है जिनके पास जमाबंदी PDF है या जो सही रिकॉर्ड ढूँढना चाहते हैं।',
+    title: 'हिमाचल जमाबंदी PDF चेकर – नकल ऑनलाइन जाँचें | HimLand Check',
+    description: 'हिमाचल प्रदेश की जमाबंदी PDF में दर्ज मालिकों, हिस्सों, खसरा विवरण और इंतकाल टिप्पणियों को व्यवस्थित रूप से समझें।',
+    h1: 'हिमाचल जमाबंदी PDF में दर्ज जानकारी समझें',
+    answer: 'क्या आपके पास हिमाचल प्रदेश की जमाबंदी नकल PDF है? HimLand Check दस्तावेज़ को पढ़कर दर्ज मालिकों और हिस्सों, खसरा विवरण, इंतकाल टिप्पणियों तथा PDF में उपलब्ध अन्य फ़ील्ड को व्यवस्थित रूप से समझने में मदद करता है। रिपोर्ट केवल पढ़ने और समीक्षा की सहायता है; भरोसा करने से पहले हर महत्वपूर्ण विवरण को मूल PDF और नवीनतम प्रमाणित नकल से मिलाएँ।',
+    audience: 'यह उन खरीदारों, मालिकों, वारिसों और पेशेवरों के लिए है जिनके पास जमाबंदी PDF है और जो उसमें दर्ज विवरणों की व्यवस्थित समीक्षा करना चाहते हैं।',
     localGuide: {
       title: 'हिमाचल की location hierarchy सही रखें',
       body: 'जमाबंदी की खोज केवल पास के शहर के नाम पर नहीं, बल्कि राजस्व स्थान पर आधारित होती है। पालमपुर, धर्मशाला या मंडी के पास की संपत्ति किसी विशेष गाँव और तहसील में दर्ज हो सकती है। आधिकारिक रिकॉर्ड में दिए जिला, तहसील या उप-तहसील और गाँव के क्रम से खाता या खसरा मिलाएँ।',
       checks: ['जिला और तहसील नकल से मिलते हैं', 'राजस्व गाँव को पास के शहर या कॉलोनी से अलग पहचानते हैं', 'खाता, खसरा और रिकॉर्ड वर्ष ठीक लिखते हैं', 'अंतर की पुष्टि पटवारी या तहसील कार्यालय से करते हैं'],
     },
-    steps: ['जिला, तहसील और गाँव के क्रम से रिकॉर्ड ढूँढें।', 'जमाबंदी PDF अपलोड करके उसके रिकॉर्ड और इंतकाल की टिप्पणियाँ पढ़ें।', 'कार्रवाई से पहले निकली जानकारी को प्रमाणित नकल से मिलाएँ।'],
-    checks: ['दर्ज मालिकों के समूह और हिस्से', 'खसरा नंबर, क्षेत्रफल और भूमि की किस्म', 'विरासत, बिक्री, बंधक और अन्य इंतकाल टिप्पणियाँ', 'लंबित मुकदमे और धारा 118 से जुड़े प्रश्न'],
+    steps: ['सही जिला, तहसील और राजस्व गाँव की जमाबंदी नकल PDF प्राप्त करें।', 'PDF अपलोड करके पढ़े जा सकने वाले रिकॉर्ड फ़ील्ड और इंतकाल टिप्पणियाँ देखें।', 'कार्रवाई से पहले निकली जानकारी को मूल PDF और नवीनतम प्रमाणित नकल से मिलाएँ।'],
+    checks: ['दर्ज मालिकों के समूह और हिस्से', 'खसरा नंबर और दर्ज क्षेत्रफल', 'बिक्री, विरासत, बंधक और अन्य पढ़ी जा सकने वाली इंतकाल टिप्पणियाँ', 'अपलोड किए गए रिकॉर्ड में मौजूद case references या संभावित charges'],
     cta: { label: 'जमाबंदी जाँचें', href: '/check' },
     related: [{ label: 'हिमाचल रिकॉर्ड खोजें', href: '/search' }, { label: 'प्लॉट का सत्यापन करें', href: '/verify' }, { label: 'भू-नक्शा खोलें', href: '/map' }, { label: 'चित्रों से जमाबंदी पढ़ें', href: '/blog/how-to-read-jamabandi-khewat-khatauni-khasra' }],
     faq: [{ question: 'क्या HimLand Check की रिपोर्ट सरकारी जमाबंदी है?', answer: 'नहीं। यह स्वतंत्र संदर्भ-सहायता है। कानूनी भरोसे के लिए आधिकारिक पोर्टल या पटवारी/तहसील कार्यालय से प्रमाणित नकल लें।' }, { question: 'जमाबंदी में क्या मिलाना चाहिए?', answer: 'मालिकों के नाम और हिस्से, खाता-खसरा नंबर, क्षेत्रफल, भूमि की किस्म, कब्जा, इंतकाल, बंधक और मुकदमे की प्रविष्टियाँ मिलाएँ।' }],
