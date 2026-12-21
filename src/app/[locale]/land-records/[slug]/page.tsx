@@ -50,6 +50,10 @@ export default async function BottomFunnelPage({ params }: Props) {
     step: page.steps.map((step, index) => ({ '@type': 'HowToStep', position: index + 1, name: `Step ${index + 1}`, text: step })),
   };
   const officialSources = [
+    ...(slug === 'himachal-mutation-intkal-status' ? [
+      { label: hi ? 'MEGH ऑनलाइन इंतकाल अनुरोध / स्थिति' : 'MEGH online mutation request / status lookup', url: 'https://ehimbhoomi.nic.in/OMR/frmOnlineMutReq.aspx' },
+      { label: hi ? 'राजस्व अधिकारी प्रक्रिया एवं ग्राम अधिकारी नियम, 2025' : 'Revenue Officers’ Procedure and Village Officers Rules, 2025', url: 'https://rajpatra.hp.gov.in/OPENFILE1.aspx?ID=19%2FGAZETTE%2F2026-27%2F04%2F2026+&etype=SPECIAL' },
+    ] : []),
     { label: hi ? 'हिमाचल राजस्व विभाग' : 'Himachal Pradesh Revenue Department', url: 'https://himachal.nic.in/revenue' },
     { label: hi ? 'ई-हिमभूमि नागरिक रिकॉर्ड' : 'eHimBhoomi citizen land records', url: 'https://himbhoomilmk.nic.in/viewlandrecords.aspx' },
     ...(slug === 'himachal-bhunaksha-khasra-map'
@@ -309,7 +313,9 @@ export default async function BottomFunnelPage({ params }: Props) {
       <header className="max-w-3xl">
         <p className="text-sm font-semibold uppercase tracking-[0.18em] text-leaf">{ui.eyebrow}</p>
         <h1 className="mt-3 text-4xl leading-tight sm:text-5xl">{page.h1}</h1>
+        {page.lastUpdated && <p className="mt-2 text-xs font-medium text-muted-foreground">{page.lastUpdated}</p>}
         <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{page.answer}</p>
+        {slug === 'himachal-mutation-intkal-status' && <a href="https://ehimbhoomi.nic.in/OMR/frmOnlineMutReq.aspx" target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 font-semibold text-primary-foreground shadow-sm transition hover:opacity-90">{hi ? 'आधिकारिक MEGH इंतकाल स्टेटस देखें' : 'Check status on the official MEGH portal'} <span aria-hidden="true">↗</span></a>}
         <div className="mt-7 flex flex-wrap gap-3">
           <Link href={`/${locale}${page.cta.href}`} className="rounded-full bg-primary px-5 py-3 font-semibold text-primary-foreground shadow-sm transition hover:opacity-90">
             {page.cta.label} →
@@ -324,7 +330,7 @@ export default async function BottomFunnelPage({ params }: Props) {
 
       <div className="mt-12 grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
         <section className="rounded-2xl border border-border bg-card p-6 sm:p-8" aria-labelledby="steps">
-          <h2 id="steps" className="text-2xl sm:text-3xl">{ui.steps}</h2>
+          <h2 id="steps" className="text-2xl sm:text-3xl">{slug === 'himachal-mutation-intkal-status' ? (hi ? 'ऑनलाइन इंतकाल स्टेटस कैसे देखें' : 'How to check mutation status online') : ui.steps}</h2>
           <ol className="mt-5 list-decimal space-y-4 pl-5 text-muted-foreground">
             {page.steps.map((step) => <li key={step} className="pl-1 leading-relaxed">{step}</li>)}
           </ol>
@@ -337,6 +343,21 @@ export default async function BottomFunnelPage({ params }: Props) {
         </section>
       </div>
 
+      {page.statusRows?.length ? (
+        <section className="mt-12" aria-labelledby="status-meanings">
+          <h2 id="status-meanings" className="text-2xl sm:text-3xl">{hi ? 'इंतकाल स्थिति का क्या अर्थ हो सकता है?' : 'What each mutation status may mean'}</h2>
+          {page.statusNote && <p className="mt-3 max-w-4xl text-sm leading-7 text-muted-foreground">{page.statusNote}</p>}
+          <div className="mt-5 overflow-x-auto rounded-xl border border-border">
+            <table className="w-full min-w-[600px] border-collapse text-left text-sm">
+              <thead className="bg-muted/60"><tr><th className="px-4 py-3 font-semibold">{hi ? 'स्थिति / चरण' : 'Status / stage'}</th><th className="px-4 py-3 font-semibold">{hi ? 'संभावित अर्थ' : 'Possible meaning'}</th></tr></thead>
+              <tbody>{page.statusRows.map((item) => <tr key={item.label} className="border-t border-border align-top"><th scope="row" className="px-4 py-3 font-semibold">{item.label}</th><td className="px-4 py-3 leading-6 text-muted-foreground">{item.meaning}</td></tr>)}</tbody>
+            </table>
+          </div>
+        </section>
+      ) : null}
+      {page.timeline && <section className="mt-12 rounded-xl border border-border bg-muted/35 p-6"><h2 className="text-2xl font-semibold">{hi ? 'इंतकाल में कितना समय लगता है?' : 'How long does mutation take?'}</h2><p className="mt-3 leading-7 text-muted-foreground">{page.timeline}</p></section>}
+      {page.troubleshooting?.length ? <section className="mt-12"><h2 className="text-2xl sm:text-3xl">{hi ? 'लंबित, अस्वीकृत या अपडेट न हुए इंतकाल में क्या करें' : 'What to do about a pending, rejected or unupdated mutation'}</h2><div className="mt-5 grid gap-3 md:grid-cols-2">{page.troubleshooting.map((item) => <article key={item.title} className="rounded-xl border border-border bg-card p-5"><h3 className="font-semibold">{item.title}</h3><p className="mt-2 text-sm leading-7 text-muted-foreground">{item.body}</p></article>)}</div></section> : null}
+      {page.escalation?.length ? <section className="mt-12 rounded-xl border border-border bg-card p-6"><h2 className="text-2xl font-semibold">{hi ? 'अटका हुआ इंतकाल: किससे संपर्क करें' : 'Whom to contact about a stuck mutation'}</h2><ol className="mt-4 space-y-3">{page.escalation.map((item, index) => <li key={item} className="flex gap-3 text-sm leading-7"><span className="font-semibold text-primary">{index + 1}.</span><span>{item}</span></li>)}</ol></section> : null}
       <section className="mt-12 max-w-3xl" aria-labelledby="for-who">
         <h2 id="for-who" className="text-2xl sm:text-3xl">{ui.audience}</h2>
         <p className="mt-3 leading-relaxed text-muted-foreground">{page.audience}</p>
