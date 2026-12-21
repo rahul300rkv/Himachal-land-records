@@ -256,8 +256,8 @@ export default async function BottomFunnelPage({ params }: Props) {
             </article>
             <article className="flex flex-col justify-between gap-5 rounded-xl border border-border bg-card p-6 sm:p-7">
               <div><p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-leaf"><ShieldCheck className="h-4 w-4" />{hi ? 'उपलब्धता और सीमाएँ' : 'AVAILABILITY & LIMITATIONS'}</p><h2 className="mt-3 text-2xl font-semibold">{copy.troubleTitle}</h2><p className="mt-3 text-sm leading-7 text-muted-foreground">{copy.troubleBody}</p></div>
-              <div className="flex items-start gap-2 rounded-md bg-secondary-container p-4 text-on-secondary-container">
-                <Gavel className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
+              <div className="flex items-start gap-2 rounded-md border border-[#e5d4b3] bg-[#f4ead5] p-4 text-[#654b26]">
+                <Gavel className="mt-0.5 h-5 w-5 shrink-0 text-[#795515]" aria-hidden="true" />
                 <p className="text-sm leading-5">{copy.disclaimer}</p>
               </div>
             </article>
