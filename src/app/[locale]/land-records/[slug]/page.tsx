@@ -141,8 +141,8 @@ export default async function BottomFunnelPage({ params }: Props) {
       { icon: ShieldCheck, title: copy.fields[3][0], body: copy.fields[3][1] },
     ];
     return (
-      <article className="pb-16">
-        <section className="relative overflow-hidden bg-primary text-primary-foreground">
+      <article className="jamabandi-landing pb-16">
+        <section className="jl-hero relative overflow-hidden bg-primary text-primary-foreground">
           <div className="pointer-events-none absolute -right-24 -top-28 h-96 w-96 rounded-full border border-white/10" />
           <div className="pointer-events-none absolute -right-8 -top-12 h-64 w-64 rounded-full border border-white/10" />
           <div className="container relative max-w-6xl py-8 sm:py-12">
@@ -193,7 +193,7 @@ export default async function BottomFunnelPage({ params }: Props) {
           </div>
         </section>
 
-        <section className="container max-w-6xl py-16 sm:py-20">
+        <section className="jl-content container max-w-6xl py-16 sm:py-20">
           <div className="max-w-3xl">
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-leaf">{copy.sectionKicker}</p>
             <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">{copy.sectionTitle}</h2>
@@ -211,7 +211,7 @@ export default async function BottomFunnelPage({ params }: Props) {
           </div>
         </section>
 
-        <section className="border-y border-border bg-muted/35">
+        <section className="jl-process border-y border-border bg-muted/35">
           <div className="container max-w-6xl py-16 sm:py-20">
             <div className="max-w-2xl">
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-leaf">{copy.processKicker}</p>
@@ -231,7 +231,7 @@ export default async function BottomFunnelPage({ params }: Props) {
           </div>
         </section>
 
-        <section className="container max-w-6xl py-16 sm:py-20">
+        <section className="jl-decision container max-w-6xl py-16 sm:py-20">
           <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
             <div className="rounded-3xl bg-primary p-7 text-primary-foreground sm:p-9">
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary-foreground/60">{hi ? 'सही शुरुआत चुनें' : 'Choose the right starting point'}</p>
@@ -252,14 +252,14 @@ export default async function BottomFunnelPage({ params }: Props) {
           </div>
         </section>
 
-        <section className="container max-w-4xl pb-16 sm:pb-20">
+        <section className="jl-faq container max-w-4xl pb-16 sm:pb-20">
           <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">{copy.faqTitle}</h2>
           <div className="mt-7 divide-y divide-border rounded-2xl border border-border bg-card">
             {page.faq.map((item) => <details key={item.question} className="group px-5 py-1"><summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-semibold marker:hidden">{item.question}<span className="text-xl text-primary transition group-open:rotate-45">+</span></summary><p className="max-w-3xl pb-5 text-sm leading-7 text-muted-foreground">{item.answer}</p></details>)}
           </div>
         </section>
 
-        <section className="container max-w-6xl">
+        <section className="jl-closing container max-w-6xl">
           <div className="rounded-3xl bg-primary px-6 py-10 text-center text-primary-foreground sm:px-12 sm:py-14">
             <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">{copy.closingTitle}</h2>
             <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-primary-foreground/75">{copy.closingBody}</p>
