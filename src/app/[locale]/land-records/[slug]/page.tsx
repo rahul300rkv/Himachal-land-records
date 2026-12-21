@@ -163,7 +163,7 @@ export default async function BottomFunnelPage({ params }: Props) {
       }))
     };
     return (
-      <article className="jamabandi-landing pb-16">
+      <article className="jamabandi-landing pb-3">
         <section className="bg-background text-foreground">
           <div className="container max-w-6xl py-7 sm:py-10">
             <Breadcrumbs className="mb-8" trail={[
@@ -198,13 +198,18 @@ export default async function BottomFunnelPage({ params }: Props) {
                 <p className="border-t border-border bg-muted/40 px-5 py-3 text-xs leading-5 text-muted-foreground sm:px-6">{hi ? 'यह समझाने के लिए बनाया गया उदाहरण है, किसी वास्तविक भूमि रिकॉर्ड का डेटा नहीं।' : 'Explanatory illustration only — not data from an actual land record.'}</p>
               </aside>
             </div>
-            <nav aria-label={hi ? 'इस पेज पर' : 'On this page'} className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-border pt-5">
-              <span className="text-xs font-bold uppercase tracking-[0.14em] text-leaf">{hi ? 'इस पेज पर' : 'ON THIS PAGE'}</span>
-              <a href="#himbhoomi-portal" className="text-sm font-medium hover:text-primary">{hi ? 'आधिकारिक पोर्टल' : 'Official portal'}</a>
-              <a href="#before-search" className="text-sm font-medium text-muted-foreground hover:text-primary">{hi ? 'खोज से पहले' : 'Before you search'}</a>
-              <a href="#fees-and-availability" className="text-sm font-medium text-muted-foreground hover:text-primary">{hi ? 'शुल्क और उपलब्धता' : 'Fees & availability'}</a>
-              <a href="#search-by-task" className="text-sm font-medium text-muted-foreground hover:text-primary">{hi ? 'काम के अनुसार खोजें' : 'Search by task'}</a>
-              <a href="#faq" className="text-sm font-medium text-muted-foreground hover:text-primary">{hi ? 'सामान्य प्रश्न' : 'FAQs'}</a>
+            <nav aria-label={hi ? 'इस पेज पर' : 'On this page'} className="mt-8 rounded-xl border border-primary/15 bg-primary/[0.045] px-4 py-4 sm:px-5">
+              <div className="mb-3 flex items-center gap-2">
+                <BookOpen className="h-4 w-4 text-leaf" />
+                <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-leaf">{hi ? 'इस पेज पर जाएँ' : 'ON THIS PAGE'}</span>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <a href="#himbhoomi-portal" className="inline-flex min-h-9 items-center rounded-full border border-primary/20 bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground shadow-sm transition hover:bg-primary/90">{hi ? 'आधिकारिक पोर्टल' : 'Official portal'}</a>
+                <a href="#before-search" className="inline-flex min-h-9 items-center rounded-full border border-border bg-card px-4 py-2 text-sm font-medium text-foreground transition hover:border-primary hover:text-primary">{hi ? 'खोज से पहले' : 'Before you search'}</a>
+                <a href="#fees-and-availability" className="inline-flex min-h-9 items-center rounded-full border border-border bg-card px-4 py-2 text-sm font-medium text-foreground transition hover:border-primary hover:text-primary">{hi ? 'शुल्क और उपलब्धता' : 'Fees & availability'}</a>
+                <a href="#search-by-task" className="inline-flex min-h-9 items-center rounded-full border border-border bg-card px-4 py-2 text-sm font-medium text-foreground transition hover:border-primary hover:text-primary">{hi ? 'काम के अनुसार खोजें' : 'Search by task'}</a>
+                <a href="#faq" className="inline-flex min-h-9 items-center rounded-full border border-border bg-card px-4 py-2 text-sm font-medium text-foreground transition hover:border-primary hover:text-primary">{hi ? 'सामान्य प्रश्न' : 'FAQs'}</a>
+              </div>
             </nav>
           </div>
         </section>
@@ -275,8 +280,8 @@ export default async function BottomFunnelPage({ params }: Props) {
           </div>
         </section>
 
-        <section id="related-tools" className="container max-w-6xl pb-12 sm:pb-14">
-          <div className="border-t border-border pt-7"><h2 className="text-xl font-semibold">{copy.relatedTitle}</h2>
+        <section id="related-tools" className="container max-w-6xl pb-4 sm:pb-5">
+          <div className="border-t border-border pt-5"><h2 className="text-xl font-semibold">{copy.relatedTitle}</h2>
             <nav aria-label={hi ? 'संबंधित पेज' : 'Related pages'} className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
               {copy.related.map(([label, href]) => <Link key={href} href={`/${locale}${href}`} className="group flex min-h-12 items-center justify-between gap-3 rounded-lg border border-border bg-card px-4 py-3 text-sm font-medium transition hover:border-primary/40 hover:bg-muted/50"><span className="leading-5">{label}</span><ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground transition group-hover:translate-x-1 group-hover:text-primary" /></Link>)}
             </nav>
