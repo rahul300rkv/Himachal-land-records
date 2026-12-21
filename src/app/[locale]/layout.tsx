@@ -194,7 +194,7 @@ export default async function LocaleLayout({ children, params }: Props) {
           </a>
 
           <Header />
-          <main id="main" className="flex-1 pb-[calc(5.25rem+env(safe-area-inset-bottom))] lg:pb-8">
+          <main id="main" className="flex-1">
             {children}
           </main>
           <DesktopMagnificationDock />
