@@ -7,7 +7,7 @@ import { pageMetadata } from '@/lib/seo';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { setRequestLocale } from 'next-intl/server';
 import { routing, type Locale } from '@/i18n/routing';
-import { ArrowRight, BookOpen, CheckCircle2, FileSearch, FileText, Landmark, ShieldCheck, ScanText } from 'lucide-react';
+import { ArrowRight, BookOpen, CheckCircle2, FileSearch, FileText, Landmark, ShieldCheck, ScanText, ChevronDown, Search as SearchIcon } from 'lucide-react';
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -182,58 +182,87 @@ export default async function BottomFunnelPage({ params }: Props) {
                 </div>
                 <p className="mt-4 text-xs leading-6 text-primary-foreground/70">{copy.note}</p>
               </div>
-              <div className="mx-auto w-full max-w-md rounded-[1.75rem] border border-white/15 bg-white/[0.08] p-5 shadow-2xl backdrop-blur-sm">
-                <div className="flex items-center gap-3 border-b border-white/15 pb-4"><div className="rounded-xl bg-white/10 p-2.5"><FileSearch className="h-5 w-5" /></div><div><p className="text-sm font-semibold">{hi ? 'जमाबंदी नकल' : 'Jamabandi Nakal'}</p><p className="text-xs text-primary-foreground/60">{hi ? 'रिकॉर्ड खोजें · फिर जाँचें' : 'Find the record · then review it'}</p></div></div>
-                <div className="space-y-3 py-5">
-                  {(hi ? [['राजस्व गाँव','सही स्थान'],['जमाबंदी वर्ष','उपलब्ध रिकॉर्ड'],['खाता / खसरा','पहचान मिलाएँ'],['कैफियत','आदेश देखें']] : [['Revenue village','Correct location'],['Jamabandi year','Available record'],['Khata / Khasra','Match identifiers'],['Kaifiyat','Check the order']]).map(([label, value], i) => <div key={label} className="flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-black/10 px-4 py-3"><span className="text-sm font-medium">{label}</span><span className="text-right text-xs text-primary-foreground/65">{value}</span></div>)}
+              <div className="mx-auto w-full max-w-md rounded-[1.75rem] border border-white/15 bg-slate-950/25 p-5 shadow-2xl backdrop-blur-sm sm:p-6">
+                <div className="flex items-center justify-between gap-3 border-b border-white/15 pb-4">
+                  <div className="flex items-center gap-3"><div className="rounded-xl bg-white/10 p-2.5"><FileSearch className="h-5 w-5" /></div><div><p className="text-sm font-semibold">{hi ? 'जमाबंदी तक पहुँचने का तरीका' : 'Your route to a Jamabandi'}</p><p className="text-xs text-primary-foreground/65">{hi ? 'तीन सरल चरण' : 'A simple three-step process'}</p></div></div>
+                  <span className="rounded-full border border-emerald-200/25 bg-emerald-300/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-emerald-100">{hi ? 'गाइड' : 'GUIDE'}</span>
                 </div>
-                <p className="rounded-xl bg-amber-300/10 px-4 py-3 text-xs leading-5 text-amber-100">{hi ? 'सांकेतिक उदाहरण — किसी वास्तविक रिकॉर्ड का परिणाम नहीं।' : 'Illustrative only — not a result for a real record.'}</p>
+                <div className="relative space-y-3 py-5">
+                  <div className="absolute bottom-10 left-[1.15rem] top-10 w-px bg-white/15" />
+                  {(hi ? [['01','रिकॉर्ड खोजें','जिला, तहसील और राजस्व गाँव'],['02','नकल खोलें','उपलब्ध जमाबंदी वर्ष चुनें'],['03','विवरण मिलाएँ','खाता, खसरा और कैफियत']] : [['01','Find the record','District, tehsil and revenue village'],['02','Open the Nakal','Choose an available record year'],['03','Review the entries','Match Khata, Khasra and remarks']]).map(([number,label,detail]) => <div key={number} className="relative flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.055] p-3.5"><span className="z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/15 bg-slate-900 text-[11px] font-bold text-amber-200">{number}</span><div className="min-w-0"><p className="text-sm font-semibold">{label}</p><p className="mt-0.5 text-xs leading-5 text-primary-foreground/65">{detail}</p></div><CheckCircle2 className="ml-auto h-4 w-4 shrink-0 text-emerald-200/75" /></div>)}
+                </div>
+                <p className="rounded-xl border border-amber-200/15 bg-amber-200/[0.08] px-4 py-3 text-xs leading-5 text-amber-100">{hi ? 'यह केवल प्रक्रिया का उदाहरण है, किसी वास्तविक भूमि रिकॉर्ड का परिणाम नहीं।' : 'Illustrative journey only — this is not a result from a real land record.'}</p>
               </div>
             </div>
           </div>
         </section>
-        <section className="jl-content container max-w-6xl grid gap-10 py-14 lg:grid-cols-2">
-          <div className="rounded-3xl border border-border bg-card p-7">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-leaf">{hi ? 'आधिकारिक रिकॉर्ड' : 'OFFICIAL RECORDS'}</p>
-            <h2 className="mt-3 text-2xl font-semibold">{copy.lookupTitle}</h2>
-            <p className="mt-4 leading-7 text-muted-foreground">{copy.lookupBody}</p>
-            <a href="https://himbhoomilmk.nic.in/viewlandrecords.aspx" target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground hover:opacity-90">{hi ? 'आधिकारिक HimBhoomi खोलें' : 'Open official HimBhoomi'}<ArrowRight className="h-4 w-4" /></a>
-          </div>
-          <div className="rounded-3xl border border-border bg-card p-7">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-leaf">{hi ? 'नकल की समीक्षा' : 'REVIEW THE NAKAL'}</p>
-            <h2 className="mt-3 text-2xl font-semibold">{copy.fieldsTitle}</h2>
-            <p className="mt-4 leading-7 text-muted-foreground">{copy.fieldsBody}</p>
-            <Link href={`/${locale}/blog/how-to-read-jamabandi-khewat-khatauni-khasra`} className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">{hi ? 'चित्रयुक्त गाइड पढ़ें' : 'Read the illustrated guide'}<ArrowRight className="h-4 w-4" /></Link>
-          </div>
-        </section>
-        <section className="border-y border-border bg-muted/35 py-14">
-          <div className="container max-w-6xl grid gap-6 lg:grid-cols-2">
-            <div><p className="text-xs font-bold uppercase tracking-[0.18em] text-leaf">{hi ? 'जारी प्रति' : 'ISSUED COPY'}</p><h2 className="mt-3 text-2xl font-semibold">{copy.feesTitle}</h2><p className="mt-4 leading-7 text-muted-foreground">{copy.feesBody}</p><a href="https://rajpatrahimachal.nic.in/OPENFILE1.aspx?ID=124%2FGAZETTE%2F2025-09%2F09%2F2025+&etype=SPECIAL" target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex text-sm font-semibold text-primary hover:underline">{hi ? '5 सितंबर 2025 की राजपत्र अधिसूचना देखें' : 'Read the 5 September 2025 Gazette notification'}<ArrowRight className="ml-1 h-4 w-4" /></a></div>
-            <div><p className="text-xs font-bold uppercase tracking-[0.18em] text-leaf">{hi ? 'सीमाएँ' : 'LIMITATIONS'}</p><h2 className="mt-3 text-2xl font-semibold">{copy.troubleTitle}</h2><p className="mt-4 leading-7 text-muted-foreground">{copy.troubleBody}</p><p className="mt-4 text-sm leading-7 text-muted-foreground">{copy.disclaimer}</p></div>
-          </div>
-        </section>
-        <section className="border-y border-border bg-muted/35 py-14">
-          <div className="container max-w-6xl">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-leaf">{hi ? 'खोज का उद्देश्य' : 'SEARCH INTENT'}</p>
-            <h2 className="mt-3 text-2xl font-semibold sm:text-3xl">{copy.searchIntentTitle}</h2>
-            <p className="mt-4 max-w-3xl leading-7 text-muted-foreground">{copy.searchIntentIntro}</p>
-            <div className="mt-7 grid gap-4 sm:grid-cols-2">
-              {copy.searchIntentItems.map(([title, body]) => (
-                <div key={title} className="rounded-2xl border border-border bg-card p-5">
-                  <h3 className="font-semibold">{title}</h3>
-                  <p className="mt-2 text-sm leading-7 text-muted-foreground">{body}</p>
-                </div>
-              ))}
+        <section className="jl-content container max-w-6xl py-12 sm:py-16">
+          <div className="grid items-stretch gap-5 lg:grid-cols-[1.12fr_0.88fr]">
+            <div className="relative overflow-hidden rounded-3xl bg-primary p-7 text-primary-foreground shadow-lg sm:p-9">
+              <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full border border-white/10" />
+              <div className="relative">
+                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-primary-foreground/70"><Landmark className="h-4 w-4" />{hi ? 'सरकारी पोर्टल' : 'OFFICIAL PORTAL'}</div>
+                <h2 className="mt-4 max-w-xl text-2xl font-semibold sm:text-3xl">{copy.lookupTitle}</h2>
+                <p className="mt-4 max-w-2xl text-sm leading-7 text-primary-foreground/80 sm:text-base">{copy.lookupBody}</p>
+                <a href="https://himbhoomilmk.nic.in/viewlandrecords.aspx" target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-primary shadow-md transition hover:-translate-y-0.5 hover:bg-white/90">{hi ? 'आधिकारिक HimBhoomi खोलें' : 'Open official HimBhoomi'}<ArrowRight className="h-4 w-4" /></a>
+                <p className="mt-3 text-xs text-primary-foreground/65">{hi ? 'आप सरकारी पोर्टल पर जाएँगे।' : 'You will continue on the government portal.'}</p>
+              </div>
+            </div>
+            <div className="flex flex-col rounded-3xl border border-border bg-card p-7 shadow-sm sm:p-8">
+              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"><BookOpen className="h-5 w-5" /></div>
+              <p className="mt-5 text-xs font-bold uppercase tracking-[0.18em] text-leaf">{hi ? 'नकल समझें' : 'UNDERSTAND THE RECORD'}</p>
+              <h2 className="mt-2 text-xl font-semibold sm:text-2xl">{copy.fieldsTitle}</h2>
+              <p className="mt-3 flex-1 text-sm leading-7 text-muted-foreground">{copy.fieldsBody}</p>
+              <Link href={`/${locale}/blog/how-to-read-jamabandi-khewat-khatauni-khasra`} className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-primary hover:underline">{hi ? 'चित्रयुक्त गाइड पढ़ें' : 'Read the illustrated guide'}<ArrowRight className="h-4 w-4" /></Link>
             </div>
           </div>
         </section>
-        <section className="container max-w-6xl py-14">
-          <h2 className="text-3xl font-semibold tracking-tight">{copy.faqTitle}</h2>
-          <div className="mt-7 grid gap-4 md:grid-cols-2">{copy.faqs.map(([question, answer]) => <details key={question} className="rounded-2xl border border-border bg-card p-5"><summary className="cursor-pointer font-semibold">{question}</summary><p className="mt-3 text-sm leading-7 text-muted-foreground">{answer}</p></details>)}</div>
+        <section className="container max-w-6xl py-4 sm:py-6">
+          <div className="grid gap-5 lg:grid-cols-2">
+            <div className="rounded-3xl border border-amber-300/50 bg-amber-50/80 p-7 dark:border-amber-400/20 dark:bg-amber-950/20 sm:p-8">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-amber-800 dark:text-amber-200"><FileText className="h-4 w-4" />{hi ? 'जारी प्रति और शुल्क' : 'ISSUED COPY & FEES'}</div>
+              <h2 className="mt-3 text-2xl font-semibold text-slate-900 dark:text-white">{copy.feesTitle}</h2>
+              <p className="mt-4 text-sm leading-7 text-slate-700 dark:text-slate-200">{copy.feesBody}</p>
+              <a href="https://rajpatrahimachal.nic.in/OPENFILE1.aspx?ID=124%2FGAZETTE%2F2025-09%2F09%2F2025+&etype=SPECIAL" target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-amber-900 underline underline-offset-4 dark:text-amber-200">{hi ? 'राजपत्र अधिसूचना देखें' : 'Read the Gazette notification'}<ArrowRight className="h-4 w-4" /></a>
+            </div>
+            <div className="rounded-3xl border border-border bg-card p-7 sm:p-8">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-leaf"><ShieldCheck className="h-4 w-4" />{hi ? 'उपलब्धता और सीमाएँ' : 'AVAILABILITY & LIMITATIONS'}</div>
+              <h2 className="mt-3 text-2xl font-semibold">{copy.troubleTitle}</h2>
+              <p className="mt-4 text-sm leading-7 text-muted-foreground">{copy.troubleBody}</p>
+              <div className="mt-5 rounded-2xl bg-muted/70 p-4 text-xs leading-6 text-muted-foreground">{copy.disclaimer}</div>
+            </div>
+          </div>
         </section>
-        <section className="container max-w-6xl pb-14">
-          <h2 className="text-2xl font-semibold">{copy.relatedTitle}</h2>
-          <div className="mt-5 flex flex-wrap gap-3">{copy.related.map(([label, href]) => <Link key={href} href={`/${locale}${href}`} className="rounded-full border border-border bg-card px-4 py-2.5 text-sm font-semibold text-primary hover:border-primary/40">{label}</Link>)}</div>
+        <section className="bg-muted/35 py-14 sm:py-16">
+          <div className="container max-w-6xl">
+            <div className="max-w-3xl">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-leaf">{hi ? 'खोज का उद्देश्य' : 'SEARCH BY TASK'}</p>
+              <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">{copy.searchIntentTitle}</h2>
+              <p className="mt-4 leading-7 text-muted-foreground">{copy.searchIntentIntro}</p>
+            </div>
+            <div className="mt-8 grid gap-4 sm:grid-cols-2">
+              {copy.searchIntentItems.map(([title, body], index) => {
+                const TaskIcon = [SearchIcon, FileText, ShieldCheck, ScanText][index];
+                return <div key={title} className="group flex h-full gap-4 rounded-2xl border border-border/80 bg-card p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-primary/35 hover:shadow-md sm:p-6">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-primary/8 text-primary"><TaskIcon className="h-5 w-5" /></div>
+                  <div className="min-w-0"><h3 className="font-semibold leading-snug">{title}</h3><p className="mt-2 text-sm leading-6 text-muted-foreground">{body}</p></div>
+                </div>;
+              })}
+            </div>
+          </div>
+        </section>
+        <section className="container max-w-6xl py-14 sm:py-16">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div><p className="text-xs font-bold uppercase tracking-[0.18em] text-leaf">{hi ? 'सहायता' : 'HELP & CLARITY'}</p><h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">{copy.faqTitle}</h2></div>
+            <p className="text-sm text-muted-foreground">{hi ? 'उत्तर देखने के लिए प्रश्न चुनें' : 'Select a question to see the answer'}</p>
+          </div>
+          <div className="mt-7 divide-y divide-border overflow-hidden rounded-3xl border border-border bg-card">{copy.faqs.map(([question, answer]) => <details key={question} className="group px-5 sm:px-7"><summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-semibold marker:content-none [&::-webkit-details-marker]:hidden"><span>{question}</span><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground transition group-open:rotate-180"><ChevronDown className="h-4 w-4" /></span></summary><p className="max-w-4xl pb-5 pr-10 text-sm leading-7 text-muted-foreground">{answer}</p></details>)}</div>
+        </section>
+        <section className="container max-w-6xl pb-14 sm:pb-16">
+          <div className="rounded-3xl border border-border bg-card p-6 shadow-sm sm:p-8">
+            <div className="flex items-center gap-3"><div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/8 text-primary"><BookOpen className="h-5 w-5" /></div><div><p className="text-xs font-bold uppercase tracking-[0.18em] text-leaf">{hi ? 'अगले उपयोगी कदम' : 'NEXT USEFUL STEPS'}</p><h2 className="mt-1 text-xl font-semibold sm:text-2xl">{copy.relatedTitle}</h2></div></div>
+            <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{copy.related.map(([label, href]) => <Link key={href} href={`/${locale}${href}`} className="group flex min-h-24 items-center justify-between gap-3 rounded-2xl border border-border bg-background p-4 transition hover:border-primary/40 hover:bg-muted/50"><span className="text-sm font-semibold leading-6">{label}</span><ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground transition group-hover:translate-x-1 group-hover:text-primary" /></Link>)}</div>
+          </div>
         </section>
         <JsonLd data={article} />
         <JsonLd data={faqSchema} />
