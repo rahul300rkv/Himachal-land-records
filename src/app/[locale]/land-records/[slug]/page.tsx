@@ -182,24 +182,36 @@ export default async function BottomFunnelPage({ params }: Props) {
                 </div>
                 <p className="mt-4 text-xs leading-6 text-primary-foreground/70">{copy.note}</p>
               </div>
-              <div className="mx-auto w-full max-w-md px-2 py-3 sm:px-4">
-                <div className="flex items-center justify-between gap-4 border-b-2 border-amber-300/80 pb-4">
+              <div className="mx-auto w-full max-w-lg px-1 py-4 sm:px-2 sm:py-6">
+                <div className="flex items-center justify-between gap-5 border-b-2 border-amber-300/80 pb-5 sm:pb-6">
                   <div>
                     <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary-foreground/60">{hi ? 'भूमि अभिलेख · हिमाचल प्रदेश' : 'LAND RECORD · HIMACHAL PRADESH'}</p>
-                    <h2 className="mt-2 text-xl font-semibold tracking-tight">{hi ? 'जमाबंदी का प्रारूप' : 'Jamabandi record'}</h2>
+                    <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">{hi ? 'जमाबंदी के मुख्य भाग' : 'What a Jamabandi contains'}</h2>
+                    <p className="mt-2 max-w-sm text-sm leading-6 text-primary-foreground/70">{hi ? 'रिकॉर्ड में अलग-अलग विवरणों की भूमिका समझें।' : 'A quick guide to the identifiers and entries found in the record.'}</p>
                   </div>
-                  <FileSearch className="h-8 w-8 text-amber-200/90" strokeWidth={1.4} />
+                  <FileSearch className="h-9 w-9 shrink-0 text-amber-200/90 sm:h-10 sm:w-10" strokeWidth={1.4} />
                 </div>
-                <div className="grid grid-cols-[1fr_auto] gap-x-6">
-                  {(hi ? [['राजस्व गाँव','उदाहरण'],['जमाबंदी वर्ष','रिकॉर्ड अवधि'],['खाता / खेवट','पहचान संख्या'],['खसरा संख्या','भूमि इकाई'],['कैफियत','टिप्पणी / आदेश']] : [['Revenue village','Example'],['Jamabandi year','Record period'],['Khata / Khewat','Account number'],['Khasra number','Parcel identifier'],['Remarks','Notes / orders']]).map(([label,value]) => <div key={label} className="col-span-2 grid grid-cols-[1fr_auto] items-baseline gap-4 border-b border-white/15 py-3 last:border-b-0">
-                    <span className="text-sm text-primary-foreground/75">{label}</span>
-                    <span className="text-right text-sm font-medium">{value}</span>
+                <div className="mt-2 divide-y divide-white/15">
+                  {(hi ? [
+                    ['राजस्व गाँव', 'उस गाँव की पहचान जहाँ भूमि दर्ज है'],
+                    ['जमाबंदी वर्ष', 'जिस अवधि का अधिकार अभिलेख दिखाया गया है'],
+                    ['खेवट / खाता', 'खातेदारों की जोत या खाते का संदर्भ'],
+                    ['खतौनी', 'काश्तकारों और संबंधित खातों का विवरण'],
+                    ['खसरा संख्या', 'भूमि के अलग-अलग खेत या भूखंड की पहचान'],
+                    ['कैफियत', 'टिप्पणियाँ और दर्ज आदेशों से जुड़ी प्रविष्टियाँ']
+                  ] : [
+                    ['Revenue village', 'Identifies the revenue estate where the land is recorded'],
+                    ['Jamabandi year', 'Shows the period covered by that record'],
+                    ['Khewat / Khata', 'Reference for the recorded holding or account'],
+                    ['Khatauni', 'Details of cultivators and their associated holdings'],
+                    ['Khasra number', 'Identifies an individual field or parcel'],
+                    ['Remarks', 'Notes and entries relating to orders or other changes']
+                  ]).map(([label, description], index) => <div key={label} className="grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] items-start gap-5 py-4 sm:gap-8 sm:py-5">
+                    <span className="text-sm font-semibold leading-6 text-primary-foreground">{label}</span>
+                    <span className="text-sm leading-6 text-primary-foreground/70">{description}</span>
                   </div>)}
                 </div>
-                <p className="mt-4 flex items-start gap-2 text-xs leading-5 text-amber-100/85">
-                  <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-300" />
-                  {hi ? 'केवल प्रारूप का उदाहरण — यह किसी वास्तविक भूमि रिकॉर्ड का परिणाम नहीं है।' : 'Layout example only — this is not a result for an actual land record.'}
-                </p>
+                <p className="mt-4 text-xs leading-5 text-amber-100/85">{hi ? 'यह समझाने के लिए बनाया गया उदाहरण है, किसी वास्तविक भूमि रिकॉर्ड का डेटा नहीं।' : 'Explanatory illustration only — not data from an actual land record.'}</p>
               </div>
             </div>
           </div>
