@@ -61,10 +61,10 @@ export default async function BottomFunnelPage({ params }: Props) {
   if (slug === 'himachal-jamabandi-checker-online') {
     const copy = hi ? {
       eyebrow: 'हिमाचल प्रदेश · जमाबंदी PDF गाइड',
-      title: 'जमाबंदी में दर्ज जानकारी को बेहतर ढंग से समझें',
-      intro: 'आपके पास हिमाचल प्रदेश की जमाबंदी नकल PDF है? HimLand Check उसे पढ़कर मालिकों और हिस्सों, खसरा विवरण, इंतकाल टिप्पणियों और उपलब्ध अन्य रिकॉर्ड फ़ील्ड को एक व्यवस्थित समीक्षा में प्रस्तुत करने में मदद करता है।',
-      primary: 'अपनी जमाबंदी PDF जाँचें',
-      secondary: 'पहले आधिकारिक रिकॉर्ड खोजें',
+      title: 'हिमाचल जमाबंदी ऑनलाइन: नकल खोजें और समझें',
+      intro: 'हिमाचल प्रदेश की जमाबंदी नकल खोजनी है? पहले आधिकारिक HimBhoomi सेवा में उपलब्ध राजस्व रिकॉर्ड देखें। यदि आपके पास पहले से PDF है, तो HimLand Check उसमें पढ़े जा सकने वाले मालिकों, हिस्सों, खसरा विवरण और इंतकाल टिप्पणियों को व्यवस्थित समीक्षा में समझने में मदद करता है।',
+      primary: 'ऑनलाइन जमाबंदी खोजें',
+      secondary: 'मौजूदा PDF जाँचें',
       note: 'यह स्वतंत्र रिकॉर्ड-रीडिंग सहायता है — प्रमाणित नकल या कानूनी title जाँच का विकल्प नहीं।',
       sectionKicker: 'एक दस्तावेज़, कई महत्वपूर्ण विवरण',
       sectionTitle: 'सिर्फ नाम देखकर फैसला न करें',
@@ -93,15 +93,15 @@ export default async function BottomFunnelPage({ params }: Props) {
       trustBody: 'यह रिपोर्ट स्वामित्व, कब्ज़ा, साफ़ title या वर्तमान मुकदमे की स्थिति प्रमाणित नहीं करती। यह केवल अपलोड की गई PDF में पढ़े जा सकने वाले विवरणों को व्यवस्थित करती है। यह अपने आप court databases या सरकारी रजिस्टर में नई खोज नहीं करती।',
       trustList: ['मूल PDF और नवीनतम प्रमाणित नकल से हर महत्वपूर्ण विवरण मिलाएँ।', 'बंधक, release, mutation और case status संबंधित कार्यालय, lender या court से अलग सत्यापित करें।', 'धारा 118 की पात्रता और कानूनी स्थिति के लिए सक्षम प्राधिकारी तथा योग्य अधिवक्ता से सलाह लें।'],
       faqTitle: 'अक्सर पूछे जाने वाले प्रश्न',
-      closingTitle: 'क्या आपके पास जमाबंदी की PDF है?',
-      closingBody: 'अगला कदम सरल है: PDF checker खोलें और मूल रिकॉर्ड के साथ परिणामों का मिलान करें।',
+      closingTitle: 'अपनी जमाबंदी नकल खोजें और सही रिकॉर्ड पहचानें',
+      closingBody: 'पहले आधिकारिक HimBhoomi रिकॉर्ड में सही राजस्व गाँव और वर्ष चुनें। PDF मिलने के बाद उसकी प्रविष्टियों को मूल नकल से मिलाएँ।',
       disclaimer: 'HimLand Check एक स्वतंत्र निजी प्लेटफ़ॉर्म है, सरकारी पोर्टल नहीं। परिणाम सामान्य संदर्भ के लिए हैं और प्रमाणित रिकॉर्ड, title opinion या कानूनी सलाह का विकल्प नहीं हैं।',
     } : {
       eyebrow: 'HIMACHAL PRADESH · JAMABANDI PDF GUIDE',
-      title: 'Understand what your Jamabandi actually records',
-      intro: 'Have a Himachal Pradesh Jamabandi nakal in PDF format? HimLand Check helps read it and organise recorded owners and shares, Khasra details, mutation remarks and other record fields that can be read from the document.',
-      primary: 'Check your Jamabandi PDF',
-      secondary: 'Find the official record first',
+      title: 'Himachal Jamabandi Online: Find and Understand Your Nakal',
+      intro: 'Looking for a Himachal Pradesh Jamabandi nakal? Start by viewing available revenue records through the official HimBhoomi service. If you already have the PDF, HimLand Check helps organise readable owner and share entries, Khasra details and mutation remarks for review.',
+      primary: 'Find Jamabandi online',
+      secondary: 'Check an existing PDF',
       note: 'An independent record-reading aid — not a certified nakal or a legal title check.',
       sectionKicker: 'One document. Several important details.',
       sectionTitle: 'A name alone does not tell the whole story',
@@ -130,8 +130,8 @@ export default async function BottomFunnelPage({ params }: Props) {
       trustBody: 'The report does not certify ownership, possession, clear title or current case status. It organises details that can be read from the uploaded PDF. It does not independently search court databases or government registers for new information.',
       trustList: ['Compare every important detail with the original PDF and latest certified nakal.', 'Confirm mortgages, releases, mutations and case status separately with the relevant office, lender or court.', 'Ask the competent authority and a qualified advocate about Section 118 eligibility and legal position.'],
       faqTitle: 'Frequently asked questions',
-      closingTitle: 'Have your Jamabandi PDF ready?',
-      closingBody: 'The next step is simple: open the PDF checker and compare its results with the original record.',
+      closingTitle: 'Start with the correct Jamabandi record',
+      closingBody: 'Choose the correct revenue village and available year on official HimBhoomi first. Once you have the PDF, compare its entries with the original record.',
       disclaimer: 'HimLand Check is an independent private platform, not a government portal. Results are for general reference and are not a certified record, title opinion or legal advice.',
     };
     const iconCards = [
@@ -157,10 +157,10 @@ export default async function BottomFunnelPage({ params }: Props) {
                 <h1 className="mt-6 text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.65rem]">{copy.title}</h1>
                 <p className="mt-6 max-w-xl text-base leading-8 text-primary-foreground/80 sm:text-lg">{copy.intro}</p>
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                  <Link href={`/${locale}/check`} className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 font-semibold text-primary shadow-lg transition hover:-translate-y-0.5 hover:bg-white/90">
+                  <Link href={`/${locale}/search`} className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 font-semibold text-primary shadow-lg transition hover:-translate-y-0.5 hover:bg-white/90">
                     {copy.primary} <ArrowRight className="h-4 w-4" />
                   </Link>
-                  <Link href={`/${locale}/search`} className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 px-6 py-3.5 font-semibold text-primary-foreground transition hover:bg-white/10">
+                  <Link href={`/${locale}/check`} className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 px-6 py-3.5 font-semibold text-primary-foreground transition hover:bg-white/10">
                     {copy.secondary} <ArrowRight className="h-4 w-4" />
                   </Link>
                 </div>
@@ -419,7 +419,7 @@ export default async function BottomFunnelPage({ params }: Props) {
           <div className="rounded-3xl bg-primary px-6 py-10 text-center text-primary-foreground sm:px-12 sm:py-14">
             <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">{copy.closingTitle}</h2>
             <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-primary-foreground/75">{copy.closingBody}</p>
-            <Link href={`/${locale}/check`} className="mt-7 inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 font-semibold text-primary shadow-lg transition hover:-translate-y-0.5 hover:bg-white/90">{copy.primary}<ArrowRight className="h-4 w-4" /></Link>
+            <Link href={`/${locale}/search`} className="mt-7 inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 font-semibold text-primary shadow-lg transition hover:-translate-y-0.5 hover:bg-white/90">{copy.primary}<ArrowRight className="h-4 w-4" /></Link>
             <p className="mt-5 text-xs leading-6 text-primary-foreground/55">{copy.disclaimer}</p>
           </div>
         </section>
