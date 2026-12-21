@@ -37,6 +37,7 @@ export default async function BottomFunnelPage({ params }: Props) {
       acceptedAnswer: { '@type': 'Answer', text: item.answer },
     })),
   };
+  const hi = locale === 'hi';
   const howTo = {
     '@context': 'https://schema.org',
     '@type': 'HowTo',
@@ -48,7 +49,6 @@ export default async function BottomFunnelPage({ params }: Props) {
       : page.answer,
     step: page.steps.map((step, index) => ({ '@type': 'HowToStep', position: index + 1, name: `Step ${index + 1}`, text: step })),
   };
-  const hi = locale === 'hi';
   const officialSources = [
     { label: hi ? 'हिमाचल राजस्व विभाग' : 'Himachal Pradesh Revenue Department', url: 'https://himachal.nic.in/revenue' },
     { label: hi ? 'ई-हिमभूमि नागरिक रिकॉर्ड' : 'eHimBhoomi citizen land records', url: 'https://himbhoomilmk.nic.in/viewlandrecords.aspx' },
@@ -63,6 +63,152 @@ export default async function BottomFunnelPage({ params }: Props) {
   };
 
   if (slug === 'himachal-jamabandi-checker-online') {
+    const copy = hi ? {
+      eyebrow: 'हिमाचल प्रदेश · जमाबंदी नकल',
+      title: 'हिमाचल जमाबंदी ऑनलाइन खोजें',
+      intro: 'हिमाचल प्रदेश की उपलब्ध जमाबंदी नकल खोजने के लिए आधिकारिक रिकॉर्ड सेवा से शुरुआत करें। रिकॉर्ड मिलने के बाद उसकी प्रविष्टियों को समझें; यदि आपके पास PDF है, तो HimLand Check का अलग checker पढ़े जा सकने वाले विवरण व्यवस्थित करने में मदद करता है।',
+      primary: 'जमाबंदी खोजें',
+      secondary: 'मौजूदा PDF जाँचें',
+      note: 'HimLand Check स्वतंत्र सहायता है, सरकारी रिकॉर्ड जारी करने वाली सेवा नहीं।',
+      lookupTitle: 'अपनी जमाबंदी कहाँ खोजें',
+      lookupBody: 'HimBhoomi पर जिला, तहसील, राजस्व गाँव और उपलब्ध रिकॉर्ड वर्ष चुनकर सार्वजनिक रिकॉर्ड देखें। गाँव या वर्ष उपलब्ध न हो, तो उसे रिकॉर्ड के अभाव का प्रमाण न मानें; संबंधित पटवारी या तहसील राजस्व कार्यालय से पुष्टि करें।',
+      fieldsTitle: 'नकल मिल जाने पर क्या देखें',
+      fieldsBody: 'मालिकों के दर्ज नाम और हिस्से, खाता/खेवट तथा खसरा पहचान, क्षेत्रफल और भूमि किस्म को एक साथ पढ़ें। टिप्पणी या कैफियत में दिए इंतकाल/आदेश नंबर का मूल दस्तावेज़ अलग से प्राप्त करें। विस्तृत field-by-field व्याख्या के लिए हमारी चित्रयुक्त जमाबंदी गाइड देखें।',
+      feesTitle: 'ऑनलाइन दृश्य और जारी प्रति अलग हैं',
+      feesBody: '5 सितंबर 2025 की राजपत्र अधिसूचना के अनुसार HimSeva (पूर्व e-District) से अद्यतन जमाबंदी प्रति के लिए ₹50 प्रति आवेदन (एक Khata तक) और सीधे Lok Mitra Kendra से प्रति के लिए ₹20 प्रति पृष्ठ सेवा शुल्क अधिसूचित है। आवेदन से पहले आधिकारिक सेवा पर वर्तमान शुल्क और उपलब्धता जाँचें।',
+      troubleTitle: 'रिकॉर्ड न मिले या पुराना दिखे?',
+      troubleBody: 'कुछ गाँव settlement operations या अधूरी digitisation के कारण ऑनलाइन उपलब्ध नहीं हो सकते। पोर्टल पर दिखाई गई data/import तारीख नोट करें और नई mutation entry या रिकॉर्ड वर्ष की पुष्टि स्थानीय राजस्व कार्यालय से करें। पुराने अनुरोध की receipt number हो तो HimBhoomi की receipt lookup सेवा देखें।',
+      faqTitle: 'अक्सर पूछे जाने वाले प्रश्न',
+      faqs: [
+        ['क्या HimLand Check सरकारी जमाबंदी जारी करता है?', 'नहीं। आधिकारिक रिकॉर्ड और जारी प्रति के लिए HimBhoomi/HimSeva सेवा का उपयोग करें। HimLand Check केवल उपलब्ध जानकारी समझने और PDF की समीक्षा व्यवस्थित करने में मदद करता है।'],
+        ['क्या मालिक के नाम से पूरे हिमाचल में जमीन खोज सकते हैं?', 'ऐसी statewide owner-name search की गारंटी नहीं है। उपलब्ध lookup विकल्प चुने गए रिकॉर्ड और पोर्टल workflow पर निर्भर करते हैं; गाँव और खाता/खसरा विवरण से परिणाम की पुष्टि करें।'],
+        ['क्या ऑनलाइन रिकॉर्ड दृश्य प्रमाणित प्रति है?', 'साधारण public view को अपने आप जारी प्रति न मानें। जहाँ लेन-देन या आधिकारिक काम के लिए प्रति चाहिए, संबंधित HimSeva/LMK प्रक्रिया से जारी प्रति प्राप्त करें।'],
+        ['जमाबंदी में दर्ज इंतकाल टिप्पणी क्या अंतिम प्रमाण है?', 'टिप्पणी एक mutation या आदेश का संदर्भ दे सकती है। उसकी स्थिति और मूल आदेश/दस्तावेज़ संबंधित राजस्व कार्यालय से प्राप्त करके जाँचें।'],
+        ['खसरा नक्शा और जमाबंदी में अंतर हो तो?', 'दोनों को स्वयं निर्णायक न मानें। संबंधित गाँव, खसरा, क्षेत्रफल और ततीमा मिलाकर पटवारी/तहसील कार्यालय से लिखित स्पष्टीकरण लें।']
+      ],
+      relatedTitle: 'आगे की जाँच',
+      related: [
+        ['जमाबंदी पढ़ने की चित्रयुक्त गाइड', '/blog/how-to-read-jamabandi-khewat-khatauni-khasra'],
+        ['इंतकाल और mutation समझें', '/land-records/himachal-mutation-intkal-status'],
+        ['उपलब्ध रिकॉर्ड खोजें', '/search'],
+        ['अपनी PDF की समीक्षा करें', '/check']
+      ],
+      disclaimer: 'HimLand Check एक स्वतंत्र निजी प्लेटफ़ॉर्म है। इसकी रिपोर्ट प्रमाणित नकल, स्वामित्व, कब्जे या कानूनी title का प्रमाण नहीं है।'
+    } : {
+      eyebrow: 'HIMACHAL PRADESH · JAMABANDI NAKAL',
+      title: 'Find Himachal Jamabandi Online',
+      intro: 'Start with the official record service to locate an available Jamabandi nakal in Himachal Pradesh. Once you have the record, review its entries; if you already have a PDF, the separate HimLand Check tool can organise readable details for further checking.',
+      primary: 'Find Jamabandi',
+      secondary: 'Check an existing PDF',
+      note: 'HimLand Check is an independent aid, not a government record-issuing service.',
+      lookupTitle: 'Where to find your Jamabandi',
+      lookupBody: 'On HimBhoomi, select the district, tehsil, revenue village and an available record year to view public records. If a village or year is unavailable, do not treat that as proof that no record exists; confirm with the local Patwari or Tehsil Revenue Office.',
+      fieldsTitle: 'What to check once you have the Nakal',
+      fieldsBody: 'Read recorded owner names and shares alongside the Khata/Khewat and Khasra identifiers, area and land classification. A remark or Kaifiyat entry may refer to a mutation or order; obtain the underlying document separately. For a detailed field-by-field explanation, use our illustrated Jamabandi guide.',
+      feesTitle: 'An online view and an issued copy are different',
+      feesBody: 'Under the Gazette notification dated 5 September 2025, the notified service charge for an updated Jamabandi copy through HimSeva (formerly e-District) is ₹50 per application (one Khata), while a copy obtained directly through a Lok Mitra Kendra is ₹20 per page. Confirm current charges and availability with the official service before applying.',
+      troubleTitle: 'Record missing or appearing outdated?',
+      troubleBody: 'Some villages may be unavailable online because settlement operations or digitisation are incomplete. Note the data/import date shown by the portal and ask the local revenue office to confirm the latest mutation entry or record year. If you have a receipt number from an earlier request, use HimBhoomi’s receipt lookup service.',
+      faqTitle: 'Frequently asked questions',
+      faqs: [
+        ['Does HimLand Check issue government Jamabandi copies?', 'No. Use HimBhoomi/HimSeva for official records and issued copies. HimLand Check helps explain available information and organise a review of a PDF you provide.'],
+        ['Can I search every land parcel in Himachal by owner name?', 'A statewide owner-name search is not guaranteed. Available lookup options depend on the selected record and portal workflow; confirm the result using the revenue village and Khata/Khasra details.'],
+        ['Is an online record view a certified copy?', 'Do not automatically treat an ordinary public view as an issued copy. Where an issued copy is required for an official purpose or transaction, obtain it through the relevant HimSeva/LMK process.'],
+        ['Is a mutation remark conclusive proof of a change?', 'A remark may refer to a mutation or order. Obtain the underlying order/document and confirm its status with the relevant revenue office.'],
+        ['What if the Khasra map and Jamabandi do not match?', 'Do not treat either display as conclusive on its own. Compare the village, Khasra, area and Tatima, then seek an explanation from the Patwari or Tehsil office.']
+      ],
+      relatedTitle: 'Continue your checks',
+      related: [
+        ['Illustrated guide to reading a Jamabandi', '/blog/how-to-read-jamabandi-khewat-khatauni-khasra'],
+        ['Understand mutation and Intkal', '/land-records/himachal-mutation-intkal-status'],
+        ['Search available records', '/search'],
+        ['Review your PDF', '/check']
+      ],
+      disclaimer: 'HimLand Check is an independent private platform. Its report is not a certified Nakal or proof of ownership, possession or legal title.'
+    };
+    const article = {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: copy.title,
+      description: page.description,
+      dateModified: '2026-12-21',
+      inLanguage: locale,
+      author: { '@type': 'Organization', name: 'HimLand Check editorial team' },
+      publisher: { '@type': 'Organization', name: 'HimLand Check' },
+      mainEntityOfPage: `https://himachal-land-records.vercel.app/${locale}/land-records/${slug}`
+    };
+    const faqSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: copy.faqs.map(([question, answer]) => ({
+        '@type': 'Question',
+        name: question,
+        acceptedAnswer: { '@type': 'Answer', text: answer }
+      }))
+    };
+    return (
+      <article className="jamabandi-landing pb-16">
+        <section className="jl-hero relative overflow-hidden bg-primary text-primary-foreground">
+          <div className="pointer-events-none absolute -right-24 -top-28 h-96 w-96 rounded-full border border-white/10" />
+          <div className="pointer-events-none absolute -right-8 -top-12 h-64 w-64 rounded-full border border-white/10" />
+          <div className="container relative max-w-6xl py-8 sm:py-12">
+            <Breadcrumbs className="mb-10 text-primary-foreground/70" trail={[
+              { name: ui.home, href: '/' }, { name: ui.tools, href: '/tools' }, { name: copy.title, href: `/land-records/${slug}` }
+            ]} />
+            <div className="grid items-center gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16">
+              <div className="max-w-2xl">
+                <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-semibold tracking-[0.14em] text-primary-foreground/90"><span className="h-1.5 w-1.5 rounded-full bg-amber-300" />{copy.eyebrow}</p>
+                <h1 className="mt-6 text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.65rem]">{copy.title}</h1>
+                <p className="mt-6 max-w-xl text-base leading-8 text-primary-foreground/80 sm:text-lg">{copy.intro}</p>
+                <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                  <Link href={`/${locale}/search`} className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 font-semibold text-primary shadow-lg transition hover:-translate-y-0.5 hover:bg-white/90">{copy.primary}<ArrowRight className="h-4 w-4" /></Link>
+                  <Link href={`/${locale}/check`} className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 px-6 py-3.5 font-semibold text-primary-foreground transition hover:bg-white/10">{copy.secondary}<ArrowRight className="h-4 w-4" /></Link>
+                </div>
+                <p className="mt-4 text-xs leading-6 text-primary-foreground/70">{copy.note}</p>
+              </div>
+              <div className="mx-auto w-full max-w-md rounded-[1.75rem] border border-white/15 bg-white/[0.08] p-5 shadow-2xl backdrop-blur-sm">
+                <div className="flex items-center gap-3 border-b border-white/15 pb-4"><div className="rounded-xl bg-white/10 p-2.5"><FileSearch className="h-5 w-5" /></div><div><p className="text-sm font-semibold">{hi ? 'जमाबंदी नकल' : 'Jamabandi Nakal'}</p><p className="text-xs text-primary-foreground/60">{hi ? 'रिकॉर्ड खोजें · फिर जाँचें' : 'Find the record · then review it'}</p></div></div>
+                <div className="space-y-3 py-5">
+                  {(hi ? [['राजस्व गाँव','सही स्थान'],['जमाबंदी वर्ष','उपलब्ध रिकॉर्ड'],['खाता / खसरा','पहचान मिलाएँ'],['कैफियत','आदेश देखें']] : [['Revenue village','Correct location'],['Jamabandi year','Available record'],['Khata / Khasra','Match identifiers'],['Kaifiyat','Check the order']]).map(([label, value], i) => <div key={label} className="flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-black/10 px-4 py-3"><span className="text-sm font-medium">{label}</span><span className="text-right text-xs text-primary-foreground/65">{value}</span></div>)}
+                </div>
+                <p className="rounded-xl bg-amber-300/10 px-4 py-3 text-xs leading-5 text-amber-100">{hi ? 'सांकेतिक उदाहरण — किसी वास्तविक रिकॉर्ड का परिणाम नहीं।' : 'Illustrative only — not a result for a real record.'}</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section className="jl-content container max-w-6xl grid gap-10 py-14 lg:grid-cols-2">
+          <div className="rounded-3xl border border-border bg-card p-7">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-leaf">{hi ? 'आधिकारिक रिकॉर्ड' : 'OFFICIAL RECORDS'}</p>
+            <h2 className="mt-3 text-2xl font-semibold">{copy.lookupTitle}</h2>
+            <p className="mt-4 leading-7 text-muted-foreground">{copy.lookupBody}</p>
+            <a href="https://himbhoomilmk.nic.in/viewlandrecords.aspx" target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground hover:opacity-90">{hi ? 'आधिकारिक HimBhoomi खोलें' : 'Open official HimBhoomi'}<ArrowRight className="h-4 w-4" /></a>
+          </div>
+          <div className="rounded-3xl border border-border bg-card p-7">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-leaf">{hi ? 'नकल की समीक्षा' : 'REVIEW THE NAKAL'}</p>
+            <h2 className="mt-3 text-2xl font-semibold">{copy.fieldsTitle}</h2>
+            <p className="mt-4 leading-7 text-muted-foreground">{copy.fieldsBody}</p>
+            <Link href={`/${locale}/blog/how-to-read-jamabandi-khewat-khatauni-khasra`} className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">{hi ? 'चित्रयुक्त गाइड पढ़ें' : 'Read the illustrated guide'}<ArrowRight className="h-4 w-4" /></Link>
+          </div>
+        </section>
+        <section className="border-y border-border bg-muted/35 py-14">
+          <div className="container max-w-6xl grid gap-6 lg:grid-cols-2">
+            <div><p className="text-xs font-bold uppercase tracking-[0.18em] text-leaf">{hi ? 'जारी प्रति' : 'ISSUED COPY'}</p><h2 className="mt-3 text-2xl font-semibold">{copy.feesTitle}</h2><p className="mt-4 leading-7 text-muted-foreground">{copy.feesBody}</p><a href="https://rajpatrahimachal.nic.in/OPENFILE1.aspx?ID=124%2FGAZETTE%2F2025-09%2F09%2F2025+&etype=SPECIAL" target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex text-sm font-semibold text-primary hover:underline">{hi ? '5 सितंबर 2025 की राजपत्र अधिसूचना देखें' : 'Read the 5 September 2025 Gazette notification'}<ArrowRight className="ml-1 h-4 w-4" /></a></div>
+            <div><p className="text-xs font-bold uppercase tracking-[0.18em] text-leaf">{hi ? 'सीमाएँ' : 'LIMITATIONS'}</p><h2 className="mt-3 text-2xl font-semibold">{copy.troubleTitle}</h2><p className="mt-4 leading-7 text-muted-foreground">{copy.troubleBody}</p><p className="mt-4 text-sm leading-7 text-muted-foreground">{copy.disclaimer}</p></div>
+          </div>
+        </section>
+        <section className="container max-w-6xl py-14">
+          <h2 className="text-3xl font-semibold tracking-tight">{copy.faqTitle}</h2>
+          <div className="mt-7 grid gap-4 md:grid-cols-2">{copy.faqs.map(([question, answer]) => <details key={question} className="rounded-2xl border border-border bg-card p-5"><summary className="cursor-pointer font-semibold">{question}</summary><p className="mt-3 text-sm leading-7 text-muted-foreground">{answer}</p></details>)}</div>
+        </section>
+        <section className="container max-w-6xl pb-14">
+          <h2 className="text-2xl font-semibold">{copy.relatedTitle}</h2>
+          <div className="mt-5 flex flex-wrap gap-3">{copy.related.map(([label, href]) => <Link key={href} href={`/${locale}${href}`} className="rounded-full border border-border bg-card px-4 py-2.5 text-sm font-semibold text-primary hover:border-primary/40">{label}</Link>)}</div>
+        </section>
+        <JsonLd data={article} />
+        <JsonLd data={faqSchema} />
+      </article>
+    );
+  }
     const copy = hi ? {
       eyebrow: 'हिमाचल प्रदेश · जमाबंदी PDF गाइड',
       title: 'हिमाचल जमाबंदी ऑनलाइन: नकल खोजें और समझें',
