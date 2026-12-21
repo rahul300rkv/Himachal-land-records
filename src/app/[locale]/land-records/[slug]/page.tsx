@@ -302,6 +302,133 @@ export default async function BottomFunnelPage({ params }: Props) {
     );
   }
 
+  if (slug === 'himachal-mutation-intkal-status') {
+    return (
+      <article className="container max-w-6xl py-7 sm:py-10">
+        <Breadcrumbs className="mb-6" trail={[{ name: ui.home, href: '/' }, { name: page.h1, href: '/land-records/' + slug }]} />
+        <header id="top" className="border-b border-border pb-8 sm:pb-10">
+          <div className="flex flex-wrap items-center gap-3">
+            <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-leaf"><Landmark className="h-4 w-4" />{ui.eyebrow}</p>
+            {page.lastUpdated && <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/50 px-3 py-1 text-xs font-medium text-muted-foreground"><FileText className="h-3.5 w-3.5" />{page.lastUpdated}</span>}
+          </div>
+          <h1 className="mt-4 max-w-4xl text-3xl font-semibold leading-tight tracking-tight text-foreground sm:text-4xl lg:text-5xl">{page.h1}</h1>
+          <p className="mt-5 max-w-4xl text-base leading-8 text-muted-foreground sm:text-lg">{page.answer}</p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a href="https://ehimbhoomi.nic.in/OMR/frmOnlineMutReq.aspx" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground shadow-sm transition hover:opacity-90">{hi ? 'आधिकारिक MEGH पर स्थिति देखें' : 'Check status on the official MEGH portal'}<ArrowRight className="h-4 w-4" /></a>
+            <Link href={'/' + locale + page.cta.href} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-border bg-card px-5 py-3 text-sm font-semibold transition hover:border-primary/40 hover:bg-muted">{page.cta.label}<ArrowRight className="h-4 w-4" /></Link>
+          </div>
+          <nav aria-label={hi ? 'इस पेज पर' : 'On this page'} className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-border pt-5">
+            <span className="text-xs font-bold uppercase tracking-wider text-leaf">{hi ? 'इस पेज पर' : 'On this page'}</span>
+            <a href="#how-to-check" className="text-sm font-semibold text-foreground/80 hover:text-primary">{hi ? 'स्थिति कैसे देखें' : 'How to check'}</a>
+            <a href="#megh-categories" className="text-sm font-semibold text-foreground/80 hover:text-primary">{hi ? 'MEGH श्रेणियाँ' : 'MEGH categories'}</a>
+            <a href="#follow-up" className="text-sm font-semibold text-foreground/80 hover:text-primary">{hi ? 'Follow-up' : 'Follow-up'}</a>
+            <a href="#troubleshooting" className="text-sm font-semibold text-foreground/80 hover:text-primary">{hi ? 'समस्या समाधान' : 'Troubleshooting'}</a>
+            <a href="#escalation" className="text-sm font-semibold text-foreground/80 hover:text-primary">{hi ? 'किससे संपर्क करें' : 'Whom to contact'}</a>
+            <a href="#faq" className="text-sm font-semibold text-foreground/80 hover:text-primary">FAQ</a>
+          </nav>
+        </header>
+
+        <section id="how-to-check" className="scroll-mt-24 py-8 sm:py-10">
+          <div className="grid items-stretch gap-5 lg:grid-cols-12">
+            <article className="overflow-hidden rounded-xl border border-border bg-card shadow-sm lg:col-span-7">
+              <div className="flex items-center justify-between gap-4 border-b border-border bg-muted/40 px-5 py-4 sm:px-6">
+                <div><p className="text-xs font-bold uppercase tracking-[0.15em] text-leaf">{hi ? 'चरण-दर-चरण' : 'STEP-BY-STEP LOOKUP'}</p><h2 className="mt-1 text-xl font-semibold sm:text-2xl">{hi ? 'ऑनलाइन इंतकाल स्थिति कैसे देखें' : 'How to check mutation status online'}</h2></div>
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary"><FileSearch className="h-5 w-5" /></span>
+              </div>
+              <ol className="divide-y divide-border">
+                {page.steps.map((step, index) => <li key={step} className="flex items-start gap-3 px-5 py-4 sm:px-6"><span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold tabular-nums text-primary-foreground">{index + 1}</span><p className="text-sm leading-7 text-foreground/90">{step}</p></li>)}
+              </ol>
+            </article>
+            <article className="rounded-xl border border-[#d8c49a] bg-[#fbf7ed] p-5 text-[#3d3020] sm:p-6 lg:col-span-5">
+              <div className="flex items-center gap-3"><span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#eadfc8] text-[#694d20]"><ShieldCheck className="h-5 w-5" /></span><h2 className="text-xl font-semibold sm:text-2xl">{ui.checks}</h2></div>
+              <ul className="mt-5 space-y-3">
+                {page.checks.map((check) => <li key={check} className="flex items-start gap-2.5 text-sm leading-6"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#47704c]" /><span>{check}</span></li>)}
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        {page.statusRows?.length ? <section id="megh-categories" className="scroll-mt-24 border-y border-border bg-muted/25 py-8 sm:py-10">
+          <div className="rounded-xl border border-border bg-card p-5 shadow-sm sm:p-7">
+            <p className="text-xs font-bold uppercase tracking-[0.15em] text-leaf">{hi ? 'स्थिति संदर्भ' : 'STATUS REFERENCE'}</p>
+            <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">{hi ? 'MEGH डैशबोर्ड की आवेदन श्रेणियाँ' : 'MEGH dashboard request categories'}</h2>
+            {page.statusNote && <p className="mt-3 max-w-4xl text-sm leading-7 text-muted-foreground">{page.statusNote}</p>}
+            <div className="mt-5 overflow-x-auto rounded-lg border border-border">
+              <table className="w-full min-w-[620px] border-collapse text-left text-sm">
+                <thead className="bg-muted/70"><tr><th className="w-[28%] px-4 py-3 font-semibold">{hi ? 'स्थिति / चरण' : 'Status / stage'}</th><th className="px-4 py-3 font-semibold">{hi ? 'संभावित अर्थ' : 'Possible meaning'}</th></tr></thead>
+                <tbody>{page.statusRows.map((item) => <tr key={item.label} className="border-t border-border align-top"><th scope="row" className="px-4 py-3 font-semibold text-foreground">{item.label}</th><td className="px-4 py-3 leading-6 text-muted-foreground">{item.meaning}</td></tr>)}</tbody>
+              </table>
+            </div>
+          </div>
+        </section> : null}
+
+        {page.timeline && <section id="follow-up" className="scroll-mt-24 py-8 sm:py-10">
+          <div className="grid gap-5 rounded-xl border border-[#d8c49a] bg-[#fbf7ed] p-5 text-[#3d3020] sm:p-7 lg:grid-cols-[minmax(0,1fr)_minmax(230px,0.7fr)] lg:items-center">
+            <div><p className="text-xs font-bold uppercase tracking-[0.15em] text-[#795515]">{hi ? 'लंबित आवेदन' : 'PENDING REQUESTS'}</p><h2 className="mt-2 text-2xl font-semibold">{hi ? 'लंबित आवेदन पर कब follow-up करें?' : 'When should you follow up on a pending request?'}</h2><p className="mt-3 text-sm leading-7">{page.timeline}</p></div>
+            <div className="rounded-lg border border-[#d8c49a] bg-white/70 p-4">
+              <p className="text-sm font-semibold">{hi ? 'कार्यालय से ये प्रश्न पूछें' : 'Ask the office these questions'}</p>
+              <ol className="mt-3 space-y-2 text-sm leading-6">
+                {(hi ? ['क्या आवेदन इंतकाल रजिस्टर में दर्ज है?', 'क्या नोटिस या तामील लंबित है?', 'क्या कोई आपत्ति प्राप्त हुई है?', 'क्या मौके की जाँच या सुनवाई तय है?', 'अगला आदेश किस अधिकारी को देना है?'] : ['Has the application been entered in the mutation register?', 'Is any notice or service pending?', 'Has an objection been received?', 'Is a field visit or hearing scheduled?', 'Which officer must pass the next order?']).map((item, index) => <li key={item} className="flex gap-2"><span className="font-bold tabular-nums text-[#795515]">{index + 1}.</span><span>{item}</span></li>)}
+              </ol>
+            </div>
+          </div>
+        </section>}
+
+        {page.troubleshooting?.length ? <section id="troubleshooting" className="scroll-mt-24 py-8 sm:py-10">
+          <div className="max-w-3xl"><p className="text-xs font-bold uppercase tracking-[0.15em] text-leaf">{hi ? 'सामान्य स्थितियाँ' : 'COMMON SITUATIONS'}</p><h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">{hi ? 'लंबित, अस्वीकृत या अपडेट न हुए इंतकाल में क्या करें' : 'What to do about a pending, rejected or unupdated mutation'}</h2></div>
+          <div className="mt-5 grid gap-3 md:grid-cols-2">
+            {page.troubleshooting.map((item, index) => <article key={item.title} className="rounded-xl border border-border bg-card p-5 transition hover:border-primary/30"><div className="flex items-start gap-3"><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-muted text-primary">{index === 0 ? <FileSearch className="h-4 w-4" /> : index === 1 ? <Gavel className="h-4 w-4" /> : index === 2 ? <FileText className="h-4 w-4" /> : index === 3 ? <ShieldCheck className="h-4 w-4" /> : <SearchIcon className="h-4 w-4" />}</span><div><h3 className="font-semibold leading-6">{item.title}</h3><p className="mt-2 text-sm leading-7 text-muted-foreground">{item.body}</p></div></div></article>)}
+          </div>
+        </section> : null}
+
+        {page.escalation?.length ? <section id="escalation" className="scroll-mt-24 border-y border-border bg-muted/25 py-8 sm:py-10">
+          <div className="rounded-xl border border-border bg-card p-5 sm:p-7">
+            <p className="text-xs font-bold uppercase tracking-[0.15em] text-leaf">{hi ? 'संपर्क मार्ग' : 'ESCALATION PATH'}</p><h2 className="mt-2 text-2xl font-semibold sm:text-3xl">{hi ? 'अटके हुए इंतकाल के लिए किससे संपर्क करें' : 'Whom to contact about a stuck mutation'}</h2>
+            <ol className="mt-5 grid gap-3 sm:grid-cols-2">
+              {page.escalation.map((item, index) => <li key={item} className="flex items-start gap-3 rounded-lg border border-border bg-muted/30 p-4"><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">{index + 1}</span><span className="text-sm leading-7 text-foreground/90">{item}</span></li>)}
+            </ol>
+          </div>
+        </section> : null}
+
+        <section id="official-sources" className="scroll-mt-24 py-8 sm:py-10">
+          <div className="grid gap-5 lg:grid-cols-2">
+            <article className="rounded-xl border border-border bg-card p-5 sm:p-6">
+              <p className="text-xs font-bold uppercase tracking-[0.15em] text-leaf">{hi ? 'आवेदक और पक्षकार' : 'AUDIENCE'}</p><h2 className="mt-2 text-xl font-semibold sm:text-2xl">{ui.audience}</h2><p className="mt-3 text-sm leading-7 text-muted-foreground">{page.audience}</p>
+            </article>
+            <article className="rounded-xl border border-border bg-card p-5 sm:p-6">
+              <p className="text-xs font-bold uppercase tracking-[0.15em] text-leaf">{hi ? 'तैयारी' : 'PREPARATION'}</p><h2 className="mt-2 text-xl font-semibold sm:text-2xl">{hi ? 'जाँच से पहले ये विवरण तैयार रखें' : 'Keep these details ready before checking'}</h2><p className="mt-3 text-sm leading-7 text-muted-foreground">{page.localGuide.body}</p>
+              <ul className="mt-4 grid gap-2 sm:grid-cols-2">{page.localGuide.checks.map((item) => <li key={item} className="flex items-start gap-2 text-sm leading-6"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-leaf" /><span>{item}</span></li>)}</ul>
+            </article>
+          </div>
+          <article className="mt-5 rounded-xl border border-border bg-muted/35 p-5 sm:p-6">
+            <h2 className="text-xl font-semibold sm:text-2xl">{hi ? 'आधिकारिक स्रोत और अंतिम पुष्टि' : 'Official sources and final verification'}</h2>
+            <p className="mt-3 max-w-4xl text-sm leading-7 text-muted-foreground">{hi ? 'यह मार्गदर्शिका सरकारी रिकॉर्ड का विकल्प नहीं है। नीचे दिए आधिकारिक स्रोतों से वर्तमान प्रविष्टि, पोर्टल की उपलब्धता और लागू प्रक्रिया की स्वतंत्र पुष्टि करें।' : 'This guide is not a government record. Use the official sources below to independently confirm the current entry, portal availability and applicable process.'}</p>
+            <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+              {officialSources.map((source) => <li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between gap-3 rounded-lg border border-border bg-card px-4 py-3 text-sm font-semibold transition hover:border-primary/40 hover:bg-muted"><span>{source.label}</span><ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground" /></a></li>)}
+            </ul>
+          </article>
+        </section>
+
+        <section id="faq" className="scroll-mt-24 py-8 sm:py-10">
+          <div className="max-w-3xl"><p className="text-xs font-bold uppercase tracking-[0.15em] text-leaf">{hi ? 'सहायता और स्पष्टता' : 'HELP & CLARITY'}</p><h2 className="mt-2 text-2xl font-semibold sm:text-3xl">{ui.faq}</h2></div>
+          <div className="mt-5 max-w-4xl divide-y divide-border overflow-hidden rounded-xl border border-border bg-card">
+            {page.faq.map((item, index) => <details key={item.question} className="group px-5 sm:px-6" open={index === 0}><summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-semibold marker:content-none [&::-webkit-details-marker]:hidden"><span>{item.question}</span><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground transition group-open:rotate-180"><ChevronDown className="h-4 w-4" /></span></summary><p className="max-w-3xl pb-5 pr-8 text-sm leading-7 text-muted-foreground">{item.answer}</p></details>)}
+          </div>
+        </section>
+
+        <section id="continue-verification" className="scroll-mt-24 pb-4 sm:pb-6">
+          <div className="border-t border-border pt-6"><h2 className="text-xl font-semibold sm:text-2xl">{ui.related}</h2>
+            <nav aria-label={hi ? 'संबंधित पेज' : 'Related pages'} className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {page.related.map((link, index) => <Link key={link.href} href={'/' + locale + link.href} className="group flex min-h-28 flex-col justify-between gap-4 rounded-xl border border-border bg-card p-4 transition hover:border-primary/40 hover:bg-muted/40"><span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-primary">{index === 0 ? <BookOpen className="h-4 w-4" /> : index === 1 ? <FileText className="h-4 w-4" /> : index === 2 ? <Landmark className="h-4 w-4" /> : <ScanText className="h-4 w-4" />}</span><span className="flex items-center justify-between gap-2 text-sm font-semibold"><span>{link.label}</span><ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground transition group-hover:translate-x-1" /></span></Link>)}
+            </nav>
+          </div>
+        </section>
+        <p className="border-t border-border py-5 text-sm leading-7 text-muted-foreground">{ui.disclaimer}</p>
+        <JsonLd data={[faq, howTo]} />
+      </article>
+    );
+  }
+
   return (
     <article className="container max-w-5xl py-8 sm:py-12">
       <Breadcrumbs
