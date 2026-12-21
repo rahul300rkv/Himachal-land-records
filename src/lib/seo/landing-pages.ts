@@ -20,10 +20,10 @@ export type LandingPage = {
 export const LANDING_PAGES: LandingPage[] = [
   {
     slug: 'himachal-jamabandi-checker-online',
-    title: 'Himachal Jamabandi Checker – Check Nakal PDF | HimLand Check',
-    description: 'Understand a Himachal Pradesh Jamabandi PDF. Review recorded owners and shares, Khasra details, mutation remarks and references that need verification.',
-    h1: 'Understand what your Himachal Jamabandi records',
-    answer: 'Have a Himachal Pradesh Jamabandi nakal in PDF format? HimLand Check helps read the document and organise recorded owners and shares, Khasra details, mutation remarks and other fields that can be read from the uploaded record. The report is a reading aid: compare every important detail with the original PDF and latest certified nakal before relying on it.',
+    title: 'Himachal Jamabandi Checker Online – Nakal Guide | HimLand Check',
+    description: 'Find Himachal Pradesh Jamabandi through HimBhoomi, understand Nakal fields, name lookup limits, PDF access, copy fees and legal validity.',
+    h1: 'Himachal Jamabandi Checker Online: Find and Understand Your Nakal',
+    answer: 'Use the official HimBhoomi service to locate available Jamabandi records by revenue location and year, then understand the entries in the Nakal. This guide explains the public lookup, name and receipt-number options, record fields, issued-copy routes and important limitations. If you already have a Jamabandi PDF, HimLand Check can help organise readable details for review; it does not replace an official record or legal verification.',
     audience: 'For buyers, owners, heirs and professionals who already have a Jamabandi PDF and want a structured way to review the details recorded in it.',
     localGuide: {
       title: 'Match the PDF to the correct revenue location',
@@ -35,8 +35,14 @@ export const LANDING_PAGES: LandingPage[] = [
     cta: { label: 'Check a Jamabandi', href: '/check' },
     related: [{ label: 'Search Himachal records', href: '/search' }, { label: 'Verify a plot before purchase', href: '/verify' }, { label: 'Open the BhuNaksha map', href: '/map' }, { label: 'Read the illustrated Jamabandi guide', href: '/blog/how-to-read-jamabandi-khewat-khatauni-khasra' }],
     faq: [
-      { question: 'Is a HimLand Check report an official Jamabandi?', answer: 'No. It is an independent reading aid. Use the official portal or a certified copy from the Patwari or Tehsil office for legal reliance.' },
-      { question: 'What should I compare in a Jamabandi?', answer: 'Compare the owner names and shares, khata and khasra numbers, area, land classification, possession, mutations, mortgage entries and litigation references.' },
+      { question: 'How can I check Jamabandi online in Himachal Pradesh?', answer: 'Open the official HimBhoomi public record service, select the district, tehsil, revenue village and an available Jamabandi year, then use the lookup option displayed for that record and complete the portal CAPTCHA.' },
+      { question: 'Is the Himachal Jamabandi checker free?', answer: 'Viewing available public records and obtaining an issued copy are different services. The 5 September 2025 notification sets a ₹50 service charge per e-District application for one Khata, and ₹20 per page for a copy obtained directly from an LMK. Confirm current charges before applying.' },
+      { question: 'Can I download a Jamabandi Nakal as a PDF?', answer: 'The public portal displays the available record and provides options that may allow it to be printed or saved. The exact browser and portal controls can vary. Keep the receipt number for a previous request where applicable.' },
+      { question: 'Is an online Jamabandi copy legally valid?', answer: 'An ordinary public record view should not automatically be treated as an issued copy. The 5 September 2025 notification says updated copies obtained through e-District are legally valid for all purposes; HimBhoomi also states the Section 45 presumption for copies issued through LMKs.' },
+      { question: 'Can I search Jamabandi by owner name?', answer: 'A name field may be available for the selected record option after choosing the revenue location. Its scope depends on the portal workflow; it is not a guaranteed statewide search of every parcel owned by a person.' },
+      { question: 'What if my village or Jamabandi year is missing?', answer: 'Recheck the district, tehsil, revenue-village spelling and Hadbast number. Some villages may be affected by settlement operations, incomplete digitisation or delayed data updates. Ask the local Patwari or Tehsil Revenue Office to confirm the current record.' },
+      { question: 'What should I compare in a Jamabandi?', answer: 'Compare the owner names and shares, account and Khasra identifiers, area and unit, land classification, cultivator or possession entries, mutation remarks and the record year.' },
+      { question: 'Is a HimLand Check report an official Jamabandi?', answer: 'No. It is an independent reading aid for a PDF you provide. It does not issue government copies or certify ownership, title, possession or current case status.' },
     ],
   },
   {
@@ -133,10 +139,10 @@ type HindiCopy = Omit<LandingPage, 'slug'>;
 
 const HI_COPY: Record<string, HindiCopy> = {
   'himachal-jamabandi-checker-online': {
-    title: 'हिमाचल जमाबंदी PDF चेकर – नकल ऑनलाइन जाँचें | HimLand Check',
-    description: 'हिमाचल प्रदेश की जमाबंदी PDF में दर्ज मालिकों, हिस्सों, खसरा विवरण और इंतकाल टिप्पणियों को व्यवस्थित रूप से समझें।',
-    h1: 'हिमाचल जमाबंदी PDF में दर्ज जानकारी समझें',
-    answer: 'क्या आपके पास हिमाचल प्रदेश की जमाबंदी नकल PDF है? HimLand Check दस्तावेज़ को पढ़कर दर्ज मालिकों और हिस्सों, खसरा विवरण, इंतकाल टिप्पणियों तथा PDF में उपलब्ध अन्य फ़ील्ड को व्यवस्थित रूप से समझने में मदद करता है। रिपोर्ट केवल पढ़ने और समीक्षा की सहायता है; भरोसा करने से पहले हर महत्वपूर्ण विवरण को मूल PDF और नवीनतम प्रमाणित नकल से मिलाएँ।',
+    title: 'हिमाचल जमाबंदी ऑनलाइन जाँचें – नकल गाइड | HimLand Check',
+    description: 'HimBhoomi से हिमाचल जमाबंदी खोजने, नकल के फ़ील्ड समझने, PDF देखने, फीस और प्रमाणित प्रति की वैधता की जानकारी पाएँ।',
+    h1: 'हिमाचल जमाबंदी ऑनलाइन: नकल खोजें और समझें',
+    answer: 'आधिकारिक HimBhoomi सेवा में राजस्व स्थान और उपलब्ध वर्ष चुनकर हिमाचल की जमाबंदी देखें। यह गाइड ऑनलाइन खोज, नाम और रसीद संख्या के विकल्प, नकल के फ़ील्ड, जारी प्रति पाने के रास्ते और उनकी सीमाएँ समझाती है। यदि आपके पास पहले से Jamabandi PDF है, तो HimLand Check उसमें पढ़े जा सकने वाले विवरण व्यवस्थित करने में मदद करता है; यह सरकारी रिकॉर्ड या कानूनी सत्यापन का विकल्प नहीं है।',
     audience: 'यह उन खरीदारों, मालिकों, वारिसों और पेशेवरों के लिए है जिनके पास जमाबंदी PDF है और जो उसमें दर्ज विवरणों की व्यवस्थित समीक्षा करना चाहते हैं।',
     localGuide: {
       title: 'हिमाचल की location hierarchy सही रखें',
@@ -147,7 +153,16 @@ const HI_COPY: Record<string, HindiCopy> = {
     checks: ['दर्ज मालिकों के समूह और हिस्से', 'खसरा नंबर और दर्ज क्षेत्रफल', 'बिक्री, विरासत, बंधक और अन्य पढ़ी जा सकने वाली इंतकाल टिप्पणियाँ', 'अपलोड किए गए रिकॉर्ड में मौजूद case references या संभावित charges'],
     cta: { label: 'जमाबंदी जाँचें', href: '/check' },
     related: [{ label: 'हिमाचल रिकॉर्ड खोजें', href: '/search' }, { label: 'प्लॉट का सत्यापन करें', href: '/verify' }, { label: 'भू-नक्शा खोलें', href: '/map' }, { label: 'चित्रों से जमाबंदी पढ़ें', href: '/blog/how-to-read-jamabandi-khewat-khatauni-khasra' }],
-    faq: [{ question: 'क्या HimLand Check की रिपोर्ट सरकारी जमाबंदी है?', answer: 'नहीं। यह स्वतंत्र संदर्भ-सहायता है। कानूनी भरोसे के लिए आधिकारिक पोर्टल या पटवारी/तहसील कार्यालय से प्रमाणित नकल लें।' }, { question: 'जमाबंदी में क्या मिलाना चाहिए?', answer: 'मालिकों के नाम और हिस्से, खाता-खसरा नंबर, क्षेत्रफल, भूमि की किस्म, कब्जा, इंतकाल, बंधक और मुकदमे की प्रविष्टियाँ मिलाएँ।' }],
+    faq: [
+      { question: 'हिमाचल प्रदेश में जमाबंदी ऑनलाइन कैसे देखें?', answer: 'आधिकारिक HimBhoomi सार्वजनिक रिकॉर्ड सेवा खोलें, जिला, तहसील, राजस्व गाँव और उपलब्ध जमाबंदी वर्ष चुनें। फिर दिखाए गए रिकॉर्ड विकल्प का उपयोग करके CAPTCHA पूरा करें।' },
+      { question: 'क्या हिमाचल जमाबंदी ऑनलाइन जाँचना मुफ्त है?', answer: 'उपलब्ध सार्वजनिक रिकॉर्ड देखना और जारी प्रति प्राप्त करना अलग सेवाएँ हैं। 5 सितंबर 2025 की अधिसूचना के अनुसार e-District आवेदन का सेवा शुल्क एक Khata के लिए ₹50 और सीधे LMK से प्रति लेने का शुल्क ₹20 प्रति पृष्ठ है। आवेदन से पहले वर्तमान शुल्क जाँचें।' },
+      { question: 'क्या जमाबंदी नकल PDF डाउनलोड कर सकते हैं?', answer: 'पोर्टल उपलब्ध रिकॉर्ड दिखाता है और ऐसे विकल्प दे सकता है जिनसे उसे print या save किया जा सके। वास्तविक विकल्प browser और portal interface के अनुसार बदल सकते हैं। पुराने अनुरोध के लिए रसीद संख्या सुरक्षित रखें।' },
+      { question: 'क्या ऑनलाइन जमाबंदी प्रति कानूनी रूप से मान्य है?', answer: 'साधारण public record view को अपने आप जारी प्रति न मानें। 5 सितंबर 2025 की अधिसूचना e-District से प्राप्त updated प्रति को सभी प्रयोजनों के लिए वैध बताती है; HimBhoomi LMK द्वारा जारी प्रति के लिए Section 45 की presumption भी बताता है।' },
+      { question: 'क्या मालिक के नाम से जमाबंदी खोज सकते हैं?', answer: 'राजस्व स्थान चुनने के बाद चुने गए रिकॉर्ड विकल्प में नाम का field उपलब्ध हो सकता है। इसका दायरा portal workflow पर निर्भर है; यह पूरे राज्य में किसी व्यक्ति की हर जमीन खोजने की गारंटी नहीं है।' },
+      { question: 'गाँव या जमाबंदी वर्ष सूची में न मिले तो क्या करें?', answer: 'जिला, तहसील, राजस्व गाँव की वर्तनी और हदबस्त नंबर दोबारा जाँचें। कुछ गाँव settlement operations, अधूरी digitisation या data update में देरी के कारण उपलब्ध नहीं हो सकते। स्थानीय पटवारी या तहसील राजस्व कार्यालय से पुष्टि करें।' },
+      { question: 'जमाबंदी में क्या मिलाना चाहिए?', answer: 'मालिकों के नाम और हिस्से, खाता तथा खसरा पहचान, क्षेत्रफल और इकाई, भूमि की किस्म, काश्तकार/कब्जा प्रविष्टियाँ, इंतकाल टिप्पणियाँ और रिकॉर्ड वर्ष मिलाएँ।' },
+      { question: 'क्या HimLand Check की रिपोर्ट सरकारी जमाबंदी है?', answer: 'नहीं। यह आपके द्वारा दी गई PDF को पढ़ने में मदद करने वाला स्वतंत्र tool है। यह सरकारी प्रति जारी नहीं करता और स्वामित्व, title, कब्जा या वर्तमान मुकदमे की स्थिति प्रमाणित नहीं करता।' },
+    ],
   },
   'himachal-bhunaksha-khasra-map': {
     title: 'हिमाचल प्रदेश भू-नक्शा खसरा मैप | HimLand Check',
