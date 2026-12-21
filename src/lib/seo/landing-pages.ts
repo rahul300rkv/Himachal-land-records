@@ -41,7 +41,7 @@ export const LANDING_PAGES: LandingPage[] = [
     cta: { label: 'Find a Jamabandi', href: '/search' },
     related: [
       { label: 'Read the illustrated Jamabandi guide', href: '/blog/how-to-read-jamabandi-khewat-khatauni-khasra' },
-      { label: 'Understand mutation and Intkal', href: '/land-records/himachal-mutation-intkal-status' },
+      { label: 'Check mutation application status', href: '/land-records/himachal-mutation-intkal-status' },
       { label: 'Search available records', href: '/search' },
       { label: 'Review a Jamabandi PDF', href: '/check' },
     ],
@@ -192,7 +192,7 @@ const HI_COPY: Record<string, HindiCopy> = {
     cta: { label: 'जमाबंदी खोजें', href: '/search' },
     related: [
       { label: 'चित्रयुक्त जमाबंदी गाइड पढ़ें', href: '/blog/how-to-read-jamabandi-khewat-khatauni-khasra' },
-      { label: 'इंतकाल और mutation समझें', href: '/land-records/himachal-mutation-intkal-status' },
+      { label: 'इंतकाल आवेदन की स्थिति देखें', href: '/land-records/himachal-mutation-intkal-status' },
       { label: 'उपलब्ध रिकॉर्ड खोजें', href: '/search' },
       { label: 'जमाबंदी PDF की समीक्षा करें', href: '/check' },
     ],
