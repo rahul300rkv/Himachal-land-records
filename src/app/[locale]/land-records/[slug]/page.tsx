@@ -182,15 +182,24 @@ export default async function BottomFunnelPage({ params }: Props) {
                 </div>
                 <p className="mt-4 text-xs leading-6 text-primary-foreground/70">{copy.note}</p>
               </div>
-              <div className="mx-auto w-full max-w-md rounded-[1.75rem] border border-white/15 bg-white/[0.08] p-6 shadow-2xl backdrop-blur-sm">
-                <div className="flex items-center gap-3 border-b border-white/15 pb-4">
-                  <FileSearch className="h-5 w-5 shrink-0 text-primary-foreground/80" />
-                  <p className="text-sm font-semibold">{hi ? 'जमाबंदी रिकॉर्ड का सांकेतिक नमूना' : 'Illustrative Jamabandi record'}</p>
+              <div className="mx-auto w-full max-w-md px-2 py-3 sm:px-4">
+                <div className="flex items-center justify-between gap-4 border-b-2 border-amber-300/80 pb-4">
+                  <div>
+                    <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary-foreground/60">{hi ? 'भूमि अभिलेख · हिमाचल प्रदेश' : 'LAND RECORD · HIMACHAL PRADESH'}</p>
+                    <h2 className="mt-2 text-xl font-semibold tracking-tight">{hi ? 'जमाबंदी का प्रारूप' : 'Jamabandi record'}</h2>
+                  </div>
+                  <FileSearch className="h-8 w-8 text-amber-200/90" strokeWidth={1.4} />
                 </div>
-                <div className="py-2">
-                  {(hi ? [['राजस्व गाँव','उदाहरण'],['जमाबंदी वर्ष','उपलब्ध रिकॉर्ड'],['खाता / खसरा','पहचान विवरण'],['कैफियत','टिप्पणी / आदेश']] : [['Revenue village','Example only'],['Jamabandi year','Record period'],['Khata / Khasra','Record identifiers'],['Remarks','Notes / orders']]).map(([label,value]) => <div key={label} className="flex items-center justify-between gap-4 border-b border-white/10 py-3 last:border-b-0"><span className="text-sm font-medium">{label}</span><span className="text-right text-xs text-primary-foreground/65">{value}</span></div>)}
+                <div className="grid grid-cols-[1fr_auto] gap-x-6">
+                  {(hi ? [['राजस्व गाँव','उदाहरण'],['जमाबंदी वर्ष','रिकॉर्ड अवधि'],['खाता / खेवट','पहचान संख्या'],['खसरा संख्या','भूमि इकाई'],['कैफियत','टिप्पणी / आदेश']] : [['Revenue village','Example'],['Jamabandi year','Record period'],['Khata / Khewat','Account number'],['Khasra number','Parcel identifier'],['Remarks','Notes / orders']]).map(([label,value]) => <div key={label} className="col-span-2 grid grid-cols-[1fr_auto] items-baseline gap-4 border-b border-white/15 py-3 last:border-b-0">
+                    <span className="text-sm text-primary-foreground/75">{label}</span>
+                    <span className="text-right text-sm font-medium">{value}</span>
+                  </div>)}
                 </div>
-                <p className="border-t border-white/10 pt-3 text-xs leading-5 text-amber-100/90">{hi ? 'सांकेतिक उदाहरण — किसी वास्तविक भूमि रिकॉर्ड का परिणाम नहीं।' : 'Illustrative only — not a result for a real record.'}</p>
+                <p className="mt-4 flex items-start gap-2 text-xs leading-5 text-amber-100/85">
+                  <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-300" />
+                  {hi ? 'केवल प्रारूप का उदाहरण — यह किसी वास्तविक भूमि रिकॉर्ड का परिणाम नहीं है।' : 'Layout example only — this is not a result for an actual land record.'}
+                </p>
               </div>
             </div>
           </div>
