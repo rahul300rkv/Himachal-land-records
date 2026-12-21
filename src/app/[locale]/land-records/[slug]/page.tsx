@@ -347,7 +347,7 @@ export default async function BottomFunnelPage({ params }: Props) {
 
       {page.statusRows?.length ? (
         <section className="mt-12" aria-labelledby="status-meanings">
-          <h2 id="status-meanings" className="text-2xl sm:text-3xl">{hi ? 'इंतकाल स्थिति का क्या अर्थ हो सकता है?' : 'What each mutation status may mean'}</h2>
+          <h2 id="status-meanings" className="text-2xl sm:text-3xl">{hi ? 'MEGH डैशबोर्ड की आवेदन श्रेणियाँ' : 'MEGH dashboard request categories'}</h2>
           {page.statusNote && <p className="mt-3 max-w-4xl text-sm leading-7 text-muted-foreground">{page.statusNote}</p>}
           <div className="mt-5 overflow-x-auto rounded-xl border border-border">
             <table className="w-full min-w-[600px] border-collapse text-left text-sm">
