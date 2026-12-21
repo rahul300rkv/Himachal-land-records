@@ -980,3 +980,112 @@
   color: #2a102d;
   background: #ffffff;
 }
+
+
+/* Jamabandi landing page: lighten the visual theme; plum is an accent, not a page-sized surface. */
+.jamabandi-landing {
+  color: #2a102d;
+  background: #fbfaf7;
+}
+.jamabandi-landing .jl-hero {
+  color: #2a102d;
+  background:
+    radial-gradient(ellipse at 88% 12%, rgba(224, 190, 126, .20), transparent 34%),
+    linear-gradient(135deg, #f6f3ed 0%, #fbfaf7 58%, #eef2ed 100%);
+  border-bottom: 1px solid rgba(42, 16, 45, .10);
+}
+.jamabandi-landing .jl-hero h1,
+.jamabandi-landing .jl-hero h2,
+.jamabandi-landing .jl-hero h3,
+.jamabandi-landing .jl-hero p,
+.jamabandi-landing .jl-hero nav,
+.jamabandi-landing .jl-hero a {
+  color: #2a102d;
+}
+.jamabandi-landing .jl-hero nav { color: #665968; }
+.jamabandi-landing .jl-hero p.inline-flex {
+  color: #654b26;
+  background: #f4ead5;
+  border-color: #e5d4b3;
+}
+.jamabandi-landing .jl-hero a.bg-white {
+  color: #ffffff;
+  background: #56345b;
+  box-shadow: 0 8px 20px rgba(42, 16, 45, .12);
+}
+.jamabandi-landing .jl-hero a[class*="border-white/25"] {
+  color: #56345b;
+  border-color: rgba(86, 52, 91, .30);
+  background: rgba(255,255,255,.62);
+}
+.jamabandi-landing .jl-hero > div > div > div:last-child > div {
+  color: #2a102d;
+  border-color: rgba(42,16,45,.12);
+  background: rgba(255,255,255,.82);
+  box-shadow: 0 18px 42px rgba(42,16,45,.08);
+}
+.jamabandi-landing .jl-hero > div > div > div:last-child p,
+.jamabandi-landing .jl-hero > div > div > div:last-child span {
+  color: #514653;
+}
+.jamabandi-landing .jl-hero > div > div > div:last-child .text-amber-200 {
+  color: #795515;
+}
+.jamabandi-landing .jl-hero > div > div > div:last-child .bg-black\/10,
+.jamabandi-landing .jl-hero > div > div > div:last-child .bg-white\/10,
+.jamabandi-landing .jl-hero > div > div > div:last-child .bg-amber-300\/10 {
+  background: #f5f1e9;
+  border-color: rgba(42,16,45,.10);
+}
+.jamabandi-landing .jl-hero > div > div > div:last-child .text-amber-100 {
+  color: #684b1a;
+}
+.jamabandi-landing .jl-hero > div > div > div:last-child .text-primary-foreground\/60,
+.jamabandi-landing .jl-hero > div > div > div:last-child .text-primary-foreground\/55,
+.jamabandi-landing .jl-hero > div > div > div:last-child .text-primary-foreground\/50 {
+  color: #655a65;
+}
+.jamabandi-landing .jl-decision > div > div:first-child,
+.jamabandi-landing .jl-closing > div {
+  color: #2a102d;
+  background: linear-gradient(135deg, #f0eaf1 0%, #f7f3ed 100%);
+  border: 1px solid rgba(86,52,91,.16);
+  box-shadow: 0 14px 34px rgba(42,16,45,.06);
+}
+.jamabandi-landing .jl-decision > div > div:first-child h2,
+.jamabandi-landing .jl-decision > div > div:first-child p,
+.jamabandi-landing .jl-decision > div > div:first-child span,
+.jamabandi-landing .jl-decision > div > div:first-child a,
+.jamabandi-landing .jl-closing h2,
+.jamabandi-landing .jl-closing p {
+  color: #2a102d;
+}
+.jamabandi-landing .jl-decision > div > div:first-child > p:first-child,
+.jamabandi-landing .jl-closing p:last-child {
+  color: #66566a;
+}
+.jamabandi-landing .jl-decision > div > div:first-child a {
+  border-color: rgba(86,52,91,.22);
+  background: rgba(255,255,255,.72);
+}
+.jamabandi-landing .jl-decision > div > div:first-child a:last-child,
+.jamabandi-landing .jl-closing a {
+  color: #ffffff;
+  background: #56345b;
+  border-color: #56345b;
+}
+.jamabandi-landing .jl-decision > div > div:last-child {
+  background: #fff5df;
+}
+.jamabandi-landing .jl-closing > div {
+  background:
+    radial-gradient(ellipse at 90% 0%, rgba(224,190,126,.22), transparent 42%),
+    linear-gradient(135deg, #f0eaf1, #f8f5ef);
+}
+.jamabandi-landing .jl-content,
+.jamabandi-landing .jl-faq {
+  background: #fbfaf7;
+}
+.jamabandi-landing .jl-process {
+  background: #f1f2ed;
+}
