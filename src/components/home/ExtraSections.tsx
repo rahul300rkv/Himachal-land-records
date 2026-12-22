@@ -43,7 +43,7 @@ export async function HomeExtraSections() {
     <>
       <section className="border-y border-[#D8E0E6] bg-white" aria-labelledby="home-guides-title">
         <div className="container py-12 sm:py-14">
-          <div className="mb-6 max-w-3xl">
+          <div className="mb-5 max-w-3xl">
             <div className="mb-2 flex items-center gap-2">
               <span className="h-0.5 w-6 rounded-full bg-[#A67C2E]" aria-hidden="true" />
               <span className="text-xs font-semibold uppercase tracking-[0.8px] text-[#7D5808]">{isHindi ? 'निर्णय से पहले जानें' : 'Learn Before You Decide'}</span>
@@ -58,12 +58,12 @@ export async function HomeExtraSections() {
             </p>
           </div>
 
-          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
+          <ul className="grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-6">
             {GUIDES.map(({ href, icon: Icon, en, hi }, index) => {
               const [title, description] = isHindi ? hi : en;
               return (
                 <li key={href}>
-                  <Link href={href} className={`group flex h-full min-h-32 gap-3 rounded-lg border border-[#D8E0E6] bg-white p-5 transition-colors hover:border-[#2B102D] hover:bg-[#F8FAFB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A67C2E] focus-visible:ring-offset-2 lg:col-span-2`}>
+                  <Link href={href} className={`group flex h-full min-h-36 items-start gap-3 rounded-lg border border-[#D8E0E6] bg-white p-4 sm:p-5 transition-colors hover:border-[#2B102D] hover:bg-[#F8FAFB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A67C2E] focus-visible:ring-offset-2 lg:col-span-2`}>
                     <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-[#F5EFF5] text-[#2B102D]">
                       <Icon className="size-5" aria-hidden="true" />
                     </span>
@@ -80,7 +80,7 @@ export async function HomeExtraSections() {
               );
             })}
             <li>
-              <Link href="/guides" className="group flex h-full min-h-32 flex-col justify-between gap-3 rounded-lg border border-[#D8E0E6] bg-[#F8FAFB] p-5 transition-colors hover:border-[#2B102D] hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A67C2E] focus-visible:ring-offset-2">
+              <Link href="/guides" className="group flex h-full min-h-36 flex-col justify-between gap-3 rounded-lg border border-[#D8E0E6] bg-[#F8FAFB] p-4 sm:p-5 transition-colors hover:border-[#2B102D] hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A67C2E] focus-visible:ring-offset-2">
                 <span className="flex size-9 items-center justify-center rounded-md bg-[#E8F3ED] text-[#296A49]"><ArrowUpRight className="size-5" aria-hidden="true" /></span>
                 <span>
                   <span className="block font-semibold text-[#2B102D]">{isHindi ? 'सभी मार्गदर्शिकाएँ देखें' : 'Browse all guides'}</span>
@@ -99,7 +99,7 @@ export async function HomeExtraSections() {
             {isHindi ? 'हिमाचल भूमि रिकॉर्ड जाँच की शुरुआत कैसे करें?' : 'How should you start checking a Himachal land record?'}
           </h2>
           <div className="mt-5 grid items-stretch gap-4 md:grid-cols-2">
-            <div className="flex h-full flex-col justify-between gap-4 rounded-lg border border-[#D8E0E6] bg-white p-5 sm:p-6">
+            <div className="flex h-full min-w-0 flex-col justify-between gap-4 rounded-lg border border-[#D8E0E6] bg-white p-5 sm:p-6">
               <h3 className="font-semibold text-base text-[#2B102D]">{isHindi ? 'जमाबंदी और इंतकाल' : 'Jamabandi and mutation'}</h3>
               <p className="mt-2 text-sm leading-5 text-[#5A4D5B]">
                 {isHindi
@@ -122,7 +122,7 @@ export async function HomeExtraSections() {
               </Link>
             </div>
           </div>
-          <div className="grid items-stretch gap-4 md:grid-cols-2">
+          <div className="mt-4 grid items-stretch gap-4 md:grid-cols-2">
               <div className="flex h-full flex-col justify-between gap-4 rounded-lg border border-[#D8E0E6] bg-white p-5 sm:p-6">
                 <div>
                   <h3 className="font-title text-base font-semibold leading-6 text-[#2B102D]">{t('section118.title')}</h3>
@@ -141,7 +141,7 @@ export async function HomeExtraSections() {
                   {isHindi ? 'भूमि खरीद से पहले दस्तावेज़ों की सूची पढ़ें' : 'Read the land-purchase document checklist'}
                 </Link>
               </div>
-            </div>
+          </div>
         </div>
       </section>
     </>
