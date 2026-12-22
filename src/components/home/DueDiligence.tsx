@@ -13,28 +13,28 @@ export function DueDiligence() {
   const t = useTranslations('Home.dueDiligence');
 
   return (
-    <section className="due-diligence" aria-labelledby="due-diligence-title">
-      <div className="container pt-8 pb-20 sm:pt-10 sm:pb-28">
-        <Reveal className="max-w-4xl">
-          <p className="field-note text-leaf">{t('eyebrow')}</p>
-          <h2 id="due-diligence-title" className="mt-4 text-3xl leading-tight sm:text-4xl lg:text-6xl">
+    <section className="border-y border-[#D8E0E6] bg-[#F7F6F2]" aria-labelledby="due-diligence-title">
+      <div className="container flex flex-col gap-8 py-12 sm:gap-10 sm:py-14">
+        <Reveal className="max-w-3xl">
+          <p className="text-xs font-semibold uppercase tracking-[0.8px] text-[#7D5808]">{t('eyebrow')}</p>
+          <h2 id="due-diligence-title" className="mt-2 font-headline text-[28px] font-semibold leading-tight tracking-[-0.25px] text-[#2B102D] sm:text-3xl">
             {t('title')}
           </h2>
-          <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{t('intro')}</p>
+          <p className="mt-3 text-[15px] leading-6 text-[#5A4D5B]">{t('intro')}</p>
         </Reveal>
 
-        <ol className="mt-14 grid gap-5 lg:grid-cols-3">
+        <ol className="grid items-stretch gap-4 md:grid-cols-3">
           {CHECKS.map(({ key, icon: Icon }, index) => (
-            <li key={key} className={index === 1 ? 'lg:translate-y-5' : ''}>
-              <Reveal delay={index * 0.08} className="due-diligence__card">
-                <div className="flex items-center justify-between">
-                  <span className="flex size-12 items-center justify-center rounded-full bg-primary-soft text-primary">
-                    <Icon className="size-6" aria-hidden="true" />
+            <li key={key} className="min-w-0">
+              <Reveal delay={index * 0.08} className="flex h-full flex-col justify-between overflow-hidden rounded-lg border border-[#D8E0E6] bg-white">
+                <div className="flex flex-col gap-3 p-5 sm:p-6">
+                  <span className="inline-flex size-9 items-center justify-center rounded-md bg-[#F5EFF5] text-[#2B102D]">
+                    <Icon className="size-5" aria-hidden="true" />
                   </span>
+                  <h3 className="font-semibold text-[#2B102D]">{t(`checks.${key}.title`)}</h3>
+                  <p className="text-sm leading-5 text-[#5A4D5B]">{t(`checks.${key}.description`)}</p>
                 </div>
-                <h3 className="mt-6 text-2xl">{t(`checks.${key}.title`)}</h3>
-                <p className="mt-3 leading-relaxed text-muted-foreground">{t(`checks.${key}.description`)}</p>
-                <p className="mt-5 border-l-2 border-leaf/40 pl-4 text-sm font-medium text-foreground">
+                <p className="border-t border-[#D8E0E6] bg-[#F8FAFB] px-5 py-3 text-xs font-semibold leading-5 text-[#2B102D] sm:px-6">
                   {t(`checks.${key}.evidence`)}
                 </p>
               </Reveal>
@@ -42,12 +42,17 @@ export function DueDiligence() {
           ))}
         </ol>
 
-        <Reveal delay={0.2} className="mt-8 flex flex-col gap-6 rounded-3xl border border-primary/15 bg-primary p-8 text-primary-foreground shadow-2xl sm:flex-row sm:items-center sm:justify-between lg:p-10">
-          <div>
-            <h3 className="text-2xl text-primary-foreground">{t('ctaTitle')}</h3>
-            <p className="mt-2 max-w-2xl text-primary-foreground/80">{t('ctaBody')}</p>
+        <Reveal delay={0.2} className="flex flex-col items-start justify-between gap-4 rounded-lg border border-[#D8E0E6] bg-white p-5 sm:flex-row sm:items-center sm:p-6">
+          <div className="flex items-start gap-3">
+            <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-md bg-[#E8F3ED] text-[#296A49]">
+              <FileKey2 className="size-5" aria-hidden="true" />
+            </span>
+            <div>
+              <h3 className="font-headline text-lg font-semibold text-[#2B102D]">{t('ctaTitle')}</h3>
+              <p className="mt-1 max-w-2xl text-sm leading-5 text-[#5A4D5B]">{t('ctaBody')}</p>
+            </div>
           </div>
-          <Link href="/check" className="inline-flex shrink-0 items-center justify-center gap-2 rounded-md bg-white px-7 py-3.5 font-semibold text-primary transition-colors hover:bg-white/90">
+          <Link href="/check" className="inline-flex min-h-10 shrink-0 items-center justify-center gap-2 rounded bg-[#2B102D] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#5A4D5B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A67C2E] focus-visible:ring-offset-2">
             {t('cta')} <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
         </Reveal>
