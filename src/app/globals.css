@@ -1281,3 +1281,23 @@
 @media(min-width:768px) and (max-width:1023px) {
  .s118-redflag-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+
+/* Section 118 hero actions: compact, label-sized controls on desktop and mobile. */
+.section118-page .s118-cta {
+  width: fit-content;
+  max-width: 100%;
+  min-height: 44px;
+  padding: .65rem 1rem;
+  font-size: 14px;
+  line-height: 1.35;
+  white-space: normal;
+  text-align: center;
+}
+@media (max-width: 640px) {
+  .section118-page .s118-cta {
+    min-height: 42px;
+    padding: .58rem .85rem;
+    font-size: 13px;
+  }
+}
