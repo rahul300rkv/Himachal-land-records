@@ -503,7 +503,7 @@ export function BhunakshaViewer({ gisCode, plot, attribution, onShare, onStateCh
       ref={wrapperRef}
       className={isFullscreen
         ? 'fixed inset-0 z-[1000] flex h-[100dvh] flex-col overflow-hidden bg-card'
-        : 'overflow-hidden rounded-2xl border border-border bg-card shadow-sm'}
+        : 'map-viewer-shell overflow-hidden rounded-2xl border border-border bg-card shadow-sm'}
     >
       {/* top map panel */}
       <div className="flex shrink-0 flex-col gap-3 border-b border-border/70 bg-card px-3 py-3 text-sm sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:px-4">
@@ -557,7 +557,7 @@ export function BhunakshaViewer({ gisCode, plot, attribution, onShare, onStateCh
         </div>
       </div>
 
-      <div className={isFullscreen ? 'relative min-h-0 flex-1' : 'relative h-[clamp(360px,55svh,560px)] sm:h-[480px]'}>
+      <div className={isFullscreen ? 'relative min-h-0 flex-1' : 'map-viewer-canvas relative h-[clamp(360px,55svh,560px)] sm:h-[480px]'}>
         <div
           ref={containerRef}
           role="region"
