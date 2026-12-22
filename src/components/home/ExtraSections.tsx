@@ -62,11 +62,11 @@ export async function HomeExtraSections() {
           </div>
 
           <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
-            {GUIDES.map(({ href, icon: Icon, en, hi }) => {
+            {GUIDES.map(({ href, icon: Icon, en, hi }, index) => {
               const [title, description] = isHindi ? hi : en;
               return (
                 <li key={href}>
-                  <Link href={href} className="group flex h-full min-h-32 gap-3 rounded-lg border border-[#D8E0E6] bg-white p-5 transition-colors hover:border-[#2B102D] hover:bg-[#F8FAFB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A67C2E] focus-visible:ring-offset-2 lg:col-span-2">
+                  <Link href={href} className={`group flex h-full min-h-32 gap-3 rounded-lg border border-[#D8E0E6] bg-white p-5 transition-colors hover:border-[#2B102D] hover:bg-[#F8FAFB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A67C2E] focus-visible:ring-offset-2 ${index < 3 ? "lg:col-span-2" : "lg:col-span-3"}`}>
                     <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-[#F5EFF5] text-[#2B102D]">
                       <Icon className="size-5" aria-hidden="true" />
                     </span>
