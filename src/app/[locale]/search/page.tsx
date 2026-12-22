@@ -153,15 +153,19 @@ export default async function SearchPage({ params, searchParams }: Props) {
         </div>
       </section>
 
-      <section className="search-content-card search-prepare mt-8 rounded-xl border bg-muted/30 p-5 sm:p-6" aria-labelledby="search-prepare-title">
-        <h2 id="search-prepare-title" className="text-xl font-semibold">{t('prepareTitle')}</h2>
-        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">{t('prepareIntro')}</p>
-        <div className="mt-4 grid gap-3 sm:grid-cols-3">
+      <section className="max-w-6xl mx-auto px-gutter-md lg:px-gutter-lg py-section flex flex-col gap-gutter-lg" aria-labelledby="search-prepare-title">
+        <div className="flex flex-col gap-gutter-xs max-w-4xl">
+          <h2 id="search-prepare-title" className="font-headline text-headline-lg text-on-surface">{t('prepareTitle')}</h2>
+          <p className="font-body text-body-md text-on-surface-variant text-pretty">{t('prepareIntro')}</p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
           {(['location', 'year', 'identifier'] as const).map((key, index) => (
-            <article key={key} className="rounded-lg border bg-card p-4">
-              <p className="text-xs font-semibold uppercase tracking-wide text-primary">{index + 1}</p>
-              <h3 className="mt-1 font-semibold">{t(`prepareItems.${key}.title`)}</h3>
-              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{t(`prepareItems.${key}.body`)}</p>
+            <article key={key} className="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm h-full">
+              <div className="flex items-center gap-gutter-sm">
+                <span className="w-7 h-7 rounded-full bg-primary text-on-primary inline-flex items-center justify-center font-label text-label-sm tabular-nums shrink-0">{index + 1}</span>
+                <h3 className="font-title text-title-md text-on-surface">{t(`prepareItems.${key}.title`)}</h3>
+              </div>
+              <p className="font-body text-body-sm text-on-surface-variant text-pretty">{t(`prepareItems.${key}.body`)}</p>
             </article>
           ))}
         </div>
@@ -214,22 +218,47 @@ export default async function SearchPage({ params, searchParams }: Props) {
       )}
 
       {parsed.status === 'idle' && (
-        <section className="search-example mt-10 grid items-start gap-5 rounded-xl border bg-card p-5 sm:grid-cols-[1fr_20rem] sm:p-6" aria-labelledby="lookup-example-title">
-          <div>
-            <h2 id="lookup-example-title" className="text-2xl">{t('lookupExample.title')}</h2>
-            <ol className="mt-3 list-decimal space-y-2 pl-5 text-muted-foreground marker:font-semibold marker:text-primary">
-              <li>{t('lookupExample.location')}</li>
-              <li>{t('lookupExample.khasra')}</li>
-              <li>{t('lookupExample.result')}</li>
-            </ol>
-            <Link href="/blog/how-to-read-jamabandi-khewat-khatauni-khasra#jamabandi-fields" className="mt-3 inline-flex min-h-10 items-center text-sm font-semibold text-primary underline underline-offset-4">
-              {t('lookupExample.guide')}
-            </Link>
+        <section className="bg-surface-header border-y border-outline-variant py-section" aria-labelledby="lookup-example-title">
+          <div className="max-w-6xl mx-auto px-gutter-md lg:px-gutter-lg">
+            <div className="bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
+              <div className="lg:col-span-7 flex flex-col gap-gutter-md">
+                <h2 id="lookup-example-title" className="font-headline text-headline-md text-on-surface">{t('lookupExample.title')}</h2>
+                <ol className="flex flex-col gap-gutter-sm">
+                  {(['location', 'khasra', 'result'] as const).map((key, index) => (
+                    <li key={key} className="flex items-start gap-gutter-sm">
+                      <span className="w-6 h-6 rounded-full bg-primary text-on-primary inline-flex items-center justify-center font-label text-label-sm tabular-nums shrink-0 mt-0.5">{index + 1}</span>
+                      <span className="font-body text-body-md text-on-surface-variant text-pretty">{t(`lookupExample.${key}`)}</span>
+                    </li>
+                  ))}
+                </ol>
+                <div>
+                  <Link href="/blog/how-to-read-jamabandi-khewat-khatauni-khasra#jamabandi-fields" className="inline-flex items-center gap-1 font-label text-label-md text-on-surface hover:text-secondary underline">{t('lookupExample.guide')}</Link>
+                </div>
+              </div>
+              <div className="lg:col-span-5 bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+                <div className="flex items-center justify-between border-b border-outline-variant pb-2">
+                  <span className="font-label text-label-sm text-on-surface uppercase">{locale === 'hi' ? 'जमाबंदी नकल का अंश' : 'Nakal Jamabandi Excerpt'}</span>
+                  <span className="bg-primary-container text-on-primary-container px-2 py-0.5 rounded font-label text-label-sm tabular-nums">{locale === 'hi' ? 'वर्ष 2020–21' : 'Year 2020–21'}</span>
+                </div>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left border-collapse">
+                    <thead><tr className="border-b border-outline-variant font-label text-label-sm text-on-surface-variant">
+                      <th className="py-1.5 pr-2">{locale === 'hi' ? 'खेवट' : 'Khewat'}</th>
+                      <th className="py-1.5 pr-2">{locale === 'hi' ? 'खतौनी' : 'Khatauni'}</th>
+                      <th className="py-1.5 pr-2">{locale === 'hi' ? 'खसरा नं.' : 'Khasra No.'}</th>
+                      <th className="py-1.5">{locale === 'hi' ? 'क्षेत्रफल' : 'Area'}</th>
+                    </tr></thead>
+                    <tbody className="font-body text-body-sm tabular-nums">
+                      <tr className="border-b border-outline-variant text-on-surface-variant"><td className="py-2 pr-2">14</td><td className="py-2 pr-2">29</td><td className="py-2 pr-2">128/1</td><td className="py-2">0-08-10</td></tr>
+                      <tr className="bg-primary-container text-on-primary-container font-label"><td className="py-2 pr-2 pl-1 rounded-l">14</td><td className="py-2 pr-2">29</td><td className="py-2 pr-2">128/2</td><td className="py-2 pr-1 rounded-r">0-12-04</td></tr>
+                      <tr className="text-on-surface-variant"><td className="py-2 pr-2">14</td><td className="py-2 pr-2">30</td><td className="py-2 pr-2">129</td><td className="py-2">0-15-00</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p className="font-body text-body-sm text-on-surface-variant border-t border-outline-variant pt-2">{t('lookupExample.caption')}</p>
+              </div>
+            </div>
           </div>
-          <figure className="max-w-xs overflow-hidden rounded-lg border bg-background">
-            <Image src="/images/jamabandi/parcels-and-area.webp" width={640} height={430} sizes="(max-width: 360px) 85vw, 320px" loading="lazy" alt={t('lookupExample.imageAlt')} className="h-auto w-full" />
-            <figcaption className="border-t px-3 py-2 text-sm text-muted-foreground">{t('lookupExample.caption')}</figcaption>
-          </figure>
         </section>
       )}
 
