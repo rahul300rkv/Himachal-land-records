@@ -31,24 +31,24 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <HowItWorks />
       <WhatWeDo />
       <HomeExtraSections />
-      <section className="container py-10 sm:py-14" aria-labelledby="hp-land-records-guide">
-        <div className="mx-auto max-w-5xl rounded-2xl border bg-card p-6 sm:p-8">
-          <p className="text-sm font-semibold uppercase tracking-[0.12em] text-primary">
+      <section className="border-y border-[#D8E0E6] bg-[#F7F6F2] py-12 sm:py-14" aria-labelledby="hp-land-records-guide">
+        <div className="container mx-auto flex max-w-6xl flex-col gap-6 rounded-lg border border-[#D8E0E6] bg-white p-5 sm:p-7">
+          <p className="text-xs font-semibold uppercase tracking-[0.8px] text-[#7D5808]">
             {locale === 'hi' ? 'हिमाचल प्रदेश भू-अभिलेख मार्गदर्शिका' : 'Himachal Pradesh land records guide'}
           </p>
-          <h2 id="hp-land-records-guide" className="mt-2 max-w-3xl text-2xl font-semibold tracking-tight sm:text-3xl">
+          <h2 id="hp-land-records-guide" className="mt-2 max-w-4xl font-headline text-[22px] font-semibold leading-tight tracking-[-0.25px] text-[#2B102D] sm:text-2xl">
             {locale === 'hi'
               ? 'हिमाचल में जमाबंदी, भूलेख और भू-नक्शा कैसे देखें?'
               : 'How to find Himachal Pradesh land records, Jamabandi and BhuNaksha'}
           </h2>
-          <p className="mt-4 max-w-4xl leading-relaxed text-muted-foreground">
+          <p className="mt-2 max-w-4xl text-[15px] leading-6 text-[#5A4D5B]">
             {locale === 'hi'
               ? 'हिमाचल प्रदेश में भूमि अभिलेख देखने के लिए HimBhoomi / eHimBhoomi राजस्व विभाग का आधिकारिक ऑनलाइन माध्यम है। जिला, तहसील और राजस्व गाँव चुनकर उपलब्ध जमाबंदी (अधिकार अभिलेख) तथा शजरा-नस्ब देखें। उपलब्धता और अद्यतन स्थिति गाँव तथा अभिलेख के अनुसार अलग हो सकती है। HimLand Check एक स्वतंत्र सहायता मंच है—यह सरकारी पोर्टल नहीं है और न ही सरकारी अभिलेख जारी करता है।'
               : 'HimBhoomi / eHimBhoomi is the Himachal Pradesh Revenue Department’s official online route for viewing available land records. Select the district, tehsil and revenue village to look for the Jamabandi (Record of Rights) and Shajra Nasb. Availability and update status can vary by village and record. HimLand Check is an independent assistance platform, not a government portal, and it does not issue government records.'}
           </p>
-          <div className="mt-5 rounded-xl border border-primary/20 bg-primary/5 p-4 sm:p-5">
+          <div className="rounded-md border border-[#D8E0E6] bg-[#F8FAFB] p-4 sm:p-5">
             <h3 className="font-semibold">{locale === 'hi' ? 'आधिकारिक स्रोत क्या बताते हैं?' : 'What the official sources establish'}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+            <p className="mt-2 text-sm leading-5 text-[#5A4D5B]">
               {locale === 'hi'
                 ? 'राजस्व विभाग के अनुसार चल रहे सेटलमेंट कार्य वाले गाँवों को छोड़कर जमाबंदी और शजरा-नस्ब के ऑनलाइन दृश्य उपलब्ध हैं; नक्शे की उपलब्धता डिजिटलीकरण पर निर्भर करती है और डेटा आयात की तारीख से रिकॉर्ड की नवीनता प्रभावित हो सकती है। 5 सितंबर 2025 की राजपत्र अधिसूचना e-District से प्राप्त अद्यतन जमाबंदी प्रति को सभी प्रयोजनों के लिए वैध बताती है।'
                 : 'The Revenue Department provides online Jamabandi and Shajra Nasb views for villages outside ongoing settlement operations; map availability depends on digitisation, and the date of data import can affect record freshness. A Gazette notification dated 5 September 2025 states that updated Jamabandi copies obtained through e-District are legally valid for all purposes.'}
@@ -62,8 +62,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               </a>
             </div>
           </div>
-          <div className="mt-5 grid gap-4 md:grid-cols-3">
-            <article className="rounded-xl border p-4">
+          <div className="grid gap-3 md:grid-cols-3">
+            <article className="rounded-md border border-[#D8E0E6] bg-[#F8FAFB] p-4">
               <h3 className="font-semibold">{locale === 'hi' ? 'जमाबंदी / अधिकार अभिलेख' : 'Jamabandi / Record of Rights'}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                 {locale === 'hi'
@@ -88,7 +88,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               </p>
             </article>
           </div>
-          <div className="mt-6 flex flex-wrap gap-x-5 gap-y-3 text-sm font-semibold">
+          <div className="flex flex-wrap gap-2 border-t border-[#D8E0E6] pt-4 text-xs font-semibold">
             <Link href="/search" className="underline underline-offset-4">
               {locale === 'hi' ? 'हिमाचल जमाबंदी खोजें' : 'Search Himachal Jamabandi'}
             </Link>
@@ -105,7 +105,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               {locale === 'hi' ? 'आधिकारिक eHimBhoomi पोर्टल' : 'Official eHimBhoomi portal'}
             </a>
           </div>
-          <p className="mt-5 border-t pt-4 text-xs leading-relaxed text-muted-foreground">
+          <p className="border-t border-[#D8E0E6] pt-4 text-xs leading-5 text-[#5A4D5B]">
             {locale === 'hi'
               ? 'महत्वपूर्ण: ऑनलाइन दृश्य को प्रमाणित नकल न मानें। लेन-देन से पहले नवीनतम प्रमाणित जमाबंदी, इंतकाल आदेश, पंजीकृत दस्तावेज़, बंधक/न्यायालय रिकॉर्ड और आवश्यक होने पर तहसील से निशानदेही की स्वतंत्र जाँच करें।'
               : 'Important: Do not treat an online view as a certified copy. Before a transaction, independently check the latest certified Jamabandi, mutation orders, registered instruments, encumbrance and court records, and obtain official demarcation from the Tehsil where needed.'}
