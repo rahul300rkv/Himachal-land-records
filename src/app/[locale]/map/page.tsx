@@ -227,9 +227,9 @@ export default async function MapPage({ params }: Props) {
               <div className="mt-5 grid gap-3 sm:grid-cols-2">
                 <Link href="/blog/land-demarcation-nishandehi-himachal-pradesh" className="group flex min-h-14 items-center justify-between gap-3 rounded-xl border border-primary/20 bg-primary/5 px-4 py-3 text-sm font-semibold text-primary transition-colors hover:bg-primary/10">
                   <span>{locale === 'hi' ? 'निशानदेही की चरण-दर-चरण मार्गदर्शिका' : 'Read the step-by-step Nishandehi guide'}</span>
-                  <span aria-hidden="true" className="text-lg">→</span>
+                  <span aria-hidden="true" className="text-lg">↗</span>
                 </Link>
-                <a href="https://ehimbhoomi.nic.in/Demarcation/frmOnlineDemReq.aspx" target="_blank" rel="noreferrer" className="group flex min-h-14 items-center justify-between gap-3 rounded-xl border border-border bg-muted/30 px-4 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-muted/60">
+                <a href="https://ehimbhoomi.nic.in/Demarcation/frmOnlineDemReq.aspx" target="_blank" rel="noreferrer" className="group flex min-h-14 items-center justify-between gap-3 rounded-xl border border-primary/20 bg-primary/5 px-4 py-3 text-sm font-semibold text-primary transition-colors hover:bg-primary/10">
                   <span>{locale === 'hi' ? 'सरकारी निशानदेही अनुरोध खोलें' : 'Open the official demarcation request'}</span>
                   <span aria-hidden="true" className="text-lg">↗</span>
                 </a>
