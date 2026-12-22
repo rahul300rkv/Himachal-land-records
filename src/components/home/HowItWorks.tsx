@@ -13,27 +13,27 @@ export function HowItWorks() {
   const t = useTranslations('Home.howItWorks');
 
   return (
-    <section className="blueprint-grid text-white">
-      <div className="container py-20 sm:py-28">
+    <section className="bg-white">
+      <div className="container py-12 sm:py-14">
         <Reveal>
-          <h2 className="text-3xl text-white sm:text-4xl lg:text-5xl">{t('title')}</h2>
+          <h2 className="font-headline text-[28px] font-semibold leading-tight tracking-[-0.25px] text-[#2B102D] sm:text-3xl">{t('title')}</h2>
         </Reveal>
 
         {/* The steps are a real sequence, so numbering carries meaning here */}
-        <ol className="mt-10 grid gap-8 md:grid-cols-3">
+        <ol className="mt-6 grid items-stretch gap-4 md:grid-cols-3">
           {STEPS.map(({ key, href }, index) => (
             <li key={key}>
-              <Reveal delay={index * 0.1} className="concept-card flex gap-5 border border-dashed border-white/25 bg-white/[0.035] p-6">
+              <Reveal delay={index * 0.1} className="flex h-full flex-col justify-between gap-5 rounded-lg border border-[#D8E0E6] bg-white p-5 sm:p-6">
                 <span
-                  className="flex size-10 shrink-0 items-center justify-center rounded-full border border-white/30 font-serif text-lg text-white"
+                  className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#2B102D] font-semibold text-sm text-white"
                   aria-hidden="true"
                 >
                   {index + 1}
                 </span>
                 <div>
-                  <h3 className="text-2xl text-white">{t(`steps.${key}.title`)}</h3>
-                  <p className="mt-2 leading-relaxed text-white/65">{t(`steps.${key}.description`)}</p>
-                  <Link href={href} className="mt-4 inline-flex min-h-9 items-center gap-2 text-sm font-semibold text-white underline decoration-white/40 underline-offset-4 transition hover:decoration-white">
+                  <h3 className="font-headline text-lg font-semibold text-[#2B102D]">{t(`steps.${key}.title`)}</h3>
+                  <p className="mt-2 text-sm leading-5 text-[#5A4D5B]">{t(`steps.${key}.description`)}</p>
+                  <Link href={href} className="mt-4 inline-flex min-h-9 items-center gap-2 text-sm font-semibold text-[#2B102D] transition-colors hover:text-[#7D5808]">
                     {t(`steps.${key}.action`)} <ArrowUpRight className="size-4" aria-hidden="true" />
                   </Link>
                 </div>
