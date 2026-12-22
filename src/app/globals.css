@@ -1907,3 +1907,108 @@
     line-height: 28px;
   }
 }
+
+
+/* Search: step-by-step Bhulekh lookup section, matching supplied HTML */
+[data-page="search"] .search-how {
+  margin-top: 48px;
+  margin-right: calc((100vw - 100%) / -2);
+  margin-left: calc((100vw - 100%) / -2);
+  padding: 48px 24px;
+  border-top: 1px solid #D8E0E6;
+  border-bottom: 1px solid #D8E0E6;
+  background: #F7F6F2;
+}
+[data-page="search"] .search-how-inner {
+  display: flex;
+  width: 100%;
+  max-width: 1152px;
+  margin: 0 auto;
+  flex-direction: column;
+  gap: 24px;
+}
+[data-page="search"] .search-how-intro {
+  display: flex;
+  max-width: 896px;
+  flex-direction: column;
+  gap: 8px;
+}
+[data-page="search"] .search-how-intro h2 {
+  margin: 0;
+  color: #2B102D;
+  font-family: "Noto Serif", Georgia, serif;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 36px;
+  letter-spacing: -0.25px;
+}
+[data-page="search"] .search-how-intro p {
+  margin: 0;
+  color: #5A4D5B;
+  font-family: "Hind", sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 24px;
+  text-wrap: pretty;
+}
+[data-page="search"] .search-how-steps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  gap: 16px;
+}
+[data-page="search"] .search-how-step {
+  display: flex;
+  min-width: 0;
+  height: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 24px;
+  border: 1px solid #D8E0E6;
+  border-radius: 8px;
+  background: #FFFFFF;
+}
+[data-page="search"] .search-how-step-label {
+  color: #7D5808;
+  font-family: "Hind", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+[data-page="search"] .search-how-step h3 {
+  margin: 0;
+  color: #2B102D;
+  font-family: "Hind", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+}
+[data-page="search"] .search-how-step p {
+  margin: 0;
+  color: #5A4D5B;
+  font-family: "Hind", sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 20px;
+  text-wrap: pretty;
+}
+@media (min-width: 768px) {
+  [data-page="search"] .search-how-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 639px) {
+  [data-page="search"] .search-how {
+    padding: 36px 20px;
+  }
+  [data-page="search"] .search-how-intro h2 {
+    font-size: 24px;
+    line-height: 32px;
+  }
+  [data-page="search"] .search-how-step {
+    padding: 20px;
+  }
+}
