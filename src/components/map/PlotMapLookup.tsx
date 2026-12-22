@@ -245,8 +245,8 @@ export function PlotMapLookup() {
   }
 
   return (
-    <div className="mt-8 space-y-6">
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(18rem,.75fr)]">
+    <div className="map-tool-shell mt-8">
+      <div className="map-tool-grid grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
       <section className="rounded-2xl border bg-card p-5 shadow-sm sm:p-7" aria-labelledby="plot-map-form-title">
         <div className="flex items-start gap-3 border-b border-border/70 pb-5">
           <span className="grid size-11 shrink-0 place-items-center rounded-full bg-notice text-primary">
@@ -407,8 +407,7 @@ export function PlotMapLookup() {
         </div>
       </section>
 
-      </div>
-
+      
       {viewerOpen && (
         <div id="plot-map-viewer" className="scroll-mt-20">
           <BhunakshaViewer
@@ -421,6 +420,7 @@ export function PlotMapLookup() {
           />
         </div>
       )}
+      </div>
     </div>
   );
 }
