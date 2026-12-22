@@ -212,6 +212,7 @@ export const LANDING_PAGES: LandingPage[] = [
       { question: 'Does registration or possession prove Section 118 compliance?', answer: 'No. Registration or possession does not by itself establish that the applicable statutory requirements and permission conditions were satisfied. Verify the legal route and order status independently.' },
       { question: 'Should I pay an advance while the permission position is unclear?', answer: 'Avoid a non-refundable payment or binding commitment while a material eligibility, permission or condition question remains unresolved. Have the documents reviewed and obtain authority-level clarification where required; ask a lawyer about appropriate contractual safeguards.' },
     ],
+  },
 ];
 
 export function getLandingPage(slug: string) {
