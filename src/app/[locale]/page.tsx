@@ -32,7 +32,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <WhatWeDo />
       <HomeExtraSections />
       <section className="border-y border-[#D8E0E6] bg-[#F7F6F2] py-12 sm:py-14" aria-labelledby="hp-land-records-guide">
-        <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 rounded-lg border border-[#D8E0E6] bg-white p-5 sm:p-7">
+        <div className="mx-auto flex w-full max-w-6xl flex-col gap-5 rounded-lg border border-[#D8E0E6] bg-white p-5 sm:p-6">
           <p className="text-xs font-semibold uppercase tracking-[0.8px] text-[#7D5808]">
             {locale === 'hi' ? 'हिमाचल प्रदेश भू-अभिलेख मार्गदर्शिका' : 'Himachal Pradesh land records guide'}
           </p>
@@ -46,7 +46,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               ? 'हिमाचल प्रदेश में भूमि अभिलेख देखने के लिए HimBhoomi / eHimBhoomi राजस्व विभाग का आधिकारिक ऑनलाइन माध्यम है। जिला, तहसील और राजस्व गाँव चुनकर उपलब्ध जमाबंदी (अधिकार अभिलेख) तथा शजरा-नस्ब देखें। उपलब्धता और अद्यतन स्थिति गाँव तथा अभिलेख के अनुसार अलग हो सकती है। HimLand Check एक स्वतंत्र सहायता मंच है—यह सरकारी पोर्टल नहीं है और न ही सरकारी अभिलेख जारी करता है।'
               : 'HimBhoomi / eHimBhoomi is the Himachal Pradesh Revenue Department’s official online route for viewing available land records. Select the district, tehsil and revenue village to look for the Jamabandi (Record of Rights) and Shajra Nasb. Availability and update status can vary by village and record. HimLand Check is an independent assistance platform, not a government portal, and it does not issue government records.'}
           </p>
-          <div className="rounded-md border border-[#D8E0E6] bg-[#F8FAFB] p-4 sm:p-5">
+          <div className="flex h-full flex-col rounded-md border border-[#D8E0E6] bg-[#F8FAFB] p-4">
             <h3 className="font-semibold">{locale === 'hi' ? 'आधिकारिक स्रोत क्या बताते हैं?' : 'What the official sources establish'}</h3>
             <p className="mt-2 text-sm leading-5 text-[#5A4D5B]">
               {locale === 'hi'
@@ -62,7 +62,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               </a>
             </div>
           </div>
-          <div className="grid gap-3 md:grid-cols-3">
+          <div className="grid items-stretch gap-3 md:grid-cols-3">
             <article className="rounded-md border border-[#D8E0E6] bg-[#F8FAFB] p-4">
               <h3 className="font-semibold">{locale === 'hi' ? 'जमाबंदी / अधिकार अभिलेख' : 'Jamabandi / Record of Rights'}</h3>
               <p className="mt-2 text-sm leading-5 text-[#5A4D5B]">
@@ -88,7 +88,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               </p>
             </article>
           </div>
-          <div className="flex flex-wrap items-center gap-2 border-t border-[#D8E0E6] pt-4">
+          <div className="flex flex-wrap items-center gap-2 border-t border-[#D8E0E6] pt-3">
             <Link href="/search" className="inline-flex min-h-8 items-center rounded-full border border-[#D8E0E6] bg-[#F8FAFB] px-3 py-1.5 text-xs font-semibold text-[#2B102D] transition-colors hover:border-[#2B102D] hover:bg-[#F5EFF5]">
               {locale === 'hi' ? 'हिमाचल जमाबंदी खोजें' : 'Search Himachal Jamabandi'}
             </Link>
