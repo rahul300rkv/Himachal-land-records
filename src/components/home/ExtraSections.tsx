@@ -104,14 +104,14 @@ export async function HomeExtraSections() {
                 {t('findJamabandi')}
               </Link>
             </div>
-            <div className="rounded-2xl border border-border bg-card p-5">
-              <h3 className="text-lg font-semibold">{isHindi ? 'भू-नक्शा और प्लॉट' : 'BhuNaksha and the plot'}</h3>
-              <p className="mt-3 leading-relaxed text-muted-foreground">
+            <div className="flex h-full flex-col justify-between gap-4 rounded-lg border border-[#D8E0E6] bg-white p-5 sm:p-6">
+              <h3 className="font-semibold text-base text-[#2B102D]">{isHindi ? 'भू-नक्शा और प्लॉट' : 'BhuNaksha and the plot'}</h3>
+              <p className="mt-2 text-sm leading-5 text-[#5A4D5B]">
                 {isHindi
                   ? 'भू-नक्शा में वही जिला, तहसील, गाँव और खसरा दर्ज करें जो जमाबंदी में है। नक्शा सीमाओं और पड़ोसी प्लॉटों का स्थान-सहायक है; यह अकेले स्वामित्व, कब्जे, रास्ते या वर्तमान कानूनी स्थिति का प्रमाण नहीं देता।'
                   : 'Use the same district, tehsil, village and khasra shown in the Jamabandi when opening BhuNaksha. The map helps compare parcel boundaries and neighbouring plots; by itself it does not prove ownership, possession, legal access or current legal status.'}
               </p>
-              <Link href="/map" className="mt-3 inline-flex min-h-10 items-center font-semibold text-primary underline underline-offset-4">
+              <Link href="/map" className="inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-[#2B102D] underline underline-offset-4 hover:text-[#7D5808]">
                 {isHindi ? 'भू-नक्शा खोलें' : 'Open the plot map'}
               </Link>
             </div>
