@@ -173,26 +173,42 @@ export default async function SearchPage({ params, searchParams }: Props) {
       </section>
 
       {parsed.status === 'idle' && (
-        <section className="search-terms mt-8 grid gap-5 lg:grid-cols-2" aria-label={t('termsTitle')}>
-          <div className="rounded-xl border bg-card p-5 sm:p-6">
-            <h2 className="text-xl font-semibold">{t('termsTitle')}</h2>
-            <p className="mt-2 text-sm text-muted-foreground">{t('termsIntro')}</p>
-            <dl className="mt-4 space-y-3">
-              {(['khewat', 'khatauni', 'khasra'] as const).map((key) => (
-                <div key={key} className="border-t pt-3 first:border-0 first:pt-0">
-                  <dt className="font-semibold">{t(`terms.${key}.title`)}</dt>
-                  <dd className="mt-1 text-sm leading-relaxed text-muted-foreground">{t(`terms.${key}.body`)}</dd>
+        <section className="search-terms mt-8" aria-label={t('termsTitle')}>
+          <div className="search-terms-grid">
+            <article className="search-terms-card">
+              <div className="search-terms-heading">
+                <span className="search-terms-icon search-terms-icon-primary" aria-hidden="true">
+                  <span className="material-symbols-outlined">pin</span>
+                </span>
+                <h2>{t('termsTitle')}</h2>
+              </div>
+              <p className="search-terms-intro">{t('termsIntro')}</p>
+              <dl className="search-terms-list">
+                {(['khewat', 'khatauni', 'khasra'] as const).map((key) => (
+                  <div key={key} className={`search-term-item search-term-${key}`}>
+                    <dt><span>{t(`terms.${key}.title`)}</span></dt>
+                    <dd>{t(`terms.${key}.body`)}</dd>
+                  </div>
+                ))}
+              </dl>
+            </article>
+
+            <article className="search-terms-card search-terms-help">
+              <div className="search-terms-help-content">
+                <div className="search-terms-heading">
+                  <span className="search-terms-icon search-terms-icon-help" aria-hidden="true">
+                    <span className="material-symbols-outlined">help_outline</span>
+                  </span>
+                  <h2>{t('helpTitle')}</h2>
                 </div>
-              ))}
-            </dl>
-          </div>
-          <div className="rounded-xl border border-primary/20 bg-primary/5 p-5 sm:p-6">
-            <h2 className="text-xl font-semibold">{t('helpTitle')}</h2>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t('captchaNote')}</p>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{t('helpBody')}</p>
-            <a href="https://himbhoomilmk.nic.in/viewlandrecords.aspx" target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-10 items-center font-semibold text-primary underline underline-offset-4">
-              {t('official.openOfficial')}
-            </a>
+                <p className="search-terms-intro">{t('captchaNote')}</p>
+                <p className="search-terms-intro search-terms-help-body">{t('helpBody')}</p>
+              </div>
+              <a href="https://himbhoomilmk.nic.in/viewlandrecords.aspx" target="_blank" rel="noopener noreferrer" className="search-terms-official">
+                <span>{t('official.openOfficial')}</span>
+                <span className="material-symbols-outlined" aria-hidden="true">open_in_new</span>
+              </a>
+            </article>
           </div>
         </section>
       )}
