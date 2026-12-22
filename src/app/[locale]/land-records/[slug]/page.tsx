@@ -487,6 +487,19 @@ export default async function BottomFunnelPage({ params }: Props) {
         </div>
       )}
 
+      {section118 ? (
+        <section className="mt-10 rounded-2xl border border-border bg-card p-6 sm:p-8" aria-labelledby="section118-route">
+          <p className="text-xs font-bold uppercase tracking-[0.15em] text-leaf">{hi ? 'निर्णय से पहले' : 'BEFORE YOU COMMIT'}</p>
+          <h2 id="section118-route" className="mt-2 text-2xl font-semibold sm:text-3xl">{hi ? 'सौदे को आगे बढ़ाने से पहले पाँच चरण' : 'Five checks before the transaction moves forward'}</h2>
+          <ol className="mt-5 grid gap-3 md:grid-cols-2">
+            {page.steps.map((step, index) => <li key={step} className="flex items-start gap-3 rounded-xl border border-border bg-muted/20 p-4"><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">{index + 1}</span><span className="text-sm leading-7 text-foreground/90">{step}</span></li>)}
+          </ol>
+          <div className="mt-6 rounded-xl border border-[#d8c49a] bg-[#fbf7ed] p-5 text-[#3d3020]">
+            <h3 className="font-semibold">{hi ? 'अग्रिम राशि देने से पहले न्यूनतम पुष्टि' : 'Minimum confirmation before paying an advance'}</h3>
+            <ul className="mt-3 grid gap-2 sm:grid-cols-2">{page.checks.map((check) => <li key={check} className="flex items-start gap-2 text-sm leading-6"><CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-[#795515]" /><span>{check}</span></li>)}</ul>
+          </div>
+        </section>
+      ) : (
       <div className="mt-12 grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
         <section className="rounded-2xl border border-border bg-card p-6 sm:p-8" aria-labelledby="steps">
           <h2 id="steps" className="text-2xl sm:text-3xl">{slug === 'himachal-mutation-intkal-status' ? (hi ? 'ऑनलाइन इंतकाल स्टेटस कैसे देखें' : 'How to check mutation status online') : ui.steps}</h2>
@@ -501,6 +514,7 @@ export default async function BottomFunnelPage({ params }: Props) {
           </ul>
         </section>
       </div>
+      )}
 
       {page.statusRows?.length ? (
         <section className="mt-12" aria-labelledby="status-meanings">
@@ -517,11 +531,16 @@ export default async function BottomFunnelPage({ params }: Props) {
       {page.timeline && <section className="mt-12 rounded-xl border border-border bg-muted/35 p-6"><h2 className="text-2xl font-semibold">{hi ? 'लंबित आवेदन पर कब अनुवर्ती कार्रवाई करें?' : 'When should you follow up on a pending request?'}</h2><p className="mt-3 leading-7 text-muted-foreground">{page.timeline}</p></section>}
       {page.troubleshooting?.length ? <section className="mt-12"><h2 className="text-2xl sm:text-3xl">{hi ? 'लंबित, अस्वीकृत या अपडेट न हुए इंतकाल में क्या करें' : 'What to do about a pending, rejected or unupdated mutation'}</h2><div className="mt-5 grid gap-3 md:grid-cols-2">{page.troubleshooting.map((item) => <article key={item.title} className="rounded-xl border border-border bg-card p-5"><h3 className="font-semibold">{item.title}</h3><p className="mt-2 text-sm leading-7 text-muted-foreground">{item.body}</p></article>)}</div></section> : null}
       {page.escalation?.length ? <section className="mt-12 rounded-xl border border-border bg-card p-6"><h2 className="text-2xl font-semibold">{hi ? 'अटका हुआ इंतकाल: किससे संपर्क करें' : 'Whom to contact about a stuck mutation'}</h2><ol className="mt-4 space-y-3">{page.escalation.map((item, index) => <li key={item} className="flex gap-3 text-sm leading-7"><span className="font-semibold text-primary">{index + 1}.</span><span>{item}</span></li>)}</ol></section> : null}
+      {!section118 && (
       <section className="mt-12 max-w-3xl" aria-labelledby="for-who">
         <h2 id="for-who" className="text-2xl sm:text-3xl">{ui.audience}</h2>
         <p className="mt-3 leading-relaxed text-muted-foreground">{page.audience}</p>
       </section>
 
+
+      )}
+
+      {!section118 && (
       <section className="mt-12 rounded-2xl border border-primary/20 bg-primary/5 p-6 sm:p-8" aria-labelledby="local-checks">
         <h2 id="local-checks" className="text-2xl sm:text-3xl">{page.localGuide.title}</h2>
         <p className="mt-4 max-w-3xl leading-relaxed text-muted-foreground">{page.localGuide.body}</p>
@@ -531,6 +550,7 @@ export default async function BottomFunnelPage({ params }: Props) {
           ))}
         </ul>
       </section>
+      )}
 
       <section className="mt-12 rounded-2xl border border-border bg-muted/40 p-6 sm:p-8" aria-labelledby="official-sources">
         <h2 id="official-sources" className="text-2xl sm:text-3xl">{hi ? 'आधिकारिक स्रोत और अंतिम पुष्टि' : 'Official sources and final verification'}</h2>
