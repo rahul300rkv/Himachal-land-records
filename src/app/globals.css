@@ -1178,3 +1178,12 @@
   .section118-page .s118-related { padding: 1.1rem; }
   .section118-page .section118-jumps { gap: .55rem 1rem; }
 }
+
+@media (min-width: 768px) {
+  .section118-page .s118-documents > div:last-child { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .section118-page .s118-documents > div:last-child > article:nth-child(-n+2) { grid-column: span 3; }
+  .section118-page .s118-documents > div:last-child > article:nth-child(n+3) { grid-column: span 2; }
+}
+@media (min-width: 1024px) {
+  .section118-page .s118-redflags > div:last-child { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
