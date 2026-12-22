@@ -1,5 +1,5 @@
 import { Link } from '@/i18n/navigation';
-import { ChevronDown, ExternalLink, FileCheck2, FileText, Gavel, Info, Map, SearchX, TestTube2, UserRoundSearch } from 'lucide-react';
+import { ChevronDown, CircleAlert, ExternalLink, FileCheck2, FileText, Gavel, Info, Map, SearchX, TestTube2, UserRoundSearch } from 'lucide-react';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
