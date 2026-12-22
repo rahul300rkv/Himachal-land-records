@@ -1,10 +1,11 @@
 import { getLocale, getTranslations } from 'next-intl/server';
+import type { ReactNode } from 'react';
 import { Link } from '@/i18n/navigation';
 import { RELATED_TOOLS, TOOL_HREFS, type ToolKey } from '@/lib/tool-links';
 import { getLocalizedLandingPage } from '@/lib/seo/landing-pages';
 
 function ToolIcon({ tool }: { tool: ToolKey }) {
-  const paths: Record<ToolKey, React.ReactNode> = {
+  const paths: Record<ToolKey, ReactNode> = {
     search: <><path d="m20 20-4.2-4.2" /><circle cx="10.8" cy="10.8" r="6.3" /></>,
     map: <><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Z" /><path d="M9 3v15M15 6v15" /></>,
     nakal: <><path d="M6 3h9l4 4v14H6z" /><path d="M14 3v5h5M9 13h7M9 17h7" /></>,
