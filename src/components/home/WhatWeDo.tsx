@@ -10,7 +10,6 @@ export function WhatWeDo() {
     <section className="border-y border-[#D8E0E6] bg-[#F7F6F2]">
       <div className="container grid items-start gap-8 py-12 sm:py-14 lg:grid-cols-12 lg:gap-6">
         <Reveal className="flex flex-col gap-3 rounded-lg border border-[#D8E0E6] bg-white p-5 sm:p-6 lg:col-span-5">
-          <p className="text-xs font-semibold uppercase tracking-[0.8px] text-[#7D5808]">{t('eyebrow')}</p>
           <h2 className="font-headline text-[22px] font-semibold leading-tight text-[#2B102D]">{t('title')}</h2>
           <p className="text-[15px] leading-6 text-[#5A4D5B]">{t('body')}</p>
         </Reveal>
