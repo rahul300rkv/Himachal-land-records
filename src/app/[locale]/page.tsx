@@ -88,20 +88,20 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               </p>
             </article>
           </div>
-          <div className="flex flex-wrap gap-2 border-t border-[#D8E0E6] pt-4 text-xs font-semibold">
-            <Link href="/search" className="underline underline-offset-4">
+          <div className="flex flex-wrap items-center gap-2 border-t border-[#D8E0E6] pt-4">
+            <Link href="/search" className="inline-flex min-h-8 items-center rounded-full border border-[#D8E0E6] bg-[#F8FAFB] px-3 py-1.5 text-xs font-semibold text-[#2B102D] transition-colors hover:border-[#2B102D] hover:bg-[#F5EFF5]">
               {locale === 'hi' ? 'हिमाचल जमाबंदी खोजें' : 'Search Himachal Jamabandi'}
             </Link>
-            <Link href="/blog/ehimbhoomi-himachal-land-records-guide" className="underline underline-offset-4">
+            <Link href="/blog/ehimbhoomi-himachal-land-records-guide" className="inline-flex min-h-8 items-center rounded-full border border-[#D8E0E6] bg-[#F8FAFB] px-3 py-1.5 text-xs font-semibold text-[#2B102D] transition-colors hover:border-[#2B102D] hover:bg-[#F5EFF5]">
               {locale === 'hi' ? 'ई-हिमभूमि उपयोग मार्गदर्शिका' : 'Read the eHimBhoomi guide'}
             </Link>
-            <Link href="/blog/how-to-read-jamabandi-khewat-khatauni-khasra" className="underline underline-offset-4">
+            <Link href="/blog/how-to-read-jamabandi-khewat-khatauni-khasra" className="inline-flex min-h-8 items-center rounded-full border border-[#D8E0E6] bg-[#F8FAFB] px-3 py-1.5 text-xs font-semibold text-[#2B102D] transition-colors hover:border-[#2B102D] hover:bg-[#F5EFF5]">
               {locale === 'hi' ? 'जमाबंदी के कॉलम समझें' : 'Understand Jamabandi entries'}
             </Link>
-            <Link href="/map" className="underline underline-offset-4">
+            <Link href="/map" className="inline-flex min-h-8 items-center rounded-full border border-[#D8E0E6] bg-[#F8FAFB] px-3 py-1.5 text-xs font-semibold text-[#2B102D] transition-colors hover:border-[#2B102D] hover:bg-[#F5EFF5]">
               {locale === 'hi' ? 'भू-नक्शा देखें' : 'Explore BhuNaksha'}
             </Link>
-            <a href="https://ehimbhoomi.nic.in/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
+            <a href="https://ehimbhoomi.nic.in/" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-8 items-center rounded-full bg-[#2B102D] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#296A49]">
               {locale === 'hi' ? 'आधिकारिक eHimBhoomi पोर्टल' : 'Official eHimBhoomi portal'}
             </a>
           </div>
