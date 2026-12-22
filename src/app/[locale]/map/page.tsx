@@ -238,15 +238,37 @@ export default async function MapPage({ params }: Props) {
           </div>
         </div>
       </section>
-      <section aria-labelledby="map-faq" className="map-faq mt-10">
-        <h2 id="map-faq" className="text-2xl sm:text-3xl">{t('faq.title')}</h2>
-        <div className="mt-4 space-y-3">
-          {faqTopics.map((topic) => (
-            <details key={topic} className="rounded-xl border bg-card">
-              <summary className="min-h-12 cursor-pointer px-4 py-3 font-medium">
-                {t(`faq.${topic}.question`)}
+      <section aria-labelledby="map-faq" className="map-faq mt-12 rounded-2xl border border-[#2B102D]/15 bg-[#F8F6F1] px-5 py-6 sm:px-7 sm:py-8">
+        <div className="max-w-3xl">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#7D5808]">
+            {locale === 'hi' ? 'सामान्य प्रश्न' : 'HELP & INFORMATION'}
+          </p>
+          <h2 id="map-faq" className="mt-2 font-serif text-2xl font-semibold leading-tight text-[#2B102D] sm:text-3xl">
+            {t('faq.title')}
+          </h2>
+          <p className="mt-2 text-sm leading-6 text-[#625B63] sm:text-base">
+            {locale === 'hi' ? 'हिमाचल भू-नक्शा, खसरा खोज और प्लॉट रिपोर्ट से जुड़े सामान्य सवालों के जवाब।' : 'Answers to common questions about Himachal BhuNaksha, Khasra searches and plot reports.'}
+          </p>
+        </div>
+        <div className="mt-6 grid gap-3">
+          {faqTopics.map((topic, index) => (
+            <details key={topic} className="group overflow-hidden rounded-xl border border-[#2B102D]/15 bg-white transition-colors open:border-[#A67C2E]/50">
+              <summary className="flex min-h-[64px] cursor-pointer list-none items-center gap-3 px-4 py-4 marker:hidden [&::-webkit-details-marker]:hidden sm:px-5">
+                <span aria-hidden="true" className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#2B102D]/[0.06] font-serif text-sm font-semibold text-[#2B102D]">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <span className="min-w-0 flex-1 text-sm font-semibold leading-6 text-[#2B102D] sm:text-base">
+                  {t(`faq.${topic}.question`)}
+                </span>
+                <span aria-hidden="true" className="flex size-8 shrink-0 items-center justify-center rounded-full border border-[#A67C2E]/35 text-lg font-medium text-[#7D5808] transition-transform duration-200 group-open:rotate-45">
+                  +
+                </span>
               </summary>
-              <p className="px-4 pb-4 text-muted-foreground">{t(`faq.${topic}.answer`)}</p>
+              <div className="border-t border-[#2B102D]/10 px-4 pb-5 pt-4 sm:pl-[4.25rem] sm:pr-5">
+                <p className="text-sm leading-7 text-[#625B63] sm:text-[15px]">
+                  {t(`faq.${topic}.answer`)}
+                </p>
+              </div>
             </details>
           ))}
         </div>
