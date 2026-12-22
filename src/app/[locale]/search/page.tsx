@@ -118,23 +118,24 @@ export default async function SearchPage({ params, searchParams }: Props) {
   ];
 
   return (
-    <div className="container py-10 sm:py-14">
+    <div data-page="search" className="search-page container py-10 sm:py-14">
       <Breadcrumbs current="search" className="mb-6" />
       <JsonLd data={structuredData} />
-      <header className="max-w-2xl">
+      <header className="search-hero max-w-4xl">
+        <p className="search-eyebrow">{locale === 'hi' ? 'हिमाचल प्रदेश भूलेख' : 'BHULEKH HIMACHAL PRADESH'}</p>
         <h1 className="text-3xl sm:text-4xl">{t('title')}</h1>
         <p className="mt-3 text-lg text-muted-foreground">{t('subtitle')}</p>
-        <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold text-primary">
+        <div className="search-hero-actions mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold text-primary">
           <Link href="/map" className="inline-flex min-h-11 items-center underline underline-offset-4">{locale === 'hi' ? 'खसरा नंबर का भू-नक्शा देखें' : 'View the Khasra number on BhuNaksha'}</Link>
           <Link href="/check" className="inline-flex min-h-11 items-center underline underline-offset-4">{locale === 'hi' ? 'नकल PDF है? उसे जाँचें' : 'Have a Nakal PDF? Check it'}</Link>
         </div>
       </header>
 
-      <section className="mt-8 rounded-xl border bg-card p-5 shadow-sm sm:p-6" aria-label={t('title')}>
+      <section className="search-workspace mt-8 rounded-xl border bg-card p-5 shadow-sm sm:p-6" aria-label={t('title')}>
         <SearchForm key={JSON.stringify(initialLocation)} initialLocation={initialLocation} />
       </section>
 
-      <section className="mt-6 rounded-xl border border-primary/20 bg-primary/5 p-5 sm:p-6" aria-labelledby="search-official-answer">
+      <section className="search-official mt-6 rounded-xl border border-primary/20 bg-primary/5 p-5 sm:p-6" aria-labelledby="search-official-answer">
         <h2 id="search-official-answer" className="text-lg font-semibold">{locale === 'hi' ? 'हिमाचल जमाबंदी ऑनलाइन: आधिकारिक स्थिति' : 'Himachal Jamabandi online: the official position'}</h2>
         <p className="mt-2 max-w-4xl text-sm leading-relaxed text-muted-foreground">
           {locale === 'hi'
@@ -152,7 +153,7 @@ export default async function SearchPage({ params, searchParams }: Props) {
         </div>
       </section>
 
-      <section className="mt-8 rounded-xl border bg-muted/30 p-5 sm:p-6" aria-labelledby="search-prepare-title">
+      <section className="search-content-card search-prepare mt-8 rounded-xl border bg-muted/30 p-5 sm:p-6" aria-labelledby="search-prepare-title">
         <h2 id="search-prepare-title" className="text-xl font-semibold">{t('prepareTitle')}</h2>
         <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">{t('prepareIntro')}</p>
         <div className="mt-4 grid gap-3 sm:grid-cols-3">
@@ -166,13 +167,13 @@ export default async function SearchPage({ params, searchParams }: Props) {
         </div>
       </section>
 
-      <section className="mt-6 rounded-xl border border-primary/20 bg-primary/5 p-5 sm:p-6" aria-labelledby="search-name-title">
+      <section className="search-content-card search-name mt-6 rounded-xl border border-primary/20 bg-primary/5 p-5 sm:p-6" aria-labelledby="search-name-title">
         <h2 id="search-name-title" className="text-xl font-semibold">{t('nameSearchTitle')}</h2>
         <p className="mt-2 max-w-4xl text-sm leading-relaxed text-muted-foreground">{t('nameSearchBody')}</p>
       </section>
 
       {parsed.status === 'idle' && (
-        <section className="mt-8 grid gap-5 lg:grid-cols-2" aria-label={t('termsTitle')}>
+        <section className="search-terms mt-8 grid gap-5 lg:grid-cols-2" aria-label={t('termsTitle')}>
           <div className="rounded-xl border bg-card p-5 sm:p-6">
             <h2 className="text-xl font-semibold">{t('termsTitle')}</h2>
             <p className="mt-2 text-sm text-muted-foreground">{t('termsIntro')}</p>
@@ -197,7 +198,7 @@ export default async function SearchPage({ params, searchParams }: Props) {
       )}
 
       {parsed.status === 'idle' && (
-        <section className="mt-10 grid items-start gap-5 rounded-xl border bg-card p-5 sm:grid-cols-[1fr_20rem] sm:p-6" aria-labelledby="lookup-example-title">
+        <section className="search-example mt-10 grid items-start gap-5 rounded-xl border bg-card p-5 sm:grid-cols-[1fr_20rem] sm:p-6" aria-labelledby="lookup-example-title">
           <div>
             <h2 id="lookup-example-title" className="text-2xl">{t('lookupExample.title')}</h2>
             <ol className="mt-3 list-decimal space-y-2 pl-5 text-muted-foreground marker:font-semibold marker:text-primary">
@@ -216,7 +217,7 @@ export default async function SearchPage({ params, searchParams }: Props) {
         </section>
       )}
 
-      <section className="mt-10" aria-live="polite">
+      <section className="search-results mt-10" aria-live="polite">
         {parsed.status === 'idle' && (
           <section className="rounded-xl border bg-card p-6" aria-labelledby="search-faq-title">
             <h2 id="search-faq-title" className="text-2xl">{t('results.faq.title')}</h2>
@@ -310,7 +311,7 @@ export default async function SearchPage({ params, searchParams }: Props) {
         )}
       </section>
       
-      <section className="mt-12 border-t border-border pt-8" aria-labelledby="search-how-title">
+      <section className="search-how mt-12 border-t border-border pt-8" aria-labelledby="search-how-title">
         <h2 id="search-how-title" className="text-2xl sm:text-3xl">{t('howTitle')}</h2>
         <p className="mt-3 max-w-4xl leading-relaxed text-muted-foreground">{t('howBody')}</p>
         <div className="mt-6 grid gap-4 md:grid-cols-3">
@@ -324,7 +325,7 @@ export default async function SearchPage({ params, searchParams }: Props) {
         </div>
       </section>
 
-      <section className="mt-10 rounded-xl border border-border bg-card p-6" aria-labelledby="search-what-title">
+      <section className="search-what mt-10 rounded-xl border border-border bg-card p-6" aria-labelledby="search-what-title">
         <h2 id="search-what-title" className="text-2xl sm:text-3xl">{t('whatTitle')}</h2>
         <p className="mt-3 leading-relaxed text-muted-foreground">{t('whatBody')}</p>
       </section>
