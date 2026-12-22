@@ -32,7 +32,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <WhatWeDo />
       <HomeExtraSections />
       <section className="border-y border-[#D8E0E6] bg-[#F7F6F2] py-12 sm:py-14" aria-labelledby="hp-land-records-guide">
-        <div className="container mx-auto flex max-w-6xl flex-col gap-6 rounded-lg border border-[#D8E0E6] bg-white p-5 sm:p-7">
+        <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 rounded-lg border border-[#D8E0E6] bg-white p-5 sm:p-7">
           <p className="text-xs font-semibold uppercase tracking-[0.8px] text-[#7D5808]">
             {locale === 'hi' ? 'हिमाचल प्रदेश भू-अभिलेख मार्गदर्शिका' : 'Himachal Pradesh land records guide'}
           </p>
@@ -65,23 +65,23 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <div className="grid gap-3 md:grid-cols-3">
             <article className="rounded-md border border-[#D8E0E6] bg-[#F8FAFB] p-4">
               <h3 className="font-semibold">{locale === 'hi' ? 'जमाबंदी / अधिकार अभिलेख' : 'Jamabandi / Record of Rights'}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+              <p className="mt-2 text-sm leading-5 text-[#5A4D5B]">
                 {locale === 'hi'
                   ? 'दर्ज मालिकों, हिस्सों, काश्तकारों, खेवट/खाता, खतौनी, खसरा और भूमि विवरण को पढ़ें। केवल नाम देखकर स्वामित्व या साफ़ टाइटल का निष्कर्ष न निकालें।'
                   : 'Read recorded owners, shares, cultivators, Khewat/Khata, Khatauni, Khasra and land particulars. A name appearing in a record alone is not a title opinion or proof of clear title.'}
               </p>
             </article>
-            <article className="rounded-xl border p-4">
+            <article className="rounded-md border border-[#D8E0E6] bg-[#F8FAFB] p-4">
               <h3 className="font-semibold">{locale === 'hi' ? 'इंतकाल / म्यूटेशन' : 'Intkal / Mutation'}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+              <p className="mt-2 text-sm leading-5 text-[#5A4D5B]">
                 {locale === 'hi'
                   ? 'बिक्री, विरासत, बँटवारे या अन्य बदलाव की प्रविष्टि और आदेश देखें। जमाबंदी के साथ संबंधित इंतकाल की पूरी कड़ी मिलाएँ।'
                   : 'Review entries and orders for sale, inheritance, partition or other changes. Read the relevant mutation history alongside the Jamabandi.'}
               </p>
             </article>
-            <article className="rounded-xl border p-4">
+            <article className="rounded-md border border-[#D8E0E6] bg-[#F8FAFB] p-4">
               <h3 className="font-semibold">{locale === 'hi' ? 'भू-नक्शा / शजरा' : 'BhuNaksha / village map'}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+              <p className="mt-2 text-sm leading-5 text-[#5A4D5B]">
                 {locale === 'hi'
                   ? 'खसरा नंबर की नक्शे में स्थिति समझें। ऑनलाइन नक्शा, स्क्रीनशॉट या ततीमा अपने-आप मौके की सीमा, कब्ज़ा या कानूनी रास्ता प्रमाणित नहीं करता।'
                   : 'Use the map to understand a Khasra number’s plotted location. An online map, screenshot or Tatima does not by itself establish the on-ground boundary, possession or legal access.'}
