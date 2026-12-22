@@ -86,8 +86,8 @@ export async function HomeExtraSections() {
         </div>
       </section>
 
-      <section className="border-t bg-background">
-        <div className="container max-w-4xl py-12 sm:py-16">
+      <section className="border-y border-[#D8E0E6] bg-[#F7F6F2]">
+        <div className="container max-w-6xl py-12 sm:py-14">
           <p className="text-xs font-semibold uppercase tracking-[0.8px] text-[#7D5808]">{isHindi ? 'सीधा उत्तर' : 'Direct answers'}</p>
           <h2 className="mt-2 font-headline text-[28px] font-semibold leading-tight tracking-[-0.25px] text-[#2B102D] sm:text-3xl">
             {isHindi ? 'हिमाचल भूमि रिकॉर्ड जाँच की शुरुआत कैसे करें?' : 'How should you start checking a Himachal land record?'}
