@@ -1,6 +1,6 @@
 'use client';
 
-import { Download, LoaderCircle, RefreshCw, Search, ShieldCheck, X } from 'lucide-react';
+import { Download, LoaderCircle, Map, RefreshCw, Search, ShieldCheck, X } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
@@ -235,7 +235,7 @@ export function SearchForm({ initialLocation }: SearchFormProps) {
         <div className="search-privacy flex items-start gap-2 rounded-lg border border-primary/20 bg-primary-soft px-3 py-2 text-xs leading-relaxed"><ShieldCheck className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" /><p>{t('privacy')}</p></div>
     <div className="search-progress rounded-lg border bg-muted/30 px-3 py-3">
       <div className="mb-2 flex items-center justify-between gap-3">
-        <p className="text-xs font-semibold">{t('progressTitle')}</p>
+        <p className="flex min-w-0 items-center gap-2 text-xs font-semibold"><span className="inline-flex size-8 shrink-0 items-center justify-center rounded-md bg-secondary-container text-on-secondary-container"><Map className="size-[18px]" aria-hidden="true" /></span>{t('progressTitle')}</p>
         <p className="text-xs text-muted-foreground" aria-live="polite">{cascadeSteps.filter((step) => step.done).length}/4 {t('progressComplete')}</p>
       </div>
       <ol className="grid grid-cols-2 gap-2 sm:grid-cols-4" aria-label={t('progressTitle')}>
