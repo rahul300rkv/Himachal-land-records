@@ -374,22 +374,22 @@ export default async function SearchPage({ params, searchParams }: Props) {
         </div>
       </section>
 
-      <section className="search-what mt-10" aria-labelledby="search-what-title">
-        <div className="search-what-card">
-          <div className="search-what-header">
-            <h2 id="search-what-title">{t('whatTitle')}</h2>
-            <div className="search-what-fees" aria-label={locale === 'hi' ? 'अधिसूचित प्रति शुल्क' : 'Notified copy charges'}>
-              <span className="search-what-fee search-what-fee-primary">
+      <section className="max-w-6xl mx-auto px-gutter-md lg:px-gutter-lg py-section" aria-labelledby="search-what-title">
+        <div className="bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+          <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <h2 id="search-what-title" className="font-headline text-headline-md text-on-surface">{t('whatTitle')}</h2>
+            <div className="flex flex-wrap items-center gap-gutter-xs" aria-label={locale === 'hi' ? 'अधिसूचित प्रति शुल्क' : 'Notified copy charges'}>
+              <span className="bg-secondary-container text-on-secondary-container px-2.5 py-1 rounded font-label text-label-sm tabular-nums">
                 {locale === 'hi' ? 'e-District: ₹50 / आवेदन' : 'e-District: ₹50 / application'}
               </span>
-              <span className="search-what-fee">
+              <span className="bg-surface-container text-on-surface px-2.5 py-1 rounded font-label text-label-sm tabular-nums">
                 {locale === 'hi' ? 'लोक मित्र केंद्र: ₹20 / पृष्ठ' : 'Lok Mitra Kendra: ₹20 / page'}
               </span>
             </div>
           </div>
-          <p className="search-what-body">{t('whatBody')}</p>
-          <div className="search-what-links">
-            <Link href="/blog/ehimbhoomi-himachal-land-records-guide">
+          <p className="font-body text-body-md text-on-surface-variant text-pretty">{t('whatBody')}</p>
+          <div>
+            <Link href="/blog/ehimbhoomi-himachal-land-records-guide" className="inline-flex items-center gap-1 font-label text-label-md text-on-surface hover:text-secondary underline">
               {locale === 'hi' ? 'ई-हिमभूमि पर जमाबंदी खोजने की मार्गदर्शिका' : 'Read the eHimBhoomi Jamabandi lookup guide'}
             </Link>
           </div>
