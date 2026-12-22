@@ -36,17 +36,17 @@ export default async function MapPage({ params }: Props) {
     mainEntity: faqItems,
   };
   return (
-    <article data-page="map" className="container max-w-6xl pt-8 pb-0 sm:pt-12 sm:pb-0">
+    <article data-page="map" className="container map-page max-w-7xl pt-6 pb-0 sm:pt-10 sm:pb-0">
       <Breadcrumbs current="map" className="mb-6" />
-      <header className="relative mb-8 max-w-4xl overflow-hidden rounded-[1.75rem] border border-primary/15 bg-card px-5 py-7 shadow-[0_16px_48px_hsl(var(--shadow-color)/0.07)] sm:px-9 sm:py-10">
+      <header className="map-hero relative mb-8 overflow-hidden rounded-[1.75rem] border border-primary/15 bg-card px-5 py-7 shadow-[0_16px_48px_hsl(var(--shadow-color)/0.07)] sm:px-9 sm:py-10">
         <div aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-leaf via-accent to-primary" />
         <p className="text-sm font-semibold uppercase tracking-[0.18em] text-leaf">{t('eyebrow')}</p>
-        <h1 className="mt-3 max-w-4xl font-sans text-4xl font-medium leading-[1.12] tracking-tight sm:text-5xl lg:text-6xl">{t('title')}</h1>
-        <div className="mt-4 max-w-3xl space-y-3 text-base leading-7 text-foreground/80 sm:text-lg">
+        <h1 className="map-page-title mt-3 max-w-4xl font-serif text-4xl font-semibold leading-[1.12] tracking-tight sm:text-5xl lg:text-6xl">{t('title')}</h1>
+        <div className="map-intro-copy mt-4 max-w-5xl text-base leading-7 text-foreground/80 sm:text-lg">
           <p>{locale === 'hi' ? 'हिमाचल प्रदेश भू-नक्शा पर अपना प्लॉट देखने के लिए नीचे दिए गए चरणों का पालन करें:' : 'To view a plot on the Himachal Pradesh BhuNaksha map, follow these steps:'}</p>
-          <p><strong>{locale === 'hi' ? '1. स्थान चुनें' : '1. Select your location'}</strong><br />{locale === 'hi' ? 'जमाबंदी में दिए गए जिले, तहसील या उप-तहसील और राजस्व गाँव को चुनें।' : 'Choose the district, tehsil or sub-tehsil, and revenue village as shown in your Jamabandi.'}</p>
-          <p><strong>{locale === 'hi' ? '2. खसरा नंबर दर्ज करें' : '2. Enter the Khasra number'}</strong><br />{locale === 'hi' ? 'पूरा खसरा नंबर दर्ज करें, जिसमें 128/2 जैसा उप-विभाजन भी शामिल हो।' : <>Enter the complete <strong>Khasra number</strong>, including any subdivision, such as <strong>128/2</strong>.</>}</p>
-          <p><strong>{locale === 'hi' ? '3. उपलब्ध नक्शा देखें' : '3. View the available map'}</strong><br />{locale === 'hi' ? 'HimLand Check उपलब्ध गाँव के प्लॉट डेटा की जाँच करता है और संबंधित रिपोर्ट को आधिकारिक हिमाचल प्रदेश भू-नक्शा पोर्टल पर खोलने में मदद करता है।' : 'HimLand Check checks the available village parcel data and helps you open the corresponding report on the official Himachal Pradesh BhuNaksha portal.'}</p>
+          <p className="map-intro-step"><strong>{locale === 'hi' ? '1. स्थान चुनें' : '1. Select your location'}</strong><br />{locale === 'hi' ? 'जमाबंदी में दिए गए जिले, तहसील या उप-तहसील और राजस्व गाँव को चुनें।' : 'Choose the district, tehsil or sub-tehsil, and revenue village as shown in your Jamabandi.'}</p>
+          <p className="map-intro-step"><strong>{locale === 'hi' ? '2. खसरा नंबर दर्ज करें' : '2. Enter the Khasra number'}</strong><br />{locale === 'hi' ? 'पूरा खसरा नंबर दर्ज करें, जिसमें 128/2 जैसा उप-विभाजन भी शामिल हो।' : <>Enter the complete <strong>Khasra number</strong>, including any subdivision, such as <strong>128/2</strong>.</>}</p>
+          <p className="map-intro-step"><strong>{locale === 'hi' ? '3. उपलब्ध नक्शा देखें' : '3. View the available map'}</strong><br />{locale === 'hi' ? 'HimLand Check उपलब्ध गाँव के प्लॉट डेटा की जाँच करता है और संबंधित रिपोर्ट को आधिकारिक हिमाचल प्रदेश भू-नक्शा पोर्टल पर खोलने में मदद करता है।' : 'HimLand Check checks the available village parcel data and helps you open the corresponding report on the official Himachal Pradesh BhuNaksha portal.'}</p>
           <aside className="rounded-xl border border-notice-border bg-notice px-4 py-3 text-sm leading-6 text-notice-foreground" role="note">
             <p className="font-semibold">{locale === 'hi' ? 'ध्यान दें' : 'Please note'}</p>
             <p className="mt-1">{locale === 'hi' ? 'नक्शे की उपलब्धता और प्राप्त विवरण गाँव के अनुसार अलग हो सकते हैं। भू-नक्शा स्थान देखने का संदर्भ है; यह स्वामित्व साबित नहीं करता और न ही कानूनी रूप से तय सीमा स्थापित करता है।' : 'Map coverage and returned details may vary by village. A BhuNaksha map is a location reference; it does not prove ownership or establish a legally settled boundary.'}</p>
@@ -54,10 +54,10 @@ export default async function MapPage({ params }: Props) {
           <p className="text-sm italic text-muted-foreground">{locale === 'hi' ? 'HimLand Check एक स्वतंत्र प्लेटफ़ॉर्म है, सरकारी वेबसाइट नहीं।' : 'HimLand Check is an independent platform, not a government website.'}</p>
         </div>
       </header>
-      <section className="overflow-hidden rounded-[1.75rem] border bg-card p-2 shadow-[0_18px_48px_hsl(var(--shadow-color)/0.1)] sm:p-4" aria-label={t('title')}>
+      <section className="map-workspace overflow-hidden rounded-[1.75rem] border bg-card p-2 shadow-[0_18px_48px_hsl(var(--shadow-color)/0.1)] sm:p-4" aria-label={t('title')}>
         <PlotMapLookup />
       </section>
-      <section aria-labelledby="map-district-examples" className="mt-8 max-w-4xl rounded-2xl border bg-muted/25 p-5 sm:p-7">
+      <section aria-labelledby="map-district-examples" className="map-support-section mt-8 max-w-5xl rounded-2xl border bg-muted/25 p-5 sm:p-7">
         <h2 id="map-district-examples" className="text-2xl sm:text-3xl">{locale === 'hi' ? 'कांगड़ा में खसरा नक्शा कैसे खोजें?' : 'Khasra map example: Kangra district'}</h2>
         <p className="mt-3 leading-relaxed text-muted-foreground">{locale === 'hi' ? 'नीचे दिया गया उदाहरण दिखाता है कि अपनी जमाबंदी में दर्ज स्थान का मिलान भू-नक्शा चयन से कैसे करें।' : 'Use this example to see how the location details in your Jamabandi should match the BhuNaksha selectors.'}</p>
         <div className="mt-4 overflow-hidden rounded-xl border bg-card shadow-sm">
@@ -106,7 +106,7 @@ export default async function MapPage({ params }: Props) {
           <Link href="/districts/kangra" className="inline-flex min-h-10 items-center text-sm font-semibold text-primary underline underline-offset-4">{locale === 'hi' ? 'कांगड़ा जिला भूमि रिकॉर्ड मार्गदर्शिका' : 'Kangra district land-record guide'}</Link>
         </div>
       </section>
-      <section aria-labelledby="map-context" className="mt-10 max-w-4xl rounded-2xl border bg-card p-5 shadow-sm sm:p-7">
+      <section aria-labelledby="map-context" className="map-support-section mt-10 max-w-5xl rounded-2xl border bg-card p-5 shadow-sm sm:p-7">
         <h2 id="map-context" className="text-2xl sm:text-3xl">{locale === 'hi' ? 'हिमाचल भू-नक्शा क्या दिखाता है—और क्या पुष्टि नहीं करता' : 'What the Himachal BhuNaksha map shows—and what it cannot confirm'}</h2>
         <p className="mt-3 leading-relaxed text-muted-foreground">
           {locale === 'hi'
@@ -147,7 +147,7 @@ export default async function MapPage({ params }: Props) {
             : <><strong>Remember:</strong> Use BhuNaksha to help locate and understand a mapped parcel. For ownership, legal status and boundary verification, rely on the relevant current official records and proceedings.</>}
         </p>
       </section>
-      <section aria-labelledby="map-tatima" className="mt-8 max-w-4xl overflow-hidden rounded-2xl border bg-card shadow-sm">
+      <section aria-labelledby="map-tatima" className="map-support-section mt-8 max-w-5xl overflow-hidden rounded-2xl border bg-card shadow-sm">
         <div className="border-b bg-muted/25 px-5 py-5 sm:px-7">
           <div className="flex items-start gap-3">
             <span aria-hidden="true" className="mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
@@ -187,7 +187,7 @@ export default async function MapPage({ params }: Props) {
           </div>
         </div>
       </section>
-      <section aria-labelledby="map-faq" className="mt-10 max-w-3xl">
+      <section aria-labelledby="map-faq" className="map-faq mt-10 max-w-4xl">
         <h2 id="map-faq" className="text-2xl sm:text-3xl">{t('faq.title')}</h2>
         <div className="mt-4 space-y-3">
           {faqTopics.map((topic) => (
