@@ -449,14 +449,14 @@ export default async function BottomFunnelPage({ params }: Props) {
         {page.lastUpdated && <p className="mt-2 text-xs font-medium text-muted-foreground">{page.lastUpdated}</p>}
         <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{page.answer}</p>
         {slug === 'himachal-mutation-intkal-status' && <a href="https://ehimbhoomi.nic.in/OMR/frmOnlineMutReq.aspx" target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 font-semibold text-primary-foreground shadow-sm transition hover:opacity-90">{hi ? 'आधिकारिक MEGH इंतकाल स्टेटस देखें' : 'Check status on the official MEGH portal'} <span aria-hidden="true">↗</span></a>}
-        <div className="mt-7 flex flex-wrap gap-3">
+        <div className={section118 ? "mt-7 flex flex-wrap items-start gap-2.5" : "mt-7 flex flex-wrap gap-3"}>
           {section118 ? (
             <>
-              <a href="#section118-documents" className="inline-flex items-center gap-2 rounded-md bg-[#2b102d] px-6 py-3 font-semibold text-white shadow-sm transition hover:bg-[#463049]">
+              <a href="#section118-documents" className="s118-cta inline-flex items-center justify-center gap-2 rounded-md bg-[#2b102d] font-semibold text-white shadow-sm transition hover:bg-[#463049]">
                 {hi ? 'प्लॉट रिकॉर्ड जाँचें' : 'Check the plot record'} <ArrowRight className="h-4 w-4" />
               </a>
               {page.related.slice(0, 1).map((link) => (
-                <Link key={link.href} href={`/${locale}${link.href}`} className="inline-flex items-center rounded-md border border-border bg-white px-6 py-3 font-semibold text-[#2b102d] transition hover:border-[#2b102d] hover:bg-[#f8fafb]">
+                <Link key={link.href} href={`/${locale}${link.href}`} className="s118-cta inline-flex items-center justify-center border border-border bg-white font-semibold text-[#2b102d] transition hover:border-[#2b102d] hover:bg-[#f8fafb]">
                   {hi ? 'धारा 118 का कानून, अपवाद और आवेदन प्रक्रिया' : 'Section 118 law, exceptions and application process'}
                 </Link>
               ))}
