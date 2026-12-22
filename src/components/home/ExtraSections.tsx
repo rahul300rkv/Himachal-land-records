@@ -43,25 +43,22 @@ export async function HomeExtraSections() {
     <>
       <section className="border-y border-[#D8E0E6] bg-white" aria-labelledby="home-guides-title">
         <div className="container py-12 sm:py-14">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div className="max-w-2xl">
-              <p className="field-note text-leaf">{isHindi ? 'जानकारी और मार्गदर्शन' : 'Learn before you decide'}</p>
-              <h2 id="home-guides-title" className="mt-2 font-headline text-[28px] font-semibold leading-tight tracking-[-0.25px] text-[#2B102D] sm:text-3xl">
-                {isHindi ? 'हिमाचल भूमि रिकॉर्ड मार्गदर्शिकाएँ' : 'Explore Himachal land record guides'}
-              </h2>
-              <p className="mt-2 text-[15px] leading-6 text-[#5A4D5B]">
-                {isHindi
-                  ? 'आम भूमि-अभिलेख सवालों और खरीद से पहले की जाँच के लिए चरण-दर-चरण जानकारी।'
-                  : 'Step-by-step explanations for common land-record questions and checks to make before a purchase.'}
-              </p>
+          <div className="mb-6 max-w-3xl">
+            <div className="mb-2 flex items-center gap-2">
+              <span className="h-0.5 w-6 rounded-full bg-[#A67C2E]" aria-hidden="true" />
+              <span className="text-xs font-semibold uppercase tracking-[0.8px] text-[#7D5808]">{isHindi ? 'निर्णय से पहले जानें' : 'Learn Before You Decide'}</span>
             </div>
-            <Link href="/guides" className="inline-flex min-h-11 shrink-0 items-center gap-2 font-semibold text-primary underline underline-offset-4">
-              {isHindi ? 'सभी मार्गदर्शिकाएँ देखें' : 'Browse all guides'}
-              <ArrowUpRight className="size-4" aria-hidden="true" />
-            </Link>
+            <h2 id="home-guides-title" className="font-headline text-[28px] font-semibold leading-tight tracking-[-0.25px] text-[#2B102D] sm:text-3xl">
+              {isHindi ? 'हिमाचल भूमि रिकॉर्ड मार्गदर्शिकाएँ' : 'Explore Himachal land record guides'}
+            </h2>
+            <p className="mt-2 text-[15px] leading-6 text-[#5A4D5B]">
+              {isHindi
+                ? 'आम भूमि-अभिलेख सवालों और खरीद से पहले की जाँच के लिए चरण-दर-चरण जानकारी।'
+                : 'Step-by-step explanations for common land-record questions and checks to make before a purchase.'}
+            </p>
           </div>
 
-          <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
+          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
             {GUIDES.map(({ href, icon: Icon, en, hi }, index) => {
               const [title, description] = isHindi ? hi : en;
               return (
@@ -82,6 +79,15 @@ export async function HomeExtraSections() {
                 </li>
               );
             })}
+            <li>
+              <Link href="/guides" className="group flex h-full min-h-32 flex-col justify-between gap-3 rounded-lg border border-[#D8E0E6] bg-[#F8FAFB] p-5 transition-colors hover:border-[#2B102D] hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A67C2E] focus-visible:ring-offset-2">
+                <span className="flex size-9 items-center justify-center rounded-md bg-[#E8F3ED] text-[#296A49]"><ArrowUpRight className="size-5" aria-hidden="true" /></span>
+                <span>
+                  <span className="block font-semibold text-[#2B102D]">{isHindi ? 'सभी मार्गदर्शिकाएँ देखें' : 'Browse all guides'}</span>
+                  <span className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[#2B102D]">{isHindi ? 'सभी गाइड देखें' : 'Explore the guide library'} <ArrowUpRight className="size-3.5" aria-hidden="true" /></span>
+                </span>
+              </Link>
+            </li>
           </ul>
         </div>
       </section>
@@ -115,27 +121,27 @@ export async function HomeExtraSections() {
                 {isHindi ? 'भू-नक्शा खोलें' : 'Open the plot map'}
               </Link>
             </div>
+            <div className="grid items-stretch gap-4 md:grid-cols-2">
+              <div className="flex h-full flex-col justify-between gap-4 rounded-lg border border-[#D8E0E6] bg-white p-5 sm:p-6">
+                <div>
+                  <h3 className="font-title text-base font-semibold leading-6 text-[#2B102D]">{t('section118.title')}</h3>
+                  <p className="mt-2 text-sm leading-5 text-[#5A4D5B]">{t('section118.body')}</p>
+                </div>
+                <Link href="/land-records/section-118-land-purchase-himachal" className="inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-[#2B102D] underline underline-offset-4 hover:text-[#7D5808]">
+                  {isHindi ? 'धारा 118 की विस्तृत मार्गदर्शिका पढ़ें' : 'Read the detailed Section 118 guide'}
+                </Link>
+              </div>
+              <div className="flex h-full flex-col justify-between gap-4 rounded-lg border border-[#D8E0E6] bg-white p-5 sm:p-6">
+                <div>
+                  <h3 className="font-title text-base font-semibold leading-6 text-[#2B102D]">{t('checklistTitle')}</h3>
+                  <p className="mt-2 text-sm leading-5 text-[#5A4D5B]">{t('checklistBody')}</p>
+                </div>
+                <Link href="/land-records/documents-before-buying-land-himachal" className="inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-[#2B102D] underline underline-offset-4 hover:text-[#7D5808]">
+                  {isHindi ? 'भूमि खरीद से पहले दस्तावेज़ों की सूची पढ़ें' : 'Read the land-purchase document checklist'}
+                </Link>
+              </div>
+            </div>
           </div>
-        </div>
-      </section>
-
-      <section className="border-t bg-background">
-        <div className="container max-w-4xl py-14 sm:py-16">
-          <h2 className="text-2xl sm:text-3xl">{t('section118.title')}</h2>
-          <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{t('section118.body')}</p>
-          <Link href="/blog/section-118-permission-himachal-land-buyers" className="mt-4 inline-flex min-h-10 items-center font-semibold text-primary underline underline-offset-4">
-            {isHindi ? 'धारा 118 की विस्तृत मार्गदर्शिका पढ़ें' : 'Read the detailed Section 118 guide'}
-          </Link>
-        </div>
-      </section>
-
-      <section className="border-t bg-muted/30">
-        <div className="container max-w-4xl py-14 sm:py-16">
-          <h2 className="text-2xl sm:text-3xl">{t('checklistTitle')}</h2>
-          <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{t('checklistBody')}</p>
-          <Link href="/blog/7-documents-before-buying-land" className="mt-5 inline-flex min-h-10 items-center font-semibold text-primary underline underline-offset-4">
-            {isHindi ? 'भूमि खरीद से पहले दस्तावेज़ों की सूची पढ़ें' : 'Read the land-purchase document checklist'}
-          </Link>
         </div>
       </section>
     </>
