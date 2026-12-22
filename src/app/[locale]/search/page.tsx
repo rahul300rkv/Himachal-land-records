@@ -327,17 +327,21 @@ export default async function SearchPage({ params, searchParams }: Props) {
         )}
       </section>
       
-      <section className="search-how mt-12 border-t border-border pt-8" aria-labelledby="search-how-title">
-        <h2 id="search-how-title" className="text-2xl sm:text-3xl">{t('howTitle')}</h2>
-        <p className="mt-3 max-w-4xl leading-relaxed text-muted-foreground">{t('howBody')}</p>
-        <div className="mt-6 grid gap-4 md:grid-cols-3">
-          {(['one', 'two', 'three'] as const).map((key) => (
-            <article key={key} className="rounded-xl border border-border bg-card p-5">
-              <p className="text-sm font-semibold uppercase tracking-[0.12em] text-primary">{t(`steps.${key}.label`)}</p>
-              <h3 className="mt-2 text-lg">{t(`steps.${key}.title`)}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t(`steps.${key}.body`)}</p>
-            </article>
-          ))}
+      <section className="search-how" aria-labelledby="search-how-title">
+        <div className="search-how-inner">
+          <div className="search-how-intro">
+            <h2 id="search-how-title">{t('howTitle')}</h2>
+            <p>{t('howBody')}</p>
+          </div>
+          <div className="search-how-steps">
+            {(['one', 'two', 'three'] as const).map((key, index) => (
+              <article key={key} className="search-how-step">
+                <span className="search-how-step-label">{t(`steps.${key}.label`)}</span>
+                <h3>{t(`steps.${key}.title`)}</h3>
+                <p>{t(`steps.${key}.body`)}</p>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
