@@ -104,46 +104,99 @@ export default async function MapPage({ params }: Props) {
           <Link href="/districts/kangra" className="inline-flex min-h-10 items-center text-sm font-semibold text-primary underline underline-offset-4">{locale === 'hi' ? 'कांगड़ा जिला भूमि रिकॉर्ड मार्गदर्शिका' : 'Kangra district land-record guide'}</Link>
         </div>
       </section>
-      <section aria-labelledby="map-context" className="map-support-section mt-10 rounded-2xl border bg-card p-5 shadow-sm sm:p-7">
-        <h2 id="map-context" className="text-2xl sm:text-3xl">{locale === 'hi' ? 'हिमाचल भू-नक्शा क्या दिखाता है—और क्या पुष्टि नहीं करता' : 'What the Himachal BhuNaksha map shows—and what it cannot confirm'}</h2>
-        <p className="mt-3 leading-relaxed text-muted-foreground">
-          {locale === 'hi'
-            ? <><strong>हिमाचल प्रदेश भू-नक्शा</strong> उन राजस्व गाँवों के लिए डिजिटल कैडस्ट्रल जानकारी दिखाता है जहाँ प्लॉट डेटा उपलब्ध है। उपलब्ध रिकॉर्ड के आधार पर इसमें <strong>प्लॉट की रूपरेखा, खसरा नंबर और आसपास के भूखंड</strong> दिखाई दे सकते हैं।</>
-            : <><strong>The Himachal Pradesh BhuNaksha map</strong> displays digital cadastral information for revenue villages where parcel data is available. Depending on the available records, it may show <strong>mapped parcel outlines, Khasra numbers and neighbouring parcels</strong>.</>}
-        </p>
-        <p className="mt-3 leading-relaxed text-muted-foreground">
-          {locale === 'hi'
-            ? <>हालाँकि, नक्शा केवल भूखंड की स्थिति समझने का <strong>संदर्भ</strong> है। यह अपने आप में <strong>वर्तमान स्वामित्व, इंतकाल की स्थिति, भार या अन्य कानूनी प्रतिबंध, कानूनी रास्ते</strong> या मौके पर मौजूद सटीक सीमा की पुष्टि नहीं करता। इन बातों की जाँच संबंधित <strong>नवीनतम राजस्व रिकॉर्ड, पंजीकृत दस्तावेज़ों और आधिकारिक कार्यवाही</strong> से अलग से करें।</>
-            : <>However, the map is a <strong>location reference</strong>, not a complete verification of land rights or boundaries. It cannot by itself confirm <strong>current ownership, mutation status, encumbrances, legal access</strong> or the exact boundary on the ground. Check these separately against the relevant <strong>current revenue records, registered documents and official proceedings</strong>.</>}
-        </p>
-        <h3 className="mt-5 text-lg font-semibold">{locale === 'hi' ? 'खसरा नक्शा उपलब्ध न हो तो क्या करें?' : 'What if your Khasra map is not available?'}</h3>
-        <p className="mt-2 leading-relaxed text-muted-foreground">
-          {locale === 'hi'
-            ? <>नक्शे की <strong>उपलब्धता और विवरण गाँव के अनुसार अलग</strong> हो सकते हैं। खाली परिणाम का यह अर्थ ज़रूरी नहीं कि भूखंड मौजूद नहीं है—संभव है कि उसका डेटा व्यूअर में उपलब्ध न हो या सेवा अस्थायी रूप से काम न कर रही हो।</>
-            : <><strong>Map coverage and detail vary by village.</strong> An empty result does not necessarily mean that a parcel does not exist. Its data may not be available in the viewer, or the service may be temporarily unavailable.</>}
-        </p>
-        <ol className="mt-3 list-decimal space-y-2 pl-5 leading-relaxed text-muted-foreground">
-          <li>
+      <section aria-labelledby="map-context" className="map-support-section map-limit-section mt-10 overflow-hidden rounded-2xl border bg-card shadow-sm">
+        <div className="map-limit-heading">
+          <span aria-hidden="true" className="map-limit-heading-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              <path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Z" />
+              <path d="M9 3v15M15 6v15" />
+              <path d="m11 10 2 2-2 2" />
+            </svg>
+          </span>
+          <div className="min-w-0">
+            <p className="map-limit-kicker">{locale === 'hi' ? 'भू-नक्शा को समझें' : 'UNDERSTANDING THE MAP'}</p>
+            <h2 id="map-context">{locale === 'hi' ? 'हिमाचल भू-नक्शा क्या दिखाता है—और क्या पुष्टि नहीं करता' : 'What the Himachal BhuNaksha map shows—and what it cannot confirm'}</h2>
+          </div>
+        </div>
+        <div className="map-limit-content">
+          <div className="map-limit-copy">
+            <p>
+              {locale === 'hi'
+                ? <><strong>हिमाचल प्रदेश भू-नक्शा</strong> उन राजस्व गाँवों के लिए डिजिटल कैडस्ट्रल जानकारी दिखाता है जहाँ प्लॉट डेटा उपलब्ध है। उपलब्ध रिकॉर्ड के आधार पर इसमें <strong>प्लॉट की रूपरेखा, खसरा नंबर और आसपास के भूखंड</strong> दिखाई दे सकते हैं।</>
+                : <><strong>The Himachal Pradesh BhuNaksha map</strong> displays digital cadastral information for revenue villages where parcel data is available. Depending on the available records, it may show <strong>mapped parcel outlines, Khasra numbers and neighbouring parcels</strong>.</>}
+            </p>
+            <p>
+              {locale === 'hi'
+                ? <>हालाँकि, नक्शा केवल भूखंड की स्थिति समझने का <strong>संदर्भ</strong> है। यह अपने आप में <strong>वर्तमान स्वामित्व, इंतकाल की स्थिति, भार या अन्य कानूनी प्रतिबंध, कानूनी रास्ते</strong> या मौके पर मौजूद सटीक सीमा की पुष्टि नहीं करता। इन बातों की जाँच संबंधित <strong>नवीनतम राजस्व रिकॉर्ड, पंजीकृत दस्तावेज़ों और आधिकारिक कार्यवाही</strong> से अलग से करें।</>
+                : <>However, the map is a <strong>location reference</strong>, not a complete verification of land rights or boundaries. It cannot by itself confirm <strong>current ownership, mutation status, encumbrances, legal access</strong> or the exact boundary on the ground. Check these separately against the relevant <strong>current revenue records, registered documents and official proceedings</strong>.</>}
+            </p>
+          </div>
+          <div className="map-limit-note" role="note">
+            <span aria-hidden="true" className="map-limit-note-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 11v5M12 8h.01" />
+              </svg>
+            </span>
+            <p>{locale === 'hi'
+              ? <><strong>महत्वपूर्ण:</strong> भू-नक्शा स्थान समझने का साधन है, स्वामित्व या कानूनी सीमा का प्रमाण नहीं।</>
+              : <><strong>Important:</strong> Treat BhuNaksha as a location reference—not as proof of ownership or a legally settled boundary.</>}</p>
+          </div>
+        </div>
+        <div className="map-unavailable">
+          <div className="map-unavailable-heading">
+            <span aria-hidden="true" className="map-unavailable-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M3 6.5 9 3l6 3 6-3v14l-6 3-6-3-6 3v-14Z" />
+                <path d="M9 3v14M15 6v14" />
+                <path d="M12 9v3M12 15h.01" />
+              </svg>
+            </span>
+            <div>
+              <p className="map-limit-kicker">{locale === 'hi' ? 'अगले कदम' : 'NEXT STEPS'}</p>
+              <h3>{locale === 'hi' ? 'खसरा नक्शा उपलब्ध न हो तो क्या करें?' : 'What if your Khasra map is not available?'}</h3>
+            </div>
+          </div>
+          <p className="map-unavailable-intro">
             {locale === 'hi'
-              ? <><strong>नवीनतम जमाबंदी देखें</strong> और उसमें दर्ज स्वामित्व तथा भूमि विवरण जाँचें।</>
-              : <><strong>Check the latest Jamabandi</strong> for ownership and recorded land details.</>}
-          </li>
-          <li>
+              ? <>नक्शे की <strong>उपलब्धता और विवरण गाँव के अनुसार अलग</strong> हो सकते हैं। खाली परिणाम का यह अर्थ ज़रूरी नहीं कि भूखंड मौजूद नहीं है—संभव है कि उसका डेटा व्यूअर में उपलब्ध न हो या सेवा अस्थायी रूप से काम न कर रही हो।</>
+              : <><strong>Map coverage and detail vary by village.</strong> An empty result does not necessarily mean that a parcel does not exist. Its data may not be available in the viewer, or the service may be temporarily unavailable.</>}
+          </p>
+          <ol className="map-help-steps">
+            <li>
+              <span className="map-help-step-number">01</span>
+              <span className="map-help-step-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M6 3h9l4 4v14H6z" /><path d="M14 3v5h5M9 13h7M9 17h7" /></svg>
+              </span>
+              <span>{locale === 'hi'
+                ? <><strong>नवीनतम जमाबंदी देखें</strong> और उसमें दर्ज स्वामित्व तथा भूमि विवरण जाँचें।</>
+                : <><strong>Check the latest Jamabandi</strong> for ownership and recorded land details.</>}</span>
+            </li>
+            <li>
+              <span className="map-help-step-number">02</span>
+              <span className="map-help-step-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="m3 7 6-4 6 4 6-4v14l-6 4-6-4-6 4V7Z" /><path d="M9 3v14M15 7v14" /></svg>
+              </span>
+              <span>{locale === 'hi'
+                ? <><strong>शजरा और ततीमा मिलाएँ</strong>, जहाँ लागू हो, ताकि दर्ज भूखंड की रूपरेखा और उप-विभाजन समझ सकें।</>
+                : <><strong>Compare the Shajra and Tatima</strong>, where applicable, to understand the recorded parcel layout and subdivisions.</>}</span>
+            </li>
+            <li>
+              <span className="map-help-step-number">03</span>
+              <span className="map-help-step-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 21h16M6 21V7l6-4 6 4v14M9 10h6M9 14h6" /></svg>
+              </span>
+              <span>{locale === 'hi'
+                ? <><strong>पटवारी या संबंधित तहसील कार्यालय से संपर्क करें</strong> और उपलब्ध राजस्व रिकॉर्ड तथा आवश्यक दस्तावेज़ों की पुष्टि करें।</>
+                : <><strong>Contact the Patwari or concerned Tehsil office</strong> to confirm the available revenue records and obtain the relevant documents.</>}</span>
+            </li>
+          </ol>
+          <p className="map-limit-remember">
             {locale === 'hi'
-              ? <><strong>शजरा और ततीमा मिलाएँ</strong>, जहाँ लागू हो, ताकि दर्ज भूखंड की रूपरेखा और उप-विभाजन समझ सकें।</>
-              : <><strong>Compare the Shajra and Tatima</strong>, where applicable, to understand the recorded parcel layout and subdivisions.</>}
-          </li>
-          <li>
-            {locale === 'hi'
-              ? <><strong>पटवारी या संबंधित तहसील कार्यालय से संपर्क करें</strong> और उपलब्ध राजस्व रिकॉर्ड तथा आवश्यक दस्तावेज़ों की पुष्टि करें।</>
-              : <><strong>Contact the Patwari or concerned Tehsil office</strong> to confirm the available revenue records and obtain the relevant documents.</>}
-          </li>
-        </ol>
-        <p className="mt-4 rounded-xl border border-notice-border bg-notice px-4 py-3 text-sm leading-6 text-notice-foreground">
-          {locale === 'hi'
-            ? <><strong>याद रखें:</strong> भू-नक्शा का उपयोग प्लॉट की स्थिति समझने के लिए करें। स्वामित्व, कानूनी स्थिति और सीमा की पुष्टि संबंधित वर्तमान आधिकारिक रिकॉर्ड और कार्यवाही से करें।</>
-            : <><strong>Remember:</strong> Use BhuNaksha to help locate and understand a mapped parcel. For ownership, legal status and boundary verification, rely on the relevant current official records and proceedings.</>}
-        </p>
+              ? <><strong>याद रखें:</strong> भू-नक्शा का उपयोग प्लॉट की स्थिति समझने के लिए करें। स्वामित्व, कानूनी स्थिति और सीमा की पुष्टि संबंधित वर्तमान आधिकारिक रिकॉर्ड और कार्यवाही से करें।</>
+              : <><strong>Remember:</strong> Use BhuNaksha to help locate and understand a mapped parcel. For ownership, legal status and boundary verification, rely on the relevant current official records and proceedings.</>}
+          </p>
+        </div>
       </section>
       <section aria-labelledby="map-tatima" className="map-support-section mt-8 overflow-hidden rounded-2xl border bg-card shadow-sm">
         <div className="border-b bg-muted/25 px-5 py-5 sm:px-7">
