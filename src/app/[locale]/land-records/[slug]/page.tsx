@@ -49,6 +49,10 @@ export default async function BottomFunnelPage({ params }: Props) {
       : page.answer,
     step: page.steps.map((step, index) => ({ '@type': 'HowToStep', position: index + 1, name: `Step ${index + 1}`, text: step })),
   };
+  const section118 = slug === 'section-118-land-purchase-himachal';
+  const section118Documents = page.verificationDocuments ?? [];
+  const section118PermissionChecks = page.permissionChecks ?? [];
+  const section118RedFlags = page.redFlags ?? [];
   const officialSources = [
     ...(slug === 'himachal-mutation-intkal-status' ? [
       { label: hi ? 'MEGH ऑनलाइन इंतकाल अनुरोध / स्थिति' : 'MEGH online mutation request / status lookup', url: 'https://ehimbhoomi.nic.in/OMR/frmOnlineMutReq.aspx' },
@@ -456,6 +460,32 @@ export default async function BottomFunnelPage({ params }: Props) {
           ))}
         </div>
       </header>
+
+      {section118 && (
+        <div className="mt-10 space-y-8">
+          <section aria-labelledby="section118-documents" className="rounded-2xl border border-border bg-card p-6 sm:p-8">
+            <p className="text-xs font-bold uppercase tracking-[0.15em] text-leaf">{hi ? 'दस्तावेज़ जाँच' : 'DOCUMENT CHECKLIST'}</p>
+            <h2 id="section118-documents" className="mt-2 text-2xl font-semibold sm:text-3xl">{hi ? 'सत्यापन के लिए कौन-से दस्तावेज़ लें?' : 'Documents to collect for verification'}</h2>
+            <p className="mt-3 max-w-4xl text-sm leading-7 text-muted-foreground">{hi ? 'हर दस्तावेज़ को उसी प्लॉट और प्रस्तावित सौदे से जोड़कर देखें। ऑनलाइन दृश्य को आवश्यक होने पर जारी या प्रमाणित प्रति का विकल्प न मानें।' : 'Review each document against the same parcel and proposed transaction. Do not treat an ordinary online view as a substitute for an issued or certified copy where one is required.'}</p>
+            <div className="mt-5 grid gap-3 md:grid-cols-2">
+              {section118Documents.map((item) => <article key={item.title} className="rounded-xl border border-border bg-muted/20 p-4"><h3 className="font-semibold">{item.title}</h3><p className="mt-2 text-sm leading-7 text-muted-foreground">{item.purpose}</p></article>)}
+            </div>
+          </section>
+          <section aria-labelledby="section118-permission" className="rounded-2xl border border-[#d8c49a] bg-[#fbf7ed] p-6 text-[#3d3020] sm:p-8">
+            <p className="text-xs font-bold uppercase tracking-[0.15em] text-[#795515]">{hi ? 'आदेश की पुष्टि' : 'PERMISSION-ORDER REVIEW'}</p>
+            <h2 id="section118-permission" className="mt-2 text-2xl font-semibold sm:text-3xl">{hi ? 'मौजूदा धारा 118 अनुमति आदेश में क्या जाँचें?' : 'What to check in an existing Section 118 permission order'}</h2>
+            <p className="mt-3 text-sm leading-7">{hi ? 'यह सूची आदेश की जाँच के लिए है, आवेदन प्रक्रिया का विकल्प नहीं।' : 'This checklist is for reviewing an order that has already been issued; it is not an application guide.'}</p>
+            <ul className="mt-5 grid gap-3 sm:grid-cols-2">{section118PermissionChecks.map((item) => <li key={item} className="flex items-start gap-3 text-sm leading-7"><CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-[#795515]" /><span>{item}</span></li>)}</ul>
+          </section>
+          <section aria-labelledby="section118-red-flags">
+            <p className="text-xs font-bold uppercase tracking-[0.15em] text-leaf">{hi ? 'लेन-देन से पहले सावधानी' : 'BEFORE YOU COMMIT'}</p>
+            <h2 id="section118-red-flags" className="mt-2 text-2xl font-semibold sm:text-3xl">{hi ? 'अग्रिम राशि देने से पहले इन जोखिम संकेतों पर ध्यान दें' : 'Red flags to resolve before paying an advance'}</h2>
+            <div className="mt-5 grid gap-3 md:grid-cols-2">
+              {section118RedFlags.map((item) => <article key={item.title} className="rounded-xl border border-border bg-card p-5"><h3 className="font-semibold">{item.title}</h3><p className="mt-2 text-sm leading-7 text-muted-foreground">{item.detail}</p></article>)}
+            </div>
+          </section>
+        </div>
+      )}
 
       <div className="mt-12 grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
         <section className="rounded-2xl border border-border bg-card p-6 sm:p-8" aria-labelledby="steps">
