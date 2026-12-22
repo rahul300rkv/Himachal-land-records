@@ -488,42 +488,59 @@ export default async function BottomFunnelPage({ params }: Props) {
         </nav>
       )}
       {section118 && (
-        <div className="section118-content mt-8 space-y-10">
-          <section aria-labelledby="section118-documents" className="s118-documents rounded-lg border border-border bg-card p-6 sm:p-8">
-            <p className="text-xs font-bold uppercase tracking-[0.15em] text-leaf">{hi ? 'दस्तावेज़ जाँच' : 'DOCUMENT CHECKLIST'}</p>
-            <h2 id="section118-documents" className="mt-2 text-2xl font-semibold sm:text-3xl">{hi ? 'सत्यापन के लिए कौन-से दस्तावेज़ लें?' : 'Documents to collect for verification'}</h2>
-            <p className="mt-3 max-w-4xl text-sm leading-7 text-muted-foreground">{hi ? 'हर दस्तावेज़ को उसी प्लॉट और प्रस्तावित सौदे से जोड़कर देखें। ऑनलाइन दृश्य को आवश्यक होने पर जारी या प्रमाणित प्रति का विकल्प न मानें।' : 'Review each document against the same parcel and proposed transaction. Do not treat an ordinary online view as a substitute for an issued or certified copy where one is required.'}</p>
-            <div className="mt-5 grid gap-3 md:grid-cols-2">
-              {section118Documents.map((item) => <article key={item.title} className="rounded-xl border border-border bg-muted/20 p-4"><h3 className="font-semibold">{item.title}</h3><p className="mt-2 text-sm leading-7 text-muted-foreground">{item.purpose}</p></article>)}
+        <div className="section118-content">
+          <section id="section118-documents" aria-labelledby="section118-documents-title" className="s118-documents">
+            <div className="s118-section-heading">
+              <span className="s118-kicker">{hi ? 'दस्तावेज़ जाँच' : 'DOCUMENT CHECKLIST'}</span>
+              <h2 id="section118-documents-title">{hi ? 'सत्यापन के लिए कौन-से दस्तावेज़ लें?' : 'Documents to collect for verification'}</h2>
+              <p>{hi ? 'हर दस्तावेज़ को उसी प्लॉट और प्रस्तावित सौदे से जोड़कर देखें। ऑनलाइन दृश्य को आवश्यक होने पर जारी या प्रमाणित प्रति का विकल्प न मानें।' : 'Review each document against the same parcel and proposed transaction. Do not treat an ordinary online view as a substitute for an issued or certified copy where one is required.'}</p>
+            </div>
+            <div className="s118-document-grid">
+              {section118Documents.map((item, index) => {
+                const icons = ['badge', 'gavel', 'map', 'fact_check', 'description'];
+                return <article key={item.title} className="s118-document-card">
+                  <span className="s118-icon s118-icon-plum" aria-hidden="true">{icons[index] ?? 'description'}</span>
+                  <div><h3>{item.title}</h3><p>{item.purpose}</p></div>
+                </article>;
+              })}
             </div>
           </section>
-          <section aria-labelledby="section118-permission" className="s118-permission overflow-hidden rounded-lg border border-[#d8c49a] bg-[#fbf7ed] p-6 text-[#3d3020] sm:p-8">
-            <p className="text-xs font-bold uppercase tracking-[0.15em] text-[#795515]">{hi ? 'आदेश की पुष्टि' : 'PERMISSION-ORDER REVIEW'}</p>
-            <h2 id="section118-permission" className="mt-2 text-2xl font-semibold sm:text-3xl">{hi ? 'मौजूदा धारा 118 अनुमति आदेश में क्या जाँचें?' : 'What to check in an existing Section 118 permission order'}</h2>
-            <p className="mt-3 text-sm leading-7">{hi ? 'यह सूची आदेश की जाँच के लिए है, आवेदन प्रक्रिया का विकल्प नहीं।' : 'This checklist is for reviewing an order that has already been issued; it is not an application guide.'}</p>
-            <ul className="mt-5 grid gap-3 sm:grid-cols-2">{section118PermissionChecks.map((item) => <li key={item} className="flex items-start gap-3 text-sm leading-7"><CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-[#795515]" /><span>{item}</span></li>)}</ul>
+
+          <section id="section118-permission" aria-labelledby="section118-permission-title" className="s118-permission">
+            <div className="s118-permission-heading">
+              <div><span className="s118-kicker">{hi ? 'आदेश की पुष्टि' : 'PERMISSION-ORDER REVIEW'}</span>
+              <h2 id="section118-permission-title">{hi ? 'मौजूदा धारा 118 अनुमति आदेश में क्या जाँचें?' : 'What to check in an existing Section 118 permission order'}</h2>
+              <p>{hi ? 'यह सूची आदेश की जाँच के लिए है, आवेदन प्रक्रिया का विकल्प नहीं।' : 'This checklist is for reviewing an order that has already been issued; it is not an application guide.'}</p></div>
+              <span className="s118-icon s118-icon-green" aria-hidden="true">task_alt</span>
+            </div>
+            <dl className="s118-permission-list">
+              {section118PermissionChecks.map((item, index) => {
+                const labels = hi ? ['पक्षकार', 'पार्सल', 'उद्देश्य', 'शर्तें', 'वर्तमान प्रभाव'] : ['Parties', 'Parcel', 'Purpose', 'Conditions', 'Current effect'];
+                return <div key={item}><dt><span className="s118-icon" aria-hidden="true">check_circle</span>{labels[index] ?? ''}</dt><dd>{item}</dd></div>;
+              })}
+            </dl>
           </section>
-          <section aria-labelledby="section118-red-flags" className="s118-redflags">
-            <p className="text-xs font-bold uppercase tracking-[0.15em] text-leaf">{hi ? 'लेन-देन से पहले सावधानी' : 'BEFORE YOU COMMIT'}</p>
-            <h2 id="section118-red-flags" className="mt-2 text-2xl font-semibold sm:text-3xl">{hi ? 'अग्रिम राशि देने से पहले इन जोखिम संकेतों पर ध्यान दें' : 'Red flags to resolve before paying an advance'}</h2>
-            <div className="mt-5 grid gap-3 md:grid-cols-2">
-              {section118RedFlags.map((item) => <article key={item.title} className="rounded-xl border border-border bg-card p-5"><h3 className="font-semibold">{item.title}</h3><p className="mt-2 text-sm leading-7 text-muted-foreground">{item.detail}</p></article>)}
+
+          <section id="section118-red-flags" className="s118-redflags">
+            <div className="s118-section-heading"><span className="s118-kicker">{hi ? 'लेन-देन से पहले सावधानी' : 'BEFORE YOU COMMIT'}</span>
+              <h2>{hi ? 'अग्रिम राशि देने से पहले इन जोखिम संकेतों पर ध्यान दें' : 'Red flags to resolve before paying an advance'}</h2></div>
+            <div className="s118-redflag-grid">
+              {section118RedFlags.map((item, index) => <article key={item.title}>
+                <span className={`s118-icon ${index < 3 ? 's118-icon-error' : 's118-icon-ochre'}`} aria-hidden="true">{['warning','person_alert','wrong_location','edit_note','schedule','help'][index] ?? 'warning'}</span>
+                <h3>{item.title}</h3><p>{item.detail}</p>
+              </article>)}
             </div>
           </section>
         </div>
       )}
-
       {section118 ? (
-        <section className="s118-five-checks mt-10 rounded-lg border border-border bg-card p-6 sm:p-8" aria-labelledby="section118-route">
-          <p className="text-xs font-bold uppercase tracking-[0.15em] text-leaf">{hi ? 'निर्णय से पहले' : 'BEFORE YOU COMMIT'}</p>
-          <h2 id="section118-route" className="mt-2 text-2xl font-semibold sm:text-3xl">{hi ? 'सौदे को आगे बढ़ाने से पहले पाँच चरण' : 'Five checks before the transaction moves forward'}</h2>
-          <ol className="mt-5 grid gap-3 md:grid-cols-2">
-            {page.steps.map((step, index) => <li key={step} className="flex items-start gap-3 rounded-xl border border-border bg-muted/20 p-4"><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">{index + 1}</span><span className="text-sm leading-7 text-foreground/90">{step}</span></li>)}
-          </ol>
-          <div className="mt-6 rounded-xl border border-[#d8c49a] bg-[#fbf7ed] p-5 text-[#3d3020]">
-            <h3 className="font-semibold">{hi ? 'अग्रिम राशि देने से पहले न्यूनतम पुष्टि' : 'Minimum confirmation before paying an advance'}</h3>
-            <ul className="mt-3 grid gap-2 sm:grid-cols-2">{page.checks.map((check) => <li key={check} className="flex items-start gap-2 text-sm leading-6"><CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-[#795515]" /><span>{check}</span></li>)}</ul>
+        <section className="s118-five-checks" aria-labelledby="section118-route">
+          <div className="s118-five-main"><div className="s118-five-heading"><span className="s118-kicker">{hi ? 'निर्णय से पहले' : 'BEFORE YOU COMMIT'}</span><h2 id="section118-route">{hi ? 'सौदे को आगे बढ़ाने से पहले पाँच चरण' : 'Five checks before the transaction moves forward'}</h2></div>
+            <ol>{page.steps.map((step, index) => <li key={step}><span>{index + 1}</span><p>{step}</p></li>)}</ol>
           </div>
+          <aside className="s118-minimum"><h2>{hi ? 'अग्रिम राशि देने से पहले न्यूनतम पुष्टि' : 'Minimum confirmation before paying an advance'}</h2>
+            <ul>{page.checks.map((check) => <li key={check}><span className="s118-icon" aria-hidden="true">check_circle</span><span>{check}</span></li>)}</ul>
+          </aside>
         </section>
       ) : (
       <div className="mt-12 grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
