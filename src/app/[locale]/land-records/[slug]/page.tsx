@@ -434,7 +434,7 @@ export default async function BottomFunnelPage({ params }: Props) {
   }
 
   return (
-    <article className="container max-w-5xl py-8 sm:py-12">
+    <article className={section118 ? "section118-page mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 lg:px-8" : "container max-w-5xl py-8 sm:py-12"}>
       <Breadcrumbs
         className="mb-8"
         trail={[
@@ -462,8 +462,19 @@ export default async function BottomFunnelPage({ params }: Props) {
       </header>
 
       {section118 && (
-        <div className="mt-10 space-y-8">
-          <section aria-labelledby="section118-documents" className="rounded-2xl border border-border bg-card p-6 sm:p-8">
+        <nav aria-label={hi ? 'इस पेज पर' : 'On this page'} className="section118-jumps mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 border-y border-border py-4">
+          <span className="text-xs font-bold uppercase tracking-widest text-[#7d5808]">{hi ? 'इस पेज पर' : 'ON THIS PAGE'}</span>
+          <a href="#section118-documents">{hi ? 'दस्तावेज़' : 'Documents to collect'}</a>
+          <a href="#section118-permission">{hi ? 'अनुमति आदेश' : 'Permission-order review'}</a>
+          <a href="#section118-red-flags">{hi ? 'जोखिम संकेत' : 'Red flags'}</a>
+          <a href="#section118-route">{hi ? 'पाँच जाँच' : 'Five checks'}</a>
+          <a href="#official-sources">{hi ? 'आधिकारिक स्रोत' : 'Official sources'}</a>
+          <a href="#faq">{hi ? 'FAQ' : 'FAQ'}</a>
+        </nav>
+      )}
+      {section118 && (
+        <div className="section118-content mt-8 space-y-10">
+          <section aria-labelledby="section118-documents" className="s118-documents rounded-lg border border-border bg-card p-6 sm:p-8">
             <p className="text-xs font-bold uppercase tracking-[0.15em] text-leaf">{hi ? 'दस्तावेज़ जाँच' : 'DOCUMENT CHECKLIST'}</p>
             <h2 id="section118-documents" className="mt-2 text-2xl font-semibold sm:text-3xl">{hi ? 'सत्यापन के लिए कौन-से दस्तावेज़ लें?' : 'Documents to collect for verification'}</h2>
             <p className="mt-3 max-w-4xl text-sm leading-7 text-muted-foreground">{hi ? 'हर दस्तावेज़ को उसी प्लॉट और प्रस्तावित सौदे से जोड़कर देखें। ऑनलाइन दृश्य को आवश्यक होने पर जारी या प्रमाणित प्रति का विकल्प न मानें।' : 'Review each document against the same parcel and proposed transaction. Do not treat an ordinary online view as a substitute for an issued or certified copy where one is required.'}</p>
@@ -471,13 +482,13 @@ export default async function BottomFunnelPage({ params }: Props) {
               {section118Documents.map((item) => <article key={item.title} className="rounded-xl border border-border bg-muted/20 p-4"><h3 className="font-semibold">{item.title}</h3><p className="mt-2 text-sm leading-7 text-muted-foreground">{item.purpose}</p></article>)}
             </div>
           </section>
-          <section aria-labelledby="section118-permission" className="rounded-2xl border border-[#d8c49a] bg-[#fbf7ed] p-6 text-[#3d3020] sm:p-8">
+          <section aria-labelledby="section118-permission" className="s118-permission overflow-hidden rounded-lg border border-[#d8c49a] bg-[#fbf7ed] p-6 text-[#3d3020] sm:p-8">
             <p className="text-xs font-bold uppercase tracking-[0.15em] text-[#795515]">{hi ? 'आदेश की पुष्टि' : 'PERMISSION-ORDER REVIEW'}</p>
             <h2 id="section118-permission" className="mt-2 text-2xl font-semibold sm:text-3xl">{hi ? 'मौजूदा धारा 118 अनुमति आदेश में क्या जाँचें?' : 'What to check in an existing Section 118 permission order'}</h2>
             <p className="mt-3 text-sm leading-7">{hi ? 'यह सूची आदेश की जाँच के लिए है, आवेदन प्रक्रिया का विकल्प नहीं।' : 'This checklist is for reviewing an order that has already been issued; it is not an application guide.'}</p>
             <ul className="mt-5 grid gap-3 sm:grid-cols-2">{section118PermissionChecks.map((item) => <li key={item} className="flex items-start gap-3 text-sm leading-7"><CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-[#795515]" /><span>{item}</span></li>)}</ul>
           </section>
-          <section aria-labelledby="section118-red-flags">
+          <section aria-labelledby="section118-red-flags" className="s118-redflags">
             <p className="text-xs font-bold uppercase tracking-[0.15em] text-leaf">{hi ? 'लेन-देन से पहले सावधानी' : 'BEFORE YOU COMMIT'}</p>
             <h2 id="section118-red-flags" className="mt-2 text-2xl font-semibold sm:text-3xl">{hi ? 'अग्रिम राशि देने से पहले इन जोखिम संकेतों पर ध्यान दें' : 'Red flags to resolve before paying an advance'}</h2>
             <div className="mt-5 grid gap-3 md:grid-cols-2">
@@ -488,7 +499,7 @@ export default async function BottomFunnelPage({ params }: Props) {
       )}
 
       {section118 ? (
-        <section className="mt-10 rounded-2xl border border-border bg-card p-6 sm:p-8" aria-labelledby="section118-route">
+        <section className="s118-five-checks mt-10 rounded-lg border border-border bg-card p-6 sm:p-8" aria-labelledby="section118-route">
           <p className="text-xs font-bold uppercase tracking-[0.15em] text-leaf">{hi ? 'निर्णय से पहले' : 'BEFORE YOU COMMIT'}</p>
           <h2 id="section118-route" className="mt-2 text-2xl font-semibold sm:text-3xl">{hi ? 'सौदे को आगे बढ़ाने से पहले पाँच चरण' : 'Five checks before the transaction moves forward'}</h2>
           <ol className="mt-5 grid gap-3 md:grid-cols-2">
@@ -552,7 +563,7 @@ export default async function BottomFunnelPage({ params }: Props) {
       </section>
       )}
 
-      <section className="mt-12 rounded-2xl border border-border bg-muted/40 p-6 sm:p-8" aria-labelledby="official-sources">
+      <section className={section118 ? "s118-official mt-12 rounded-lg border border-border bg-muted/40 p-6 sm:p-8" : "mt-12 rounded-2xl border border-border bg-muted/40 p-6 sm:p-8"} aria-labelledby="official-sources">
         <h2 id="official-sources" className="text-2xl sm:text-3xl">{hi ? 'आधिकारिक स्रोत और अंतिम पुष्टि' : 'Official sources and final verification'}</h2>
         <p className="mt-3 leading-relaxed text-muted-foreground">
           {hi
@@ -570,7 +581,7 @@ export default async function BottomFunnelPage({ params }: Props) {
         </ul>
       </section>
 
-      <section className="mt-12 max-w-3xl" aria-labelledby="faq">
+      <section className={section118 ? "s118-faq mt-12 max-w-4xl" : "mt-12 max-w-3xl"} aria-labelledby="faq">
         <h2 id="faq" className="text-2xl sm:text-3xl">{ui.faq}</h2>
         <div className="mt-5 divide-y divide-border rounded-2xl border border-border bg-card">
           {page.faq.map((item) => (
@@ -582,7 +593,7 @@ export default async function BottomFunnelPage({ params }: Props) {
         </div>
       </section>
 
-      <section className="mt-12 rounded-2xl border border-border bg-card p-6 sm:p-8" aria-labelledby="related">
+      <section className={section118 ? "s118-related mt-12 rounded-lg border border-border bg-card p-6 sm:p-8" : "mt-12 rounded-2xl border border-border bg-card p-6 sm:p-8"} aria-labelledby="related">
         <h2 id="related" className="text-2xl">{ui.related}</h2>
         <div className="mt-5 grid gap-3 sm:grid-cols-3">
           {page.related.map((link) => (
