@@ -121,7 +121,8 @@ export async function HomeExtraSections() {
                 {isHindi ? 'भू-नक्शा खोलें' : 'Open the plot map'}
               </Link>
             </div>
-            <div className="grid items-stretch gap-4 md:grid-cols-2">
+          </div>
+          <div className="grid items-stretch gap-4 md:grid-cols-2">
               <div className="flex h-full flex-col justify-between gap-4 rounded-lg border border-[#D8E0E6] bg-white p-5 sm:p-6">
                 <div>
                   <h3 className="font-title text-base font-semibold leading-6 text-[#2B102D]">{t('section118.title')}</h3>
@@ -141,7 +142,6 @@ export async function HomeExtraSections() {
                 </Link>
               </div>
             </div>
-          </div>
         </div>
       </section>
     </>
