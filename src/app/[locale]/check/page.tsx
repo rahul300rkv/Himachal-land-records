@@ -9,7 +9,7 @@ import { DisclaimerPanel } from '@/components/layout/DisclaimerPanel';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { RelatedTools } from '@/components/seo/RelatedTools';
 import { JsonLd } from '@/components/seo/JsonLd';
-import { ArrowRight, Landmark, ShieldCheck, Upload, Users, History, Gavel, Building2, FileCheck2 } from 'lucide-react';
+import { ArrowRight, Users, History, Gavel, Building2 } from 'lucide-react';
 
 type Props = { params: Promise<{ locale: string }> };
 
