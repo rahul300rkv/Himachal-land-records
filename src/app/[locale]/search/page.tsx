@@ -1,5 +1,5 @@
 import { Link } from '@/i18n/navigation';
-import { CircleAlert, Info, SearchX, TestTube2 } from 'lucide-react';
+import { ArrowRight, ChevronDown, ExternalLink, FileCheck2, FileText, Gavel, Info, Map, SearchX, TestTube2, UserRoundSearch } from 'lucide-react';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
@@ -126,8 +126,8 @@ export default async function SearchPage({ params, searchParams }: Props) {
         <h1 className="text-3xl sm:text-4xl">{t('title')}</h1>
         <p className="mt-3 text-lg text-muted-foreground">{t('subtitle')}</p>
         <div className="search-hero-actions mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold text-primary">
-          <Link href="/map" className="inline-flex min-h-11 items-center underline underline-offset-4">{locale === 'hi' ? 'खसरा नंबर का भू-नक्शा देखें' : 'View the Khasra number on BhuNaksha'}</Link>
-          <Link href="/check" className="inline-flex min-h-11 items-center underline underline-offset-4">{locale === 'hi' ? 'नकल PDF है? उसे जाँचें' : 'Have a Nakal PDF? Check it'}</Link>
+          <Link href="/map" className="inline-flex min-h-11 items-center gap-1.5 underline underline-offset-4"><Map className="size-[18px] shrink-0 text-secondary" aria-hidden="true" />{locale === 'hi' ? 'खसरा नंबर का भू-नक्शा देखें' : 'View the Khasra number on BhuNaksha'}</Link>
+          <Link href="/check" className="inline-flex min-h-11 items-center gap-1.5 underline underline-offset-4"><FileCheck2 className="size-[18px] shrink-0 text-tertiary" aria-hidden="true" />{locale === 'hi' ? 'नकल PDF है? उसे जाँचें' : 'Have a Nakal PDF? Check it'}</Link>
         </div>
       </header>
 
@@ -136,7 +136,7 @@ export default async function SearchPage({ params, searchParams }: Props) {
       </section>
 
       <section className="search-official mt-6 rounded-xl border border-primary/20 bg-primary/5 p-5 sm:p-6" aria-labelledby="search-official-answer">
-        <h2 id="search-official-answer" className="text-lg font-semibold">{locale === 'hi' ? 'हिमाचल जमाबंदी ऑनलाइन: आधिकारिक स्थिति' : 'Himachal Jamabandi online: the official position'}</h2>
+        <div className="flex items-center gap-3"><span className="inline-flex size-9 shrink-0 items-center justify-center rounded-md bg-tertiary/10 text-tertiary"><Gavel className="size-5" aria-hidden="true" /></span><h2 id="search-official-answer" className="text-lg font-semibold">{locale === 'hi' ? 'हिमाचल जमाबंदी ऑनलाइन: आधिकारिक स्थिति' : 'Himachal Jamabandi online: the official position'}</h2></div>
         <p className="mt-2 max-w-4xl text-sm leading-relaxed text-muted-foreground">
           {locale === 'hi'
             ? 'राजस्व विभाग का ऑनलाइन दृश्य उपलब्धता और रिकॉर्ड खोजने में मदद करता है, लेकिन हर गाँव या हर वर्ष का डेटा उपलब्ध होना सुनिश्चित नहीं है। विभाग सेटलमेंट कार्य, डिजिटलीकरण की स्थिति और केंद्रीय सर्वर पर अंतिम डेटा आयात की तारीख देखने की सलाह देता है। ऑनलाइन दृश्य को प्रमाणित प्रति न मानें: 5 सितंबर 2025 की राजपत्र अधिसूचना के अनुसार e-District से प्राप्त अद्यतन जमाबंदी प्रति सभी प्रयोजनों के लिए वैध है।'
@@ -148,8 +148,8 @@ export default async function SearchPage({ params, searchParams }: Props) {
             : 'Sources: Himachal Pradesh Revenue Department citizen services and the Gazette notification dated 5 September 2025. Fees and service availability may change; confirm them on the official portal before applying.'}
         </p>
         <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
-          <a href="https://ehimbhoomi.nic.in/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{locale === 'hi' ? 'आधिकारिक eHimBhoomi' : 'Official eHimBhoomi'}</a>
-          <a href="https://rajpatrahimachal.nic.in/OPENFILE1.aspx?ID=39%2FGAZETTE%2F2025-23%2F05%2F2025+&etype=SPECIAL" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{locale === 'hi' ? 'राजपत्र अधिसूचना' : 'Gazette notification'}</a>
+          <a href="https://ehimbhoomi.nic.in/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 underline underline-offset-4"><span>{locale === 'hi' ? 'आधिकारिक eHimBhoomi' : 'Official eHimBhoomi'}</span><ExternalLink className="size-4 shrink-0" aria-hidden="true" /></a>
+          <a href="https://rajpatrahimachal.nic.in/OPENFILE1.aspx?ID=39%2FGAZETTE%2F2025-23%2F05%2F2025+&etype=SPECIAL" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 underline underline-offset-4"><span>{locale === 'hi' ? 'राजपत्र अधिसूचना' : 'Gazette notification'}</span><FileText className="size-4 shrink-0" aria-hidden="true" /></a>
         </div>
       </section>
 
@@ -172,7 +172,7 @@ export default async function SearchPage({ params, searchParams }: Props) {
       </section>
 
       <section className="search-content-card search-name mt-6 rounded-xl border border-primary/20 bg-primary/5 p-5 sm:p-6" aria-labelledby="search-name-title">
-        <h2 id="search-name-title" className="text-xl font-semibold">{t('nameSearchTitle')}</h2>
+        <div className="flex items-center gap-3"><span className="inline-flex size-9 shrink-0 items-center justify-center rounded-md bg-secondary-container text-on-secondary-container"><UserRoundSearch className="size-5" aria-hidden="true" /></span><h2 id="search-name-title" className="text-xl font-semibold">{t('nameSearchTitle')}</h2></div>
         <p className="mt-2 max-w-4xl text-sm leading-relaxed text-muted-foreground">{t('nameSearchBody')}</p>
       </section>
 
@@ -269,7 +269,7 @@ export default async function SearchPage({ params, searchParams }: Props) {
             <div className="mt-4 divide-y">
               {(['a', 'b', 'c', 'd', 'e'] as const).map((key) => (
                 <details key={key} className="group py-4 first:pt-0 last:pb-0">
-                  <summary className="cursor-pointer list-none font-semibold marker:hidden">{t(`results.faq.${key}.q`)}</summary>
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold marker:hidden">{t(`results.faq.${key}.q`)}<ChevronDown className="size-5 shrink-0 text-muted-foreground transition-transform duration-150 group-open:rotate-180" aria-hidden="true" /></summary>
                   <p className="mt-2 text-muted-foreground">{t(`results.faq.${key}.a`)}</p>
                 </details>
               ))}
