@@ -1,5 +1,6 @@
 import { getLocale, getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
+import { ArrowRight } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { RELATED_TOOLS, TOOL_HREFS, type ToolKey } from '@/lib/tool-links';
 import { getLocalizedLandingPage } from '@/lib/seo/landing-pages';
@@ -120,6 +121,7 @@ export async function RelatedTools({ current }: { current: ToolKey }) {
             <Link href={TOOL_HREFS[key]} className="flex h-full min-h-12 flex-col rounded-lg border border-border bg-card p-4 transition-colors hover:border-primary/50">
               <span className="font-semibold text-primary">{t(`tools.${key}.name`)}</span>
               <span className="mt-2 text-sm leading-relaxed text-muted-foreground">{t(`tools.${key}.hint`)}</span>
+              {current === 'search' && <ArrowRight className="mt-auto size-[18px] self-end pt-1 text-muted-foreground" aria-hidden="true" />}
             </Link>
           </li>
         ))}
