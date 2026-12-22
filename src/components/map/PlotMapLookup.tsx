@@ -245,15 +245,15 @@ export function PlotMapLookup() {
   }
 
   return (
-    <div className="map-tool-shell mt-8">
-      <div className="map-tool-grid grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-      <section className="rounded-2xl border bg-card p-5 shadow-sm sm:p-7" aria-labelledby="plot-map-form-title">
-        <div className="flex items-start gap-3 border-b border-border/70 pb-5">
-          <span className="grid size-11 shrink-0 place-items-center rounded-full bg-notice text-primary">
+    <div className="map-tool-shell">
+      <div className="map-tool-grid">
+      <section className="map-form-panel" aria-labelledby="plot-map-form-title">
+        <div className="map-form-heading">
+          <span className="map-form-icon">
             <MapPinned className="size-5" aria-hidden="true" />
           </span>
           <div>
-            <h2 id="plot-map-form-title" className="text-2xl sm:text-3xl">{t('formTitle')}</h2>
+            <h2 id="plot-map-form-title" className="map-form-title">{t('formTitle')}</h2>
             <p className="mt-1 text-muted-foreground">
               {locale === 'hi' ? (
                 <>जमाबंदी में दर्ज <strong>जिला</strong>, <strong>तहसील या उप-तहसील</strong> और <strong>राजस्व गाँव</strong> चुनें। फिर उपलब्ध <strong>नक्शा डेटा</strong> जाँचने या <strong>आधिकारिक प्लॉट रिपोर्ट</strong> खोलने के लिए पूरा <strong>खसरा नंबर</strong> दर्ज करें।</>
@@ -264,7 +264,7 @@ export function PlotMapLookup() {
           </div>
         </div>
 
-        <ol aria-label={locale === 'hi' ? 'खोज की प्रगति' : 'Search progress'} className="mt-5 grid grid-cols-3 gap-2">
+        <ol aria-label={locale === 'hi' ? 'खोज की प्रगति' : 'Search progress'} className="map-progress">
           {[
             {
               label: locale === 'hi' ? 'स्थान चुनें' : 'Location',
@@ -285,7 +285,7 @@ export function PlotMapLookup() {
               active: Boolean(plot.trim()),
             },
           ].map((step, index) => (
-            <li key={step.label} className={`min-w-0 rounded-xl border px-2.5 py-3 sm:px-3 ${step.complete ? 'border-leaf/40 bg-leaf/10' : step.active ? 'border-primary/30 bg-primary/5' : 'border-border bg-muted/20'}`}>
+            <li key={step.label} className={`map-progress-step ${step.complete ? 'is-complete' : step.active ? 'is-active' : ''}`}>
               <div className="flex items-center gap-1.5">
                 <span className={`grid size-6 shrink-0 place-items-center rounded-full text-xs font-bold ${step.complete ? 'bg-leaf text-white' : 'bg-muted text-foreground'}`}>
                   {step.complete ? '✓' : index + 1}
@@ -297,7 +297,7 @@ export function PlotMapLookup() {
           ))}
         </ol>
 
-        <div className="mt-6 grid gap-5 sm:grid-cols-2">
+        <div className="map-fields">
           <div className="min-w-0">
             <Label htmlFor="map-district">{t('districtLabel')}</Label>
             <Select id="map-district" value={districtId} disabled={loading === 'districts'} aria-invalid={Boolean(errors.district)} onChange={(event) => {
@@ -372,7 +372,7 @@ export function PlotMapLookup() {
           </div>
         </div>
 
-        <div className="mt-5 space-y-2" aria-live="polite" aria-atomic="true">
+        <div className="map-live-status" aria-live="polite" aria-atomic="true">
           {locationStatus === 'loading' && (
             <div role="status" className="flex items-start gap-2 rounded-xl border border-primary/20 bg-primary/5 px-3 py-2.5 text-sm text-muted-foreground">
               <span aria-hidden="true" className="mt-0.5 animate-pulse">●</span>
@@ -400,8 +400,8 @@ export function PlotMapLookup() {
             </div>
           )}
         </div>
-        <div className="mt-5 flex flex-col gap-3 sm:flex-row">
-          <Button type="button" size="lg" className="w-full sm:w-auto" onClick={openOfficialMap}>
+        <div className="map-form-actions">
+          <Button type="button" size="lg" className="map-open-report" onClick={openOfficialMap}>
             {t('openOfficial')} <ArrowUpRight aria-hidden="true" />
           </Button>
         </div>
@@ -409,7 +409,7 @@ export function PlotMapLookup() {
 
       
       {viewerOpen && (
-        <div id="plot-map-viewer" className="scroll-mt-20">
+        <div id="plot-map-viewer" className="map-viewer-column scroll-mt-20">
           <BhunakshaViewer
             key={shareLink || (districtId + tehsilId + villageId + '-' + plot.trim())}
             gisCode={districtId && tehsilId && villageId ? districtId + tehsilId + villageId : ''}
