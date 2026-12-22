@@ -41,15 +41,15 @@ export async function HomeExtraSections() {
 
   return (
     <>
-      <section className="border-y bg-[#f1f3f5]" aria-labelledby="home-guides-title">
-        <div className="container py-16 sm:py-20">
+      <section className="border-y border-[#D8E0E6] bg-white" aria-labelledby="home-guides-title">
+        <div className="container py-12 sm:py-14">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-2xl">
               <p className="field-note text-leaf">{isHindi ? 'जानकारी और मार्गदर्शन' : 'Learn before you decide'}</p>
-              <h2 id="home-guides-title" className="mt-4 text-3xl sm:text-4xl">
+              <h2 id="home-guides-title" className="mt-2 font-headline text-[28px] font-semibold leading-tight tracking-[-0.25px] text-[#2B102D] sm:text-3xl">
                 {isHindi ? 'हिमाचल भूमि रिकॉर्ड मार्गदर्शिकाएँ' : 'Explore Himachal land record guides'}
               </h2>
-              <p className="mt-3 leading-relaxed text-muted-foreground">
+              <p className="mt-2 text-[15px] leading-6 text-[#5A4D5B]">
                 {isHindi
                   ? 'आम भूमि-अभिलेख सवालों और खरीद से पहले की जाँच के लिए चरण-दर-चरण जानकारी।'
                   : 'Step-by-step explanations for common land-record questions and checks to make before a purchase.'}
@@ -61,19 +61,19 @@ export async function HomeExtraSections() {
             </Link>
           </div>
 
-          <ul className="mt-9 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
             {GUIDES.map(({ href, icon: Icon, en, hi }) => {
               const [title, description] = isHindi ? hi : en;
               return (
                 <li key={href}>
-                  <Link href={href} className="group flex h-full min-h-36 gap-4 rounded-xl border border-border bg-card p-5 transition-colors hover:border-primary/40 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
-                    <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary">
+                  <Link href={href} className="group flex h-full min-h-32 gap-3 rounded-lg border border-[#D8E0E6] bg-white p-5 transition-colors hover:border-[#2B102D] hover:bg-[#F8FAFB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A67C2E] focus-visible:ring-offset-2 lg:col-span-2">
+                    <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-[#F5EFF5] text-[#2B102D]">
                       <Icon className="size-5" aria-hidden="true" />
                     </span>
                     <span className="min-w-0">
-                      <span className="block font-semibold text-foreground group-hover:text-primary">{title}</span>
-                      <span className="mt-2 block text-sm leading-relaxed text-muted-foreground">{description}</span>
-                      <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-primary">
+                      <span className="block font-semibold text-[#2B102D] group-hover:text-[#7D5808]">{title}</span>
+                      <span className="mt-1 block text-sm leading-5 text-[#5A4D5B]">{description}</span>
+                      <span className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[#2B102D]">
                         {isHindi ? 'मार्गदर्शिका पढ़ें' : 'Read guide'}
                         <ArrowUpRight className="size-3.5" aria-hidden="true" />
                       </span>
@@ -88,19 +88,19 @@ export async function HomeExtraSections() {
 
       <section className="border-t bg-background">
         <div className="container max-w-4xl py-12 sm:py-16">
-          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-leaf">{isHindi ? 'सीधा उत्तर' : 'Direct answers'}</p>
-          <h2 className="mt-3 text-2xl sm:text-3xl">
+          <p className="text-xs font-semibold uppercase tracking-[0.8px] text-[#7D5808]">{isHindi ? 'सीधा उत्तर' : 'Direct answers'}</p>
+          <h2 className="mt-2 font-headline text-[28px] font-semibold leading-tight tracking-[-0.25px] text-[#2B102D] sm:text-3xl">
             {isHindi ? 'हिमाचल भूमि रिकॉर्ड जाँच की शुरुआत कैसे करें?' : 'How should you start checking a Himachal land record?'}
           </h2>
-          <div className="mt-5 grid gap-4 md:grid-cols-2">
-            <div className="rounded-2xl border border-border bg-card p-5">
-              <h3 className="text-lg font-semibold">{isHindi ? 'जमाबंदी और इंतकाल' : 'Jamabandi and mutation'}</h3>
-              <p className="mt-3 leading-relaxed text-muted-foreground">
+          <div className="mt-5 grid items-stretch gap-4 md:grid-cols-2">
+            <div className="flex h-full flex-col justify-between gap-4 rounded-lg border border-[#D8E0E6] bg-white p-5 sm:p-6">
+              <h3 className="font-semibold text-base text-[#2B102D]">{isHindi ? 'जमाबंदी और इंतकाल' : 'Jamabandi and mutation'}</h3>
+              <p className="mt-2 text-sm leading-5 text-[#5A4D5B]">
                 {isHindi
                   ? 'जिला, तहसील और राजस्व गाँव चुनकर नवीनतम जमाबंदी में मालिकों, हिस्सों, खसरा, क्षेत्रफल, भूमि की किस्म और इंतकाल इतिहास मिलाएँ। ऑनलाइन परिणाम प्रमाणित नकल या टाइटल राय नहीं है; महत्वपूर्ण तथ्य पटवारी, तहसील कार्यालय और मूल दस्तावेज़ से सत्यापित करें।'
                   : 'Choose the district, tehsil and revenue village, then compare the latest Jamabandi for recorded owners, shares, khasra, area, land classification and mutation history. An online result is not a certified copy or title opinion; verify important facts with the Patwari, Tehsil office and original documents.'}
               </p>
-              <Link href="/search" className="mt-3 inline-flex min-h-10 items-center font-semibold text-primary underline underline-offset-4">
+              <Link href="/search" className="inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-[#2B102D] underline underline-offset-4 hover:text-[#7D5808]">
                 {t('findJamabandi')}
               </Link>
             </div>
