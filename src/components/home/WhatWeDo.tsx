@@ -7,20 +7,21 @@ export function WhatWeDo() {
   const t = useTranslations('Home.whatWeDo');
 
   return (
-    <section className="concept-grid border-y bg-[#dde3e8]">
-      <div className="container grid gap-12 py-20 sm:py-28 lg:grid-cols-[2fr_3fr] lg:gap-24">
-        <Reveal>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl">{t('title')}</h2>
-          <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{t('body')}</p>
+    <section className="border-y border-[#D8E0E6] bg-[#F7F6F2]">
+      <div className="container grid items-start gap-8 py-12 sm:py-14 lg:grid-cols-12 lg:gap-6">
+        <Reveal className="flex flex-col gap-3 rounded-lg border border-[#D8E0E6] bg-white p-5 sm:p-6 lg:col-span-5">
+          <p className="text-xs font-semibold uppercase tracking-[0.8px] text-[#7D5808]">{t('eyebrow')}</p>
+          <h2 className="font-headline text-[22px] font-semibold leading-tight text-[#2B102D]">{t('title')}</h2>
+          <p className="text-[15px] leading-6 text-[#5A4D5B]">{t('body')}</p>
         </Reveal>
 
-        <Reveal delay={0.1}>
+        <Reveal delay={0.1} className="lg:col-span-7">
           <h3 className="sr-only">{t('glossary')}</h3>
-          <dl className="grid gap-x-10 gap-y-0 sm:grid-cols-2">
+          <dl className="grid items-stretch gap-2 sm:grid-cols-2">
             {RECORDS.map((key) => (
-              <div key={key} className="relative border-t border-black/20 py-6 before:absolute before:-left-2 before:top-[-3px] before:size-1.5 before:rounded-full before:bg-primary">
-                <dt className="text-2xl">{t(`records.${key}.title`)}</dt>
-                <dd className="mt-2 leading-relaxed text-muted-foreground">{t(`records.${key}.description`)}</dd>
+              <div key={key} className="rounded-md border border-[#D8E0E6] bg-white p-4">
+                <dt className="font-semibold text-base text-[#2B102D]">{t(`records.${key}.title`)}</dt>
+                <dd className="mt-1 text-sm leading-5 text-[#5A4D5B]">{t(`records.${key}.description`)}</dd>
               </div>
             ))}
           </dl>
