@@ -36,12 +36,16 @@ export function Features() {
   const t = useTranslations('Home.features');
 
   return (
-    <section className="home-tools-section" aria-labelledby="home-tools-title">
+    <section className="home-tools-section bg-[#F2F5F7]" aria-labelledby="home-tools-title">
       <div className="container py-20 sm:py-24">
         <div className="home-tools-heading">
           <Reveal className="max-w-3xl">
+            <div className="mb-2 flex items-center gap-2">
+              <span className="h-0.5 w-6 rounded-full bg-[#A67C2E]" aria-hidden="true" />
+              <span className="text-xs font-semibold uppercase tracking-[0.8px] text-[#7D5808]">Record-Checking Journey</span>
+            </div>
             <h2 id="home-tools-title" className="font-headline text-[28px] font-semibold leading-tight tracking-[-0.25px] text-[#2B102D] sm:text-3xl lg:text-[32px]">{t('title')}</h2>
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">{t('subtitle')}</p>
+            <p className="mt-2 max-w-2xl text-[15px] leading-6 text-[#5A4D5B]">{t('subtitle')}</p>
           </Reveal>
         </div>
         <ul className="home-tools-grid mt-12 grid gap-5 lg:grid-cols-3">
