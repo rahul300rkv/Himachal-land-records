@@ -11,7 +11,7 @@ export function WhatWeDo() {
       <div className="container grid items-start gap-6 pb-12 sm:pb-14 lg:grid-cols-12 lg:gap-6">
         <Reveal className="flex flex-col gap-2 rounded-lg border border-[#D8E0E6] bg-white p-6 lg:col-span-5">
           <span className="text-xs font-semibold uppercase tracking-[0.8px] text-[#7D5808]">Scope</span>
-          <h2 className="font-headline text-[22px] font-semibold leading-[30px] text-[#2B102D]">What we do</h2>
+          <h2 className="font-headline text-[22px] font-semibold leading-[30px] text-[#2B102D]">{t('title')}</h2>
           <p className="text-[15px] leading-6 text-[#5A4D5B]">{t('body')}</p>
         </Reveal>
 
