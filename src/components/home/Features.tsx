@@ -40,7 +40,7 @@ export function Features() {
       <div className="container py-20 sm:py-24">
         <div className="home-tools-heading">
           <Reveal className="max-w-3xl">
-            <h2 id="home-tools-title" className="text-3xl sm:text-4xl lg:text-5xl">{t('title')}</h2>
+            <h2 id="home-tools-title" className="font-headline text-[28px] font-semibold leading-tight tracking-[-0.25px] text-[#2B102D] sm:text-3xl lg:text-[32px]">{t('title')}</h2>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">{t('subtitle')}</p>
           </Reveal>
         </div>
