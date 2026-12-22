@@ -1104,3 +1104,77 @@
 .jamabandi-landing .jl-closing a * {
   color: #ffffff !important;
 }
+
+
+/* Section 118 transaction-check page: visual specification supplied by the site owner. */
+.section118-page {
+  color: #2b102d;
+  background: #f2f5f7;
+  font-family: var(--font-sans);
+}
+.section118-page h1,.section118-page h2,.section118-page h3 {
+  color: #2b102d;
+  font-family: var(--font-serif-latin), var(--font-serif-deva), Georgia, serif;
+  letter-spacing: -.025em;
+}
+.section118-page > nav[aria-label="Breadcrumb"] { color: #5a4d5b; font-size: .8125rem; margin-bottom: 1.5rem; }
+.section118-page > header { max-width: 58rem; }
+.section118-page > header > p:first-child { color: #7d5808; font-size: .75rem; letter-spacing: .12em; }
+.section118-page > header h1 { font-size: clamp(2rem, 4.4vw, 2.75rem); line-height: 1.2; font-weight: 600; }
+.section118-page > header > p:not(:first-child) { color: #5a4d5b; font-size: 1rem; line-height: 1.75; }
+.section118-page > header a { border-radius: 6px; }
+.section118-page > header a:first-child { color: #fff; background: #2b102d; }
+.section118-page .section118-jumps { border-color: #d8e0e6; }
+.section118-page .section118-jumps span { color: #7d5808; }
+.section118-page .section118-jumps a { color: #2b102d; font-size: .8125rem; font-weight: 600; text-decoration: none; }
+.section118-page .section118-jumps a:hover { color: #7d5808; text-decoration: underline; text-underline-offset: 3px; }
+.section118-page .section118-content > section,
+.section118-page .s118-five-checks,
+.section118-page .s118-official,
+.section118-page .s118-related { border-radius: 8px; }
+.section118-page .s118-documents { background: #fff; border-color: #d8e0e6; }
+.section118-page .s118-documents h2,
+.section118-page .s118-permission h2,
+.section118-page .s118-redflags h2,
+.section118-page .s118-five-checks h2,
+.section118-page .s118-official h2,
+.section118-page .s118-faq h2,
+.section118-page .s118-related h2 { font-size: clamp(1.4rem, 2.4vw, 1.75rem); line-height: 1.3; font-weight: 600; }
+.section118-page .s118-documents > div:last-child { gap: 1rem; }
+.section118-page .s118-documents article { border-color: #d8e0e6; border-radius: 8px; background: #fff; box-shadow: none; }
+.section118-page .s118-documents article h3 { font-family: var(--font-sans); font-size: 1rem; font-weight: 600; letter-spacing: 0; }
+.section118-page .s118-documents article p,
+.section118-page .s118-permission p,
+.section118-page .s118-redflags article p { color: #5a4d5b; line-height: 1.65; }
+.section118-page .s118-permission { background: #f7f6f2; border-color: #d8e0e6; color: #2b102d; }
+.section118-page .s118-permission > p:first-child { color: #7d5808; }
+.section118-page .s118-permission h2 { color: #2b102d; }
+.section118-page .s118-permission li { color: #5a4d5b; }
+.section118-page .s118-permission li svg { color: #296a49; }
+.section118-page .s118-redflags article { border-radius: 8px; border-color: #d8e0e6; background: #fff; }
+.section118-page .s118-redflags article h3 { font-family: var(--font-sans); font-size: 1rem; font-weight: 600; letter-spacing: 0; }
+.section118-page .s118-five-checks { background: #f7f6f2; border-color: #d8e0e6; }
+.section118-page .s118-five-checks ol li { border-radius: 6px; background: #fff; border: 1px solid #d8e0e6; }
+.section118-page .s118-five-checks ol li > span:first-child { background: #2b102d; color: #fff; }
+.section118-page .s118-five-checks > div:last-child { background: #e8f3ed; border: 1px solid #cbded2; border-radius: 8px; color: #003921; }
+.section118-page .s118-five-checks > div:last-child h3,
+.section118-page .s118-five-checks > div:last-child li { color: #003921; }
+.section118-page .s118-five-checks > div:last-child svg { color: #296a49; }
+.section118-page .s118-official { background: #fff; border-color: #d8e0e6; }
+.section118-page .s118-official a { color: #2b102d; background: #f8fafb; border: 1px solid #d8e0e6; border-radius: 6px; padding: .8rem 1rem; text-decoration: none; }
+.section118-page .s118-official a:hover { border-color: #2b102d; }
+.section118-page .s118-faq > div { border-radius: 8px; border-color: #d8e0e6; background: #fff; }
+.section118-page .s118-faq summary { color: #2b102d; }
+.section118-page .s118-faq p { color: #5a4d5b; line-height: 1.7; }
+.section118-page .s118-related { background: #fff; border-color: #d8e0e6; }
+.section118-page .s118-related a { border-radius: 6px; border-color: #d8e0e6; }
+.section118-page .s118-related a:hover { border-color: #2b102d; background: #f8fafb; }
+@media (max-width: 640px) {
+  .section118-page { padding-inline: 1rem; }
+  .section118-page .s118-documents,
+  .section118-page .s118-permission,
+  .section118-page .s118-five-checks,
+  .section118-page .s118-official,
+  .section118-page .s118-related { padding: 1.1rem; }
+  .section118-page .section118-jumps { gap: .55rem 1rem; }
+}
