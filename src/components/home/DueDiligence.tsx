@@ -1,4 +1,4 @@
-import { ArrowRight, FileKey2, Gavel, Landmark } from 'lucide-react';
+import { ArrowRight, FileKey2, FileUp, Gavel, Landmark } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Reveal } from '@/components/ui/reveal';
 import { Link } from '@/i18n/navigation';
@@ -45,7 +45,7 @@ export function DueDiligence() {
         <Reveal delay={0.2} className="flex flex-col items-start justify-between gap-4 rounded-lg border border-[#D8E0E6] bg-white p-5 sm:flex-row sm:items-center sm:p-6">
           <div className="flex items-start gap-3">
             <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-md bg-[#E8F3ED] text-[#296A49]">
-              <FileKey2 className="size-5" aria-hidden="true" />
+              <FileUp className="size-5" aria-hidden="true" />
             </span>
             <div>
               <h3 className="font-headline text-lg font-semibold text-[#2B102D]">{t('ctaTitle')}</h3>
