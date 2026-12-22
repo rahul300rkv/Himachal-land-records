@@ -2012,3 +2012,99 @@
     padding: 20px;
   }
 }
+
+
+/* Search: RoR record-check card, matching the supplied HTML */
+[data-page="search"] .search-what-card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 28px;
+  border: 1px solid #D8E0E6;
+  border-radius: 12px;
+  background: #FFFFFF;
+}
+[data-page="search"] .search-what-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+[data-page="search"] .search-what-header h2 {
+  margin: 0;
+  color: #2B102D;
+  font-family: "Noto Serif", Georgia, serif;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 32px;
+  letter-spacing: -0.2px;
+}
+[data-page="search"] .search-what-fees {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+[data-page="search"] .search-what-fee {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  border-radius: 4px;
+  padding: 4px 10px;
+  background: #F1F3F4;
+  color: #2B102D;
+  font-family: "Hind", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  font-variant-numeric: tabular-nums;
+}
+[data-page="search"] .search-what-fee-primary {
+  background: #FFEED9;
+  color: #422C00;
+}
+[data-page="search"] .search-what-body {
+  margin: 0;
+  color: #5A4D5B;
+  font-family: "Hind", sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 24px;
+  text-wrap: pretty;
+}
+[data-page="search"] .search-what-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #2B102D;
+  font-family: "Hind", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 22px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 150ms ease-out;
+}
+[data-page="search"] .search-what-links a:hover {
+  color: #7D5808;
+}
+[data-page="search"] .search-what-links a:focus-visible {
+  outline: 2px solid #2B102D;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+@media (max-width: 639px) {
+  [data-page="search"] .search-what-card {
+    gap: 16px;
+    padding: 20px;
+  }
+  [data-page="search"] .search-what-header h2 {
+    font-size: 21px;
+    line-height: 29px;
+  }
+  [data-page="search"] .search-what-body {
+    font-size: 14px;
+    line-height: 23px;
+  }
+}
