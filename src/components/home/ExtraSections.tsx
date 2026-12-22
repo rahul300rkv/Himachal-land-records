@@ -98,6 +98,7 @@ export async function HomeExtraSections() {
           <h2 className="mt-2 font-headline text-[28px] font-semibold leading-tight tracking-[-0.25px] text-[#2B102D] sm:text-3xl">
             {isHindi ? 'हिमाचल भूमि रिकॉर्ड जाँच की शुरुआत कैसे करें?' : 'How should you start checking a Himachal land record?'}
           </h2>
+          <div className="flex flex-col gap-4">
           <div className="mt-5 grid items-stretch gap-4 md:grid-cols-2">
             <div className="flex h-full min-w-0 flex-col justify-between gap-4 rounded-lg border border-[#D8E0E6] bg-white p-5 sm:p-6">
               <h3 className="font-semibold text-base text-[#2B102D]">{isHindi ? 'जमाबंदी और इंतकाल' : 'Jamabandi and mutation'}</h3>
@@ -142,8 +143,8 @@ export async function HomeExtraSections() {
                 </Link>
               </div>
           </div>
+          </div>
         </div>
-      </section>
-    </>
+      </section>    </>
   );
 }
