@@ -22,16 +22,16 @@ export async function Hero() {
         </svg>
 
         <div className="container relative z-10 flex min-h-[calc(100svh-4rem)] flex-col items-start justify-start px-4 pb-24 pt-20 text-left sm:min-h-[calc(100svh-4.5rem)] sm:px-6 sm:pb-28 sm:pt-24 lg:min-h-[calc(100vh-5rem)] lg:pb-32 lg:pt-28">
-          <p className="field-note animate-fade-rise text-[#69566b]">
+          <p className="field-note animate-fade-rise inline-flex items-center gap-1.5 self-start rounded-full border border-[#D8E0E6] bg-white px-3 py-1 text-xs font-semibold tracking-wide text-[#5A4D5B]">
             <ShieldCheck className="size-4" aria-hidden="true" /> {t('trustNote')}
           </p>
-          <h1 className="font-display animate-fade-rise sketch-underline mt-6 max-w-5xl text-4xl font-normal leading-[1.02] tracking-[-1.5px] text-[#2a102d] sm:text-5xl md:text-6xl lg:text-7xl">{t('title')}</h1>
-          <p className="animate-fade-rise-delay mt-6 max-w-xl text-base leading-relaxed text-[#69566b] sm:text-lg">{t('subtitle')}</p>
-          <div className="animate-fade-rise-delay-2 mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row">
-            <a href="#land-search" className="inline-flex min-h-12 items-center justify-center gap-3 rounded-md bg-[#2a102d] px-7 py-3 text-base font-semibold text-white shadow-sm transition-colors hover:bg-[#3a2140] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f2b134]">
+          <h1 className="font-display animate-fade-rise mt-4 max-w-4xl text-[30px] font-semibold leading-[1.27] tracking-[-0.25px] text-[#2B102D] sm:text-4xl md:text-[40px] md:leading-[1.2]">{t('title')}</h1>
+          <p className="animate-fade-rise-delay mt-4 max-w-2xl text-base leading-[1.65] text-[#5A4D5B] sm:text-lg">{t('subtitle')}</p>
+          <div className="animate-fade-rise-delay-2 mt-5 flex flex-wrap items-center gap-2.5 sm:mt-6">
+            <a href="#land-search" className="inline-flex min-h-11 items-center justify-center gap-2 rounded bg-[#2B102D] px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#5A4D5B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A67C2E] focus-visible:ring-offset-2">
               {t('chooseLocation')} <ArrowDown className="size-4" aria-hidden="true" />
             </a>
-            <Link href="/check" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md border border-[#2a102d]/25 bg-white/75 px-6 py-3 text-sm font-semibold text-[#2a102d] transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f2b134]">
+            <Link href="/check" className="inline-flex min-h-11 items-center justify-center gap-2 rounded border border-[#D8E0E6] bg-white px-5 py-2.5 text-sm font-semibold text-[#2B102D] transition-colors hover:border-[#2B102D] hover:bg-[#F8FAFB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A67C2E] focus-visible:ring-offset-2">
               <FileCheck2 className="size-4" aria-hidden="true" /> {t('pdfAction')}
             </Link>
           </div>
