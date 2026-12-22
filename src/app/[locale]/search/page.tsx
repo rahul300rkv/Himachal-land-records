@@ -345,14 +345,27 @@ export default async function SearchPage({ params, searchParams }: Props) {
         </div>
       </section>
 
-      <section className="search-what mt-10 rounded-xl border border-border bg-card p-6" aria-labelledby="search-what-title">
-        <h2 id="search-what-title" className="text-2xl sm:text-3xl">{t('whatTitle')}</h2>
-        <p className="mt-3 leading-relaxed text-muted-foreground">{t('whatBody')}</p>
+      <section className="search-what mt-10" aria-labelledby="search-what-title">
+        <div className="search-what-card">
+          <div className="search-what-header">
+            <h2 id="search-what-title">{t('whatTitle')}</h2>
+            <div className="search-what-fees" aria-label={locale === 'hi' ? 'अधिसूचित प्रति शुल्क' : 'Notified copy charges'}>
+              <span className="search-what-fee search-what-fee-primary">
+                {locale === 'hi' ? 'e-District: ₹50 / आवेदन' : 'e-District: ₹50 / application'}
+              </span>
+              <span className="search-what-fee">
+                {locale === 'hi' ? 'लोक मित्र केंद्र: ₹20 / पृष्ठ' : 'Lok Mitra Kendra: ₹20 / page'}
+              </span>
+            </div>
+          </div>
+          <p className="search-what-body">{t('whatBody')}</p>
+          <div className="search-what-links">
+            <Link href="/blog/ehimbhoomi-himachal-land-records-guide">
+              {locale === 'hi' ? 'ई-हिमभूमि पर जमाबंदी खोजने की मार्गदर्शिका' : 'Read the eHimBhoomi Jamabandi lookup guide'}
+            </Link>
+          </div>
+        </div>
       </section>
-
-      <Link href="/blog/ehimbhoomi-himachal-land-records-guide" className="mt-5 inline-flex min-h-10 items-center text-sm font-semibold text-primary underline underline-offset-4">
-        {locale === 'hi' ? 'ई-हिमभूमि पर जमाबंदी खोजने की मार्गदर्शिका' : 'Read the eHimBhoomi Jamabandi lookup guide'}
-      </Link>
       <RelatedTools current="search" />
     </div>
   );
