@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { CircleAlert, FileCheck2, FileUp, Loader2, ShieldCheck, Users, History, Gavel, MapPinned, FileText, Upload } from 'lucide-react';
+import { CircleAlert, FileCheck2, FileUp, Loader2, ShieldCheck, Users, History, Gavel } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Card } from '@/components/ui/card';
