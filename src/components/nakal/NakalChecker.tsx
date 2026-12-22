@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { CircleAlert, FileText, FileUp, Loader2, ShieldCheck } from 'lucide-react';
+import { CircleAlert, FileCheck2, FileUp, Loader2, ShieldCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Card } from '@/components/ui/card';
@@ -87,34 +87,40 @@ export function NakalChecker() {
 
   return (
     <section aria-label={t('title')} className="space-y-6">
-      <Card className="border-primary/15 p-4 sm:p-6">
-        <div className="grid min-w-0 gap-4 sm:grid-cols-[1fr_auto] sm:items-end">
-          <div className="min-w-0">
-            <label htmlFor="nakal-file" className="flex items-center gap-2 font-semibold text-primary">
-              <FileText className="size-5 shrink-0" aria-hidden="true" />
-              {t('choose')}
-            </label>
-            <input
-              id="nakal-file"
-              type="file"
-              accept="application/pdf"
-              disabled={loading}
-              aria-describedby="nakal-upload-privacy"
-              onChange={(event) => { setFile(event.target.files?.[0] ?? null); setResult(null); setError(null); }}
-              className="mt-3 block min-h-12 w-full min-w-0 rounded-lg border border-input bg-background p-1 text-sm file:mr-3 file:min-h-10 file:rounded-md file:border-0 file:bg-primary-soft file:px-3 file:font-semibold file:text-primary disabled:opacity-60"
-            />
-          </div>
-          <Button type="button" size="lg" onClick={run} disabled={!file || loading} className="w-full sm:w-auto">
-            {loading ? <Loader2 className="animate-spin" aria-hidden="true" /> : <FileUp aria-hidden="true" />}
+      <div className="rounded-2xl border border-[#D8E0E6] bg-white p-5 shadow-sm sm:p-6">
+        <div className="mb-4 flex items-center gap-3">
+          <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg bg-[#F5EFF5] text-[#2B102D]">
+            <FileUp className="size-5" aria-hidden="true" />
+          </span>
+          <label htmlFor="nakal-file" className="font-serif text-lg font-semibold text-[#2B102D]">
+            {t('choose')}
+          </label>
+        </div>
+        <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-center">
+          <label htmlFor="nakal-file" className="flex min-h-12 min-w-0 flex-1 cursor-pointer items-center gap-3 rounded-lg border border-[#D8E0E6] bg-[#F8FAFB] px-3 py-2 transition-colors hover:border-[#2B102D]">
+            <span className="shrink-0 rounded border border-[#D8E0E6] bg-white px-3 py-2 text-xs font-semibold text-[#2B102D]">{locale === 'hi' ? 'फ़ाइल चुनें' : 'Choose File'}</span>
+            <span className={`min-w-0 truncate text-sm ${file ? 'font-semibold text-[#2B102D]' : 'text-[#5A4D5B]'}`}>{file?.name ?? (locale === 'hi' ? 'कोई फ़ाइल नहीं चुनी गई' : 'No file chosen')}</span>
+          </label>
+          <input
+            id="nakal-file"
+            type="file"
+            accept="application/pdf"
+            disabled={loading}
+            aria-describedby="nakal-upload-privacy"
+            onChange={(event) => { setFile(event.target.files?.[0] ?? null); setResult(null); setError(null); }}
+            className="sr-only"
+          />
+          <Button type="button" size="lg" onClick={run} disabled={!file || loading} className="min-h-12 w-full shrink-0 rounded-md bg-[#2B102D] px-6 text-white hover:bg-[#49304A] sm:w-auto">
+            {loading ? <Loader2 className="animate-spin" aria-hidden="true" /> : <FileCheck2 aria-hidden="true" />}
             {loading ? t('analyzing') : t('analyze')}
           </Button>
         </div>
-        <p id="nakal-upload-privacy" className="mt-4 flex items-start gap-2 border-t pt-3 text-sm text-muted-foreground">
-          <ShieldCheck className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+        <p id="nakal-upload-privacy" className="mt-4 flex items-start gap-2 rounded-lg border border-[#D8E0E6] bg-[#F8FAFB] px-3 py-3 text-[13px] leading-5 text-[#5A4D5B]">
+          <ShieldCheck className="mt-0.5 size-4 shrink-0 text-[#296A49]" aria-hidden="true" />
           {t('privacy')}
         </p>
         <p role="status" className="sr-only">{loading ? t('analyzing') : ''}</p>
-      </Card>
+      </div>
 
       {error && (
         <Alert role="alert" className="border-destructive/30 bg-destructive/5 text-destructive">
