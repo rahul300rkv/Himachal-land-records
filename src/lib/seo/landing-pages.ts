@@ -20,6 +20,9 @@ export type LandingPage = {
   checks: string[];
   cta: { label: string; href: string };
   related: { label: string; href: string }[];
+  verificationDocuments?: { title: string; purpose: string }[];
+  permissionChecks?: string[];
+  redFlags?: { title: string; detail: string }[];
   faq: { question: string; answer: string }[];
 };
 
@@ -147,23 +150,68 @@ export const LANDING_PAGES: LandingPage[] = [
   },
   {
     slug: 'section-118-land-purchase-himachal',
-    title: 'Section 118 Himachal Land Purchase Check | HimLand Check',
-    description: 'Understand the Section 118 eligibility question before buying land in Himachal Pradesh and identify the records and permissions to verify.',
-    h1: 'Section 118 land-purchase check for Himachal Pradesh',
-    answer: 'Section 118 of the Himachal Pradesh Tenancy and Land Reforms Act can restrict land transfers to non-agriculturists and may require permission or a qualifying exception. Treat this as a legal eligibility question, not a simple ownership check. Confirm the buyer’s status, land classification, proposed use and current government requirements with a qualified advocate and the competent authority.',
-    audience: 'For a prospective buyer who has identified a plot and needs to assess whether a transaction can legally proceed.',
+    title: 'Section 118 Land Purchase Check in Himachal Pradesh | HimLand Check',
+    description: 'Preparing to buy land in Himachal Pradesh? Organise Jamabandi, Khasra, ownership and existing Section 118 permission documents for a parcel-specific pre-purchase check.',
+    h1: 'Section 118 Land Purchase Check in Himachal Pradesh',
+    answer: 'Use this pre-purchase checklist to organise the records for a specific plot before paying an advance or signing an agreement. Match the parcel details across the Jamabandi, mutation history and map, and independently verify any Section 118 permission or claimed exception. This page helps you prepare and identify inconsistencies; it does not determine legal eligibility or approve a transaction.',
+    audience: 'For a prospective buyer who has identified a specific property and wants to organise document checks before committing money or signing transaction papers.',
     localGuide: {
-      title: 'Section 118 requires parcel-specific advice',
-      body: 'The fact that land is in Kangra, Shimla, Solan or another Himachal district does not by itself answer the Section 118 question. The buyer’s status, land classification, proposed use, ownership structure and the current permission or exception must be considered together. Use the online record to prepare questions for the competent authority and advocate, not to make the legal decision alone.',
-      checks: ['Land classification is read from the latest record', 'Buyer category and intended use are stated clearly', 'Any permission or exception is confirmed in writing', 'Registration is not treated as proof that every restriction was satisfied'],
+      title: 'Match the permission order to the exact property and transaction',
+      body: 'If the seller or broker relies on an existing Section 118 permission, obtain the complete order and verify it with the issuing or competent authority. Compare the buyer, seller, revenue village, Khasra particulars and approved purpose with the proposed transaction. Do not assume that an order for another person, parcel or purpose can be used for the proposed purchase. If the transaction is said to fall under an exception, obtain written confirmation of the precise legal basis rather than relying on a verbal explanation.',
+      checks: ['Buyer and seller details match the proposed transaction', 'Revenue village and Khasra particulars identify the same parcel', 'Approved purpose is consistent with the proposed use', 'Order number, date, conditions and current validity are independently confirmed'],
     },
-    steps: ['Check the land classification and recorded use in the Jamabandi.', 'Identify the buyer’s eligibility and proposed use under the current rules.', 'Obtain written professional and authority-level confirmation before entering the transaction.'],
-    checks: ['Agricultural or non-agricultural classification', 'Buyer status and eligibility', 'Required permission or applicable exception', 'Consistency between Jamabandi, mutation and proposed use'],
+    steps: [
+      'Identify the property precisely: note the district, tehsil or sub-tehsil, revenue village, Khata / Khewat and complete Khasra number, including any sub-division.',
+      'Collect the latest Jamabandi, relevant mutation entries, parcel map or Tatima, seller ownership documents and any Section 118 permission order or written claim of exemption.',
+      'Compare the seller’s recorded ownership and share with the proposed sale documents. Investigate any mismatch in names, area, classification, possession or parcel identity before proceeding.',
+      'If a permission order is produced, verify its parties, parcel particulars, purpose, conditions and status directly with the competent authority. If an exception is claimed, ask for the specific legal provision and written confirmation applicable to this transaction.',
+      'Have a qualified property advocate review the complete record set and obtain authority-level clarification before paying a non-refundable advance, taking possession or signing binding documents.',
+    ],
+    checks: [
+      'Latest Jamabandi and recorded owner / share details',
+      'Mutation history and references to underlying orders',
+      'Khasra number, area and land classification',
+      'BhuNaksha / Tatima and the parcel’s identity and access',
+      'Seller’s title documents and any co-sharer interests',
+      'Section 118 permission order or written basis of claimed exception',
+    ],
+    verificationDocuments: [
+      { title: 'Latest Jamabandi', purpose: 'Compare the recorded owners, shares, Khata / Khewat, Khasra numbers, area, land classification and remarks. Obtain an issued copy where required for formal use.' },
+      { title: 'Mutation entries and orders (Intkal)', purpose: 'Trace recorded changes and inspect the underlying order or instrument where an entry affects the seller’s claimed ownership or share.' },
+      { title: 'Tatima and BhuNaksha details', purpose: 'Identify the exact parcel and compare its Khasra particulars, subdivision, neighbouring parcels and access with the sale documents. A map is not proof of title or legal access.' },
+      { title: 'Seller’s ownership and transaction papers', purpose: 'Compare the seller’s name and share with the revenue record, prior deeds, co-sharer position and the proposed agreement or sale deed.' },
+      { title: 'Section 118 permission order, if applicable', purpose: 'Obtain the complete order, not a screenshot or verbal assurance. Check the named parties, parcel, approved purpose, conditions and any time-bound requirements with the issuing authority.' },
+      { title: 'Written basis for a claimed statutory exception', purpose: 'Ask the seller to identify the exact provision relied upon and have its application to the buyer, parcel and transaction independently confirmed.' },
+    ],
+    permissionChecks: [
+      'Does the order name the same proposed purchaser and identify the relevant seller or transferor?',
+      'Do the district, tehsil, revenue village, Khasra number and area match the property being offered?',
+      'Does the approved purpose correspond to the transaction and intended use now proposed?',
+      'Are the order number, date, issuing authority, conditions and any utilisation requirements clear?',
+      'Has the issuing or competent authority confirmed that the order can be relied on for this transaction and that no relevant condition or restriction remains unresolved?',
+    ],
+    redFlags: [
+      { title: 'Permission is only promised, not produced', detail: 'Do not treat a broker’s assurance, application receipt or informal message as a permission order. Ask for the complete written record and verify it independently.' },
+      { title: 'The order describes a different buyer or parcel', detail: 'A mismatch in the purchaser, revenue village, Khasra number, area or seller needs clarification from the competent authority before the transaction proceeds.' },
+      { title: 'The proposed use differs from the approved purpose', detail: 'Do not assume that permission for one stated purpose automatically covers a different use. Check the exact conditions and obtain written clarification.' },
+      { title: 'Revenue records and sale papers do not agree', detail: 'Differences in ownership names, shares, area, parcel identity or mutation history should be resolved before payment or execution.' },
+      { title: 'The seller relies on registration or possession as proof', detail: 'Registration, possession or an entry in an online record does not by itself establish that Section 118 requirements were met. Verify the legal basis separately.' },
+      { title: 'A claimed exception has no clear written basis', detail: 'Ask which statutory provision is relied upon and obtain transaction-specific advice. Do not accept a general statement that the buyer is exempt.' },
+    ],
     cta: { label: 'Check the plot record', href: '/verify' },
-    related: [{ label: 'Read the Section 118 guide', href: '/blog/section-118-permission-himachal-land-buyers' }, { label: 'Check a Jamabandi', href: '/check' }, { label: 'Review land documents', href: '/blog/7-documents-before-buying-land' }],
+    related: [
+      { label: 'Read the complete Section 118 legal guide', href: '/blog/section-118-permission-himachal-land-buyers' },
+      { label: 'Check a Jamabandi', href: '/check' },
+      { label: 'Open the BhuNaksha plot map', href: '/map' },
+      { label: 'Review documents before buying land', href: '/blog/7-documents-before-buying-land' },
+    ],
     faq: [
-      { question: 'Does HimLand Check decide Section 118 eligibility?', answer: 'No. It can surface land classification and record facts that may require attention, but eligibility and permission must be confirmed with the competent authority and a qualified advocate.' },
-      { question: 'Can a seller’s promise overcome Section 118 restrictions?', answer: 'Do not rely on a private promise. Verify the applicable permission, exception and registration requirements before paying consideration.' },
+      { question: 'Which land documents should I collect before buying land in Himachal Pradesh?', answer: 'Start with the latest Jamabandi, relevant mutation entries and orders, Tatima or BhuNaksha particulars, the seller’s ownership documents and any applicable Section 118 permission order or written basis of an exception. The exact set depends on the property and transaction; have the complete chain reviewed before committing.' },
+      { question: 'How do I match a Section 118 permission order with a Khasra number?', answer: 'Compare the order with the current revenue record for the district, tehsil, revenue village, Khasra number and area. Also check the named parties and approved purpose. If the order uses different or older parcel particulars, ask the issuing authority to confirm the correspondence in writing.' },
+      { question: 'Can I rely on an old Section 118 permission issued to the seller?', answer: 'Do not assume that a permission issued to another person or for an earlier transaction transfers to a new buyer. Obtain the complete order and ask the issuing or competent authority and a qualified advocate whether it applies to the exact proposed transaction.' },
+      { question: 'What if the permission order and Jamabandi contain different details?', answer: 'Pause the transaction and identify each mismatch, including names, village, Khasra number, area and purpose. Seek written clarification or correction from the competent authority; do not resolve a material discrepancy through a seller’s verbal explanation.' },
+      { question: 'Does a Jamabandi establish that land can legally be purchased?', answer: 'No. A Jamabandi is an important revenue record, but it does not by itself establish clear title, remove statutory restrictions or confirm Section 118 eligibility. Review the title chain, transaction facts, applicable permissions and other relevant records.' },
+      { question: 'Should I pay an advance before verifying Section 118 permission?', answer: 'Avoid paying a non-refundable amount or signing binding papers while a material permission or eligibility question remains unresolved. Have the documents reviewed and obtain written confirmation from the competent authority where required. A lawyer can advise on suitable contractual safeguards.' },
     ],
   },
 ];
@@ -287,21 +335,62 @@ const HI_COPY: Record<string, HindiCopy> = {
     faq: [{ question: 'क्या ऑनलाइन land record से जमीन खरीदना सुरक्षित है?', answer: 'नहीं। ऑनलाइन रिकॉर्ड screening के लिए उपयोगी हैं। खरीद से पहले प्रमाणित रिकॉर्ड, title, रास्ता, कब्जा, encumbrance, मुकदमा और permissions की जाँच करें।' }, { question: 'जमाबंदी और भू-नक्शा दोनों क्यों मिलाएँ?', answer: 'जमाबंदी राजस्व रिकॉर्ड और हिस्से बताती है, जबकि भू-नक्शा प्लॉट का स्थान और सीमा समझने में सहायता करता है। अंतर हो तो जाँच करें।' }],
   },
   'section-118-land-purchase-himachal': {
-    title: 'हिमाचल धारा 118 भूमि खरीद जाँच | HimLand Check',
-    description: 'हिमाचल प्रदेश में जमीन खरीदने से पहले धारा 118 की पात्रता, भूमि की किस्म और आवश्यक अनुमति से जुड़े प्रश्न समझें।',
-    h1: 'हिमाचल में धारा 118 भूमि खरीद जाँच',
-    answer: 'हिमाचल प्रदेश Tenancy and Land Reforms Act की धारा 118 गैर-कृषक को भूमि हस्तांतरण पर रोक लगा सकती है या अनुमति तथा किसी लागू अपवाद की आवश्यकता हो सकती है। इसे केवल स्वामित्व की जाँच न मानें। खरीदार की स्थिति, भूमि की किस्म, प्रस्तावित उपयोग और वर्तमान सरकारी आवश्यकताओं की पुष्टि योग्य अधिवक्ता तथा सक्षम प्राधिकारी से करें।',
-    audience: 'यह उस संभावित खरीदार के लिए है जिसने प्लॉट पहचान लिया है और जानना चाहता है कि लेन-देन आगे बढ़ सकता है या नहीं।',
+    title: 'हिमाचल में धारा 118 भूमि खरीद जाँच | HimLand Check',
+    description: 'हिमाचल में जमीन खरीदने से पहले जमाबंदी, खसरा, स्वामित्व और धारा 118 अनुमति के दस्तावेज़ों का प्लॉट-विशेष सत्यापन तैयार करें।',
+    h1: 'हिमाचल प्रदेश में धारा 118 भूमि खरीद जाँच',
+    answer: 'किसी खास प्लॉट के लिए यह पूर्व-खरीद चेकलिस्ट उपयोग करें। अग्रिम राशि देने या समझौता करने से पहले जमाबंदी, इंतकाल और नक्शे में प्लॉट का विवरण मिलाएँ तथा लागू धारा 118 अनुमति या बताए गए अपवाद की स्वतंत्र पुष्टि करें। यह पेज दस्तावेज़ व्यवस्थित करने और विसंगतियाँ पहचानने में मदद करता है; यह कानूनी पात्रता तय या लेन-देन मंजूर नहीं करता।',
+    audience: 'उस संभावित खरीदार के लिए जिसने संपत्ति पहचान ली है और पैसा देने या दस्तावेज़ पर हस्ताक्षर करने से पहले रिकॉर्ड जाँचना चाहता है।',
     localGuide: {
-      title: 'धारा 118 के लिए प्लॉट-विशेष सलाह लें',
-      body: 'भूमि कांगड़ा, शिमला, सोलन या किसी अन्य जिले में है, इससे अकेले धारा 118 का उत्तर नहीं मिलता। खरीदार की स्थिति, भूमि की किस्म, प्रस्तावित उपयोग, स्वामित्व संरचना और लागू permission या exception को साथ देखना पड़ता है। ऑनलाइन रिकॉर्ड से प्रश्न तैयार करें, अंतिम कानूनी निर्णय सक्षम प्राधिकारी और अधिवक्ता से लें।',
-      checks: ['नवीनतम रिकॉर्ड से भूमि की किस्म पढ़ी जाती है', 'खरीदार की श्रेणी और उपयोग स्पष्ट हैं', 'permission या exception लिखित रूप में पुष्ट है', 'registration को सभी restrictions की पूर्ति न माना जाए'],
+      title: 'अनुमति आदेश को उसी संपत्ति और लेन-देन से मिलाएँ',
+      body: 'यदि विक्रेता या ब्रोकर पहले से मिली धारा 118 अनुमति पर भरोसा करने को कहता है, तो पूरा लिखित आदेश लें और जारी करने वाले या सक्षम प्राधिकारी से उसकी पुष्टि करें। खरीदार, विक्रेता, राजस्व गाँव, खसरा विवरण और स्वीकृत उद्देश्य को प्रस्तावित सौदे से मिलाएँ। किसी दूसरे व्यक्ति, प्लॉट या उद्देश्य का आदेश इस खरीद पर लागू मानकर न चलें। यदि अपवाद का दावा है, तो मौखिक आश्वासन के बजाय लागू कानूनी प्रावधान और इस सौदे पर उसकी पुष्टि लिखित रूप में लें।',
+      checks: ['खरीदार और विक्रेता का विवरण प्रस्तावित सौदे से मेल खाता है', 'राजस्व गाँव और खसरा उसी प्लॉट की पहचान करते हैं', 'स्वीकृत उद्देश्य प्रस्तावित उपयोग से मेल खाता है', 'आदेश संख्या, तारीख, शर्तें और वर्तमान स्थिति की स्वतंत्र पुष्टि हुई है'],
     },
-    steps: ['जमाबंदी में भूमि की किस्म और दर्ज उपयोग देखें।', 'वर्तमान नियमों के अनुसार खरीदार की पात्रता और प्रस्तावित उपयोग जाँचें।', 'लेन-देन से पहले लिखित professional और authority-level पुष्टि लें।'],
-    checks: ['कृषि या गैर-कृषि भूमि की किस्म', 'खरीदार की स्थिति और पात्रता', 'आवश्यक अनुमति या लागू अपवाद', 'जमाबंदी, इंतकाल और प्रस्तावित उपयोग की संगति'],
+    steps: [
+      'संपत्ति की सही पहचान लिखें: जिला, तहसील / उप-तहसील, राजस्व गाँव, खाता / खेवट और पूरा खसरा नंबर, उप-विभाजन सहित।',
+      'नवीनतम जमाबंदी, संबंधित इंतकाल प्रविष्टियाँ, प्लॉट का नक्शा या ततीमा, विक्रेता के स्वामित्व दस्तावेज़ और लागू धारा 118 अनुमति आदेश या अपवाद के लिखित आधार की प्रति लें।',
+      'विक्रेता के दर्ज स्वामित्व और हिस्से को प्रस्तावित बिक्री दस्तावेज़ से मिलाएँ। नाम, क्षेत्रफल, भूमि की किस्म, कब्जे या प्लॉट की पहचान में अंतर हो तो आगे बढ़ने से पहले जाँच कराएँ।',
+      'यदि अनुमति आदेश दिया गया है, तो उसके पक्षकार, प्लॉट विवरण, उद्देश्य, शर्तें और स्थिति सक्षम प्राधिकारी से सत्यापित करें। अपवाद का दावा हो तो इस सौदे पर लागू विशिष्ट कानूनी प्रावधान और लिखित पुष्टि माँगें।',
+      'गैर-वापसी योग्य अग्रिम देने, कब्जा लेने या बाध्यकारी दस्तावेज़ पर हस्ताक्षर करने से पहले पूरे रिकॉर्ड की समीक्षा योग्य संपत्ति अधिवक्ता से कराएँ और जहाँ आवश्यक हो सक्षम प्राधिकारी से लिखित स्पष्टीकरण लें।',
+    ],
+    checks: ['नवीनतम जमाबंदी और दर्ज मालिक / हिस्से', 'इंतकाल इतिहास और मूल आदेश के संदर्भ', 'खसरा नंबर, क्षेत्रफल और भूमि की किस्म', 'भू-नक्शा / ततीमा तथा प्लॉट की पहचान और रास्ता', 'विक्रेता के स्वामित्व दस्तावेज़ और सह-हिस्सेदारों के अधिकार', 'धारा 118 अनुमति आदेश या बताए गए अपवाद का लिखित आधार'],
+    verificationDocuments: [
+      { title: 'नवीनतम जमाबंदी', purpose: 'दर्ज मालिक, हिस्से, खाता / खेवट, खसरा नंबर, क्षेत्रफल, भूमि की किस्म और टिप्पणियाँ मिलाएँ। औपचारिक उपयोग के लिए आवश्यक हो तो जारी प्रति लें।' },
+      { title: 'इंतकाल प्रविष्टियाँ और आदेश', purpose: 'दर्ज अधिकारों में हुए बदलाव देखें। विक्रेता के स्वामित्व या हिस्से पर असर डालने वाली प्रविष्टि का मूल आदेश या दस्तावेज़ भी जाँचें।' },
+      { title: 'ततीमा और भू-नक्शा विवरण', purpose: 'सटीक प्लॉट पहचानें और खसरा, उप-विभाजन, पड़ोसी प्लॉट तथा रास्ते को बिक्री दस्तावेज़ से मिलाएँ। नक्शा स्वामित्व या कानूनी रास्ते का प्रमाण नहीं है।' },
+      { title: 'विक्रेता के स्वामित्व और सौदे के कागज़', purpose: 'विक्रेता का नाम और हिस्सा राजस्व रिकॉर्ड, पुराने दस्तावेज़, सह-हिस्सेदारों की स्थिति और प्रस्तावित समझौते या बिक्री विलेख से मिलाएँ।' },
+      { title: 'धारा 118 अनुमति आदेश, जहाँ लागू हो', purpose: 'स्क्रीनशॉट या मौखिक आश्वासन नहीं, पूरा आदेश लें। उसमें पक्षकार, प्लॉट, स्वीकृत उद्देश्य, शर्तें और समय-सीमा वाली आवश्यकताएँ जारी करने वाले प्राधिकारी से जाँचें।' },
+      { title: 'बताए गए वैधानिक अपवाद का लिखित आधार', purpose: 'विक्रेता से लागू विशिष्ट प्रावधान पूछें और खरीदार, प्लॉट तथा सौदे पर उसके लागू होने की स्वतंत्र पुष्टि कराएँ।' },
+    ],
+    permissionChecks: [
+      'क्या आदेश में वही प्रस्तावित खरीदार और संबंधित विक्रेता / हस्तांतरणकर्ता दर्ज हैं?',
+      'क्या जिला, तहसील, राजस्व गाँव, खसरा नंबर और क्षेत्रफल प्रस्तावित संपत्ति से मेल खाते हैं?',
+      'क्या स्वीकृत उद्देश्य मौजूदा प्रस्तावित सौदे और उपयोग से मेल खाता है?',
+      'क्या आदेश संख्या, तारीख, जारी करने वाला प्राधिकारी, शर्तें और उपयोग संबंधी आवश्यकताएँ स्पष्ट हैं?',
+      'क्या जारी करने वाले या सक्षम प्राधिकारी ने पुष्टि की है कि इस सौदे में आदेश पर भरोसा किया जा सकता है और कोई संबंधित शर्त या रोक लंबित नहीं है?',
+    ],
+    redFlags: [
+      { title: 'अनुमति केवल देने का वादा है, आदेश नहीं', detail: 'ब्रोकर का आश्वासन, आवेदन की रसीद या अनौपचारिक संदेश अनुमति आदेश नहीं है। पूरा लिखित रिकॉर्ड लें और स्वतंत्र रूप से सत्यापित करें।' },
+      { title: 'आदेश में दूसरा खरीदार या प्लॉट दर्ज है', detail: 'खरीदार, राजस्व गाँव, खसरा नंबर, क्षेत्रफल या विक्रेता में अंतर हो तो सौदा आगे बढ़ाने से पहले सक्षम प्राधिकारी से स्पष्टीकरण लें।' },
+      { title: 'प्रस्तावित उपयोग स्वीकृत उद्देश्य से अलग है', detail: 'एक उद्देश्य के लिए मिली अनुमति को दूसरे उपयोग पर स्वतः लागू न मानें। आदेश की शर्तें जाँचें और लिखित स्पष्टीकरण लें।' },
+      { title: 'राजस्व रिकॉर्ड और बिक्री दस्तावेज़ मेल नहीं खाते', detail: 'मालिक के नाम, हिस्से, क्षेत्रफल, प्लॉट की पहचान या इंतकाल इतिहास में अंतर हो तो भुगतान या दस्तावेज़ निष्पादन से पहले समाधान करें।' },
+      { title: 'विक्रेता registration या कब्जे को प्रमाण बता रहा है', detail: 'Registration, कब्जा या ऑनलाइन रिकॉर्ड की प्रविष्टि अकेले यह साबित नहीं करती कि धारा 118 की आवश्यकताएँ पूरी हुई थीं। कानूनी आधार अलग से जाँचें।' },
+      { title: 'अपवाद के दावे का स्पष्ट लिखित आधार नहीं है', detail: 'बताएँ कि किस वैधानिक प्रावधान पर भरोसा किया जा रहा है और सौदे-विशेष सलाह लें। खरीदार के exempt होने का सामान्य दावा स्वीकार न करें।' },
+    ],
     cta: { label: 'प्लॉट रिकॉर्ड जाँचें', href: '/verify' },
-    related: [{ label: 'धारा 118 गाइड पढ़ें', href: '/blog/section-118-permission-himachal-land-buyers' }, { label: 'जमाबंदी जाँचें', href: '/check' }, { label: 'भूमि दस्तावेज़ देखें', href: '/blog/7-documents-before-buying-land' }],
-    faq: [{ question: 'क्या HimLand Check धारा 118 की पात्रता तय करता है?', answer: 'नहीं। यह भूमि की किस्म और रिकॉर्ड से जुड़े ध्यान योग्य तथ्य दिखा सकता है, लेकिन पात्रता और permission सक्षम प्राधिकारी तथा योग्य अधिवक्ता से निश्चित करें।' }, { question: 'क्या seller का आश्वासन धारा 118 की रोक को हटा सकता है?', answer: 'नहीं मानें। भुगतान से पहले लागू permission, exception और registration requirements की स्वतंत्र पुष्टि करें।' }],
+    related: [
+      { label: 'धारा 118 की पूरी कानूनी गाइड पढ़ें', href: '/blog/section-118-permission-himachal-land-buyers' },
+      { label: 'जमाबंदी जाँचें', href: '/check' },
+      { label: 'भू-नक्शा प्लॉट मैप खोलें', href: '/map' },
+      { label: 'जमीन खरीदने से पहले दस्तावेज़ देखें', href: '/blog/7-documents-before-buying-land' },
+    ],
+    faq: [
+      { question: 'हिमाचल में जमीन खरीदने से पहले कौन-से दस्तावेज़ लें?', answer: 'नवीनतम जमाबंदी, संबंधित इंतकाल प्रविष्टियाँ और आदेश, ततीमा या भू-नक्शा विवरण, विक्रेता के स्वामित्व दस्तावेज़ तथा लागू धारा 118 अनुमति आदेश या अपवाद का लिखित आधार लें। सही सूची संपत्ति और सौदे पर निर्भर करती है; प्रतिबद्ध होने से पहले पूरी कड़ी की समीक्षा कराएँ।' },
+      { question: 'धारा 118 अनुमति आदेश को खसरा नंबर से कैसे मिलाएँ?', answer: 'आदेश में जिला, तहसील, राजस्व गाँव, खसरा नंबर और क्षेत्रफल को वर्तमान राजस्व रिकॉर्ड से मिलाएँ। पक्षकार और स्वीकृत उद्देश्य भी जाँचें। पुराने या अलग विवरण हों तो जारी करने वाले प्राधिकारी से लिखित पुष्टि लें।' },
+      { question: 'क्या विक्रेता के नाम जारी पुरानी धारा 118 अनुमति पर भरोसा कर सकता हूँ?', answer: 'यह न मानें कि किसी दूसरे व्यक्ति या पुराने सौदे के लिए जारी अनुमति नए खरीदार को स्वतः लागू होती है। पूरा आदेश लें और जारी करने वाले या सक्षम प्राधिकारी तथा योग्य अधिवक्ता से प्रस्तावित सौदे पर उसकी लागू स्थिति पूछें।' },
+      { question: 'अनुमति आदेश और जमाबंदी में अलग विवरण हों तो क्या करें?', answer: 'सौदा रोककर नाम, गाँव, खसरा नंबर, क्षेत्रफल और उद्देश्य सहित हर अंतर पहचानें। सक्षम प्राधिकारी से लिखित स्पष्टीकरण या सुधार लें; विक्रेता के मौखिक जवाब से महत्वपूर्ण अंतर न निपटाएँ।' },
+      { question: 'क्या जमाबंदी साबित करती है कि जमीन कानूनी रूप से खरीदी जा सकती है?', answer: 'नहीं। जमाबंदी महत्वपूर्ण राजस्व रिकॉर्ड है, लेकिन अकेले स्पष्ट स्वामित्व, वैधानिक रोक से छूट या धारा 118 पात्रता साबित नहीं करती। स्वामित्व की कड़ी, सौदे के तथ्य, लागू अनुमति और अन्य रिकॉर्ड जाँचें।' },
+      { question: 'धारा 118 अनुमति जाँचे बिना अग्रिम राशि देनी चाहिए?', answer: 'जब महत्वपूर्ण अनुमति या पात्रता का प्रश्न अनसुलझा हो, तब गैर-वापसी योग्य राशि देने या बाध्यकारी दस्तावेज़ पर हस्ताक्षर करने से बचें। दस्तावेज़ों की समीक्षा और जहाँ आवश्यक हो सक्षम प्राधिकारी से लिखित पुष्टि लें। उचित संविदात्मक सुरक्षा के लिए वकील से सलाह लें।' },
+    ],
   },
 };
 
@@ -355,7 +444,7 @@ const LOCAL_FAQS: Record<string, LocalFaq[]> = {
     },
     {
       question: 'Which local records help with a Section 118 land-purchase check?',
-      answer: 'Use the latest Jamabandi for land classification and recorded use, the mutation history for changes, and the BhuNaksha or tatima for the parcel location. Then confirm the current permission process with the relevant district or tehsil authority before making a commitment.',
+      answer: 'Use the latest Jamabandi for recorded ownership and land particulars, mutation entries for changes in recorded rights, and BhuNaksha or a Tatima to identify the parcel. Compare those details with the transaction papers and permission order, then confirm unresolved differences with the competent authority.',
     },
   ],
 };
