@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif:wght@500;600;700&family=Hind:wght@400;500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block');
 @import '../styles/fonts.css';
 @import '../styles/theme.css';
 
@@ -1190,7 +1191,6 @@
 
 
 /* Section 118: close visual match to the supplied HimLand Check HTML reference. */
-@import url('https://fonts.googleapis.com/css2?family=Noto+Serif:wght@500;600;700&family=Hind:wght@400;500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block');
 .section118-page {
   --s118-plum:#2b102d; --s118-muted:#5a4d5b; --s118-border:#d8e0e6;
   --s118-paper:#f7f6f2; --s118-surface:#f2f5f7; --s118-ochre:#a67c2e;
