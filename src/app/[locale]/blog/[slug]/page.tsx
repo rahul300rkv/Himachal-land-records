@@ -375,7 +375,7 @@ export default async function GuidePage({ params }: Props) {
       inLanguage: language === 'hi' ? 'hi-IN' : 'en-IN',
       mainEntityOfPage: articleUrl,
       author: { '@id': `${absoluteUrl('/')}#organization` },
-      editor: { '@type': 'Person', name: 'Renjit Kumar', url: absoluteUrl(`/${locale}/about`) },
+      editor: { '@type': 'Person', name: 'Renjith Kumar', url: absoluteUrl(`/${locale}/about`) },
       publisher: { '@id': `${absoluteUrl('/')}#organization` },
     },
   ];
@@ -435,7 +435,7 @@ export default async function GuidePage({ params }: Props) {
 
         <p className="mt-3 text-sm text-muted-foreground">
           {language === 'hi' ? 'संपादकीय रूप से देखरेख' : 'Editorially maintained by'}{' '}
-          <a href={`/${locale}/about`} className="font-semibold text-primary underline underline-offset-4">Renjit Kumar</a>
+          <a href={`/${locale}/about`} className="font-semibold text-primary underline underline-offset-4">Renjith Kumar</a>
         </p>
         <section id="quick-answer" className="mt-6 rounded-2xl border border-leaf/30 bg-accent/45 p-5 shadow-sm sm:p-6" aria-label={labels.quickAnswer}>
           <h2 className="flex items-center gap-2 text-base font-semibold text-foreground"><span aria-hidden="true" className="size-2 rounded-full bg-leaf" />{labels.quickAnswer}</h2>

@@ -1481,7 +1481,7 @@
     },
     "whoRuns": {
       "title": "Who runs it",
-      "body": "HimLand Check is an independently operated website maintained under the HimLand Check name. The operator maintains the platform, reviews correction requests and updates explanatory content. No government affiliation, professional legal qualification or authority to certify revenue records is claimed."
+      "body": "HimLand Check is maintained by {operator} under the HimLand Check name. The operator maintains the platform, reviews correction requests and updates explanatory content. No government affiliation, professional legal qualification or authority to certify revenue records is claimed."
     },
     "related": "Read more",
     "howItWorks": {
@@ -1506,8 +1506,8 @@
     },
     "editorialProfile": {
       "label": "Founder & editor",
-      "name": "Renjit Kumar",
-      "bio": "Renjit Kumar maintains HimLand Check and is responsible for its product, explanatory content and correction process. This profile describes the site's operator; it does not claim legal, surveying or government credentials."
+      "name": "Renjith Kumar",
+      "bio": "Renjith Kumar maintains HimLand Check and is responsible for its product, explanatory content and correction process. This profile identifies the site's operator; it does not claim legal, surveying or government credentials."
     },
     "editorialStandards": {
       "title": "Editorial standards and corrections",
@@ -1555,7 +1555,7 @@
       "who": {
         "title": "Who we are",
         "body": [
-          "HimLand Check is an independent website operated under the HimLand Check name (“we”, “us”). The operator responsible for this website determines how the personal data described in this policy is processed and can be contacted at {email}.",
+          "HimLand Check is an independent website maintained by {operator} under the HimLand Check name (“we”, “us”). The operator determines how the personal data described in this policy is processed and can be contacted at {email}.",
           "Questions or requests about your data can be sent to {email}."
         ]
       },
@@ -1599,6 +1599,8 @@
         "body": [
           "We do not sell your personal data. We share data only with service providers that help us run the service, under appropriate safeguards:",
           "- Supabase, which provides our database, authentication and file storage.",
+          "- Google Gemini, which may process an uploaded Jamabandi PDF or rendered page images for document extraction when configured.",
+          "- NVIDIA NIM, which may process rendered page images when the optional fallback is configured.",
           "- Our website hosting and content-delivery provider.",
           "- Payment and communication providers, if and when we use them.",
           "We may also disclose data when required by law, a court order or a government authority, or to protect our rights and the safety of users.",
@@ -1614,7 +1616,7 @@
       "cookies": {
         "title": "Cookies and similar technologies",
         "body": [
-          "We use essential cookies and browser storage to keep you signed in, maintain security and remember your language choice. These are needed for the features you request.",
+          "We use essential cookies and browser storage to keep you signed in, maintain security and remember your language choice. We also load Google Tag Manager to manage website tags. Depending on the tags enabled in its externally managed container, those tags may process technical or usage data and may use cookies or similar technologies. The active tag configuration can change independently of this application source; we will provide applicable information and consent choices where required.",
           "The application source currently contains no Google AdSense ad tag. If advertising is enabled later, advertising technologies may also use cookies or similar identifiers. The advertising section below explains what Google and other vendors may process when ads are displayed."
         ]
       },

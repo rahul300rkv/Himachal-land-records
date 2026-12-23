@@ -3,7 +3,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
 import { pageMetadata } from '@/lib/seo';
-import { formatEditorialDate, formatLegalDate } from '@/lib/site';
+import { SITE, formatEditorialDate, formatLegalDate } from '@/lib/site';
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -87,7 +87,7 @@ export default async function AboutPage({ params }: Props) {
 
       <section className="mt-10 border-t pt-8">
         <h2 className="text-2xl font-semibold">{t('whoRuns.title')}</h2>
-        <p className="mt-3 text-base leading-8 sm:text-lg">{t('whoRuns.body')}</p>
+        <p className="mt-3 text-base leading-8 sm:text-lg">{t('whoRuns.body', { operator: SITE.operatorName })}</p>
         <div className="mt-5 rounded-2xl border bg-card p-5">
           <p className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">{t('editorialProfile.label')}</p>
           <h3 className="mt-2 text-xl font-semibold">{t('editorialProfile.name')}</h3>
