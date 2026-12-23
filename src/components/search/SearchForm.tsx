@@ -80,7 +80,7 @@ export function SearchForm({ initialLocation }: SearchFormProps) {
     }
     void initialize().catch(() => active && setError(t('unavailable'))).finally(() => active && setBusy(false));
     return () => { active = false; };
-  }, [initialLocation, t]);
+  }, [initialLocation, t, locale]);
 
   async function load(action: 'tehsils' | 'villages' | 'years', payload: Record<string, string>) {
     setStage(action); setBusy(true); setError('');
