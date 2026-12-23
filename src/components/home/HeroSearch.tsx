@@ -1,7 +1,7 @@
 'use client';
 
 import { ArrowRight } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useState, useTransition } from 'react';
 import { Label } from '@/components/ui/label';
 import { Select } from '@/components/ui/select';
@@ -11,6 +11,7 @@ import { useRouter } from '@/i18n/navigation';
 
 /** Main search bar: District -> Tehsil -> Village, then straight to /search. */
 export function HeroSearch() {
+  const locale = useLocale();
   const t = useTranslations('Home.hero');
   const labels = useTranslations('Search.official');
   const router = useRouter();
@@ -30,7 +31,7 @@ export function HeroSearch() {
     const setOptions = { districts: setDistricts, tehsils: setTehsils, villages: setVillages }[level];
     setLoading(true);
     setError(false);
-    void loadOfficialLocations(level, district, tehsil)
+    void loadOfficialLocations(level, district, tehsil, undefined, locale)
       .then((options) => { if (active) setOptions(options); })
       .catch(() => { if (active) setError(true); })
       .finally(() => { if (active) setLoading(false); });
