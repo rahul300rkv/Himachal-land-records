@@ -35,11 +35,11 @@ export default async function ConverterPage({ params }: Props) {
   const t = await getTranslations('Converter');
 
   return (
-    <article className="container max-w-3xl py-10 sm:py-16">
+    <article className="container mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
       <Breadcrumbs current="converter" className="mb-6" />
 
       <PageIntro
-        className="mb-10"
+        className="mb-8 sm:mb-10"
         eyebrow="HimLand Check · Field guide"
         title={t('title')}
         description={t('intro')}
@@ -47,7 +47,7 @@ export default async function ConverterPage({ params }: Props) {
       />
 
       {/* Calculator card */}
-      <div className="rounded-2xl border border-border bg-card p-5 shadow-[0_20px_70px_-35px_hsl(var(--primary)/0.45)] sm:p-10">
+      <div className="rounded-xl border border-border bg-card p-4 shadow-sm sm:p-6 lg:p-8">
         <LandConverter />
         <p className="mt-7 border-t border-border pt-5 text-sm leading-6 text-muted-foreground">
           {t('note')}
@@ -55,7 +55,7 @@ export default async function ConverterPage({ params }: Props) {
       </div>
 
       {/* Measurement standards */}
-      <section className="mt-14 space-y-6" aria-labelledby="converter-standards">
+      <section className="mt-12 space-y-6 sm:mt-14" aria-labelledby="converter-standards">
         <h2 id="converter-standards" className="text-2xl sm:text-3xl">{t('standardsTitle')}</h2>
         <p className="text-muted-foreground">{t('standardsIntro')}</p>
         <div className="grid gap-4 sm:grid-cols-2">
@@ -71,19 +71,19 @@ export default async function ConverterPage({ params }: Props) {
       </section>
 
       {/* Worked example */}
-      <section className="mt-10 rounded-xl bg-primary p-6 text-primary-foreground sm:p-8">
+      <section className="mt-8 rounded-xl bg-primary p-6 text-primary-foreground sm:mt-10 sm:p-8">
         <h2 className="text-xl font-semibold">{t('exampleTitle')}</h2>
         <p className="mt-3 text-sm leading-relaxed opacity-90">{t('exampleBody')}</p>
       </section>
 
       {/* Why units matter */}
-      <section className="mt-10 border-t pt-8">
+      <section className="mt-10 border-t border-border pt-8">
         <h2 className="text-2xl sm:text-3xl">{t('contextTitle')}</h2>
         <p className="mt-3 text-base leading-relaxed text-muted-foreground">{t('contextBody')}</p>
       </section>
 
       {/* FAQ — collapsible */}
-      <section className="mt-10 border-t pt-8" aria-labelledby="converter-faq">
+      <section className="mt-10 border-t border-border pt-8" aria-labelledby="converter-faq">
         <h2 id="converter-faq" className="text-2xl sm:text-3xl">{t('faqTitle')}</h2>
         <dl className="mt-5 space-y-2">
           {FAQ_KEYS.map((key) => (
