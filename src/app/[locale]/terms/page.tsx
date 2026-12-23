@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { LegalDocument, type LegalSection } from '@/components/legal/LegalDocument';
-import { fillLegalVars, formatLegalDate } from '@/lib/site';
+import { fillLegalVars, formatTermsDate } from '@/lib/site';
 import type { Locale } from '@/i18n/routing';
 import { pageMetadata } from '@/lib/seo';
 
@@ -48,7 +48,7 @@ export default async function TermsPage({ params }: Props) {
   return (
     <LegalDocument
       title={t('title')}
-      lastUpdated={legal('lastUpdated', { date: formatLegalDate(locale) })}
+      lastUpdated={legal('lastUpdated', { date: formatTermsDate(locale) })}
       intro={t('intro')}
       sections={sections}
     />
