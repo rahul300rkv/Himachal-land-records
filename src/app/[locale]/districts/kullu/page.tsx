@@ -131,12 +131,12 @@ export default async function KulluDistrictPage({ params }: Props) {
               <h2 id="kullu-coverage" className="mt-2 text-2xl font-semibold sm:text-3xl">{t('Kullu BhuNaksha digitisation and georeferencing status (HimBhoomi)', 'हिमभूमि पर कुल्लू भू-नक्शा डिजिटलीकरण और जियोरेफरेंसिंग स्थिति')}</h2>
               <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">{t('The HimBhoomi map-status dashboard recorded 437 of 521 villages as digitised in this import. This dashboard total is used only for the coverage chart. The breakdown distinguishes digitisation from georeferencing.', 'हिमभूमि मैप-स्टेटस डैशबोर्ड के इस आयात में 521 गाँवों में से 437 डिजिटाइज़ दर्ज थे। कवरेज चार्ट में केवल इसी डैशबोर्ड के कुल का उपयोग किया गया है।')}</p>
             </div>
-            <p className="rounded-lg border border-amber-500/30 bg-amber-50 px-3 py-2 text-xs font-medium text-amber-950">{t('Historical snapshot · 17 January 2026', 'पुराना स्नैपशॉट · 17 जनवरी 2026')}</p>
+            <p className="rounded-lg border border-amber-500/30 bg-amber-50 px-3 py-2 text-xs font-medium text-amber-950">{t('Historical snapshot', 'पुराना स्नैपशॉट')}</p>
           </div>
           <div className="mt-5 grid gap-4 lg:grid-cols-[1.1fr_.9fr]">
             <div className="rounded-2xl border border-border/70 bg-card p-4 sm:p-5">
               <h3 className="font-semibold text-foreground">{t('Villages by map digitisation status (437 of 521 villages)', 'मैप डिजिटलीकरण स्थिति के अनुसार गाँव (521 में से 437 गाँव)')}</h3>
-              <p className="mb-2 text-xs text-muted-foreground">{t('HimBhoomi dashboard import dated 17 January 2026', 'हिमभूमि डैशबोर्ड आयात: 17 जनवरी 2026')}</p>
+              <p className="mb-2 text-xs text-muted-foreground">{t('HimBhoomi dashboard import', 'हिमभूमि डैशबोर्ड आयात')}</p>
               <KulluCoverageChart locale={locale} />
             </div>
             <div className="grid content-center gap-3 sm:grid-cols-3 lg:grid-cols-1">
@@ -332,7 +332,7 @@ export default async function KulluDistrictPage({ params }: Props) {
               <li><a href="https://hpkullu.nic.in/" target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline underline-offset-4">{t('Kullu District Administration', 'कुल्लू जिला प्रशासन')}</a> <span className="text-muted-foreground">— {t('district administration and local notices', 'जिला प्रशासन और स्थानीय सूचनाएँ')}</span></li>
               <li><a href="https://hpkullu.nic.in/about-disaster-managment/" target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline underline-offset-4">{t('Kullu geography and river valleys', 'कुल्लू का भूगोल और नदी घाटियाँ')}</a></li>
               <li><a href="https://hpkullu.nic.in/districtatglance/" target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline underline-offset-4">{t('Kullu district at a glance', 'कुल्लू जिला एक नज़र में')}</a></li>
-              <li><a href={MAP_STATUS_URL} target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline underline-offset-4">{t('HimBhoomi map-status dashboard', 'हिमभूमि मैप-स्टेटस डैशबोर्ड')}</a> <span className="text-muted-foreground">— {t('map figures imported 17 January 2026', '17 जनवरी 2026 को आयात किए गए नक्शा आँकड़े')}</span></li>
+              <li><a href={MAP_STATUS_URL} target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline underline-offset-4">{t('HimBhoomi map-status dashboard', 'हिमभूमि मैप-स्टेटस डैशबोर्ड')}</a> <span className="text-muted-foreground">— {t('map figures imported ', 'आयात किए गए नक्शा आँकड़े')}</span></li>
               <li><a href={JAMABANDI_URL} target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline underline-offset-4">{t('HimBhoomi citizen portal', 'हिमभूमि नागरिक पोर्टल')}</a> <span className="text-muted-foreground">— {t('Jamabandi and Shajra Nasb access', 'जमाबंदी और शजरा-नस्ब उपलब्धता')}</span></li>
               <li><a href="https://econstats.hp.gov.in/wp-content/uploads/2026/11/Statistical-Year-Book-2025-26.pdf" target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline underline-offset-4">{t('HP Statistical Year Book 2025–26', 'हिमाचल प्रदेश सांख्यिकी वर्ष-पुस्तिका 2025–26')}</a></li>
               <li><a href={MEGH_URL} target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline underline-offset-4">MEGH / NGDRS Himachal Pradesh</a> <span className="text-muted-foreground">— {t('registration and circle-rate services', 'पंजीकरण और सर्किल रेट सेवाएँ')}</span></li>

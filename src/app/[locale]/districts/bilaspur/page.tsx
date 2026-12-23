@@ -129,14 +129,14 @@ export default async function BilaspurDistrictPage({ params }: Props) {
             <div>
               <p className="text-sm font-semibold uppercase tracking-[.14em] text-primary">{t('HimBhoomi dashboard snapshot', 'हिमभूमि डैशबोर्ड स्नैपशॉट')}</p>
               <h2 id="bilaspur-coverage" className="mt-2 text-2xl font-semibold sm:text-3xl">{t('Bilaspur BhuNaksha digitisation and georeferencing status (HimBhoomi)', 'हिमभूमि पर बिलासपुर भू-नक्शा डिजिटलीकरण और जियोरेफरेंसिंग स्थिति')}</h2>
-              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">{t('The HimBhoomi map-status dashboard recorded 844 of 1,091 villages as digitised and georeferenced in the import dated 17 January 2026. This dashboard total is used only for the coverage chart.', '17 जनवरी 2026 के आयात में हिमभूमि मैप-स्टेटस डैशबोर्ड पर 1,091 गाँवों में से 844 डिजिटाइज़ और जियोरेफरेंस दर्ज थे। कवरेज चार्ट में केवल इसी डैशबोर्ड के कुल का उपयोग किया गया है।')}</p>
+              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">{t('The HimBhoomi map-status dashboard recorded 844 of 1,091 villages as digitised and georeferenced in the dashboard import. This dashboard total is used only for the coverage chart.', 'डैशबोर्ड आयात में हिमभूमि मैप-स्टेटस डैशबोर्ड पर 1,091 गाँवों में से 844 डिजिटाइज़ और जियोरेफरेंस दर्ज थे। कवरेज चार्ट में केवल इसी डैशबोर्ड के कुल का उपयोग किया गया है।')}</p>
             </div>
-            <p className="rounded-lg border border-amber-500/30 bg-amber-50 px-3 py-2 text-xs font-medium text-amber-950">{t('Historical snapshot · 17 January 2026', 'पुराना स्नैपशॉट · 17 जनवरी 2026')}</p>
+            <p className="rounded-lg border border-amber-500/30 bg-amber-50 px-3 py-2 text-xs font-medium text-amber-950">{t('Historical snapshot', 'पुराना स्नैपशॉट')}</p>
           </div>
           <div className="mt-5 grid gap-4 lg:grid-cols-[1.1fr_.9fr]">
             <div className="rounded-2xl border border-border/70 bg-card p-4 sm:p-5">
               <h3 className="font-semibold text-foreground">{t('Villages by map digitisation status (844 of 1,091 dashboard villages)', 'मैप डिजिटलीकरण स्थिति के अनुसार गाँव (1,091 में से 844 डैशबोर्ड गाँव)')}</h3>
-              <p className="mb-2 text-xs text-muted-foreground">{t('HimBhoomi dashboard import dated 17 January 2026', 'हिमभूमि डैशबोर्ड आयात: 17 जनवरी 2026')}</p>
+              <p className="mb-2 text-xs text-muted-foreground">{t('HimBhoomi dashboard import', 'हिमभूमि डैशबोर्ड आयात')}</p>
               <BilaspurCoverageChart locale={locale} />
             </div>
             <div className="grid content-center gap-3 sm:grid-cols-3 lg:grid-cols-1">
@@ -338,7 +338,7 @@ export default async function BilaspurDistrictPage({ params }: Props) {
             <div className="flex items-center gap-3"><BookOpen className="size-6 text-primary" /><h2 id="bilaspur-sources" className="text-xl font-semibold">{t('Sources and data dates', 'स्रोत और डेटा की तारीखें')}</h2></div>
             <ul className="mt-4 space-y-3 text-sm">
               <li><a href="https://hpbilaspur.nic.in/" target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline underline-offset-4">{t('Bilaspur District Administration', 'बिलासपुर जिला प्रशासन')}</a> <span className="text-muted-foreground">— {t('district administration, village and local notices', 'जिला प्रशासन और स्थानीय सूचनाएँ')}</span></li>
-              <li><a href={MAP_STATUS_URL} target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline underline-offset-4">{t('HimBhoomi map-status dashboard', 'हिमभूमि मैप-स्टेटस डैशबोर्ड')}</a> <span className="text-muted-foreground">— {t('map figures imported 17 January 2026', '17 जनवरी 2026 को आयात किए गए नक्शा आँकड़े')}</span></li>
+              <li><a href={MAP_STATUS_URL} target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline underline-offset-4">{t('HimBhoomi map-status dashboard', 'हिमभूमि मैप-स्टेटस डैशबोर्ड')}</a> <span className="text-muted-foreground">— {t('map figures imported ', 'आयात किए गए नक्शा आँकड़े')}</span></li>
               <li><a href={JAMABANDI_URL} target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline underline-offset-4">{t('HimBhoomi citizen portal', 'हिमभूमि नागरिक पोर्टल')}</a> <span className="text-muted-foreground">— {t('Jamabandi and Shajra Nasb access', 'जमाबंदी और शजरा-नस्ब उपलब्धता')}</span></li>
               <li><a href="https://econstats.hp.gov.in/wp-content/uploads/2026/11/Statistical-Year-Book-2025-26.pdf" target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline underline-offset-4">{t('HP Statistical Year Book 2025–26', 'हिमाचल प्रदेश सांख्यिकी वर्ष-पुस्तिका 2025–26')}</a></li>
               <li><a href={MEGH_URL} target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline underline-offset-4">MEGH / NGDRS Himachal Pradesh</a> <span className="text-muted-foreground">— {t('registration and circle-rate services', 'पंजीकरण और सर्किल रेट सेवाएँ')}</span></li>

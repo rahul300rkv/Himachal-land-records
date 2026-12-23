@@ -17,11 +17,11 @@ export function HeroSearch() {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const [location, setLocation] = useState<LocationCodes>({ district: '', tehsil: '', village: '' });
-  const [districts, setDistricts] = useState<Option[]>(() => getDistrictOptions(locale));
+  const [districts] = useState<Option[]>(() => getDistrictOptions(locale));
   const [tehsils, setTehsils] = useState<Option[]>([]);
   const [villages, setVillages] = useState<Option[]>([]);
   const [error, setError] = useState(false);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [retryCount, setRetryCount] = useState(0);
   const { district, tehsil, village } = location;
 
@@ -56,6 +56,12 @@ export function HeroSearch() {
     startTransition(() => router.push({ pathname: '/search', query }));
   }
 
+  const gridColumns = !district
+    ? 'lg:grid-cols-[minmax(0,1fr)_auto]'
+    : !tehsil
+      ? 'lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]'
+      : 'lg:grid-cols-[1fr_1fr_1fr_auto]';
+
   return (
     <form
       onSubmit={onSubmit}
@@ -72,34 +78,40 @@ export function HeroSearch() {
         {t('searchHint') && <p className="max-w-md text-sm text-muted-foreground sm:text-right">{t('searchHint')}</p>}
       </div>
 
-      <div className="mt-8 grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_auto]">
+      <div className={`mt-8 grid items-start gap-4 sm:grid-cols-2 ${gridColumns}`}>
         {([
           { key: 'district', value: district, options: districts, placeholder: 'districtPlaceholder', loadingText: 'loadingDistricts', emptyText: 'emptyDistricts' },
           { key: 'tehsil', value: tehsil, options: tehsils, placeholder: 'tehsilPlaceholder', loadingText: 'loadingTehsils', emptyText: 'emptyTehsils' },
           { key: 'village', value: village, options: villages, placeholder: 'villagePlaceholder', loadingText: 'loadingVillages', emptyText: 'emptyVillages' },
-        ] as const).map(({ key, value, options, placeholder, loadingText, emptyText }) => (
-          <div className="min-w-0" key={key}>
-            <Label htmlFor={`hero-${key}`}>{labels(key)}</Label>
-            <Select id={`hero-${key}`} value={value} disabled={isPending || !options.length} onChange={(event) => {
-              const next = event.target.value;
-              setError(false);
-              if (key === 'district') {
-                setTehsils([]);
-                setVillages([]);
-                setLocation({ district: next, tehsil: '', village: '' });
-              } else if (key === 'tehsil') {
-                setVillages([]);
-                setLocation({ district, tehsil: next, village: '' });
-              } else {
-                setLocation({ district, tehsil, village: next });
-              }
-            }}>
-              <option value="">{loading && ((key === 'district' && !district) || (key === 'tehsil' && !!district && !tehsil) || (key === 'village' && !!tehsil)) ? t(loadingText) : !loading && options.length === 0 ? t(emptyText) : labels(placeholder)}</option>
-              {options.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
-            </Select>
-          </div>
-        ))}
-        {/* Spacer label keeps the button aligned with the inputs on wide screens */}
+        ] as const).map(({ key, value, options, placeholder, loadingText, emptyText }) => {
+          // Do not render empty dependent selectors. Reveal each one only after
+          // its parent is selected, while its official options are being fetched.
+          if (key === 'tehsil' && !district) return null;
+          if (key === 'village' && !tehsil) return null;
+
+          return (
+            <div className="min-w-0" key={key}>
+              <Label htmlFor={`hero-${key}`}>{labels(key)}</Label>
+              <Select id={`hero-${key}`} value={value} disabled={isPending || !options.length} onChange={(event) => {
+                const next = event.target.value;
+                setError(false);
+                if (key === 'district') {
+                  setTehsils([]);
+                  setVillages([]);
+                  setLocation({ district: next, tehsil: '', village: '' });
+                } else if (key === 'tehsil') {
+                  setVillages([]);
+                  setLocation({ district, tehsil: next, village: '' });
+                } else {
+                  setLocation({ district, tehsil, village: next });
+                }
+              }}>
+                <option value="">{loading && ((key === 'tehsil' && !!district && !tehsil) || (key === 'village' && !!tehsil)) ? t(loadingText) : !loading && options.length === 0 ? t(emptyText) : labels(placeholder)}</option>
+                {options.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
+              </Select>
+            </div>
+          );
+        })}
         <div className="sm:col-span-2 lg:col-span-1 lg:pt-[1.625rem]">
           <Button type="submit" size="lg" className="w-full rounded-full px-7 lg:w-auto" disabled={isPending || !district}>
             {t('submit')}
