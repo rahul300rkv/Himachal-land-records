@@ -55,7 +55,9 @@ export function LandConverter() {
   const sqm = value.trim() && Number.isFinite(amount) && amount >= 0 ? amount * SQ_M_PER_UNIT[from] : null;
   const ratio = SQ_M_PER_UNIT[from] / SQ_M_PER_UNIT[to];
 
-  const selectClass = 'h-11 w-full min-w-0 rounded-md border border-border bg-background px-3 text-sm font-medium text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+  const selectBaseClass = 'h-11 w-full min-w-0 rounded-md px-3 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2';
+  const fromSelectClass = `${selectBaseClass} border-[#A67C2E]/50 bg-[#A67C2E]/[0.08] text-[#805D1F] focus-visible:ring-[#A67C2E]`;
+  const toSelectClass = `${selectBaseClass} border-tertiary/50 bg-tertiary/[0.08] text-tertiary focus-visible:ring-tertiary`;
   const presetClass = 'rounded-full border border-border bg-muted/50 px-3 py-1.5 text-xs font-semibold text-muted-foreground transition hover:border-primary hover:bg-primary/5 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
   const copyResult = async () => {
     if (result === null) return;
@@ -94,12 +96,12 @@ export function LandConverter() {
         <div className="grid gap-3 py-5 sm:grid-cols-[minmax(0,1fr)_44px_minmax(0,1fr)] sm:items-center sm:gap-3">
           <div className="min-w-0 rounded-lg border border-border bg-muted/35 p-4 sm:p-5">
             <div className="mb-3 flex items-center justify-between gap-2">
-              <Label className="text-xs font-bold uppercase tracking-wider text-secondary" htmlFor="conv-from">{t('from')}</Label>
+              <Label className="text-xs font-bold uppercase tracking-wider text-[#A67C2E]" htmlFor="conv-from">{t('from')}</Label>
               <span className="text-right text-[11px] text-muted-foreground">
                 {from === 'sq_m' ? 'Metric SI unit' : from === 'sq_ft' ? 'Imperial unit' : from === 'bigha' || from === 'biswa' || from === 'biswansi' ? '56″ karam standard' : '57.5″ karam standard'}
               </span>
             </div>
-            <select id="conv-from" aria-label={t('from')} className={selectClass} value={from} onChange={(e) => setFrom(e.target.value as Unit)}>
+            <select id="conv-from" aria-label={t('from')} className={fromSelectClass} value={from} onChange={(e) => setFrom(e.target.value as Unit)}>
               {UNITS.map((unit) => <option key={unit} value={unit}>{u(unit)}</option>)}
             </select>
             <Label className="mb-1 mt-4 block text-xs font-semibold text-muted-foreground" htmlFor="conv-value">{t('value')}</Label>
@@ -116,12 +118,12 @@ export function LandConverter() {
 
           <div className="min-w-0 rounded-lg border border-primary/25 bg-primary/[0.055] p-4 sm:p-5">
             <div className="mb-3 flex items-center justify-between gap-2">
-              <Label className="text-xs font-bold uppercase tracking-wider text-secondary" htmlFor="conv-to">{t('to')}</Label>
+              <Label className="text-xs font-bold uppercase tracking-wider text-tertiary" htmlFor="conv-to">{t('to')}</Label>
               <span className="text-right text-[11px] text-muted-foreground">
                 {to === 'sq_m' ? 'Metric SI unit' : to === 'sq_ft' ? 'Imperial unit' : to === 'bigha' || to === 'biswa' || to === 'biswansi' ? '56″ karam standard' : '57.5″ karam standard'}
               </span>
             </div>
-            <select id="conv-to" aria-label={t('to')} className={selectClass} value={to} onChange={(e) => setTo(e.target.value as Unit)}>
+            <select id="conv-to" aria-label={t('to')} className={toSelectClass} value={to} onChange={(e) => setTo(e.target.value as Unit)}>
               {UNITS.map((unit) => <option key={unit} value={unit}>{u(unit)}</option>)}
             </select>
             <div className="mt-3 flex min-h-[60px] items-center justify-between gap-2 rounded-md border border-primary/20 bg-background px-3 py-2.5">
@@ -179,7 +181,7 @@ export function LandConverter() {
         <div className="mt-5 grid gap-4 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-center">
           <div>
             <Label htmlFor="conv-hac" className="text-sm font-semibold">{locale === 'hi' ? 'जमाबंदी क्षेत्रफल (H-A-C)' : 'Jamabandi area (H-A-C)'}</Label>
-            <Input id="conv-hac" type="text" inputMode="numeric" value={hac} onChange={(e) => setHac(e.target.value)}
+            <Input id="conv-hac" type="text" inputMode="text" autoComplete="off" autoCapitalize="off" spellCheck={false} value={hac} onChange={(e) => setHac(e.target.value)}
               placeholder="0-08-09" className="mt-2 h-12 border-border bg-muted/30 font-mono text-lg focus-visible:ring-primary" aria-describedby="conv-hac-help" />
             <p id="conv-hac-help" className="mt-2 text-xs leading-5 text-muted-foreground">
               {locale === 'hi' ? 'प्रारूप: हेक्टेयर-आर-सेंटीआर। आर और सेंटीआर 00 से 99 तक होने चाहिए।' : 'Format: hectares-ares-centiares. Ares and centiares must each be between 00 and 99.'}
