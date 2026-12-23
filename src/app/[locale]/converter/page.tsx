@@ -79,7 +79,20 @@ export default async function ConverterPage({ params }: Props) {
       {/* Why units matter */}
       <section className="mt-10 border-t border-border pt-8">
         <h2 className="text-2xl sm:text-3xl">{t('contextTitle')}</h2>
-        <p className="mt-3 text-base leading-relaxed text-muted-foreground">{t('contextBody')}</p>
+        {locale === 'en' ? (
+          <div className="mt-4 space-y-4 text-sm leading-7 text-muted-foreground sm:text-base">
+            <p>Himachal Pradesh uses two parallel measurement systems inherited from pre-settlement surveys. The kanal-marla system is common in the northern and western districts and in areas that follow the Patwari karam of 57.5 inches. The bigha-biswa system is used in parts of the Shimla and Sirmour divisions and is based on a karam of 56 inches.</p>
+            <p>The same plot can be described in different units depending on which settlement survey it was last entered under. When you read a Jamabandi, the recorded area appears alongside the Khasra number in the unit the Patwari used at settlement.</p>
+            <ul className="list-disc space-y-2 pl-5 marker:text-[#A67C2E]">
+              <li>Use the converter to translate the recorded figure into square metres or square feet for comparison.</li>
+              <li>Treat the area entered in the official revenue record as the controlling value; a converted figure is only a comparison aid.</li>
+              <li>When a plot is subdivided, check that the areas of all recorded subdivisions add up to the parent Khasra area.</li>
+              <li>If the figures do not match, the difference may point to an unattested mutation or an error in the settlement record. Flag it with the Patwari for confirmation before relying on the area in an agreement or deed.</li>
+            </ul>
+          </div>
+        ) : (
+          <p className="mt-3 text-base leading-relaxed text-muted-foreground">{t('contextBody')}</p>
+        )}
       </section>
 
       {/* FAQ — collapsible */}
