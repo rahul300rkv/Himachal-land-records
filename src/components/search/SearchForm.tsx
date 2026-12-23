@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select } from '@/components/ui/select';
-import { loadOfficialLocations, type LocationCodes, type Option } from '@/lib/data/himbhoomi-location-options';
+import { getDistrictOptions, loadOfficialLocations, type LocationCodes, type Option } from '@/lib/data/himbhoomi-location-options';
 
 type OfficialControl = { name: string; label: string; kind: 'select' | 'radio' | 'text'; options: Option[]; selected?: string };
 type NakalLabel = { id: string; value: string };
@@ -29,7 +29,7 @@ async function callHimBhoomi(payload: Record<string, unknown>): Promise<ApiResul
 export function SearchForm({ initialLocation }: SearchFormProps) {
   const t = useTranslations('Search.official');
   const locale = useLocale();
-  const [districts, setDistricts] = useState<Option[]>([]);
+  const [districts, setDistricts] = useState<Option[]>(() => getDistrictOptions(locale));
   const [tehsils, setTehsils] = useState<Option[]>([]);
   const [villages, setVillages] = useState<Option[]>([]);
   const [years, setYears] = useState<Option[]>([]);
