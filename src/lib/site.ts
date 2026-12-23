@@ -8,6 +8,7 @@ export const SITE = {
   name: 'HimLand Check',
   companyName: 'HimLand Check',
   operatorName: 'Renjith Kumar',
+  operatorAddress: 'Ghugghar, District Kangra, Himachal Pradesh 176061, India',
   contactEmail: 'himlandcheck@gmail.com',
   /** Set only after the linked publication is verified as an official HimLand Check channel. */
   bloggerUrl: '',
@@ -54,9 +55,10 @@ export const LEGAL_VARS = {
   company: SITE.companyName,
   operator: SITE.operatorName,
   email: SITE.contactEmail,
+  address: SITE.operatorAddress,
 } as const;
 
 /** Replaces {company} and {email} in raw legal copy (t.raw skips ICU formatting). */
 export function fillLegalVars(text: string) {
-  return text.replace(/\{(company|operator|email)\}/g, (_, key: keyof typeof LEGAL_VARS) => LEGAL_VARS[key]);
+  return text.replace(/\{(company|operator|email|address)\}/g, (_, key: keyof typeof LEGAL_VARS) => LEGAL_VARS[key]);
 }
