@@ -10,8 +10,6 @@ export const SITE = {
   contactEmail: 'himlandcheck@gmail.com',
   /** TODO: set your Blogger address (e.g. https://yourblog.blogspot.com). Leave empty to hide the footer link. */
   bloggerUrl: 'https://himlandcheck.blogspot.com/',
-  /** TODO: confirm the place whose courts have jurisdiction (see Terms of use). */
-  jurisdiction: 'Shimla, Himachal Pradesh',
   /** Update this date (YYYY-MM-DD) whenever the legal pages change. */
   legalLastUpdated: '2026-12-15',
   /** Update when the About page's editorial process is materially reviewed. */
@@ -42,10 +40,9 @@ export function formatEditorialDate(locale: string) {
 export const LEGAL_VARS = {
   company: SITE.companyName,
   email: SITE.contactEmail,
-  jurisdiction: SITE.jurisdiction,
 } as const;
 
 /** Replaces {company}, {email} and {jurisdiction} in raw legal copy (t.raw skips ICU formatting). */
 export function fillLegalVars(text: string) {
-  return text.replace(/\{(company|email|jurisdiction)\}/g, (_, key: keyof typeof LEGAL_VARS) => LEGAL_VARS[key]);
+  return text.replace(/\{(company|email)\}/g, (_, key: keyof typeof LEGAL_VARS) => LEGAL_VARS[key]);
 }
