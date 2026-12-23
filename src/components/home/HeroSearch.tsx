@@ -1,22 +1,23 @@
 'use client';
 
 import { ArrowRight } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useState, useTransition } from 'react';
 import { Label } from '@/components/ui/label';
 import { Select } from '@/components/ui/select';
-import { loadOfficialLocations, type LocationCodes, type Option } from '@/lib/data/himbhoomi-location-options';
+import { getDistrictOptions, loadOfficialLocations, type LocationCodes, type Option } from '@/lib/data/himbhoomi-location-options';
 import { Button } from '@/components/ui/button';
 import { useRouter } from '@/i18n/navigation';
 
 /** Main search bar: District -> Tehsil -> Village, then straight to /search. */
 export function HeroSearch() {
+  const locale = useLocale();
   const t = useTranslations('Home.hero');
   const labels = useTranslations('Search.official');
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const [location, setLocation] = useState<LocationCodes>({ district: '', tehsil: '', village: '' });
-  const [districts, setDistricts] = useState<Option[]>([]);
+  const [districts, setDistricts] = useState<Option[]>(() => getDistrictOptions(locale));
   const [tehsils, setTehsils] = useState<Option[]>([]);
   const [villages, setVillages] = useState<Option[]>([]);
   const [error, setError] = useState(false);
@@ -26,16 +27,25 @@ export function HeroSearch() {
 
   useEffect(() => {
     let active = true;
-    const level = !district ? 'districts' : !tehsil ? 'tehsils' : 'villages';
-    const setOptions = { districts: setDistricts, tehsils: setTehsils, villages: setVillages }[level];
+
+    // Districts are available locally on first render. Fetch dependent options
+    // only after the visitor has selected the parent location.
+    if (!district) {
+      setLoading(false);
+      setError(false);
+      return () => { active = false; };
+    }
+
+    const level = !tehsil ? 'tehsils' : 'villages';
+    const setOptions = level === 'tehsils' ? setTehsils : setVillages;
     setLoading(true);
     setError(false);
-    void loadOfficialLocations(level, district, tehsil)
+    void loadOfficialLocations(level, district, tehsil, undefined, locale)
       .then((options) => { if (active) setOptions(options); })
       .catch(() => { if (active) setError(true); })
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
-  }, [district, tehsil, retryCount]);
+  }, [district, tehsil, retryCount, locale]);
 
   function onSubmit(event: React.FormEvent) {
     event.preventDefault();
@@ -97,7 +107,7 @@ export function HeroSearch() {
           </Button>
         </div>
       </div>
-      {error && <div role="alert" className="mt-4 flex flex-wrap items-center gap-3 text-sm text-destructive"><span>{labels('unavailable')}</span><Button type="button" variant="outline" size="sm" onClick={() => setRetryCount((count) => count + 1)}>{t('retry')}</Button></div>}
+      {error && <div role="alert" className="mt-4 flex flex-wrap items-center gap-3 text-sm text-destructive"><span>{labels('unavailable')}</span><Button type="button" variant="outline" size="sm" onClick={() => setRetryCount((count) => count + 1)}>{t('retry')}</Button><a href="https://himbhoomilmk.nic.in/viewlandrecords.aspx" target="_blank" rel="noopener noreferrer" className="font-semibold text-primary underline underline-offset-4">{labels('openOfficial')}</a></div>}
     </form>
   );
 }
