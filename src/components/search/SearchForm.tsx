@@ -58,7 +58,7 @@ export function SearchForm({ initialLocation }: SearchFormProps) {
     let active = true;
     setBusy(true);
     async function initialize() {
-      const items = await loadOfficialLocations('districts');
+      const items = await loadOfficialLocations('districts', undefined, undefined, undefined, locale);
       if (!active) return;
       setDistricts(items);
       if (!initialLocation) return;
