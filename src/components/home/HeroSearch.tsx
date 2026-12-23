@@ -36,7 +36,7 @@ export function HeroSearch() {
       .catch(() => { if (active) setError(true); })
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
-  }, [district, tehsil, retryCount]);
+  }, [district, tehsil, retryCount, locale]);
 
   function onSubmit(event: React.FormEvent) {
     event.preventDefault();
