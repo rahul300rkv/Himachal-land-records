@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useState, useTransition } from 'react';
 import { Label } from '@/components/ui/label';
 import { Select } from '@/components/ui/select';
-import { loadOfficialLocations, type LocationCodes, type Option } from '@/lib/data/himbhoomi-location-options';
+import { getDistrictOptions, loadOfficialLocations, type LocationCodes, type Option } from '@/lib/data/himbhoomi-location-options';
 import { Button } from '@/components/ui/button';
 import { useRouter } from '@/i18n/navigation';
 
@@ -17,7 +17,7 @@ export function HeroSearch() {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const [location, setLocation] = useState<LocationCodes>({ district: '', tehsil: '', village: '' });
-  const [districts, setDistricts] = useState<Option[]>([]);
+  const [districts, setDistricts] = useState<Option[]>(() => getDistrictOptions(locale));
   const [tehsils, setTehsils] = useState<Option[]>([]);
   const [villages, setVillages] = useState<Option[]>([]);
   const [error, setError] = useState(false);
