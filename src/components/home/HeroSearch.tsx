@@ -98,7 +98,7 @@ export function HeroSearch() {
           </Button>
         </div>
       </div>
-      {error && <div role="alert" className="mt-4 flex flex-wrap items-center gap-3 text-sm text-destructive"><span>{labels('unavailable')}</span><Button type="button" variant="outline" size="sm" onClick={() => setRetryCount((count) => count + 1)}>{t('retry')}</Button></div>}
+      {error && <div role="alert" className="mt-4 flex flex-wrap items-center gap-3 text-sm text-destructive"><span>{labels('unavailable')}</span><Button type="button" variant="outline" size="sm" onClick={() => setRetryCount((count) => count + 1)}>{t('retry')}</Button><a href="https://himbhoomilmk.nic.in/viewlandrecords.aspx" target="_blank" rel="noopener noreferrer" className="font-semibold text-primary underline underline-offset-4">{labels('openOfficial')}</a></div>}
     </form>
   );
 }
