@@ -165,7 +165,7 @@ export function LandConverter() {
       <div className="rounded-xl border border-border bg-card p-4 shadow-sm sm:p-6 lg:p-7">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="max-w-3xl">
-            <p className="text-xs font-bold uppercase tracking-wider text-secondary">eHimBhoomi Jamabandi helper</p>
+            <p className="text-xs font-bold uppercase tracking-wider text-[#A67C2E]">eHimBhoomi Jamabandi helper</p>
             <h2 id="converter-hac-heading" className="mt-2 font-display text-xl font-semibold text-foreground sm:text-2xl">
               {locale === 'hi' ? 'हेक्टेयर–आर–सेंटीआर (H-A-C) कन्वर्टर' : 'Hectare–Are–Centiare (H-A-C) converter'}
             </h2>
