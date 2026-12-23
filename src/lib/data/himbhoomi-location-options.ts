@@ -37,6 +37,10 @@ const DISTRICTS: Record<string, Option[]> = {
   ],
 };
 
+export function getDistrictOptions(locale: string = 'en'): Option[] {
+  return DISTRICTS[locale === 'hi' ? 'hi' : 'en'];
+}
+
 export async function loadOfficialLocations(
   level: 'districts' | 'tehsils' | 'villages' | 'years',
   district?: string,
@@ -44,7 +48,7 @@ export async function loadOfficialLocations(
   village?: string,
   locale: string = 'en',
 ): Promise<Option[]> {
-  if (level === 'districts') return DISTRICTS[locale === 'hi' ? 'hi' : 'en'];
+  if (level === 'districts') return getDistrictOptions(locale);
 
   const response = await fetch('/api/himbhoomi', {
     method: 'POST',
