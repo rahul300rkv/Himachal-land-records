@@ -250,7 +250,6 @@ export default async function ConverterPage({ params }: Props) {
           <Link href="/tools" className="inline-flex items-center gap-1 font-[Hind] text-[13px] font-medium leading-[18px] text-[#2B102D] underline decoration-1 underline-offset-2 transition-colors hover:text-[#7D5808]">See all Himachal land-record tools</Link>
         </div>
       </section>
-      <RelatedTools current="converter" />
     </article>
   );
 }
