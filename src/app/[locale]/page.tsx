@@ -57,7 +57,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               <a href="https://himachal.nic.in/en-IN/RevenueDepartment" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
                 {locale === 'hi' ? 'राजस्व विभाग: रिकॉर्ड और डिजिटलीकरण' : 'Revenue Department: records and digitisation'}
               </a>
-              <a href="https://rajpatrahimachal.nic.in/OPENFILE1.aspx?ID=39%2FGAZETTE%2F2025-23%2F05%2F2025+&etype=SPECIAL" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
+              <a href="https://rajpatrahimachal.nic.in/OPENFILE1.aspx?ID=124%2FGAZETTE%2F2025-09%2F09%2F2025+&etype=SPECIAL" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
                 {locale === 'hi' ? '5 सितंबर 2025 की राजपत्र अधिसूचना' : 'Gazette notification: 5 September 2025'}
               </a>
             </div>

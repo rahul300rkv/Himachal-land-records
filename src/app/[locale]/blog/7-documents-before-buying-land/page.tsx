@@ -120,7 +120,7 @@ export default async function SevenDocumentsPage({ params }: Props) {
       inLanguage: language === 'hi' ? 'hi-IN' : 'en-IN',
       mainEntityOfPage: articleUrl,
       author: { '@id': `${absoluteUrl('/')}#organization` },
-      editor: { '@type': 'Person', name: 'Renjit Kumar', url: absoluteUrl(`/${locale}/about`) },
+      editor: { '@type': 'Person', name: 'Renjith Kumar', url: absoluteUrl(`/${locale}/about`) },
       publisher: { '@id': `${absoluteUrl('/')}#organization` },
       about: DOCUMENTS.map(({ key }) => t(`items.${key}.title`)),
     },
@@ -194,7 +194,7 @@ export default async function SevenDocumentsPage({ params }: Props) {
         </p>
         <p className="mt-3 text-sm text-muted-foreground">
           {labels.editoriallyMaintained}{' '}
-          <a href={`/${locale}/about`} className="font-semibold text-primary underline underline-offset-4">Renjit Kumar</a>
+          <a href={`/${locale}/about`} className="font-semibold text-primary underline underline-offset-4">Renjith Kumar</a>
         </p>
         <p className="mt-6 max-w-3xl border-t border-border/70 pt-5 text-base leading-8 text-foreground/80 sm:text-lg">{t('intro')}</p>
       </header>
