@@ -163,11 +163,15 @@ export default async function ConverterPage({ params }: Props) {
                 </div>
               </div>
             </div>
-            <div className="flex flex-col gap-2 font-[Hind] text-[15px] leading-6 text-[#5A4D5B] lg:col-span-7">
-              <p>Himachal Pradesh uses two parallel measurement systems inherited from pre-settlement surveys. The kanal-marla system is common in the northern and western districts and in areas that follow the Patwari karam of 57.5 inches. The bigha-biswa system is used in parts of the Shimla and Sirmour divisions and is based on a karam of 56 inches. The same plot can be described in different units depending on which settlement survey it was last entered under.</p>
-              <p>When you read a jamabandi, the recorded area appears alongside the khasra number in the unit the Patwari used at settlement. The converter lets you translate that figure into square metres or square feet for comparison, but the official figure in the revenue record is always the controlling value.</p>
-              <p>When a plot is sub-divided and both the original and the sub-division appear in the revenue record, check that the areas of the sub-divisions add up to the recorded area of the parent khasra. Discrepancies may indicate an unattested mutation or an error in the settlement record — flag them for confirmation with the Patwari before relying on the area in any agreement or deed.</p>
-            </div>
+            <ul className="flex list-disc flex-col gap-2 pl-5 font-[Hind] text-[15px] leading-6 text-[#5A4D5B] marker:text-[#A67C2E] lg:col-span-7">
+              <li>Himachal Pradesh uses two parallel measurement systems inherited from pre-settlement surveys. The kanal-marla system is common in the northern and western districts and in areas that follow the Patwari karam of 57.5 inches.</li>
+              <li>The bigha-biswa system is used in parts of the Shimla and Sirmour divisions. It is based on a karam of 56 inches.</li>
+              <li>The same plot can be described in different units depending on which settlement survey it was last entered under.</li>
+              <li>When you read a Jamabandi, the recorded area appears alongside the khasra number in the unit the Patwari used at settlement.</li>
+              <li>The converter lets you translate that figure into square metres or square feet for comparison. However, the official figure in the revenue record is always the controlling value.</li>
+              <li>When a plot is sub-divided and both the original and the sub-division appear in the revenue record, check that the areas of the sub-divisions add up to the recorded area of the parent khasra.</li>
+              <li>Discrepancies may indicate an unattested mutation or an error in the settlement record. Flag them for confirmation with the Patwari before relying on the area in any agreement or deed.</li>
+            </ul>
           </div>
         </section>
       ) : (
