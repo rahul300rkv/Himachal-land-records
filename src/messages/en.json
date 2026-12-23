@@ -1481,7 +1481,7 @@
     },
     "whoRuns": {
       "title": "Who runs it",
-      "body": "HimLand Check is maintained by {operator} under the HimLand Check name. The operator maintains the platform, reviews correction requests and updates explanatory content. No government affiliation, professional legal qualification or authority to certify revenue records is claimed."
+      "body": "HimLand Check is maintained by {operator} under the HimLand Check name. The operator maintains the platform, reviews correction requests and updates explanatory content. No government affiliation, professional legal qualification or authority to certify revenue records is claimed. Public correspondence address: {address}."
     },
     "related": "Read more",
     "howItWorks": {
@@ -1555,7 +1555,7 @@
       "who": {
         "title": "Who we are",
         "body": [
-          "HimLand Check is an independent website maintained by {operator} under the HimLand Check name (“we”, “us”). The operator determines how the personal data described in this policy is processed and can be contacted at {email}.",
+          "HimLand Check is an independent website maintained by {operator} under the HimLand Check name (“we”, “us”). The operator determines how the personal data described in this policy is processed and can be contacted at {email}. Public correspondence address: {address}.",
           "Questions or requests about your data can be sent to {email}."
         ]
       },
