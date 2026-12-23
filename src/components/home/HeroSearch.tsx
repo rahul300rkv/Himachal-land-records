@@ -27,8 +27,17 @@ export function HeroSearch() {
 
   useEffect(() => {
     let active = true;
-    const level = !district ? 'districts' : !tehsil ? 'tehsils' : 'villages';
-    const setOptions = { districts: setDistricts, tehsils: setTehsils, villages: setVillages }[level];
+
+    // Districts are available locally on first render. Fetch dependent options
+    // only after the visitor has selected the parent location.
+    if (!district) {
+      setLoading(false);
+      setError(false);
+      return () => { active = false; };
+    }
+
+    const level = !tehsil ? 'tehsils' : 'villages';
+    const setOptions = level === 'tehsils' ? setTehsils : setVillages;
     setLoading(true);
     setError(false);
     void loadOfficialLocations(level, district, tehsil, undefined, locale)
