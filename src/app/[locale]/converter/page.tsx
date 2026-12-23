@@ -54,27 +54,97 @@ export default async function ConverterPage({ params }: Props) {
         </p>
       </div>
 
-      {/* Measurement standards */}
-      <section className="mt-12 space-y-6 sm:mt-14" aria-labelledby="converter-standards">
-        <h2 id="converter-standards" className="text-2xl sm:text-3xl">{t('standardsTitle')}</h2>
-        <p className="text-muted-foreground">{t('standardsIntro')}</p>
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div className="rounded-xl border border-border bg-muted/30 p-6">
-            <h3 className="text-lg font-medium">{t('kanalTitle')}</h3>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{t('kanalStandards')}</p>
-          </div>
-          <div className="rounded-xl border border-border bg-muted/30 p-6">
-            <h3 className="text-lg font-medium">{t('bighaTitle')}</h3>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{t('bighaStandards')}</p>
-          </div>
-        </div>
-      </section>
+      {/* Measurement standards — HTML reference parity */}
+      {locale === 'en' ? (
+        <section className="mt-12 border-y border-[#D8E0E6] bg-[#F7F6F2] py-12 sm:mt-14 sm:py-12" aria-labelledby="converter-standards">
+          <div className="flex flex-col gap-6">
+            <div className="flex max-w-4xl flex-col gap-2">
+              <h2 id="converter-standards" className="font-[Noto_Serif] text-2xl font-semibold leading-9 tracking-tight text-[#2B102D] sm:text-[28px]">Himachal measurement standards</h2>
+              <p className="font-[Hind] text-[15px] leading-6 text-[#5A4D5B]">
+                These reference values are not automatic district rules. Select the unit stated in your record and verify it with the Patwari or Revenue Department.
+              </p>
+            </div>
 
-      {/* Worked example */}
-      <section className="mt-8 rounded-xl bg-primary p-6 text-primary-foreground sm:mt-10 sm:p-8">
-        <h2 className="text-xl font-semibold">{t('exampleTitle')}</h2>
-        <p className="mt-3 text-sm leading-relaxed opacity-90">{t('exampleBody')}</p>
-      </section>
+            <div className="grid grid-cols-1 items-stretch gap-4 md:grid-cols-2">
+              <div className="flex h-full flex-col gap-4 rounded-xl border border-[#D8E0E6] bg-white p-5 shadow-sm sm:p-6">
+                <div className="flex items-center justify-between gap-2 border-b border-[#D8E0E6] pb-3">
+                  <h3 className="font-[Hind] text-base font-semibold leading-6 text-[#2B102D]">Kanal and marla standard</h3>
+                  <span className="shrink-0 rounded bg-[#F5EFF5] px-2.5 py-1 font-[Hind] text-xs font-semibold tabular-nums text-[#2B102D]">57.5 in karam</span>
+                </div>
+                <div className="flex flex-col divide-y divide-[#D8E0E6] font-[Hind] text-[13px] leading-5 tabular-nums">
+                  <div className="flex items-center justify-between gap-3 py-2"><span className="text-[#5A4D5B]">1 karam</span><span className="text-right font-semibold text-[#2B102D]">57.5 inches = 1.4605 m</span></div>
+                  <div className="flex items-center justify-between gap-3 py-2"><span className="text-[#5A4D5B]">1 sq karam (sarshai)</span><span className="text-right font-semibold text-[#2B102D]">2.13306025 sq m</span></div>
+                  <div className="flex items-center justify-between gap-3 py-2"><span className="text-[#5A4D5B]">1 marla</span><span className="text-right font-semibold text-[#2B102D]">19.19754225 sq m</span></div>
+                  <div className="flex items-center justify-between gap-3 py-2"><span className="text-[#5A4D5B]">1 kanal</span><span className="text-right font-semibold text-[#2B102D]">20 marla · 383.950845 sq m</span></div>
+                  <div className="flex items-center justify-between gap-3 py-2"><span className="text-[#5A4D5B]">1 ghumao</span><span className="text-right font-semibold text-[#2B102D]">3,071.60676 sq m</span></div>
+                </div>
+              </div>
+
+              <div className="flex h-full flex-col gap-4 rounded-xl border border-[#D8E0E6] bg-white p-5 shadow-sm sm:p-6">
+                <div className="flex items-center justify-between gap-2 border-b border-[#D8E0E6] pb-3">
+                  <h3 className="font-[Hind] text-base font-semibold leading-6 text-[#2B102D]">Biswa and bigha standard</h3>
+                  <span className="shrink-0 rounded bg-[#FFEED9] px-2.5 py-1 font-[Hind] text-xs font-semibold tabular-nums text-[#422C00]">56 in karam</span>
+                </div>
+                <div className="flex flex-col divide-y divide-[#D8E0E6] font-[Hind] text-[13px] leading-5 tabular-nums">
+                  <div className="flex items-center justify-between gap-3 py-2"><span className="text-[#5A4D5B]">1 karam (56 inches)</span><span className="text-right font-semibold text-[#2B102D]">1.4224 m</span></div>
+                  <div className="flex items-center justify-between gap-3 py-2"><span className="text-[#5A4D5B]">1 sq karam (biswansi)</span><span className="text-right font-semibold text-[#2B102D]">2.02322176 sq m</span></div>
+                  <div className="flex items-center justify-between gap-3 py-2"><span className="text-[#5A4D5B]">1 biswa</span><span className="text-right font-semibold text-[#2B102D]">20 biswansi · 40.4644352 sq m</span></div>
+                  <div className="flex items-center justify-between gap-3 py-2"><span className="text-[#5A4D5B]">1 bigha</span><span className="text-right font-semibold text-[#2B102D]">20 biswa · 809.288704 sq m</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-4 rounded-xl bg-[#2B102D] p-5 text-[#F7F6F2] sm:p-6">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-[Hind] text-xs font-semibold uppercase tracking-wider text-[#FFEED9]">Worked example</span>
+                <span className="font-[Hind] text-[13px] leading-5 text-[#F7F6F2]/80">Arithmetic only · do not mix the two standards</span>
+              </div>
+              <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-12">
+                <div className="flex flex-col gap-2 lg:col-span-5">
+                  <div className="flex items-center justify-between gap-2 rounded-lg border border-white/15 bg-white/10 p-3 tabular-nums">
+                    <span className="font-[Hind] text-[13px] text-[#F7F6F2]/85">2 kanal</span>
+                    <span className="font-[Hind] text-base font-semibold text-[#FFEED9]">767.90169 sq m</span>
+                  </div>
+                  <div className="flex items-center justify-between gap-2 rounded-lg border border-white/15 bg-white/10 p-3 tabular-nums">
+                    <span className="font-[Hind] text-[13px] text-[#F7F6F2]/85">3 biswa</span>
+                    <span className="font-[Hind] text-base font-semibold text-[#FFEED9]">121.3933056 sq m</span>
+                  </div>
+                  <p className="pt-1 font-[Hind] text-[13px] leading-5 text-[#F7F6F2]/80">
+                    These examples show arithmetic only; they do not decide which standard applies.
+                  </p>
+                </div>
+                <div className="flex flex-col gap-2 rounded-lg border border-white/15 bg-white/10 p-4 lg:col-span-7">
+                  <span className="font-[Hind] text-xs font-semibold text-[#FFEED9]">Common situation: 1 kanal 5 marla</span>
+                  <p className="font-[Hind] text-[13px] leading-5 text-[#F7F6F2]">
+                    To convert: 1 kanal = 20 marla, so the total is 25 marla. 25 × 19.19754225 sq m = 479.938556 sq m. Confirm the unit with the Patwari before using this in any agreement. If the record uses the bigha system, work from the karam value stated in that settlement — do not mix the two standards.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      ) : (
+        <>
+          <section className="mt-12 space-y-6 sm:mt-14" aria-labelledby="converter-standards">
+            <h2 id="converter-standards" className="text-2xl sm:text-3xl">{t('standardsTitle')}</h2>
+            <p className="text-muted-foreground">{t('standardsIntro')}</p>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="rounded-xl border border-border bg-muted/30 p-6">
+                <h3 className="text-lg font-medium">{t('kanalTitle')}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{t('kanalStandards')}</p>
+              </div>
+              <div className="rounded-xl border border-border bg-muted/30 p-6">
+                <h3 className="text-lg font-medium">{t('bighaTitle')}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{t('bighaStandards')}</p>
+              </div>
+            </div>
+          </section>
+          <section className="mt-8 rounded-xl bg-primary p-6 text-primary-foreground sm:mt-10 sm:p-8">
+            <h2 className="text-xl font-semibold">{t('exampleTitle')}</h2>
+            <p className="mt-3 text-sm leading-relaxed opacity-90">{t('exampleBody')}</p>
+          </section>
+        </>
+      )}
 
       {/* Why units matter */}
       <section className="mt-10 border-t border-border pt-8">
