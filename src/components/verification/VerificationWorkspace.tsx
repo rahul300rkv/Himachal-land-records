@@ -2,9 +2,9 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { Check, Copy, ExternalLink, Gavel, Landmark, UserRoundSearch } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { LAND_SOURCES, type LandSource } from '@/lib/integrations/land-sources';
-import { loadOfficialLocations, type Option } from '@/lib/data/himbhoomi-location-options';
+import { getDistrictOptions, loadOfficialLocations, type Option } from '@/lib/data/himbhoomi-location-options';
 
 const ICONS: Record<LandSource['id'], typeof Landmark> = {
   himbhoomi: Landmark,
@@ -13,6 +13,7 @@ const ICONS: Record<LandSource['id'], typeof Landmark> = {
 };
 
 export function VerificationWorkspace() {
+  const locale = useLocale();
   const t = useTranslations('Verification');
   const [owner, setOwner] = useState('');
   const [district, setDistrict] = useState('');
@@ -20,7 +21,7 @@ export function VerificationWorkspace() {
   const [village, setVillage] = useState('');
   const [khasra, setKhasra] = useState('');
   const [year, setYear] = useState('');
-  const [districts, setDistricts] = useState<Option[]>([]);
+  const [districts, setDistricts] = useState<Option[]>(() => getDistrictOptions(locale));
   const [tehsils, setTehsils] = useState<Option[]>([]);
   const [villages, setVillages] = useState<Option[]>([]);
   const [years, setYears] = useState<Option[]>([]);
@@ -31,19 +32,19 @@ export function VerificationWorkspace() {
   useEffect(() => {
     let active = true;
     setLoading(true);
-    void loadOfficialLocations('districts')
+    void loadOfficialLocations('districts', undefined, undefined, undefined, locale)
       .then((options) => { if (active) setDistricts(options); })
       .catch(() => { if (active) setLoadError(true); })
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
-  }, []);
+  }, [locale]);
 
   async function loadLevel(level: 'districts' | 'tehsils' | 'villages' | 'years', districtValue = district, tehsilValue = tehsil, villageValue = village) {
     setLoading(true);
     setLoadError(false);
     setRetryLevel(level);
     try {
-      const options = await loadOfficialLocations(level, districtValue, tehsilValue, villageValue);
+      const options = await loadOfficialLocations(level, districtValue, tehsilValue, villageValue, locale);
       if (level === 'districts') setDistricts(options);
       if (level === 'tehsils') setTehsils(options);
       if (level === 'villages') setVillages(options);
