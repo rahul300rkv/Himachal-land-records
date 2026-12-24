@@ -188,7 +188,17 @@ export default async function ChambaDistrictPage({ params }: Props) {
                   <p className="mt-1 text-sm font-semibold text-[#263e60]">{t('Sub-tehsils', 'उप-तहसील')}</p>
                 </div>
               </div>
-              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{t('Reported by the Himachal Pradesh Statistical Year Book 2025–26 (administrative position: 31 March 2026). For a land-record search, use the tehsil/revenue unit printed on the latest Jamabandi or shown in the portal.', 'हिमाचल प्रदेश सांख्यिकी वर्ष-पुस्तिका 2025–26 के अनुसार (प्रशासनिक स्थिति: 31 मार्च 2026)। भूमि रिकॉर्ड खोजते समय नवीनतम जमाबंदी या पोर्टल में दर्ज तहसील/राजस्व इकाई चुनें।')}</p>
+              <div className="mt-5 grid gap-4 sm:grid-cols-2">
+                <div className="rounded-xl border border-[#dce4ee] bg-[#f5f7fa] p-4">
+                  <p className="font-semibold text-[#263e60]">{t('Tehsils in directory (9)', 'निर्देशिका में तहसीलें (9)')}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-[#40536b]">{t('Bharmour · Bhattiyat · Chamba · Churah · Dalhousie · Holi · Pangi · Saluni · Sihunta', 'भरमौर · भटियात · चंबा · चुराह · डलहौजी · होली · पांगी · सलूणी · सिहुंता')}</p>
+                </div>
+                <div className="rounded-xl border border-[#dce4ee] bg-[#f5f7fa] p-4">
+                  <p className="font-semibold text-[#263e60]">{t('Sub-tehsils & other units (7)', 'उप-तहसीलें व अन्य इकाइयाँ (7)')}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-[#40536b]">{t('Bhalai · Dharwala · Kakira · Pukhri · Telka · Saach · Saho', 'भलाई · धरवाला · ककीरा · पुखरी · तेलका · साच · साहू')}</p>
+                </div>
+              </div>
+              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{t('Reported by the Himachal Pradesh Statistical Year Book 2025–26 (administrative position: 31 March 2026). The imported village directory lists Saach and Saho as additional administrative units alongside the five tagged sub-tehsils. For a land-record search, use the tehsil/revenue unit printed on the latest Jamabandi or shown in the portal.', 'हिमाचल प्रदेश सांख्यिकी वर्ष-पुस्तिका 2025–26 के अनुसार (प्रशासनिक स्थिति: 31 मार्च 2026)। आयातित गाँव निर्देशिका में पाँच उप-तहसीलों के साथ साच और साहू अतिरिक्त प्रशासनिक इकाइयों के रूप में दर्ज हैं। भूमि रिकॉर्ड खोजते समय नवीनतम जमाबंदी या पोर्टल में दर्ज तहसील/राजस्व इकाई चुनें।')}</p>
               <div className="mt-5 flex flex-wrap gap-3">
                 <Link href="/search" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#263e60] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#1d304b]">{t('Find village Jamabandi', 'गाँव की जमाबंदी खोजें')} <ArrowRight className="size-4" /></Link>
                 <Link href="/map?district=Chamba" className="inline-flex min-h-12 items-center justify-center rounded-xl border border-[#cbd5e1] bg-white px-4 py-3 text-sm font-semibold text-[#263e60]">{t('Open Chamba map', 'चंबा नक्शा खोलें')}</Link>
