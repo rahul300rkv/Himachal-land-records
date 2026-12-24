@@ -107,7 +107,7 @@ export default async function BilaspurDistrictPage({ params }: Props) {
                 <div className="flex items-center justify-between gap-3">
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-[.16em] text-primary">{t('District locator illustration', 'जिला लोकेटर चित्र')}</p>
-                    <h2 className="mt-1 text-2xl font-semibold text-[#0b4e] sm:text-3xl">{t('Bilaspur', 'बिलासपुर')}</h2>
+                    <h2 className="mt-1 text-2xl font-semibold text-[#102b4e] sm:text-3xl">{t('Bilaspur', 'बिलासपुर')}</h2>
                   </div>
                   <span className="rounded-full border border-primary/20 bg-primary/5 px-3 py-1 text-xs font-semibold text-primary">HP · IN</span>
                 </div>
@@ -199,6 +199,16 @@ export default async function BilaspurDistrictPage({ params }: Props) {
                 <div className="rounded-xl border border-[#dce4ee] bg-[#f5f7fa] p-4">
                   <p className="text-3xl font-bold tracking-tight text-[#263e60] tabular-nums">3</p>
                   <p className="mt-1 text-sm font-semibold text-[#263e60]">{t('Sub-tehsils', 'उप-तहसील')}</p>
+                </div>
+              </div>
+              <div className="mt-5 grid gap-4 sm:grid-cols-2">
+                <div className="rounded-xl border border-[#dce4ee] bg-[#f5f7fa] p-4">
+                  <p className="font-semibold text-[#263e60]">{t('Tehsils (4)', 'तहसीलें (4)')}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-[#40536b]">{t('Bilaspur Sadar · Ghumarwin · Jhandutta · Shri Naina Devi Ji', 'बिलासपुर सदर · घुमारवीं · झंडूत्ता · श्री नैना देवी जी')}</p>
+                </div>
+                <div className="rounded-xl border border-[#dce4ee] bg-[#f5f7fa] p-4">
+                  <p className="font-semibold text-[#263e60]">{t('Sub-tehsils (3)', 'उप-तहसीलें (3)')}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-[#40536b]">{t('Bharari · Kalol · Namhol', 'भराड़ी · कलोल · नम्होल')}</p>
                 </div>
               </div>
               <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{t('The Himachal Pradesh Statistical Year Book 2025–26 lists four tehsils—Bilaspur, Ghumarwin, Jhandutta and Shri Naina Devi Ji—and three sub-tehsils—Namhol, Bharari and Kalol (31 March 2026). These are the revenue units to match against the village entry on a Jamabandi; do not substitute a nearby town or landmark.', 'हिमाचल प्रदेश सांख्यिकी वर्ष-पुस्तिका 2025–26 के अनुसार 31 मार्च 2026 को चार तहसील—बिलासपुर, घुमारवीं, झंडूत्ता और श्री नैना देवी जी—तथा तीन उप-तहसील—नम्होल, भराड़ी और कलोल थीं। जमाबंदी पर दर्ज गाँव से इन्हीं राजस्व इकाइयों का मिलान करें; किसी नज़दीकी कस्बे या स्थल को विकल्प न मानें।')}</p>
