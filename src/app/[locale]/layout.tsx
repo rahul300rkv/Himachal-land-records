@@ -6,6 +6,7 @@ import { notFound } from 'next/navigation';
 import Script from 'next/script';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { Footer } from '@/components/layout/Footer';
+import { ConsentBanner } from '@/components/layout/ConsentBanner';
 import { DesktopMagnificationDock } from '@/components/layout/DesktopMagnificationDock';
 import { MobileQuickDock } from '@/components/layout/MobileQuickDock';
 import { Header } from '@/components/layout/Header';
@@ -169,18 +170,6 @@ export default async function LocaleLayout({ children, params }: Props) {
     >
       <head>
         <JsonLd data={structuredData} />
-        <script
-          async
-          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
-          crossOrigin="anonymous"
-        />
-        <Script
-          id="google-tag-manager"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!=='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PFF37C2L');`,
-          }}
-        />
       </head>
       <body className="flex min-h-screen flex-col font-sans antialiased">
         <noscript>
@@ -208,7 +197,22 @@ export default async function LocaleLayout({ children, params }: Props) {
           <DesktopMagnificationDock />
           <MobileQuickDock />
           <Footer />
+          <ConsentBanner />
         </NextIntlClientProvider>
+        <Script
+          id="google-consent-and-gtm"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;var s=null;try{s=window.localStorage.getItem('himland_consent_v1');}catch(e){}var v=s==='granted'?'granted':'denied';gtag('consent','default',{ad_storage:v,ad_user_data:v,ad_personalization:v,analytics_storage:v,wait_for_update:500});(function(w,d,t,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(t)[0],j=d.createElement(t),dl=l!=='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PFF37C2L');`,
+          }}
+        />
+        <Script
+          id="google-adsense"
+          async
+          strategy="afterInteractive"
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
+          crossOrigin="anonymous"
+        />
       </body>
     </html>
   );

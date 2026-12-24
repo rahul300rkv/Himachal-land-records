@@ -416,10 +416,10 @@
     },
     "overview": "Circle rate overview",
     "sample": {
-      "title": "Sample circle-rate report",
-      "alt": "Sample Himachal Pradesh circle-rate schedule.",
+      "title": "How valuation zones compare",
+      "alt": "Illustrative tiered hillside land valuation zone diagram paired with comparison bars.",
       "eyebrow": "Know what the document looks like",
-      "caption": "Illustrative layout only. Use the district and SRO lookup above to open the notice currently published by the official portal.",
+      "caption": "Illustrative diagram only — not an official government schedule PDF. Use the district and SRO lookup above to open the notice currently published by the official portal.",
       "badge": "Illustrative"
     },
     "stampDuty": "Open the stamp duty calculator",
@@ -557,8 +557,9 @@
     "copy": "Copy reference",
     "copied": "Copied",
     "sample": {
-      "title": "Sample plot report",
-      "mapAlt": "Sample Himachal Pradesh BhuNaksha report with a parcel map and plot details."
+      "title": "Illustrative parcel map layout",
+      "mapAlt": "Illustrative cadastral parcel map diagram showing subdivided plots, a highlighted parcel, and an access path.",
+      "caption": "Illustrative diagram only — not an official government BhuNaksha printout. Select a district, tehsil, village and khasra above to open live parcel data."
     },
     "overview": {
       "title": "How to use the Himachal Pradesh BhuNaksha (HP) map",
@@ -1321,7 +1322,7 @@
       "summary": "Page {page}: {count, plural, one {# record} other {# records}}",
       "searchedIn": "Results for {place}",
       "notice": "Results are for reference only and are not an official record. Confirm with the Tehsil / Patwari office before any transaction.",
-      "demoNotice": "Demo mode: the database is not connected, so you are seeing fictional sample records.",
+      "demoNotice": "Illustrative preview: showing example land-record entries while no private database is connected. Use the official HimBhoomi lookup above for live village records.",
       "empty": {
         "title": "No records found",
         "body": "Check the revenue-village name and spelling against the document, keep split Khasra numbers complete (for example, 128/2), and try a broader location-only search. Some villages or record years may not yet be available online; a no-result response is not proof that no land record exists."
@@ -1494,7 +1495,7 @@
     },
     "contact": {
       "title": "Questions and corrections",
-      "body": "For questions about the platform, corrections to published information or requests about personal data, use the contact page or email himlandcheck@gmail.com. We aim to acknowledge genuine enquiries within three working days. Do not send unredacted identity documents, bank details or complete private land-record files unless they are essential to a specific request."
+      "body": "For questions about the platform, corrections to published information or requests about personal data, use the contact page or email contact@himlandcheck.com. We aim to acknowledge genuine enquiries within three working days. Do not send unredacted identity documents, bank details or complete private land-record files unless they are essential to a specific request."
     },
     "recordTypes": {
       "title": "Records the platform covers",
@@ -1838,7 +1839,7 @@
     "metaDescription": "Jamabandi details, mutation history, map and shajra nasb for khasra {khasra} in {village}, {tehsil}, {district}.",
     "back": "Back to search",
     "khasraTitle": "Khasra {number}",
-    "demoNotice": "Demo mode: this is a fictional sample record.",
+    "demoNotice": "Illustrative example record for layout preview. Always verify real ownership details on the official HimBhoomi portal.",
     "onPage": "On this page",
     "report": {
       "title": "Pre-purchase check report",
@@ -1932,7 +1933,7 @@
     "subtitle": "Explore community-submitted land listings in Himachal Pradesh. Where a seller provides a Khasra number, use the linked BhuNaksha map and Jamabandi tools to investigate the parcel. Listings are not proof of ownership or legal eligibility.",
     "metaDescription": "Explore land for sale in Himachal Pradesh and use Jamabandi, Bhulekh and BhuNaksha tools to check parcel details before contacting a seller. Community listings may vary; independently verify ownership and Section 118 eligibility. Independent platform, not a government website.",
     "listLand": "List your land",
-    "demoNotice": "Demo mode: showing fictional sample listings.",
+    "demoNotice": "Illustrative preview: showing example listings while no live marketplace database is connected.",
     "notice": "Listings are posted by third parties. We do not own or inspect the land. Verify the land record and the seller yourself before you pay any money.",
     "filters": {
       "title": "Filter listings",
@@ -1986,7 +1987,7 @@
     },
     "detail": {
       "back": "Back to listings",
-      "demoNotice": "Demo mode: this is a fictional sample listing.",
+      "demoNotice": "Illustrative example listing for preview purposes only — not an active property offer.",
       "pendingNotice": "This listing is not public yet. Only you can see it.",
       "about": "About this land",
       "details": "Details",
@@ -2264,7 +2265,7 @@
       "yourReports": "Your reports",
       "loginPrompt": "Log in to see and download your reports.",
       "login": "Log in",
-      "demoNotice": "Demo mode: sign-in and saved reports need a connected database. You can still generate a demo report from a sample record.",
+      "demoNotice": "Account sign-in and saved report history require a connected database. You can still preview how a generated report is structured using an example record.",
       "empty": {
         "title": "No reports yet",
         "body": "Open a land record and choose “Generate pre-purchase report”. It will appear here."
@@ -2287,7 +2288,7 @@
       "brandLine": "HimLand Check · independent private platform, not a government website",
       "reportId": "Report ID",
       "generatedOn": "Generated on",
-      "demoMark": "DEMO REPORT: fictional data",
+      "demoMark": "ILLUSTRATIVE SAMPLE REPORT",
       "snapshot": "Data as held on HimLand Check on {date}.",
       "sections": {
         "summary": "1. Land details summary",
@@ -2418,7 +2419,7 @@
     "metaDescription": "Your saved searches, generated reports and land listings.",
     "welcome": "Welcome, {name}",
     "welcomeAnon": "Welcome",
-    "demoNotice": "Demo mode: the dashboard needs a connected database and a signed-in user.",
+    "demoNotice": "Saved searches, listings and account history require a connected database and sign-in.",
     "logout": "Log out",
     "saved": {
       "title": "Saved searches",

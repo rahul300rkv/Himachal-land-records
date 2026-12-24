@@ -62,8 +62,8 @@ export async function HomeExtraSections() {
             {GUIDES.map(({ href, icon: Icon, en, hi }, index) => {
               const [title, description] = isHindi ? hi : en;
               return (
-                <li key={href}>
-                  <Link href={href} className={`group flex h-full min-h-36 items-start gap-3 rounded-lg border border-[#D8E0E6] bg-white p-4 sm:p-5 transition-colors hover:border-[#2B102D] hover:bg-[#F8FAFB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A67C2E] focus-visible:ring-offset-2 lg:col-span-2`}>
+                <li key={href} className="lg:col-span-2">
+                  <Link href={href} className="group flex h-full min-h-36 items-start gap-3 rounded-lg border border-[#D8E0E6] bg-white p-4 sm:p-5 transition-colors hover:border-[#2B102D] hover:bg-[#F8FAFB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A67C2E] focus-visible:ring-offset-2">
                     <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-[#F5EFF5] text-[#2B102D]">
                       <Icon className="size-5" aria-hidden="true" />
                     </span>
@@ -79,7 +79,7 @@ export async function HomeExtraSections() {
                 </li>
               );
             })}
-            <li>
+            <li className="lg:col-span-2">
               <Link href="/guides" className="group flex h-full min-h-36 flex-col justify-between gap-3 rounded-lg border border-[#D8E0E6] bg-[#F8FAFB] p-4 sm:p-5 transition-colors hover:border-[#2B102D] hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A67C2E] focus-visible:ring-offset-2">
                 <span className="flex size-9 items-center justify-center rounded-md bg-[#E8F3ED] text-[#296A49]"><ArrowUpRight className="size-5" aria-hidden="true" /></span>
                 <span>

@@ -9,7 +9,7 @@ export const SITE = {
   companyName: 'HimLand Check',
   operatorName: 'Renjith Kumar',
   operatorAddress: 'Ghugghar, District Kangra, Himachal Pradesh 176061, India',
-  contactEmail: 'himlandcheck@gmail.com',
+  contactEmail: 'contact@himlandcheck.com',
   /** Set only after the linked publication is verified as an official HimLand Check channel. */
   bloggerUrl: '',
   /** Update when the shared legal policies (About, Disclaimer, Privacy) change. */

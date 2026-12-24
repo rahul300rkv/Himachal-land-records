@@ -144,7 +144,7 @@ export function MobileNav({ className }: { className?: string }) {
                             href={district.href}
                             aria-current={active ? 'page' : undefined}
                             className={cn(
-                              'group w-[ min(72vw, 15rem)] min-w-[min(72vw,15rem)] snap-start overflow-hidden rounded-xl border bg-card shadow-sm transition-colors hover:border-primary/40',
+                              'group w-[min(72vw,15rem)] min-w-[min(72vw,15rem)] snap-start overflow-hidden rounded-xl border bg-card shadow-sm transition-colors hover:border-primary/40',
                               active && 'border-primary ring-1 ring-primary/30',
                             )}
                           >

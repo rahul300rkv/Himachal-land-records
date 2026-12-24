@@ -1,5 +1,6 @@
 import { Link } from '@/i18n/navigation';
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { PlotMapLookup } from '@/components/map/PlotMapLookup';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
@@ -277,15 +278,17 @@ export default async function MapPage({ params }: Props) {
         <figcaption className="border-b px-5 py-4 sm:px-7">
           <h2 className="text-2xl">{t('sample.title')}</h2>
         </figcaption>
-        {/* Use the supplied image directly so its report is available at full resolution. */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="https://mp-sample-docs.s3.ap-south-1.amazonaws.com/hp/hp-bhunaksha-sample-document.jpg"
+        <Image
+          src="/images/bhunaksha-sample-diagram.jpg"
           alt={t('sample.mapAlt')}
-          loading="lazy"
-          decoding="async"
+          width={1200}
+          height={900}
+          sizes="(max-width: 768px) 100vw, 768px"
           className="mx-auto block h-auto w-full max-w-3xl"
         />
+        <figcaption className="border-t bg-muted/30 px-5 py-3 text-xs leading-relaxed text-muted-foreground sm:px-7">
+          {t('sample.caption')}
+        </figcaption>
       </figure>
       <p className="mt-5 rounded-xl border border-notice-border bg-notice px-4 py-3 text-sm text-notice-foreground">{t('notice')}</p>
       <RelatedTools current="map" />

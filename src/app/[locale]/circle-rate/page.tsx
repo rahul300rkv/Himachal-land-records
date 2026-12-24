@@ -1,4 +1,5 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import Image from 'next/image';
 import React from 'react';
 import { CircleRateLookup } from '@/components/tools/CircleRateLookup';
 import { Link } from '@/i18n/navigation';
@@ -74,12 +75,12 @@ export default async function CircleRatePage({ params }: Props) {
             <span className="text-xl font-serif font-semibold">{t('sample.title')}</span>
             <span className="text-sm leading-relaxed text-muted-foreground">{t('sample.caption')}</span>
           </figcaption>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="https://mp-sample-docs.s3.ap-south-1.amazonaws.com/hp/hp-circle-rate-sample-document.jpg"
+          <Image
+            src="/images/circle-rate-diagram.jpg"
             alt={t('sample.alt')}
-            loading="lazy"
-            decoding="async"
+            width={1200}
+            height={900}
+            sizes="(max-width: 1024px) 100vw, 520px"
             className="mx-auto block h-auto max-h-[31rem] w-full bg-background object-contain p-2 sm:p-3"
           />
         </figure>

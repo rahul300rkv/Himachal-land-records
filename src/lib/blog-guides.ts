@@ -360,7 +360,7 @@ export const BLOG_GUIDES: BlogGuide[] = [
   },
   {
     slug: 'tatima-plot-map-boundary-access-check',
-    image: '/images/himachal-concept-hero.webp',
+    image: '/images/tatima-boundary-guide.jpg',
     publishedAt: '2026-11-17T11:00:00+05:30',
     updatedAt: '2026-12-16T14:00:00+05:30',
     readTime: { en: '8 minute guide', hi: '8 मिनट की मार्गदर्शिका' },
@@ -384,7 +384,7 @@ export const BLOG_GUIDES: BlogGuide[] = [
   },
 {
           slug: 'himachal-land-mutation-intkal-guide',
-          image: '/images/himachal-concept-hero.webp',
+          image: '/images/mutation-intkal-guide.jpg',
           publishedAt: '2026-11-20T12:00:00+05:30',
           updatedAt: '2026-12-16T14:00:00+05:30',
           readTime: { en: '18 minute guide', hi: '18 मिनट की मार्गदर्शिका' },
@@ -633,7 +633,7 @@ export const BLOG_GUIDES: BlogGuide[] = [
   },
   {
     slug: 'land-demarcation-nishandehi-himachal-pradesh',
-    image: '/images/himachal-valley.jpg',
+    image: '/images/land-demarcation-guide.jpg',
     publishedAt: '2026-11-22T14:00:00+05:30',
     updatedAt: '2026-12-17T15:30:00+05:30',
     readTime: { en: '9 minute guide', hi: '9 मिनट की मार्गदर्शिका' },
@@ -885,7 +885,7 @@ export const BLOG_GUIDES: BlogGuide[] = [
   },
   {
     slug: 'stamp-duty-registration-charges-himachal-pradesh-2026',
-    image: '/images/seven-land-documents.webp',
+    image: '/images/stamp-duty-guide.jpg',
     publishedAt: '2026-11-22T16:00:00+05:30',
     updatedAt: '2026-12-16T14:00:00+05:30',
     readTime: { en: '10 minute guide', hi: '10 मिनट की मार्गदर्शिका' },

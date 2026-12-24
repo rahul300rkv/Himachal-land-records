@@ -42,7 +42,7 @@ export default async function CheckPage({ params }: Props) {
   ];
 
   return (
-    <main id="top" className="min-h-screen bg-[#F2F5F7] text-[#2B102D]">
+    <div id="top" className="min-h-screen bg-[#F2F5F7] text-[#2B102D]">
       <section className="mx-auto max-w-6xl px-4 pb-7 pt-6 sm:px-6 lg:px-8">
         <Breadcrumbs current="nakal" />
         <JsonLd data={faqStructuredData} />
@@ -142,6 +142,6 @@ export default async function CheckPage({ params }: Props) {
       <section className="mx-auto max-w-6xl px-4 pb-12 sm:px-6 lg:px-8">
         <DisclaimerPanel />
       </section>
-    </main>
+    </div>
   );
 }

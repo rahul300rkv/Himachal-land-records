@@ -6,6 +6,7 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import type { Locale } from '@/i18n/routing';
 import { BLOG_GUIDES } from '@/lib/blog-guides';
 import { pageMetadata } from '@/lib/seo';
+import { SITE, formatEditorialDate } from '@/lib/site';
 import { absoluteUrl } from '@/lib/utils';
 
 const PUBLISHED_AT = '2026-11-15T09:00:00+05:30';
@@ -119,8 +120,8 @@ export default async function SevenDocumentsPage({ params }: Props) {
       dateModified: UPDATED_AT,
       inLanguage: language === 'hi' ? 'hi-IN' : 'en-IN',
       mainEntityOfPage: articleUrl,
-      author: { '@id': `${absoluteUrl('/')}#organization` },
-      editor: { '@type': 'Person', name: 'Renjith Kumar', url: absoluteUrl(`/${locale}/about`) },
+      author: { '@type': 'Person', name: SITE.operatorName, url: absoluteUrl(`/${locale}/about`) },
+      editor: { '@type': 'Person', name: SITE.operatorName, url: absoluteUrl(`/${locale}/about`) },
       publisher: { '@id': `${absoluteUrl('/')}#organization` },
       about: DOCUMENTS.map(({ key }) => t(`items.${key}.title`)),
     },
@@ -193,8 +194,10 @@ export default async function SevenDocumentsPage({ params }: Props) {
           </span>
         </p>
         <p className="mt-3 text-sm text-muted-foreground">
-          {labels.editoriallyMaintained}{' '}
-          <a href={`/${locale}/about`} className="font-semibold text-primary underline underline-offset-4">Renjith Kumar</a>
+          {language === 'hi' ? 'लेखन व संपादकीय समीक्षा:' : 'Written & reviewed by'}{' '}
+          <a href={`/${locale}/about`} className="font-semibold text-primary underline underline-offset-4">{SITE.operatorName}</a>
+          {' · '}
+          {language === 'hi' ? `संपादकीय समीक्षा तिथि: ${formatEditorialDate(locale)}` : `Editorial review: ${formatEditorialDate(locale)}`}
         </p>
         <p className="mt-6 max-w-3xl border-t border-border/70 pt-5 text-base leading-8 text-foreground/80 sm:text-lg">{t('intro')}</p>
       </header>

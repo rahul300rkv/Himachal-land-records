@@ -63,12 +63,6 @@ export default async function SolanDistrictPage({ params }: Props) {
     },
   };
 
-  const faqs = [
-    { q: t('Can I check Jamabandi online for every Solan village?', 'क्या सोलन के हर गाँव की जमाबंदी ऑनलाइन देख सकते हैं?'), a: t('Online access is not guaranteed for every village. Search the specific revenue village through HimLand Check first. If no record appears, check the official HimBhoomi portal or ask the local revenue office; availability can vary by village and settlement status.', 'हर गाँव के लिए ऑनलाइन उपलब्धता की गारंटी नहीं है। पहले HimLand Check पर संबंधित राजस्व गाँव खोजें। रिकॉर्ड न मिले तो सरकारी हिमभूमि पोर्टल या स्थानीय राजस्व कार्यालय से पुष्टि करें; उपलब्धता गाँव और सेटलमेंट स्थिति के अनुसार बदल सकती है।') },
-    { q: t('How do I choose the correct Solan tehsil and revenue village?', 'सोलन में सही तहसील और राजस्व गाँव कैसे चुनें?'), a: t('Use the tehsil and revenue-village name printed on the latest Jamabandi. Names such as Solan, Baddi, Nalagarh, Arki and Kasauli can help orient a search, but a town, industrial area, valley or tourist destination is not a substitute for the exact revenue-village entry.', 'नवीनतम जमाबंदी पर दी गई तहसील और राजस्व गाँव का नाम चुनें। सोलन, बद्दी, नालागढ़, अर्की और कसौली जैसे नाम खोज को दिशा दे सकते हैं, लेकिन कोई कस्बा, औद्योगिक क्षेत्र, घाटी या पर्यटन स्थल सटीक राजस्व गाँव की प्रविष्टि का विकल्प नहीं है।') },
-    { q: t('Why is my Solan village or Khasra missing from BhuNaksha?', 'मेरा सोलन गाँव या खसरा भू-नक्शा में क्यों नहीं दिख रहा है?'), a: t('First try the HimLand Check BhuNaksha map: select Solan, the tehsil and revenue village, then search the Khasra number on your Jamabandi. If it is unavailable, confirm the village spelling and revenue unit, then check the official HimBhoomi map-status dashboard or local revenue office.', 'पहले HimLand Check भू-नक्शा खोलें: सोलन, तहसील और राजस्व गाँव चुनें, फिर जमाबंदी में दिया खसरा नंबर खोजें। उपलब्ध न हो तो गाँव की वर्तनी और राजस्व इकाई जाँचें, फिर सरकारी हिमभूमि मैप-स्टेटस डैशबोर्ड या स्थानीय राजस्व कार्यालय से पुष्टि करें।') },
-    { q: t('Why do Solan village totals differ across official sources?', 'आधिकारिक स्रोतों में सोलन के गाँवों की संख्या अलग क्यों है?'), a: t('The dashboard snapshot lists 14 map-status units. The district administration separately lists 7 tehsils and 7 sub-tehsils. These counts describe different reporting structures and should not be added together or treated as a one-to-one match.', 'डैशबोर्ड स्नैपशॉट में 14 मैप-स्टेटस इकाइयाँ दर्ज हैं। जिला प्रशासन अलग से 7 तहसील और 7 उप-तहसील सूचीबद्ध करता है। ये संख्याएँ अलग रिपोर्टिंग संरचनाएँ बताती हैं; इन्हें जोड़ना या एक-दूसरे के बराबर मानना सही नहीं है।') },
-  ];
 
   return (
     <article className="solan-district-page">
@@ -136,35 +130,9 @@ export default async function SolanDistrictPage({ params }: Props) {
           <p className="mt-4 text-sm text-muted-foreground"><a href={MAP_STATUS_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary underline underline-offset-4">{t('View the village-level status on HimBhoomi', 'हिमभूमि पर गाँव-स्तरीय स्थिति देखें')}</a></p>
         </section>
 
-        <section className="mt-8" aria-labelledby="solan-quick-tasks">
-          <div className="mb-4">
-            <p className="text-sm font-semibold uppercase tracking-[.14em] text-primary">{t('Solan land-record tools', 'सोलन भूमि रिकॉर्ड टूल')}</p>
-            <h2 id="solan-quick-tasks" className="mt-2 text-2xl font-semibold sm:text-3xl">{t('What do you need to find?', 'आप क्या खोजना चाहते हैं?')}</h2>
-            <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">{t('Start with the task you need. The sections below explain the district-specific steps and limitations.', 'अपनी ज़रूरत के अनुसार शुरुआत करें। नीचे दिए गए अनुभाग जिले से जुड़े चरण और सीमाएँ समझाते हैं।')}</p>
-          </div>
-          <div className="grid gap-3 md:grid-cols-3">
-            <Link href="/search?districtCode=Solan" className="group rounded-2xl border border-[#174f43]/20 bg-[#f5f8f5] p-5 transition hover:-translate-y-0.5 hover:shadow-md">
-              <span className="flex size-10 items-center justify-center rounded-xl bg-[#d2e6dc] text-[#174f43]"><FileSearch className="size-5" /></span>
-              <h3 className="mt-3 font-semibold text-[#183b32]">{t('Find Jamabandi / Nakal', 'जमाबंदी / नकल खोजें')}</h3>
-              <p className="mt-1 text-sm leading-relaxed text-[#53675f]">{t('Choose the revenue village and look up available Jamabandi records.', 'राजस्व गाँव चुनें और उपलब्ध जमाबंदी रिकॉर्ड खोजें।')}</p>
-              <span className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-[#174f43]">{t('Search records', 'रिकॉर्ड खोजें')} <ArrowRight className="size-4 transition group-hover:translate-x-1" /></span>
-            </Link>
-            <Link href="/map?district=Solan" className="group rounded-2xl border border-[#263e60]/20 bg-[#f5f7fa] p-5 transition hover:-translate-y-0.5 hover:shadow-md">
-              <span className="flex size-10 items-center justify-center rounded-xl bg-[#d5e1f0] text-[#263e60]"><MapPinned className="size-5" /></span>
-              <h3 className="mt-3 font-semibold text-[#1e3553]">{t('Locate a Khasra on BhuNaksha', 'भू-नक्शा पर खसरा देखें')}</h3>
-              <p className="mt-1 text-sm leading-relaxed text-[#40536b]">{t('Open the map, select the revenue village and inspect available parcel boundaries.', 'नक्शा खोलें, राजस्व गाँव चुनें और उपलब्ध भूखंड सीमाएँ देखें।')}</p>
-              <span className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-[#263e60]">{t('Open Solan map', 'सोलन नक्शा खोलें')} <ArrowRight className="size-4 transition group-hover:translate-x-1" /></span>
-            </Link>
-            <Link href="/circle-rate" className="group rounded-2xl border border-[#65415f]/20 bg-[#faf7fa] p-5 transition hover:-translate-y-0.5 hover:shadow-md">
-              <span className="flex size-10 items-center justify-center rounded-xl bg-[#e5d6e3] text-[#65415f]"><Building2 className="size-5" /></span>
-              <h3 className="mt-3 font-semibold text-[#4e344b]">{t('Check land circle rates', 'भूमि सर्किल रेट देखें')}</h3>
-              <p className="mt-1 text-sm leading-relaxed text-[#685968]">{t('Find the applicable location and land-category rate, then verify the current schedule.', 'लागू स्थान और भूमि श्रेणी की दर खोजें, फिर वर्तमान सरकारी सूची से पुष्टि करें।')}</p>
-              <span className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-[#65415f]">{t('Check rates', 'दरें देखें')} <ArrowRight className="size-4 transition group-hover:translate-x-1" /></span>
-            </Link>
-          </div>
-        </section>
+        
 
-        <section className="mt-12 grid gap-5 lg:grid-cols-[1.1fr_.9fr]" aria-labelledby="solan-administration">
+        <section className="mt-10" aria-labelledby="solan-administration">
           <div className="relative overflow-hidden rounded-2xl border border-[#263e60]/20 bg-white shadow-[0_14px_36px_rgba(25,48,77,.10)]">
             <div className="relative overflow-hidden bg-[#eaf0f8] px-5 py-5 text-[#1e3553] sm:px-7 sm:py-6">
               <div className="absolute -right-8 -top-12 size-40 rounded-full border-[22px] border-white/10" />
@@ -205,104 +173,18 @@ export default async function SolanDistrictPage({ params }: Props) {
               </div>
             </div>
           </div>
-          <div className="relative overflow-hidden rounded-2xl border border-[#174f43]/20 bg-white shadow-[0_14px_36px_rgba(20,63,53,.12)]">
-            <div className="relative overflow-hidden bg-[#e8f2ed] px-5 py-5 text-[#174f43] sm:px-7 sm:py-6">
-              <div className="absolute -right-8 -top-12 size-40 rounded-full border-[22px] border-white/10" />
-              <div className="relative flex items-center gap-3">
-                <span className="flex size-11 items-center justify-center rounded-xl bg-[#d2e6dc]"><FileSearch className="size-6" /></span>
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-[.16em] text-[#376b5b]">{t('Start here · Solan', 'यहाँ से शुरू करें · सोलन')}</p>
-                  <h2 id="solan-jamabandi-guide" className="mt-1 text-2xl font-semibold">{t('How to check Solan Jamabandi Nakal and Shajra Nasb online', 'सोलन जमाबंदी नकल और शजरा-नस्ब ऑनलाइन कैसे देखें')}</h2>
-                </div>
-              </div>
-              <p className="relative mt-3 max-w-xl text-sm leading-relaxed text-[#405f54]">{t('Use HimLand Check to reach the village-level record search, then complete the official record lookup.', 'गाँव-स्तरीय रिकॉर्ड खोज तक पहुँचने के लिए HimLand Check का उपयोग करें, फिर सरकारी रिकॉर्ड खोज पूरी करें।')}</p>
-            </div>
-            <div className="p-5 sm:p-7">
-              <ol className="grid gap-3 sm:grid-cols-3">
-                <li className="rounded-xl border border-[#dce8e2] bg-[#f5f8f5] p-4">
-                  <span className="flex size-8 items-center justify-center rounded-full bg-[#174f43] text-sm font-bold text-white">1</span>
-                  <h3 className="mt-3 font-semibold text-[#183b32]">{t('Choose location', 'स्थान चुनें')}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-[#53675f]">{t('Select Solan, the recorded tehsil and your revenue village.', 'सोलन, दर्ज तहसील और अपना राजस्व गाँव चुनें।')}</p>
-                </li>
-                <li className="rounded-xl border border-[#dce8e2] bg-[#f5f8f5] p-4">
-                  <span className="flex size-8 items-center justify-center rounded-full bg-[#174f43] text-sm font-bold text-white">2</span>
-                  <h3 className="mt-3 font-semibold text-[#183b32]">{t('Select the record', 'रिकॉर्ड चुनें')}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-[#53675f]">{t('Choose an available Jamabandi year and use Khewat, Khatauni or Khasra details when asked.', 'उपलब्ध जमाबंदी वर्ष चुनें और पूछे जाने पर खेवट, खतौनी या खसरा विवरण दें।')}</p>
-                </li>
-                <li className="rounded-xl border border-[#dce8e2] bg-[#f5f8f5] p-4">
-                  <span className="flex size-8 items-center justify-center rounded-full bg-[#174f43] text-sm font-bold text-white">3</span>
-                  <h3 className="mt-3 font-semibold text-[#183b32]">{t('Open the Nakal', 'नकल खोलें')}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-[#53675f]">{t('Complete the official CAPTCHA. The record is fetched from the government system.', 'सरकारी CAPTCHA पूरा करें। रिकॉर्ड सरकारी सिस्टम से प्राप्त होता है।')}</p>
-                </li>
-              </ol>
-              <div className="mt-5 flex flex-col gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950 sm:flex-row sm:items-center sm:justify-between">
-                <p className="leading-relaxed">{t('Village/year availability varies. HimLand Check does not issue certified copies.', 'गाँव और वर्ष के अनुसार उपलब्धता बदलती है। HimLand Check प्रमाणित प्रतियाँ जारी नहीं करता।')}</p>
-                <a href={JAMABANDI_URL} target="_blank" rel="noopener noreferrer" className="shrink-0 font-semibold underline underline-offset-4">{t('Official portal', 'सरकारी पोर्टल')} ↗</a>
-              </div>
-              <div className="mt-5 flex flex-wrap gap-3">
-                <Link href="/search?districtCode=Solan" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#174f43] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#103d33]">{t('Search Solan Jamabandi', 'सोलन जमाबंदी खोजें')} <ArrowRight className="size-4" /></Link>
-                <Link href="/check" className="inline-flex min-h-12 items-center justify-center rounded-xl border border-[#cbd8d1] bg-white px-4 py-3 text-sm font-semibold text-[#174f43]">{t('Check a downloaded Nakal', 'डाउनलोड की गई नकल जाँचें')}</Link>
-              </div>
-            </div>
-          </div>
-        </section>
+                  </section>
 
-        <section className="mt-12" aria-labelledby="solan-circle-rates">
-          <div className="relative overflow-hidden rounded-2xl border border-[#65415f]/20 bg-white shadow-[0_14px_36px_rgba(67,42,65,.10)]">
-            <div className="relative overflow-hidden bg-[#f2eaf1] px-5 py-5 text-[#50334b] sm:px-7 sm:py-6">
-              <div className="absolute -right-8 -top-12 size-40 rounded-full border-[22px] border-white/10" />
-              <div className="relative flex items-center gap-3">
-                <span className="flex size-11 items-center justify-center rounded-xl bg-[#e5d6e3]"><Building2 className="size-6" /></span>
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-[.16em] text-[#76546f]">{t('Before registration · Solan', 'पंजीकरण से पहले · सोलन')}</p>
-                  <h2 id="solan-circle-rates" className="mt-1 text-2xl font-semibold">{t('Solan land circle rates', 'सोलन भूमि सर्किल रेट')}</h2>
-                </div>
-              </div>
-              <p className="relative mt-3 max-w-2xl text-sm leading-relaxed text-[#685568]">{t('There is no single rate for the whole district. Start with the location and registration details for the land.', 'पूरे जिले के लिए एक ही दर नहीं है। जमीन के स्थान और पंजीकरण विवरण से शुरुआत करें।')}</p>
-            </div>
-            <div className="p-5 sm:p-7">
-              <ol className="grid gap-3 sm:grid-cols-3">
-                <li className="rounded-xl border border-[#e8dfe7] bg-[#faf7fa] p-4">
-                  <span className="flex size-8 items-center justify-center rounded-full bg-[#65415f] text-sm font-bold text-white">1</span>
-                  <h3 className="mt-3 font-semibold text-[#4e344b]">{t('Select location', 'स्थान चुनें')}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-[#685968]">{t('Choose Solan and the relevant registration office or area.', 'सोलन और संबंधित पंजीकरण कार्यालय या क्षेत्र चुनें।')}</p>
-                </li>
-                <li className="rounded-xl border border-[#e8dfe7] bg-[#faf7fa] p-4">
-                  <span className="flex size-8 items-center justify-center rounded-full bg-[#65415f] text-sm font-bold text-white">2</span>
-                  <h3 className="mt-3 font-semibold text-[#4e344b]">{t('Match land category', 'भूमि श्रेणी मिलाएँ')}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-[#685968]">{t('Check the applicable location and land-use/category entry; rates can differ within a tehsil.', 'लागू स्थान और भूमि उपयोग/श्रेणी की प्रविष्टि देखें; एक तहसील में भी दरें अलग हो सकती हैं।')}</p>
-                </li>
-                <li className="rounded-xl border border-[#e8dfe7] bg-[#faf7fa] p-4">
-                  <span className="flex size-8 items-center justify-center rounded-full bg-[#65415f] text-sm font-bold text-white">3</span>
-                  <h3 className="mt-3 font-semibold text-[#4e344b]">{t('Verify effective date', 'प्रभावी तारीख जाँचें')}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-[#685968]">{t('Confirm the schedule year and effective date before using a rate for a transaction.', 'लेन-देन में दर उपयोग करने से पहले सूची का वर्ष और प्रभावी तारीख जाँचें।')}</p>
-                </li>
-              </ol>
-              <div className="mt-5 flex flex-col gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950 sm:flex-row sm:items-center sm:justify-between">
-                <p className="leading-relaxed">{t('Use the official schedule as the final reference. Do not apply a rate from another tehsil or category.', 'अंतिम पुष्टि के लिए सरकारी दर-सूची देखें। दूसरी तहसील या श्रेणी की दर लागू न करें।')}</p>
-                <a href={MEGH_URL} target="_blank" rel="noopener noreferrer" className="shrink-0 font-semibold underline underline-offset-4">{t('Official MEGH / NGDRS', 'सरकारी MEGH / NGDRS')} ↗</a>
-              </div>
-              <div className="mt-5 flex flex-wrap gap-3">
-                <Link href="/circle-rate" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#65415f] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#50334b]">{t('Check circle rates with HimLand Check', 'HimLand Check से सर्किल रेट देखें')} <ArrowRight className="size-4" /></Link>
-                <a href={MEGH_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center rounded-xl border border-[#decfdd] bg-white px-4 py-3 text-sm font-semibold text-[#65415f]">{t('Open government schedule', 'सरकारी दर-सूची खोलें')}</a>
-              </div>
-            </div>
-          </div>
-        </section>
+        <div className="mt-8 flex flex-wrap items-center gap-3 rounded-2xl border border-border/80 bg-muted/35 p-4 text-sm sm:p-5">
+          <Link href="/search?districtCode=Solan" className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-[#174f43] px-4 py-2 font-semibold text-white hover:bg-[#103d33]">{t('Search Solan Jamabandi', 'सोलन जमाबंदी खोजें')}</Link>
+          <Link href="/circle-rate" className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-[#65415f]/30 bg-white px-4 py-2 font-semibold text-[#50334b] hover:bg-[#faf7fa]">{t('Circle-rate lookup', 'सर्किल रेट देखें')}</Link>
+          <Link href="/blog/ehimbhoomi-himachal-land-records-guide" className="inline-flex min-h-10 items-center gap-1.5 font-semibold text-primary underline underline-offset-4">{t('Step-by-step Jamabandi guide', 'जमाबंदी गाइड पढ़ें')}</Link>
+          <Link href="/check" className="inline-flex min-h-10 items-center gap-1.5 font-semibold text-primary underline underline-offset-4">{t('Check a Nakal PDF', 'नकल PDF जाँचें')}</Link>
+        </div>
 
         <section className="mt-12" aria-labelledby="solan-revenue-context"><h2 id="solan-revenue-context" className="text-2xl font-semibold sm:text-3xl">{t('Solan: why the revenue location matters','सोलन: राजस्व स्थान की सही पहचान क्यों ज़रूरी है')}</h2><p className="mt-3 text-sm leading-relaxed text-muted-foreground">{t('Solan includes the Doon Valley in Nalagarh tehsil, Saproon Valley in Solan tehsil and Kunihar Valley in Arki tehsil. Baddi’s industrial belt, Solan town, Kasauli, Chail and Parwanoo are familiar location names, but they do not replace the exact revenue village and tehsil on a Jamabandi. Catchments drain towards the Satluj, Yamuna and Ghaggar systems. Match the recorded revenue village before searching or comparing land records.','सोलन में नालागढ़ तहसील की दून घाटी, सोलन तहसील की सपरून घाटी और अर्की तहसील की कुनिहार घाटी शामिल हैं। बद्दी का औद्योगिक क्षेत्र, सोलन नगर, कसौली, चायल और परवाणू परिचित स्थान नाम हैं, लेकिन ये जमाबंदी में दर्ज राजस्व गाँव और तहसील का विकल्प नहीं हैं। जिले का जल-निकास सतलुज, यमुना और घग्गर प्रणालियों की ओर है। भूमि रिकॉर्ड खोजने या तुलना करने से पहले दर्ज राजस्व गाँव मिलाएँ।')}</p><div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-relaxed text-amber-950">{t('Village-count note: the HimBhoomi dashboard snapshot reports 2,623 villages. The district administration revenue-village directory reports 2,614, while the 2011 Census District Census Handbook records 2,544 villages (2,383 inhabited and 161 uninhabited). These are different datasets with different reporting bases; the chart above uses only the HimBhoomi snapshot denominator.','गाँवों की संख्या पर ध्यान दें: हिमभूमि डैशबोर्ड स्नैपशॉट में 2,623 गाँव दर्ज हैं। जिला प्रशासन की राजस्व गाँव निर्देशिका में 2,614, जबकि 2011 की जनगणना जिला पुस्तिका में 2,544 गाँव (2,383 आबाद और 161 अनाबाद) दर्ज हैं। ये अलग डेटा सेट और रिपोर्टिंग आधार हैं; ऊपर का चार्ट केवल हिमभूमि स्नैपशॉट के कुल पर आधारित है।')}</div></section>
 
-        <section className="mt-12" aria-labelledby="solan-faq">
-          <h2 id="solan-faq" className="text-2xl font-semibold sm:text-3xl">{t('Frequently asked questions', 'अक्सर पूछे जाने वाले सवाल')}</h2>
-          <div className="mt-5 divide-y rounded-2xl border bg-card px-5">
-            {faqs.map(({ q, a }) => (
-              <details key={q} className="py-4">
-                <summary className="cursor-pointer font-semibold">{q}</summary>
-                <p className="mt-2 max-w-4xl text-sm leading-relaxed text-muted-foreground">{a}</p>
-              </details>
-            ))}
-          </div>
-        </section>
+        
 
         <DistrictInterlinks current="solan" locale={locale} />
 

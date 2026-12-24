@@ -7,7 +7,13 @@ import { pageMetadata } from '@/lib/seo';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { setRequestLocale } from 'next-intl/server';
 import { routing, type Locale } from '@/i18n/routing';
+import { absoluteUrl } from '@/lib/utils';
 import { ArrowRight, BookOpen, CheckCircle2, FileSearch, FileText, Gavel, Landmark, ShieldCheck, ScanText, ChevronDown, Search as SearchIcon } from 'lucide-react';
+
+const NOINDEX_DOORWAY_SLUGS = new Set([
+  'himachal-bhunaksha-khasra-map',
+  'documents-before-buying-land-himachal',
+]);
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -19,7 +25,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
   const page = getLocalizedLandingPage(slug, locale);
   if (!page) return {};
-  return pageMetadata({ locale, path: `/land-records/${slug}`, title: page.title, description: page.description });
+  const meta = pageMetadata({ locale, path: `/land-records/${slug}`, title: page.title, description: page.description });
+  if (NOINDEX_DOORWAY_SLUGS.has(slug)) {
+    return { ...meta, robots: { index: false, follow: true } };
+  }
+  return meta;
 }
 
 export default async function BottomFunnelPage({ params }: Props) {
@@ -161,7 +171,7 @@ export default async function BottomFunnelPage({ params }: Props) {
       inLanguage: locale,
       author: { '@type': 'Organization', name: 'HimLand Check editorial team' },
       publisher: { '@type': 'Organization', name: 'HimLand Check' },
-      mainEntityOfPage: `https://himachal-land-records.vercel.app/${locale}/land-records/${slug}`
+      mainEntityOfPage: absoluteUrl(`/${locale}/land-records/${slug}`)
     };
     const faqSchema = {
       '@context': 'https://schema.org',

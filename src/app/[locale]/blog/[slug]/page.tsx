@@ -10,6 +10,7 @@ import { GuideReadingTools } from '@/components/blog/GuideReadingTools';
 import type { Locale } from '@/i18n/routing';
 import { BLOG_GUIDES, getBlogGuide, type BlogGuide } from '@/lib/blog-guides';
 import { pageMetadata } from '@/lib/seo';
+import { SITE, formatEditorialDate } from '@/lib/site';
 import { absoluteUrl } from '@/lib/utils';
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
@@ -374,8 +375,8 @@ export default async function GuidePage({ params }: Props) {
       dateModified: modifiedAt,
       inLanguage: language === 'hi' ? 'hi-IN' : 'en-IN',
       mainEntityOfPage: articleUrl,
-      author: { '@id': `${absoluteUrl('/')}#organization` },
-      editor: { '@type': 'Person', name: 'Renjith Kumar', url: absoluteUrl(`/${locale}/about`) },
+      author: { '@type': 'Person', name: SITE.operatorName, url: absoluteUrl(`/${locale}/about`) },
+      editor: { '@type': 'Person', name: SITE.operatorName, url: absoluteUrl(`/${locale}/about`) },
       publisher: { '@id': `${absoluteUrl('/')}#organization` },
     },
   ];
@@ -434,8 +435,10 @@ export default async function GuidePage({ params }: Props) {
         </p>
 
         <p className="mt-3 text-sm text-muted-foreground">
-          {language === 'hi' ? 'संपादकीय रूप से देखरेख' : 'Editorially maintained by'}{' '}
-          <a href={`/${locale}/about`} className="font-semibold text-primary underline underline-offset-4">Renjith Kumar</a>
+          {language === 'hi' ? 'लेखन व संपादकीय समीक्षा:' : 'Written & reviewed by'}{' '}
+          <a href={`/${locale}/about`} className="font-semibold text-primary underline underline-offset-4">{SITE.operatorName}</a>
+          {' · '}
+          {language === 'hi' ? `संपादकीय समीक्षा तिथि: ${formatEditorialDate(locale)}` : `Editorial review: ${formatEditorialDate(locale)}`}
         </p>
         <section id="quick-answer" className="mt-6 rounded-2xl border border-leaf/30 bg-accent/45 p-5 shadow-sm sm:p-6" aria-label={labels.quickAnswer}>
           <h2 className="flex items-center gap-2 text-base font-semibold text-foreground"><span aria-hidden="true" className="size-2 rounded-full bg-leaf" />{labels.quickAnswer}</h2>

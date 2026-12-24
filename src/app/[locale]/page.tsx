@@ -24,7 +24,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   setRequestLocale(locale as Locale);
 
   return (
-    <main className="home-landing-page">
+    <div className="home-landing-page">
       <Hero />
       <Features />
       <DueDiligence />
@@ -114,6 +114,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       </section>
       <DisclaimerSection />
       <CTA />
-    </main>
+    </div>
   );
 }
