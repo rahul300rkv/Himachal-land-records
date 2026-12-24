@@ -433,8 +433,8 @@ export const BLOG_GUIDES: BlogGuide[] = [
     slug: 'land-registry-vs-mutation-himachal-pradesh',
     image: '/images/blog-land-research.webp',
     publishedAt: '2026-11-22T12:00:00+05:30',
-    updatedAt: '2026-12-16T14:00:00+05:30',
-    readTime: { en: '5 minute guide', hi: '5 मिनट की मार्गदर्शिका' },
+    updatedAt: '2026-12-23T12:00:00+05:30',
+    readTime: { en: '7 minute guide', hi: '7 मिनट की मार्गदर्शिका' },
     title: {
       en: 'Land Registry vs Mutation in Himachal Pradesh: Complete Guide for Property Buyers',
       hi: 'हिमाचल प्रदेश में भूमि रजिस्ट्री बनाम इंतकाल: संपत्ति खरीदारों के लिए संपूर्ण मार्गदर्शिका',
@@ -557,6 +557,44 @@ export const BLOG_GUIDES: BlogGuide[] = [
         link: {
           href: '/en/blog/section-118-permission-himachal-land-buyers',
           label: { en: 'Read the Section 118 guide', hi: 'धारा 118 मार्गदर्शिका पढ़ें' },
+        },
+      },
+      {
+        title: { en: 'Simultaneous mutation at registration vs. separate filing', hi: 'पंजीकरण के समय संयुक्त इंतकाल बनाम अलग आवेदन' },
+        body: {
+          en: 'Many buyers assume the Sub-Registrar automatically finishes the Jamabandi update on the day the deed is signed. Under the H.P. Land Records Manual, simultaneous mutation entry at registration is optional when parties choose that route. If it is not entered or completed at registration, the buyer must follow up through the revenue office so the mutation is entered, verified, noticed where required, and attested by the competent officer. Always ask at the time of registration whether a mutation reference has been generated, and record the acknowledgement number and date for later follow-up.',
+          hi: 'कई खरीदार मान लेते हैं कि रजिस्ट्री वाले दिन ही उप-पंजीयक जमाबंदी अपने-आप अद्यतन कर देता है। हि.प्र. भूमि अभिलेख मैनुअल के अनुसार पंजीकरण के समय संयुक्त इंतकाल प्रविष्टि पक्षकारों की इच्छा पर वैकल्पिक है। यदि पंजीकरण के समय यह प्रविष्टि नहीं होती या पूरी नहीं होती, तो खरीदार को राजस्व कार्यालय से फॉलो-अप कर इंतकाल दर्ज, सत्यापित और सक्षम अधिकारी द्वारा प्रमाणित कराना चाहिए। पंजीकरण के समय ही पूछें कि क्या कोई इंतकाल संदर्भ संख्या बनी है और रसीद संख्या व तिथि सुरक्षित रखें।',
+        },
+        list: {
+          en: [
+            'Joint holdings and fractional shares: If a seller transfers only a share of a joint Khata/Khewat, both the deed and the mutation record the transferred fraction rather than magically creating an exclusive fenced plot. Verify whether formal partition has happened separately.',
+            'Comparing deed, mutation order and Jamabandi before resale or a bank loan: Lenders and subsequent buyers routinely check that the seller’s registered sale deed, the attested mutation order and the latest Jamabandi all match on name, share, area, land classification and Khasra identifiers.',
+            'Discrepancies to catch early: Watch for spelling differences in owner names, missing sub-division numbers (such as /1 or /2) on a Khasra, mismatched areas between the deed schedule and the Jamabandi header unit, or pending remarks mentioning an earlier mortgage or stay.',
+          ],
+          hi: [
+            'संयुक्त खाते और आंशिक हिस्से: यदि विक्रेता संयुक्त खाता/खेवट का केवल एक हिस्सा बेचता है, तो डीड और इंतकाल में वही अंश दर्ज होता है—इससे अलग सीमांकित भूखंड अपने-आप नहीं बनता। औपचारिक बँटवारे की पुष्टि अलग से करें।',
+            'दोबारा बिक्री या बैंक ऋण से पहले मिलान: बैंक और अगले खरीदार सामान्यतः जाँचते हैं कि पंजीकृत बिक्री विलेख, प्रमाणित इंतकाल आदेश और नवीनतम जमाबंदी तीनों में नाम, हिस्सा, क्षेत्रफल, भूमि किस्म और खसरा संख्या मेल खाते हों।',
+            'जल्दी पकड़ी जाने वाली विसंगतियाँ: मालिक के नाम की वर्तनी में अंतर, खसरा के उप-विभाजन (जैसे /1 या /2) का छूटना, डीड और जमाबंदी की इकाई के अनुसार क्षेत्रफल में फर्क, या कैफियत में दर्ज किसी पुराने बंधक/स्थगन आदेश पर तुरंत ध्यान दें।',
+          ],
+        },
+      },
+      {
+        title: { en: 'Three-document reconciliation checklist after registration', hi: 'रजिस्ट्री के बाद तीन दस्तावेज़ों की मिलान जाँच-सूची' },
+        body: {
+          en: 'Before treating a land purchase as administratively closed, place three documents side by side and verify each line item. Keep certified copies in a single folder along with payment receipts and your Tatima or map copy.',
+          hi: 'खरीद को प्रशासनिक रूप से पूरा मानने से पहले तीन दस्तावेज़ साथ रखकर प्रत्येक विवरण मिलाएँ। प्रमाणित प्रतियाँ, भुगतान रसीदें और ततीमा/नक्शा प्रति एक ही फ़ोल्डर में सुरक्षित रखें।',
+        },
+        list: {
+          en: [
+            'Registered sale deed: Confirm registration number, date, Sub-Registrar office, buyer/seller details, consideration, complete Khasra identifiers and area.',
+            'Mutation (Intkal) order: Confirm mutation number, attestation date, parties, nature of transfer and exact share or parcel transferred—plus confirm it is not merely marked pending or accepted on a dashboard.',
+            'Latest Jamabandi Nakal: Confirm the revenue village, Jamabandi year, buyer name, share denominator, Khata/Khatauni references, land classification and remarks column show no unexpected entries or unrecorded orders.',
+          ],
+          hi: [
+            'पंजीकृत बिक्री विलेख: पंजीकरण संख्या, तिथि, उप-पंजीयक कार्यालय, क्रेता/विक्रेता विवरण, प्रतिफल, पूर्ण खसरा संख्या और क्षेत्रफल मिलाएँ।',
+            'इंतकाल आदेश: इंतकाल संख्या, तसदीक तिथि, पक्षकार, हस्तांतरण का प्रकार और हस्तांतरित हिस्सा या भूखंड मिलाएँ—केवल डैशबोर्ड पर “लंबित” या “स्वीकृत” लेबल पर निर्भर न रहें।',
+            'नवीनतम जमाबंदी नकल: राजस्व गाँव, जमाबंदी वर्ष, खरीदार का नाम, कुल भाग/हिस्सा, खाता/खतौनी संदर्भ, भूमि किस्म और कैफियत कॉलम जाँचें कि कोई अप्रत्याशित प्रविष्टि या अदृश्य आदेश तो नहीं है।',
+          ],
         },
       },
       {
