@@ -1617,7 +1617,7 @@
         "title": "Cookies and similar technologies",
         "body": [
           "We use essential cookies and browser storage to keep you signed in, maintain security and remember your language choice. We also load Google Tag Manager to manage website tags. Depending on the tags enabled in its externally managed container, those tags may process technical or usage data and may use cookies or similar technologies. The active tag configuration can change independently of this application source; we will provide applicable information and consent choices where required.",
-          "The application source currently contains no Google AdSense ad tag. If advertising is enabled later, advertising technologies may also use cookies or similar identifiers. The advertising section below explains what Google and other vendors may process when ads are displayed."
+          "This site loads Google AdSense, which may use cookies or similar identifiers to serve, measure and personalize ads. The advertising section below explains what Google and its partners may process and how you can manage ad preferences."
         ]
       },
       "retention": {
@@ -1679,10 +1679,10 @@
       "advertising": {
         "title": "Advertising and third-party ad technologies",
         "body": [
-          "At the time of this update, Google AdSense ad code is not included in this application's source code. If we enable Google-served advertising, Google and its third-party partners may use cookies, web beacons, IP addresses or similar identifiers to serve, measure and personalize ads based on a user's visits to this site or other websites.",
+          "This site includes Google AdSense ad code to serve advertising. When ads are served, Google and its third-party partners may use cookies, web beacons, IP addresses or similar identifiers to serve, measure and personalize ads based on a user's visits to this site or other websites.",
           "Google's use of advertising cookies may allow Google and its partners to show ads based on previous visits. Users can manage personalized advertising through Google Ads Settings: https://adssettings.google.com/. Users may also find information about opting out of some third-party vendors' personalized advertising at https://www.aboutads.info/choices/.",
           "For information about how Google uses data on partner sites and apps, see: https://policies.google.com/technologies/partner-sites. If we enable other ad networks or vendors, we will identify them and provide links to their applicable privacy and opt-out information where available.",
-          "We will update this policy before enabling advertising and will use an appropriate consent-management solution where required by applicable law and Google policy. The availability and choices for personalized ads may vary by region, device and account settings."
+          "Where required by applicable law and Google policy, we will present an appropriate consent-management choice for advertising cookies. The availability and choices for personalized ads may vary by region, device and account settings."
         ]
       }
     }
