@@ -17,7 +17,7 @@ export default function robots(): MetadataRoute.Robots {
       // Keep the public answer-engine crawlers explicit while preserving the
       // same private-route protections as the default crawler group.
       {
-        userAgent: ['PerplexityBot', 'Perplexity-User', 'OAI-SearchBot', 'GPTBot', 'ChatGPT-User', 'ClaudeBot', 'Googlebot', 'Google-Extended', 'GoogleOther', 'Applebot-Extended', 'Amazonbot', 'FacebookBot', 'Bingbot'],
+        userAgent: ['PerplexityBot', 'Perplexity-User', 'OAI-SearchBot', 'GPTBot', 'ChatGPT-User', 'ClaudeBot', 'Googlebot', 'Mediapartners-Google', 'AdsBot-Google', 'Google-Extended', 'GoogleOther', 'Applebot-Extended', 'Amazonbot', 'FacebookBot', 'Bingbot'],
         allow: '/',
         disallow,
       },

@@ -4,8 +4,13 @@ import { absoluteUrl } from '@/lib/utils';
 import { BLOG_GUIDES } from '@/lib/blog-guides';
 import { LANDING_PAGES } from '@/lib/seo/landing-pages';
 
+const EXCLUDED_LANDING_SLUGS = new Set([
+  'himachal-bhunaksha-khasra-map',
+  'documents-before-buying-land-himachal',
+]);
+
 // Public, indexable pages. (Record pages hold personal data and are deliberately excluded;
-// add individual marketplace listings here once you want them indexed.)
+// thin overlapping landing pages stay accessible via links with noindex,follow.)
 const PATHS = [
   '',
   '/search',
@@ -32,7 +37,9 @@ const PATHS = [
   '/blog',
   '/blog/7-documents-before-buying-land',
   ...BLOG_GUIDES.map(({ slug }) => `/blog/${slug}`),
-  ...LANDING_PAGES.map(({ slug }) => `/land-records/${slug}`),
+  ...LANDING_PAGES
+    .filter(({ slug }) => !EXCLUDED_LANDING_SLUGS.has(slug))
+    .map(({ slug }) => `/land-records/${slug}`),
   '/about',
   '/contact',
   '/disclaimer',
@@ -52,8 +59,11 @@ function lastModified(path: string): Date | undefined {
 
 function priority(path: string) {
   if (path === '') return 1;
-  if (path === '/search' || path === '/blog' || path.startsWith('/land-records/')) return 0.8;
-  if (path.startsWith('/blog/')) return 0.75;
+  if (path === '/search' || path === '/blog' || path.startsWith('/land-records/')) return 0.85;
+  if (path.startsWith('/blog/')) return 0.8;
+  if (path === '/disclaimer' || path === '/privacy' || path === '/terms') return 0.3;
+  if (path === '/contact') return 0.5;
+  if (path.startsWith('/districts/')) return 0.65;
   return 0.7;
 }
 
@@ -65,7 +75,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         url: absoluteUrl(`/${locale}${path}`),
         ...(modified ? { lastModified: modified } : {}),
         changeFrequency:
-          path === '' || path === '/marketplace'
+          path === ''
             ? ('daily' as const)
             : path === '/blog'
               ? ('weekly' as const)
