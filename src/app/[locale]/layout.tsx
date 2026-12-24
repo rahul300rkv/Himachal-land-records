@@ -84,6 +84,8 @@ export const viewport: Viewport = {
   ],
 };
 
+const ADSENSE_CLIENT = process.env.NEXT_PUBLIC_ADSENSE_CLIENT?.trim() || 'ca-pub-3532554351654388';
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale: locale as Locale, namespace: 'Metadata' });
@@ -104,6 +106,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     formatDetection: { telephone: false },
     manifest: '/manifest.webmanifest',
     ...(googleVerification ? { verification: { google: googleVerification } } : {}),
+    other: { 'google-adsense-account': ADSENSE_CLIENT },
     openGraph: {
       type: 'website',
       siteName: t('siteName'),
@@ -166,6 +169,11 @@ export default async function LocaleLayout({ children, params }: Props) {
     >
       <head>
         <JsonLd data={structuredData} />
+        <script
+          async
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
+          crossOrigin="anonymous"
+        />
         <Script
           id="google-tag-manager"
           strategy="afterInteractive"
