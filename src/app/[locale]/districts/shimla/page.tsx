@@ -64,9 +64,30 @@ export default async function ShimlaDistrictPage({ params }: Props) {
   };
 
 
+  const faqs = [
+    {
+      q: t('How many Shimla villages are mapped on BhuNaksha HP Shimla?', 'भू-नक्शा HP शिमला पर कितने गाँव मैप किए गए हैं?'),
+      a: t('The dated HimBhoomi import lists 3,360 Shimla villages: 2,386 are georeferenced, 761 are digitised without georeferencing, and 213 are not digitised (3,147 digitised total). Map-status data groups these into 27 units.', 'दिनांकित हिमभूमि आयात में शिमला के 3,360 गाँव दर्ज हैं: 2,386 जियोरेफरेंस हैं, 761 बिना जियोरेफरेंस के डिजिटाइज़ हैं और 213 डिजिटाइज़ नहीं हैं (कुल 3,147)। मैप-स्टेटस डेटा इन्हें 27 इकाइयों में दर्शाता है।'),
+    },
+    {
+      q: t('What is the difference between Shimla Urban, Shimla Rural and upper-Shimla tehsils?', 'शिमला शहरी, शिमला ग्रामीण और ऊपरी शिमला की तहसीलों में क्या अंतर है?'),
+      a: t('Shimla spans 17 tehsils (including Shimla Urban, Shimla Rural, Theog, Rampur, Rohru, Chopal, Kotkhai, Jubbal, Kumarsain, Chirgaon and Dodra-Kawar) plus 10 sub-tehsils (such as Dhami, Kotgarh, Deha, Saraswati Nagar and Sarahan). Suburban plots outside municipal limits often fall in Shimla Rural rather than Urban.', 'शिमला में 17 तहसीलें (शिमला शहरी, ग्रामीण, ठियोग, रामपुर, रोहड़ू, चौपाल, कोटखाई, जुब्बल, कुमारसैन, चिड़गाँव, डोडरा-क्वार आदि) और 10 उप-तहसीलें (धामी, कोटगढ़, देहा, सरस्वती नगर, सराहन आदि) हैं। शहरी सीमा के बाहर के प्लॉट अक्सर शिमला ग्रामीण में दर्ज होते हैं।'),
+    },
+    {
+      q: t('How do I check Shimla Jamabandi and circle rates across Satluj and Pabbar basins?', 'सतलुज और पब्बर घाटियों में शिमला जमाबंदी व सर्किल रेट कैसे देखें?'),
+      a: t('Pick the exact revenue unit on the Shimla Jamabandi search, confirm whether the parcel belongs to the 2,386 georeferenced BhuNaksha HP Shimla villages, and look up the matching Sub-Registrar rate schedule for Theog, Rohru, Rampur or Shimla Urban.', 'शिमला जमाबंदी खोज में सटीक राजस्व इकाई चुनें, देखें कि भूखंड भू-नक्शा HP शिमला के 2,386 जियोरेफरेंस गाँवों में है या नहीं और ठियोग, रोहड़ू, रामपुर या शिमला शहरी उप-पंजीयक की सूची जाँचें।'),
+    },
+  ];
+
   return (
     <article className="shimla-district-page">
       <JsonLd data={structuredData} />
+      <JsonLd data={{
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        inLanguage: hi ? 'hi-IN' : 'en-IN',
+        mainEntity: faqs.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+      }} />
       <section className="relative isolate overflow-hidden border-b border-[#e7e1d5] bg-[#f4f1e9]">
         <div className="container max-w-7xl py-8 sm:py-12">
           <Breadcrumbs trail={breadcrumbTrail} className="mb-6" />
@@ -197,6 +218,19 @@ export default async function ShimlaDistrictPage({ params }: Props) {
         </section>
 
         
+
+
+        <section className="mt-12" aria-labelledby="shimla-faq">
+          <h2 id="shimla-faq" className="text-2xl font-semibold sm:text-3xl">{t('Frequently asked questions', 'अक्सर पूछे जाने वाले सवाल')}</h2>
+          <div className="mt-5 divide-y rounded-2xl border bg-card px-5">
+            {faqs.map(({ q, a }) => (
+              <details key={q} className="py-4">
+                <summary className="cursor-pointer font-semibold">{q}</summary>
+                <p className="mt-2 max-w-4xl text-sm leading-relaxed text-muted-foreground">{a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
 
         <DistrictInterlinks current="shimla" locale={locale} />
 

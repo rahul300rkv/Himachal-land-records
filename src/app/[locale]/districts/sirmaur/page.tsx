@@ -64,9 +64,30 @@ export default async function SirmaurDistrictPage({ params }: Props) {
   };
 
 
+  const faqs = [
+    {
+      q: t('Why are many Sirmaur villages missing from BhuNaksha HP Sirmaur?', 'भू-नक्शा HP सिरमौर पर कई गाँव क्यों नहीं दिखते?'),
+      a: t('Sirmaur has the largest unmapped gap in the dated HimBhoomi dashboard import: out of 1,348 villages, 388 are georeferenced, 13 are digitised only, and 947 are not yet digitised (401 digitised total across 14 map-status units). Missing parcels require a certified Musavi or Tatima from the Patwari or Tehsil.', 'हिमभूमि डैशबोर्ड के दिनांकित आयात में सिरमौर में सर्वाधिक गाँव अनमैप्ड हैं: 1,348 गाँवों में से 388 जियोरेफरेंस हैं, 13 केवल डिजिटाइज़ हैं और 947 अभी डिजिटाइज़ नहीं हैं (14 मैप-स्टेटस इकाइयों में कुल 401 डिजिटाइज़)। अनुपलब्ध नक्शे के लिए पटवारी या तहसील से मुसावी/ततीमा लें।'),
+    },
+    {
+      q: t('Which tehsils and sub-tehsils serve Trans-Giri and Kayarda Dun?', 'गिरिपार और क्यार्दा दून क्षेत्रों में कौन-सी तहसीलें आती हैं?'),
+      a: t('Sirmaur has 9 tehsils — Nahan, Paonta Sahib, Rajgarh, Shillai, Renuka at Sangrah, Pachhad, Dadahu, Nohra and Kamrau — and 5 sub-tehsils: Ronhat, Narag, Pajhota at Nohari, Haripurdhar and Majra. Confirm whether a valley settlement sits under Paonta Sahib or Majra before searching.', 'सिरमौर में 9 तहसीलें — नाहन, पांवटा साहिब, राजगढ़, शिलाई, रेणुका (संगड़ाह), पच्छाद, ददाहू, नौहरा और कमरऊ — तथा 5 उप-तहसीलें रोनहाट, नारग, पझौता (नोहरी), हरिपुरधार और माजरा हैं। खोज से पहले गाँव की सटीक इकाई जाँचें।'),
+    },
+    {
+      q: t('How should I verify Sirmaur Jamabandi and circle rates when maps are offline?', 'ऑनलाइन नक्शा उपलब्ध न होने पर सिरमौर जमाबंदी और सर्किल रेट कैसे सत्यापित करें?'),
+      a: t('When BhuNaksha HP Sirmaur does not show your village, rely on the Jamabandi Nakal, obtain a manual Tatima from the revenue office, and check the current Nahan, Paonta Sahib or Rajgarh Sub-Registrar schedule on NGDRS before signing an agreement.', 'जब भू-नक्शा HP सिरमौर पर गाँव उपलब्ध न हो, तो जमाबंदी नकल के साथ राजस्व कार्यालय से ततीमा लें और समझौते से पहले नाहन, पांवटा साहिब या राजगढ़ उप-पंजीयक की NGDRS दर-सूची जाँचें।'),
+    },
+  ];
+
   return (
     <article className="sirmaur-district-page">
       <JsonLd data={structuredData} />
+      <JsonLd data={{
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        inLanguage: hi ? 'hi-IN' : 'en-IN',
+        mainEntity: faqs.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+      }} />
       <section className="relative isolate overflow-hidden border-b border-[#e7e1d5] bg-[#f4f1e9]">
         <div className="container max-w-7xl py-8 sm:py-12">
           <Breadcrumbs trail={breadcrumbTrail} className="mb-6" />
@@ -197,6 +218,19 @@ export default async function SirmaurDistrictPage({ params }: Props) {
         </section>
 
         
+
+
+        <section className="mt-12" aria-labelledby="sirmaur-faq">
+          <h2 id="sirmaur-faq" className="text-2xl font-semibold sm:text-3xl">{t('Frequently asked questions', 'अक्सर पूछे जाने वाले सवाल')}</h2>
+          <div className="mt-5 divide-y rounded-2xl border bg-card px-5">
+            {faqs.map(({ q, a }) => (
+              <details key={q} className="py-4">
+                <summary className="cursor-pointer font-semibold">{q}</summary>
+                <p className="mt-2 max-w-4xl text-sm leading-relaxed text-muted-foreground">{a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
 
         <DistrictInterlinks current="sirmaur" locale={locale} />
 

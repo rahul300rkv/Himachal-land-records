@@ -64,9 +64,30 @@ export default async function SolanDistrictPage({ params }: Props) {
   };
 
 
+  const faqs = [
+    {
+      q: t('What is the BhuNaksha HP Solan digitisation status?', 'भू-नक्शा HP सोलन में डिजिटलीकरण की स्थिति क्या है?'),
+      a: t('In the HimBhoomi dashboard snapshot, 2,523 of 2,623 Solan villages are digitised: 2,251 are georeferenced, 272 are digitised without georeferencing, and 100 are not digitised across 14 map-status units.', 'हिमभूमि डैशबोर्ड स्नैपशॉट में सोलन के 2,623 गाँवों में से 2,523 डिजिटाइज़ हैं: 2,251 जियोरेफरेंस हैं, 272 बिना जियोरेफरेंस के डिजिटाइज़ हैं और 100 डिजिटाइज़ नहीं हैं (14 मैप-स्टेटस इकाइयाँ)।'),
+    },
+    {
+      q: t('How are Baddi, Nalagarh, Kasauli and Parwanoo split across Solan revenue units?', 'बद्दी, नालागढ़, कसौली और परवाणू किन राजस्व इकाइयों में बँटे हैं?'),
+      a: t('Solan comprises 7 tehsils (Arki, Kandaghat, Nalagarh, Solan, Baddi, Ramshahr and Kasauli) and 7 sub-tehsils (Darlaghat, Krishangarh, Kunihar, Mamlig, Panjehra, Parwanoo and Loharghat). Industrial plots near Baddi or Nalagarh may fall under Baddi, Nalagarh or Panjehra rather than Solan Sadar.', 'सोलन में 7 तहसीलें (अर्की, कंडाघाट, नालागढ़, सोलन, बद्दी, रामशहर, कसौली) और 7 उप-तहसीलें (दाड़लाघाट, कृष्णगढ़, कुनिहार, ममलीग, पंजहेड़ा, परवाणू, लोहारघाट) हैं। औद्योगिक प्लॉट बद्दी, नालागढ़ या पंजहेड़ा में दर्ज हो सकते हैं।'),
+    },
+    {
+      q: t('How do I pair Solan Jamabandi checks with circle rates and Section 118 rules?', 'सोलन जमाबंदी जाँच को सर्किल रेट और धारा 118 से कैसे जोड़ें?'),
+      a: t('Confirm the exact tehsil on your Solan Jamabandi, cross-check the plot on BhuNaksha HP Solan, pull the Sub-Registrar valuation list for Baddi, Kasauli, Kandaghat or Solan, and check land-classification/Section 118 rules separately for industrial or non-agriculturist purchases.', 'सोलन जमाबंदी में सटीक तहसील की पुष्टि करें, भू-नक्शा HP सोलन पर प्लॉट मिलाएँ, बद्दी, कसौली, कंडाघाट या सोलन उप-पंजीयक सूची देखें और गैर-कृषक/औद्योगिक खरीद के लिए धारा 118 के नियम अलग से जाँचें।'),
+    },
+  ];
+
   return (
     <article className="solan-district-page">
       <JsonLd data={structuredData} />
+      <JsonLd data={{
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        inLanguage: hi ? 'hi-IN' : 'en-IN',
+        mainEntity: faqs.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+      }} />
       <section className="relative isolate overflow-hidden border-b border-[#e7e1d5] bg-[#f4f1e9]">
         <div className="container max-w-7xl py-8 sm:py-12">
           <Breadcrumbs trail={breadcrumbTrail} className="mb-6" />
@@ -185,6 +206,19 @@ export default async function SolanDistrictPage({ params }: Props) {
         <section className="mt-12" aria-labelledby="solan-revenue-context"><h2 id="solan-revenue-context" className="text-2xl font-semibold sm:text-3xl">{t('Solan: why the revenue location matters','सोलन: राजस्व स्थान की सही पहचान क्यों ज़रूरी है')}</h2><p className="mt-3 text-sm leading-relaxed text-muted-foreground">{t('Solan includes the Doon Valley in Nalagarh tehsil, Saproon Valley in Solan tehsil and Kunihar Valley in Arki tehsil. Baddi’s industrial belt, Solan town, Kasauli, Chail and Parwanoo are familiar location names, but they do not replace the exact revenue village and tehsil on a Jamabandi. Catchments drain towards the Satluj, Yamuna and Ghaggar systems. Match the recorded revenue village before searching or comparing land records.','सोलन में नालागढ़ तहसील की दून घाटी, सोलन तहसील की सपरून घाटी और अर्की तहसील की कुनिहार घाटी शामिल हैं। बद्दी का औद्योगिक क्षेत्र, सोलन नगर, कसौली, चायल और परवाणू परिचित स्थान नाम हैं, लेकिन ये जमाबंदी में दर्ज राजस्व गाँव और तहसील का विकल्प नहीं हैं। जिले का जल-निकास सतलुज, यमुना और घग्गर प्रणालियों की ओर है। भूमि रिकॉर्ड खोजने या तुलना करने से पहले दर्ज राजस्व गाँव मिलाएँ।')}</p><div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-relaxed text-amber-950">{t('Village-count note: the HimBhoomi dashboard snapshot reports 2,623 villages. The district administration revenue-village directory reports 2,614, while the 2011 Census District Census Handbook records 2,544 villages (2,383 inhabited and 161 uninhabited). These are different datasets with different reporting bases; the chart above uses only the HimBhoomi snapshot denominator.','गाँवों की संख्या पर ध्यान दें: हिमभूमि डैशबोर्ड स्नैपशॉट में 2,623 गाँव दर्ज हैं। जिला प्रशासन की राजस्व गाँव निर्देशिका में 2,614, जबकि 2011 की जनगणना जिला पुस्तिका में 2,544 गाँव (2,383 आबाद और 161 अनाबाद) दर्ज हैं। ये अलग डेटा सेट और रिपोर्टिंग आधार हैं; ऊपर का चार्ट केवल हिमभूमि स्नैपशॉट के कुल पर आधारित है।')}</div></section>
 
         
+
+
+        <section className="mt-12" aria-labelledby="solan-faq">
+          <h2 id="solan-faq" className="text-2xl font-semibold sm:text-3xl">{t('Frequently asked questions', 'अक्सर पूछे जाने वाले सवाल')}</h2>
+          <div className="mt-5 divide-y rounded-2xl border bg-card px-5">
+            {faqs.map(({ q, a }) => (
+              <details key={q} className="py-4">
+                <summary className="cursor-pointer font-semibold">{q}</summary>
+                <p className="mt-2 max-w-4xl text-sm leading-relaxed text-muted-foreground">{a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
 
         <DistrictInterlinks current="solan" locale={locale} />
 

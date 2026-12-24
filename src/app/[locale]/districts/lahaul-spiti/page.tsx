@@ -64,9 +64,30 @@ export default async function LahaulSpitiDistrictPage({ params }: Props) {
   };
 
 
+  const faqs = [
+    {
+      q: t('How many villages are covered on BhuNaksha HP Lahaul & Spiti?', 'भू-नक्शा HP लाहौल एवं स्पीति पर कितने गाँव शामिल हैं?'),
+      a: t('The HimBhoomi dashboard snapshot records 522 villages in Lahaul & Spiti: 299 georeferenced (57.28%), 102 digitised without georeferencing, and 121 not digitised. District administration pages separately list 521 villages, so verify unmapped cold-desert plots locally.', 'हिमभूमि डैशबोर्ड स्नैपशॉट में लाहौल एवं स्पीति के 522 गाँव हैं: 299 जियोरेफरेंस (57.28%), 102 केवल डिजिटाइज़ और 121 डिजिटाइज़ नहीं हैं। जिला प्रशासन पृष्ठ 521 गाँव बताता है; न दिखने वाले भूखंडों की स्थानीय पुष्टि करें।'),
+    },
+    {
+      q: t('How do Lahaul, Udaipur, Spiti and Tabo differ in land records?', 'भूमि रिकॉर्ड में लाहौल, उदयपुर, स्पीति और ताबो कैसे अलग हैं?'),
+      a: t('The district has 3 subdivisions (Lahaul at Keylong, Spiti at Kaza, and Udaipur), 2 tehsils (Lahaul at Keylong and Spiti at Kaza) and 2 sub-tehsils (Tabo and Udaypur). Because the Chandra-Bhaga and Spiti valleys are administratively distinct, confirm the exact unit before searching.', 'जिले में 3 उपमंडल (केलांग, काज़ा, उदयपुर), 2 तहसीलें (लाहौल/केलांग और स्पीति/काज़ा) तथा 2 उप-तहसीलें (ताबो, उदयपुर) हैं। चंद्रा-भागा और स्पीति घाटियाँ अलग प्रशासनिक इकाइयों में आती हैं।'),
+    },
+    {
+      q: t('Can a village name alone locate a Lahaul & Spiti Jamabandi?', 'क्या केवल गाँव के नाम से लाहौल एवं स्पीति जमाबंदी मिल जाती है?'),
+      a: t('No — travel routes and valley labels frequently overlap. Pair your district selection with Keylong, Kaza, Tabo or Udaypur as recorded on the existing Jamabandi, then inspect available BhuNaksha HP Lahaul & Spiti parcels and current NGDRS registration rates.', 'नहीं — यात्रा मार्ग और घाटी के नाम अक्सर भ्रमित करते हैं। जमाबंदी में दर्ज केलांग, काज़ा, ताबो या उदयपुर इकाई के साथ खोजें और फिर उपलब्ध भू-नक्शा व NGDRS सर्किल रेट देखें।'),
+    },
+  ];
+
   return (
     <article className="lahaul-spiti-district-page">
       <JsonLd data={structuredData} />
+      <JsonLd data={{
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        inLanguage: hi ? 'hi-IN' : 'en-IN',
+        mainEntity: faqs.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+      }} />
       <section className="relative isolate overflow-hidden border-b border-[#e7e1d5] bg-[#f4f1e9]">
         <div className="container max-w-7xl py-8 sm:py-12">
           <Breadcrumbs trail={breadcrumbTrail} className="mb-6" />
@@ -196,6 +217,19 @@ export default async function LahaulSpitiDistrictPage({ params }: Props) {
         </section>
 
         
+
+
+        <section className="mt-12" aria-labelledby="lahaul-spiti-faq">
+          <h2 id="lahaul-spiti-faq" className="text-2xl font-semibold sm:text-3xl">{t('Frequently asked questions', 'अक्सर पूछे जाने वाले सवाल')}</h2>
+          <div className="mt-5 divide-y rounded-2xl border bg-card px-5">
+            {faqs.map(({ q, a }) => (
+              <details key={q} className="py-4">
+                <summary className="cursor-pointer font-semibold">{q}</summary>
+                <p className="mt-2 max-w-4xl text-sm leading-relaxed text-muted-foreground">{a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
 
         <DistrictInterlinks current="lahaul-spiti" locale={locale} />
 

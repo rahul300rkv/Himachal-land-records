@@ -64,9 +64,30 @@ export default async function UnaDistrictPage({ params }: Props) {
   };
 
 
+  const faqs = [
+    {
+      q: t('How complete is BhuNaksha HP Una in the latest snapshot?', 'नवीनतम स्नैपशॉट में भू-नक्शा HP ऊना कितना पूर्ण है?'),
+      a: t('The HimBhoomi dashboard import records 849 of 868 Una villages as digitised: 817 are georeferenced, 32 are digitised without georeferencing, and only 19 are not digitised across 12 map-status units.', 'हिमभूमि डैशबोर्ड आयात में ऊना के 868 गाँवों में से 849 डिजिटाइज़ दर्ज हैं: 817 जियोरेफरेंस हैं, 32 बिना जियोरेफरेंस के डिजिटाइज़ हैं और केवल 19 डिजिटाइज़ नहीं हैं (12 मैप-स्टेटस इकाइयाँ)।'),
+    },
+    {
+      q: t('Which 5 tehsils and 7 sub-tehsils manage Una Jamabandi records?', 'ऊना जमाबंदी रिकॉर्ड किन 5 तहसीलों और 7 उप-तहसीलों में आते हैं?'),
+      a: t('Una’s 5 tehsils (Statistical Year Book 2025–26) are Una, Amb, Bangana, Haroli and Ghanari, while its 7 sub-tehsils are Basdehra at Mehatpur, Ispur, Dulaher, Jhol, Bihru Kalan, Gagret at Kaloh and Bharwain. Check whether a Soan Valley village sits under Gagret, Amb or Haroli.', 'सांख्यिकी वर्ष-पुस्तिका 2025–26 के अनुसार ऊना की 5 तहसीलें ऊना, अंब, बंगाणा, हरोली और घनारी हैं तथा 7 उप-तहसीलें बसदेहड़ा (मैहतपुर), ईसपुर, दुलैहड़, झोल, बिहरु कलां, गगरेट (कलोह) और भरवाईं हैं।'),
+    },
+    {
+      q: t('How do I verify Una circle rates alongside a Jamabandi Nakal?', 'जमाबंदी नकल के साथ ऊना के सर्किल रेट कैसे सत्यापित करें?'),
+      a: t('Match the Hadbast and Khasra number from your Una Jamabandi on BhuNaksha HP Una, then open the matching Sub-Registrar circle-rate schedule for Una, Amb, Bangana or Haroli because plain/highway plots and foothill land carry different valuation tiers.', 'ऊना जमाबंदी से हदबस्त और खसरा नंबर भू-नक्शा HP ऊना पर मिलाएँ, फिर ऊना, अंब, बंगाणा या हरोली उप-पंजीयक की सर्किल रेट सूची देखें क्योंकि मैदानी/हाईवे और शिवालिक पहाड़ी ज़मीन की दरें अलग होती हैं।'),
+    },
+  ];
+
   return (
     <article className="una-district-page">
       <JsonLd data={structuredData} />
+      <JsonLd data={{
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        inLanguage: hi ? 'hi-IN' : 'en-IN',
+        mainEntity: faqs.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+      }} />
       <section className="relative isolate overflow-hidden border-b border-[#e7e1d5] bg-[#f4f1e9]">
         <div className="container max-w-7xl py-8 sm:py-12">
           <Breadcrumbs trail={breadcrumbTrail} className="mb-6" />
@@ -195,6 +216,19 @@ export default async function UnaDistrictPage({ params }: Props) {
         </section>
 
         
+
+
+        <section className="mt-12" aria-labelledby="una-faq">
+          <h2 id="una-faq" className="text-2xl font-semibold sm:text-3xl">{t('Frequently asked questions', 'अक्सर पूछे जाने वाले सवाल')}</h2>
+          <div className="mt-5 divide-y rounded-2xl border bg-card px-5">
+            {faqs.map(({ q, a }) => (
+              <details key={q} className="py-4">
+                <summary className="cursor-pointer font-semibold">{q}</summary>
+                <p className="mt-2 max-w-4xl text-sm leading-relaxed text-muted-foreground">{a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
 
         <DistrictInterlinks current="una" locale={locale} />
 

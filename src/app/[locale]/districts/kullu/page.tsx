@@ -64,9 +64,30 @@ export default async function KulluDistrictPage({ params }: Props) {
   };
 
 
+  const faqs = [
+    {
+      q: t('How accurate is BhuNaksha HP Kullu map coverage right now?', 'भू-नक्शा HP कुल्लू पर मैप कवरेज की स्थिति क्या है?'),
+      a: t('In the dated HimBhoomi dashboard import, 437 of 521 Kullu villages are digitised — 358 georeferenced, 79 digitised without georeferencing, and 84 not digitised. Note that the District at a Glance page shows a separate count of 172 villages under a different reporting context.', 'हिमभूमि डैशबोर्ड के दिनांकित आयात में कुल्लू के 521 गाँवों में से 437 डिजिटाइज़ हैं — 358 जियोरेफरेंस, 79 बिना जियोरेफरेंस के डिजिटाइज़ और 84 डिजिटाइज़ नहीं। जिले के सारांश पृष्ठ पर अलग संदर्भ में 172 गाँव दर्ज हैं।'),
+    },
+    {
+      q: t('Which tehsils cover Manali, Bhuntar, Parvati and Outer Seraj?', 'मनाली, भुंतर, पार्वती और आउटर सिराज किन तहसीलों में आते हैं?'),
+      a: t('Kullu has 7 tehsils (Kullu, Bhuntar, Banjar, Sainj, Anni, Nirmand and Manali) and 2 sub-tehsils (Jari and Nither). Parvati valley parcels often sit under Jari or Bhuntar rather than Kullu town, while Outer Seraj records fall under Anni or Nirmand.', 'कुल्लू में 7 तहसीलें (कुल्लू, भुंतर, बंजार, सैंज, आनी, निरमंड, मनाली) और 2 उप-तहसीलें (जरी, निथर) हैं। पार्वती घाटी के कई गाँव जरी या भुंतर में, जबकि आउटर सिराज के रिकॉर्ड आनी या निरमंड में आते हैं।'),
+    },
+    {
+      q: t('How should buyers check Kullu Jamabandi and circle rates for orchard or valley land?', 'बाग या घाटी की ज़मीन के लिए कुल्लू जमाबंदी और सर्किल रेट कैसे जाँचें?'),
+      a: t('Confirm the exact revenue village inside Manali, Banjar, Sainj or Kullu tehsil before opening a Nakal, check whether the plot falls in the 358 georeferenced BhuNaksha HP Kullu villages, and review the relevant Sub-Registrar schedule rather than reusing rates from another valley.', 'नकल देखने से पहले मनाली, बंजार, सैंज या कुल्लू में सही राजस्व गाँव चुनें, जाँचें कि गाँव भू-नक्शा HP कुल्लू के 358 जियोरेफरेंस गाँवों में है या नहीं और दूसरी घाटी की दर लगाने के बजाय संबंधित उप-पंजीयक सूची देखें।'),
+    },
+  ];
+
   return (
     <article className="kullu-district-page">
       <JsonLd data={structuredData} />
+      <JsonLd data={{
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        inLanguage: hi ? 'hi-IN' : 'en-IN',
+        mainEntity: faqs.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+      }} />
       <section className="relative isolate overflow-hidden border-b border-[#e7e1d5] bg-[#f4f1e9]">
         <div className="container max-w-7xl py-8 sm:py-12">
           <Breadcrumbs trail={breadcrumbTrail} className="mb-6" />
@@ -202,6 +223,19 @@ export default async function KulluDistrictPage({ params }: Props) {
         </section>
 
         
+
+
+        <section className="mt-12" aria-labelledby="kullu-faq">
+          <h2 id="kullu-faq" className="text-2xl font-semibold sm:text-3xl">{t('Frequently asked questions', 'अक्सर पूछे जाने वाले सवाल')}</h2>
+          <div className="mt-5 divide-y rounded-2xl border bg-card px-5">
+            {faqs.map(({ q, a }) => (
+              <details key={q} className="py-4">
+                <summary className="cursor-pointer font-semibold">{q}</summary>
+                <p className="mt-2 max-w-4xl text-sm leading-relaxed text-muted-foreground">{a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
 
         <DistrictInterlinks current="kullu" locale={locale} />
 

@@ -64,9 +64,30 @@ export default async function KangraDistrictPage({ params }: Props) {
   };
 
 
+  const faqs = [
+    {
+      q: t('How many villages are live on BhuNaksha HP Kangra?', 'भू-नक्शा HP काँगड़ा पर कितने गाँव उपलब्ध हैं?'),
+      a: t('In the dated HimBhoomi dashboard snapshot, Kangra records 3,908 revenue villages: 3,476 are georeferenced, 295 are digitised without georeferencing, and 137 are not digitised (3,771 digitised total). If your Khasra in Dharmsala, Palampur or Nurpur is missing, check whether the village sits in the 137 unmapped entries.', 'दिनांकित हिमभूमि डैशबोर्ड स्नैपशॉट में काँगड़ा के 3,908 राजस्व गाँव दर्ज हैं: 3,476 जियोरेफरेंस हैं, 295 बिना जियोरेफरेंस के डिजिटाइज़ हैं और 137 डिजिटाइज़ नहीं हैं (कुल 3,771)। धर्मशाला, पालमपुर या नूरपुर का खसरा न दिखे तो देखें कि गाँव इन 137 में तो नहीं है।'),
+    },
+    {
+      q: t('Which Kangra tehsils and sub-tehsils should I pick on eHimBhoomi?', 'ई-हिमभूमि पर काँगड़ा की कौन-सी तहसील और उप-तहसील चुनें?'),
+      a: t('The directory lists 24 tehsils — including Kangra, Dharmsala, Palampur, Baijnath, Dehra Gopipur, Nurpur, Jawali, Indora, Shahpur, Nagrota Bagwan, Fatehpur and Jawalamukhi — plus 17 sub-tehsil units such as Bhawarna, Sulah, Pragpur, Panchrukhi and Raja Ka Talab (statistical summaries count 25 tehsils and 16 sub-tehsils). Select the exact mohal and tehsil printed on your Jamabandi.', 'निर्देशिका में 24 तहसीलें (काँगड़ा, धर्मशाला, पालमपुर, बैजनाथ, देहरा गोपीपुर, नूरपुर, ज्वाली, इंदौरा, शाहपुर, नगरोटा बगवाँ, फतेहपुर, ज्वालामुखी आदि) तथा 17 उप-तहसील इकाइयाँ (भवारना, सुलह, प्रागपुर, पंचरुखी, राजा का तालाब आदि) हैं (सांख्यिकी सारांश में 25 तहसील व 16 उप-तहसील)। जमाबंदी में दर्ज सटीक मुहाल और तहसील चुनें।'),
+    },
+    {
+      q: t('How do I match a Kangra Jamabandi Nakal with BhuNaksha HP Kangra and circle rates?', 'काँगड़ा जमाबंदी नकल को भू-नक्शा HP काँगड़ा और सर्किल रेट से कैसे मिलाएँ?'),
+      a: t('Copy the mohal name, Hadbast number and full Khasra number from your Kangra Jamabandi, open the same tehsil on BhuNaksha HP Kangra to view adjoining plots, and then verify the matching Sub-Registrar rate schedule for Dharmsala, Palampur, Kangra, Dehra or Nurpur before drafting a deed.', 'अपनी काँगड़ा जमाबंदी से मुहाल नाम, हदबस्त और पूरा खसरा नंबर लें, भू-नक्शा HP काँगड़ा में वही तहसील खोलकर पड़ोसी भूखंड देखें और डीड से पहले धर्मशाला, पालमपुर, काँगड़ा, देहरा या नूरपुर उप-पंजीयक की सर्किल रेट सूची सत्यापित करें।'),
+    },
+  ];
+
   return (
     <article className="kangra-district-page">
       <JsonLd data={structuredData} />
+      <JsonLd data={{
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        inLanguage: hi ? 'hi-IN' : 'en-IN',
+        mainEntity: faqs.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+      }} />
       <section className="relative isolate overflow-hidden border-b border-[#e7e1d5] bg-[#f4f1e9]">
         <div className="container max-w-7xl py-8 sm:py-12">
           <Breadcrumbs trail={breadcrumbTrail} className="mb-6" />
@@ -201,6 +222,19 @@ export default async function KangraDistrictPage({ params }: Props) {
         </section>
 
         
+
+
+        <section className="mt-12" aria-labelledby="kangra-faq">
+          <h2 id="kangra-faq" className="text-2xl font-semibold sm:text-3xl">{t('Frequently asked questions', 'अक्सर पूछे जाने वाले सवाल')}</h2>
+          <div className="mt-5 divide-y rounded-2xl border bg-card px-5">
+            {faqs.map(({ q, a }) => (
+              <details key={q} className="py-4">
+                <summary className="cursor-pointer font-semibold">{q}</summary>
+                <p className="mt-2 max-w-4xl text-sm leading-relaxed text-muted-foreground">{a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
 
         <DistrictInterlinks current="kangra" locale={locale} />
 

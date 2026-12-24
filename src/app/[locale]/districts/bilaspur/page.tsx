@@ -64,9 +64,30 @@ export default async function BilaspurDistrictPage({ params }: Props) {
   };
 
 
+  const faqs = [
+    {
+      q: t('How many Bilaspur villages appear on BhuNaksha HP?', 'भू-नक्शा HP पर बिलासपुर के कितने गाँव उपलब्ध हैं?'),
+      a: t('In the HimBhoomi map-status import shown above, 844 of 1,091 Bilaspur villages are both digitised and georeferenced, with 0 listed as digitised-only and 247 not yet digitised. Note that the district administration separately lists 1,088 villages, so confirm missing parcels directly on the portal or with the local Patwari.', 'ऊपर दिखाए गए हिमभूमि मैप-स्टेटस आयात में 1,091 बिलासपुर गाँवों में से 844 डिजिटाइज़ और जियोरेफरेंस हैं, 0 केवल डिजिटाइज़ हैं और 247 अभी डिजिटाइज़ नहीं हुए हैं। जिला प्रशासन 1,088 गाँव दर्शाता है; अनुपलब्ध खसरे के लिए पोर्टल या पटवारी से पुष्टि करें।'),
+    },
+    {
+      q: t('Which tehsils and sub-tehsils cover Bilaspur Jamabandi records?', 'बिलासपुर जमाबंदी किन तहसीलों और उप-तहसीलों के अंतर्गत आती है?'),
+      a: t('Bilaspur’s four tehsils are Bilaspur Sadar, Ghumarwin, Jhandutta and Shri Naina Devi Ji, alongside three sub-tehsils: Bharari, Kalol and Namhol. Match the revenue unit printed on your old Jamabandi rather than assuming a village falls under Bilaspur Sadar.', 'बिलासपुर की चार तहसीलें बिलासपुर सदर, घुमारवीं, झंडूता और श्री नैना देवी जी हैं तथा तीन उप-तहसीलें भराड़ी, कलोल और नम्होल हैं। हर गाँव को सदर मानने के बजाय पुरानी जमाबंदी पर दर्ज राजस्व इकाई चुनें।'),
+    },
+    {
+      q: t('Where should I check Bilaspur Nakal and circle rates before buying land?', 'ज़मीन खरीदने से पहले बिलासपुर नकल और सर्किल रेट कहाँ देखें?'),
+      a: t('Look up village records under Bilaspur on the Jamabandi search, compare plot polygons on BhuNaksha HP Bilaspur, and pull the current Sub-Registrar schedule for Ghumarwin, Jhandutta or Sadar on the NGDRS circle-rate page.', 'जमाबंदी खोज में बिलासपुर के गाँव का रिकॉर्ड देखें, भू-नक्शा HP बिलासपुर पर खसरे की स्थिति मिलाएँ और घुमारवीं, झंडूता या सदर उप-पंजीयक कार्यालय की वर्तमान दरें सर्किल रेट पृष्ठ से जाँचें।'),
+    },
+  ];
+
   return (
     <article className="bilaspur-district-page">
       <JsonLd data={structuredData} />
+      <JsonLd data={{
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        inLanguage: hi ? 'hi-IN' : 'en-IN',
+        mainEntity: faqs.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+      }} />
       <section className="relative isolate overflow-hidden border-b border-[#e7e1d5] bg-[#f4f1e9]">
         <div className="container max-w-7xl py-8 sm:py-12">
           <Breadcrumbs trail={breadcrumbTrail} className="mb-6" />
@@ -210,6 +231,19 @@ export default async function BilaspurDistrictPage({ params }: Props) {
         </section>
 
         
+
+
+        <section className="mt-12" aria-labelledby="bilaspur-faq">
+          <h2 id="bilaspur-faq" className="text-2xl font-semibold sm:text-3xl">{t('Frequently asked questions', 'अक्सर पूछे जाने वाले सवाल')}</h2>
+          <div className="mt-5 divide-y rounded-2xl border bg-card px-5">
+            {faqs.map(({ q, a }) => (
+              <details key={q} className="py-4">
+                <summary className="cursor-pointer font-semibold">{q}</summary>
+                <p className="mt-2 max-w-4xl text-sm leading-relaxed text-muted-foreground">{a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
 
         <DistrictInterlinks current="bilaspur" locale={locale} />
 

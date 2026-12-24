@@ -64,9 +64,30 @@ export default async function ChambaDistrictPage({ params }: Props) {
   };
 
 
+  const faqs = [
+    {
+      q: t('What is the BhuNaksha HP Chamba digitisation coverage?', 'भू-नक्शा HP चम्बा में डिजिटलीकरण की स्थिति क्या है?'),
+      a: t('The dated HimBhoomi dashboard import lists 1,598 villages in Chamba: 1,175 are georeferenced, 395 are digitised without georeferencing, and 28 are not digitised. For the 395 digitised-only villages, maps may open without full coordinate alignment.', 'हिमभूमि डैशबोर्ड के दिनांकित आयात में चम्बा के 1,598 गाँव दर्ज हैं: 1,175 जियोरेफरेंस हैं, 395 बिना जियोरेफरेंस के डिजिटाइज़ हैं और 28 डिजिटाइज़ नहीं हैं। केवल डिजिटाइज़ गाँवों के नक्शे पूर्ण समन्वय के बिना दिख सकते हैं।'),
+    },
+    {
+      q: t('Why do Chamba directory counts differ from the 15 map-status units?', 'चम्बा की 9 तहसील और 7 उप-तहसीलों से मैप-स्टेटस की 15 इकाइयाँ अलग क्यों हैं?'),
+      a: t('Chamba’s directory lists 9 tehsils (including Bharmour, Bhattiyat, Chamba, Churah, Dalhousie, Holi, Pangi, Saluni and Sihunta) plus 7 sub-tehsil units (Bhalai, Dharwala, Kakira, Pukhri, Telka, Saach and Saho), whereas the map-status report groups 15 units. Always follow the revenue unit on your Jamabandi.', 'जिले की निर्देशिका में 9 तहसीलें (भरमौर, भटियात, चम्बा, चुराह, डलहौजी, होली, पांगी, सलूणी, सिहुंता) और 7 उप-तहसील इकाइयाँ (भलाई, धरवाला, ककीरा, पुखरी, तेलका, साच, साहो) हैं, जबकि मैप रिपोर्ट 15 समूहों में डेटा दिखाती है। जमाबंदी में लिखी इकाई चुनें।'),
+    },
+    {
+      q: t('How do remote areas like Pangi or Bharmour affect Jamabandi searches?', 'पांगी या भरमौर जैसे क्षेत्रों में चम्बा जमाबंदी खोजते समय क्या ध्यान रखें?'),
+      a: t('Mountain terrain and separate tribal/subdivision units mean market town names often differ from revenue villages. Check the exact tehsil (such as Pangi, Holi or Churah) before pulling a Chamba Jamabandi Nakal or checking registration rates.', 'दुर्गम भूभाग और उपमंडलों के कारण बाज़ार के नाम अक्सर राजस्व गाँव से अलग होते हैं। चम्बा जमाबंदी नकल या सर्किल रेट खोजने से पहले सटीक तहसील (जैसे पांगी, होली या चुराह) की पुष्टि करें।'),
+    },
+  ];
+
   return (
     <article className="chamba-district-page">
       <JsonLd data={structuredData} />
+      <JsonLd data={{
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        inLanguage: hi ? 'hi-IN' : 'en-IN',
+        mainEntity: faqs.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+      }} />
       <section className="relative isolate overflow-hidden border-b border-[#e7e1d5] bg-[#f4f1e9]">
         <div className="container max-w-7xl py-8 sm:py-12">
           <Breadcrumbs trail={breadcrumbTrail} className="mb-6" />
@@ -197,6 +218,19 @@ export default async function ChambaDistrictPage({ params }: Props) {
         </section>
 
         
+
+
+        <section className="mt-12" aria-labelledby="chamba-faq">
+          <h2 id="chamba-faq" className="text-2xl font-semibold sm:text-3xl">{t('Frequently asked questions', 'अक्सर पूछे जाने वाले सवाल')}</h2>
+          <div className="mt-5 divide-y rounded-2xl border bg-card px-5">
+            {faqs.map(({ q, a }) => (
+              <details key={q} className="py-4">
+                <summary className="cursor-pointer font-semibold">{q}</summary>
+                <p className="mt-2 max-w-4xl text-sm leading-relaxed text-muted-foreground">{a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
 
         <DistrictInterlinks current="chamba" locale={locale} />
 

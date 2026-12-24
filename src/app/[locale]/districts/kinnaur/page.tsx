@@ -64,9 +64,30 @@ export default async function KinnaurDistrictPage({ params }: Props) {
   };
 
 
+  const faqs = [
+    {
+      q: t('What share of Kinnaur is digitised on BhuNaksha HP Kinnaur?', 'भू-नक्शा HP किन्नौर पर कितने गाँव डिजिटाइज़ हैं?'),
+      a: t('HimBhoomi’s snapshot tracks 660 Kinnaur revenue villages: 510 are georeferenced (77.27%), 22 are digitised only, and 128 are not digitised. Because the district administration separately cites 662 revenue villages, cross-check unmapped high-altitude parcels with the local office.', 'हिमभूमि स्नैपशॉट में किन्नौर के 660 राजस्व गाँव दर्ज हैं: 510 जियोरेफरेंस (77.27%) हैं, 22 केवल डिजिटाइज़ हैं और 128 डिजिटाइज़ नहीं हैं। जिला प्रशासन 662 गाँव बताता है; न दिखने वाले उच्च-पर्वतीय खसरों की पुष्टि स्थानीय कार्यालय से करें।'),
+    },
+    {
+      q: t('How are Kinnaur’s 5 tehsils and 2 sub-tehsils structured?', 'किन्नौर की 5 तहसीलों और 2 उप-तहसीलों की संरचना क्या है?'),
+      a: t('Kinnaur comprises five tehsils — Kalpa, Morang, Nichar, Poo and Sangla — and two sub-tehsils: Hangrang and Tapri. Reckong Peo sits inside the Kalpa area, so never substitute a valley name such as Sangla Valley for the recorded revenue unit.', 'किन्नौर में पाँच तहसीलें — कल्पा, मोरांग, निचार, पूह और सांगला — तथा दो उप-तहसीलें हांगरांग और टापरी हैं। रिकांग पिओ कल्पा क्षेत्र में आता है; दर्ज राजस्व इकाई के स्थान पर केवल घाटी का नाम न चुनें।'),
+    },
+    {
+      q: t('What makes Kinnaur Jamabandi checks different across Sutlej and Baspa valleys?', 'सतलुज और बास्पा घाटी में किन्नौर जमाबंदी जाँचते समय क्या अलग है?'),
+      a: t('High mountain settlements can sit close on a road yet belong to separate tehsils or sub-tehsils (for instance Tapri versus Nichar, or Hangrang versus Poo). Verify the exact village spelling on the Jamabandi before checking BhuNaksha HP Kinnaur or registration valuation rates.', 'सड़क से नज़दीक दिखने वाली बस्तियाँ अलग तहसील या उप-तहसील (जैसे टापरी बनाम निचार, या हांगरांग बनाम पूह) में हो सकती हैं। भू-नक्शा HP किन्नौर या सर्किल रेट देखने से पहले जमाबंदी पर दर्ज गाँव की वर्तनी मिलाएँ।'),
+    },
+  ];
+
   return (
     <article className="kinnaur-district-page">
       <JsonLd data={structuredData} />
+      <JsonLd data={{
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        inLanguage: hi ? 'hi-IN' : 'en-IN',
+        mainEntity: faqs.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+      }} />
       <section className="relative isolate overflow-hidden border-b border-[#e7e1d5] bg-[#f4f1e9]">
         <div className="container max-w-7xl py-8 sm:py-12">
           <Breadcrumbs trail={breadcrumbTrail} className="mb-6" />
@@ -202,6 +223,19 @@ export default async function KinnaurDistrictPage({ params }: Props) {
         </section>
 
         
+
+
+        <section className="mt-12" aria-labelledby="kinnaur-faq">
+          <h2 id="kinnaur-faq" className="text-2xl font-semibold sm:text-3xl">{t('Frequently asked questions', 'अक्सर पूछे जाने वाले सवाल')}</h2>
+          <div className="mt-5 divide-y rounded-2xl border bg-card px-5">
+            {faqs.map(({ q, a }) => (
+              <details key={q} className="py-4">
+                <summary className="cursor-pointer font-semibold">{q}</summary>
+                <p className="mt-2 max-w-4xl text-sm leading-relaxed text-muted-foreground">{a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
 
         <DistrictInterlinks current="kinnaur" locale={locale} />
 

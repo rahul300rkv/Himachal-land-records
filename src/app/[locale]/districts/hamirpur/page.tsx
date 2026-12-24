@@ -64,9 +64,30 @@ export default async function HamirpurDistrictPage({ params }: Props) {
   };
 
 
+  const faqs = [
+    {
+      q: t('How much of Hamirpur is mapped on BhuNaksha HP?', 'भू-नक्शा HP पर हमीरपुर का कितना क्षेत्र मैप किया गया है?'),
+      a: t('Out of 1,784 villages in the HimBhoomi dashboard import for Hamirpur, 1,573 are georeferenced, 104 are digitised only, and 107 are not digitised. Overall, 1,677 villages appear digitised in that snapshot.', 'हमीरपुर के हिमभूमि डैशबोर्ड आयात में कुल 1,784 गाँव हैं: इनमें से 1,573 जियोरेफरेंस हैं, 104 केवल डिजिटाइज़ हैं और 107 डिजिटाइज़ नहीं हैं। उस स्नैपशॉट में कुल 1,677 गाँव डिजिटाइज़ दर्ज हैं।'),
+    },
+    {
+      q: t('Which Hamirpur tehsils and sub-tehsils should I select for records?', 'हमीरपुर रिकॉर्ड खोजते समय कौन-सी तहसील और उप-तहसील चुनें?'),
+      a: t('Hamirpur has 8 tehsils — Hamirpur, Bamsan at Tauni Devi, Sujanpur Tihra, Bhoranj, Barsar, Dhatwal Bijjari, Nadaun and Galore — and 4 sub-tehsils: Lambloo, Jahu, Bhota and Kangoo. Use the exact spelling printed on your revenue record.', 'हमीरपुर में 8 तहसीलें — हमीरपुर, बमसन (टौणी देवी), सुजानपुर टीहरा, भोरंज, बड़सर, धतवाल बिझड़ी, नादौन और गलोड़ — तथा 4 उप-तहसीलें लम्ब्लू, जाहू, भोटा और कांगू हैं। रिकॉर्ड पर दर्ज सटीक नाम चुनें।'),
+    },
+    {
+      q: t('How are Hamirpur Jamabandi and map-status units organized?', 'हमीरपुर जमाबंदी और मैप-स्टेटस इकाइयाँ कैसे जुड़ी हैं?'),
+      a: t('The HimBhoomi map-status table shows 12 units for Hamirpur, separate from the individual village entries inside Barsar, Nadaun, Bhoranj or Sujanpur Tihra. Pair your Jamabandi Khasra number with the current Hamirpur circle-rate schedule before registration.', 'हिमभूमि मैप-स्टेटस तालिका 12 इकाइयाँ दर्शाती है, जबकि वास्तविक गाँव बड़सर, नादौन, भोरंज और सुजानपुर टीहरा जैसी तहसीलों में बँटे हैं। पंजीकरण से पहले जमाबंदी के खसरा नंबर को वर्तमान सर्किल रेट सूची से मिलाएँ।'),
+    },
+  ];
+
   return (
     <article className="hamirpur-district-page">
       <JsonLd data={structuredData} />
+      <JsonLd data={{
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        inLanguage: hi ? 'hi-IN' : 'en-IN',
+        mainEntity: faqs.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+      }} />
       <section className="relative isolate overflow-hidden border-b border-[#e7e1d5] bg-[#f4f1e9]">
         <div className="container max-w-7xl py-8 sm:py-12">
           <Breadcrumbs trail={breadcrumbTrail} className="mb-6" />
@@ -197,6 +218,19 @@ export default async function HamirpurDistrictPage({ params }: Props) {
         </section>
 
         
+
+
+        <section className="mt-12" aria-labelledby="hamirpur-faq">
+          <h2 id="hamirpur-faq" className="text-2xl font-semibold sm:text-3xl">{t('Frequently asked questions', 'अक्सर पूछे जाने वाले सवाल')}</h2>
+          <div className="mt-5 divide-y rounded-2xl border bg-card px-5">
+            {faqs.map(({ q, a }) => (
+              <details key={q} className="py-4">
+                <summary className="cursor-pointer font-semibold">{q}</summary>
+                <p className="mt-2 max-w-4xl text-sm leading-relaxed text-muted-foreground">{a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
 
         <DistrictInterlinks current="hamirpur" locale={locale} />
 

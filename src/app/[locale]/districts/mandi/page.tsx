@@ -64,9 +64,30 @@ export default async function MandiDistrictPage({ params }: Props) {
   };
 
 
+  const faqs = [
+    {
+      q: t('What is the BhuNaksha HP Mandi village coverage rate?', 'भू-नक्शा HP मंडी पर गाँवों का कवरेज कितना है?'),
+      a: t('Mandi shows very high digitisation in the HimBhoomi dashboard snapshot: 3,354 of 3,367 villages are digitised — 2,569 georeferenced, 785 digitised without georeferencing, and only 13 not digitised. District administration pages list 3,374 villages separately.', 'हिमभूमि डैशबोर्ड स्नैपशॉट में मंडी में उच्च डिजिटलीकरण दर्ज है: 3,367 गाँवों में से 3,354 डिजिटाइज़ हैं — 2,569 जियोरेफरेंस, 785 बिना जियोरेफरेंस के डिजिटाइज़ और केवल 13 डिजिटाइज़ नहीं हैं। प्रशासनिक पृष्ठ 3,374 गाँव बताता है।'),
+    },
+    {
+      q: t('How many tehsils and sub-tehsils handle Mandi Jamabandi records?', 'मंडी जमाबंदी रिकॉर्ड कितनी तहसीलों और उप-तहसीलों में बँटे हैं?'),
+      a: t('Mandi has 12 subdivisions, 17 tehsils (including Mandi Sadar, Balh/Balah, Sundernagar, JoginderNagar, Sarkaghat, Karsog, Padhar, Thunag and Dharmapur) and 14 sub-tehsils (such as Rewalsar, Pangana, Dehar, Thachi and Bagachanogi). Always verify which unit holds your mohal.', 'मंडी में 12 उपमंडल, 17 तहसीलें (मंडी सदर, बल्ह, सुंदरनगर, जोगिंद्रनगर, सरकाघाट, करसोग, पधर, थुनाग, धर्मपुर आदि) और 14 उप-तहसीलें (रिवालसर, पांगणा, डैहर, थाची, बगचानोगी आदि) हैं। अपने मुहाल की सटीक इकाई की पुष्टि करें।'),
+    },
+    {
+      q: t('Why do 785 Mandi villages show as digitised but not georeferenced?', 'मंडी के 785 गाँव केवल डिजिटाइज़ पर जियोरेफरेंस क्यों नहीं दिखते?'),
+      a: t('In those 785 villages, the cadastral parcel sheet may be digitised on BhuNaksha HP Mandi for boundary viewing without satellite coordinate alignment. Confirm on-ground alignment and local circle rates through Sundernagar, Sarkaghat, Karsog or Mandi Sadar before closing a deal.', 'इन 785 गाँवों में भू-नक्शा HP मंडी पर भूखंड शीट दिख सकती है, लेकिन उसका सैटेलाइट समन्वय (जियोरेफरेंसिंग) पूरा नहीं हुआ है। सौदे से पहले सुंदरनगर, सरकाघाट, करसोग या सदर कार्यालय से सीमा और सर्किल रेट की पुष्टि करें।'),
+    },
+  ];
+
   return (
     <article className="mandi-district-page">
       <JsonLd data={structuredData} />
+      <JsonLd data={{
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        inLanguage: hi ? 'hi-IN' : 'en-IN',
+        mainEntity: faqs.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+      }} />
       <section className="relative isolate overflow-hidden border-b border-[#e7e1d5] bg-[#f4f1e9]">
         <div className="container max-w-7xl py-8 sm:py-12">
           <Breadcrumbs trail={breadcrumbTrail} className="mb-6" />
@@ -210,6 +231,19 @@ export default async function MandiDistrictPage({ params }: Props) {
         </section>
 
         
+
+
+        <section className="mt-12" aria-labelledby="mandi-faq">
+          <h2 id="mandi-faq" className="text-2xl font-semibold sm:text-3xl">{t('Frequently asked questions', 'अक्सर पूछे जाने वाले सवाल')}</h2>
+          <div className="mt-5 divide-y rounded-2xl border bg-card px-5">
+            {faqs.map(({ q, a }) => (
+              <details key={q} className="py-4">
+                <summary className="cursor-pointer font-semibold">{q}</summary>
+                <p className="mt-2 max-w-4xl text-sm leading-relaxed text-muted-foreground">{a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
 
         <DistrictInterlinks current="mandi" locale={locale} />
 
