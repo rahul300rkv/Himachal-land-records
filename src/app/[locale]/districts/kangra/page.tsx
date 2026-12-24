@@ -200,7 +200,17 @@ export default async function KangraDistrictPage({ params }: Props) {
                   <p className="mt-1 text-sm font-semibold text-[#263e60]">{t('Sub-tehsils', 'उप-तहसील')}</p>
                 </div>
               </div>
-              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{t('Reported by the Himachal Pradesh Statistical Year Book 2025–26 (administrative position: 31 March 2026). For a land-record search, use the tehsil/revenue unit printed on the latest Jamabandi or shown in the portal.', 'हिमाचल प्रदेश सांख्यिकी वर्ष-पुस्तिका 2025–26 के अनुसार (प्रशासनिक स्थिति: 31 मार्च 2026)। भूमि रिकॉर्ड खोजते समय नवीनतम जमाबंदी या पोर्टल में दर्ज तहसील/राजस्व इकाई चुनें।')}</p>
+              <div className="mt-5 grid gap-4 sm:grid-cols-2">
+                <div className="rounded-xl border border-[#dce4ee] bg-[#f5f7fa] p-4">
+                  <p className="font-semibold text-[#263e60]">{t('Tehsils in directory (24)', 'निर्देशिका में तहसीलें (24)')}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-[#40536b]">{t('Baijnath · Baroh · Chachian · Dadasiba · Dehra Gopipur · Dharmsala · Dhira · Fatehpur · Haripur · Indora · Jaisinghpur · Jaswan · Jawalamukhi · Jawali · Kangra · Khundian · Multhan · Nagrota Bagwan · Nagrota Surian · Nurpur · Palampur · Rakkar · Shahpur · Thural', 'बैजनाथ · बड़ोह · चचियां · डाडासीबा · देहरा गोपीपुर · धर्मशाला · धीरा · फतेहपुर · हरिपुर · इंदौरा · जयसिंहपुर · जसवां · ज्वालामुखी · ज्वाली · कांगड़ा · खुंडियां · मुल्थान · नगरोटा बगवां · नगरोटा सूरियां · नूरपुर · पालमपुर · रक्कड़ · शाहपुर · थुरल')}</p>
+                </div>
+                <div className="rounded-xl border border-[#dce4ee] bg-[#f5f7fa] p-4">
+                  <p className="font-semibold text-[#263e60]">{t('Sub-tehsils & other units (17)', 'उप-तहसीलें व अन्य इकाइयाँ (17)')}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-[#40536b]">{t('Alampur · Bhawarna · Chadiyar · Harchakian · Kotla · Lagru · Pragpur · Raja Ka Talab · Sadwan · Sulah · Thakurdwara · Bharoli · Dareeni · Gangath · Majheen · Panchrukhi · Rey', 'आलमपुर · भवारना · चडियार · हरचकियां · कोटला · लगड़ू · प्रागपुर · राजा का तालाब · सदवां · सुलह · ठाकुरद्वारा · भड़ोली · दरीणी · गंगथ · मझीन · पंचरुखी · रे')}</p>
+                </div>
+              </div>
+              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{t('The summary counts (25 tehsils, 16 sub-tehsils) are from the Himachal Pradesh Statistical Year Book 2025–26 (31 March 2026). The imported village directory lists 24 units tagged as tehsils, 11 as sub-tehsils and 6 additional administrative units (Bharoli, Dareeni, Gangath, Majheen, Panchrukhi, Rey). Always select the revenue unit printed on the latest Jamabandi or shown in the portal.', 'कुल संख्या (25 तहसील, 16 उप-तहसील) हिमाचल प्रदेश सांख्यिकी वर्ष-पुस्तिका 2025–26 (31 मार्च 2026) पर आधारित है। आयातित गाँव निर्देशिका में 24 तहसील, 11 उप-तहसील और 6 अतिरिक्त प्रशासनिक इकाइयाँ (भड़ोली, दरीणी, गंगथ, मझीन, पंचरुखी, रे) दर्ज हैं। हमेशा नवीनतम जमाबंदी या पोर्टल में दर्ज राजस्व इकाई चुनें।')}</p>
               <div className="mt-5 flex flex-wrap gap-3">
                 <Link href="/search" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#263e60] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#1d304b]">{t('Find village Jamabandi', 'गाँव की जमाबंदी खोजें')} <ArrowRight className="size-4" /></Link>
                 <Link href="/map?district=Kangra" className="inline-flex min-h-12 items-center justify-center rounded-xl border border-[#cbd5e1] bg-white px-4 py-3 text-sm font-semibold text-[#263e60]">{t('Open Kangra map', 'कांगड़ा नक्शा खोलें')}</Link>
