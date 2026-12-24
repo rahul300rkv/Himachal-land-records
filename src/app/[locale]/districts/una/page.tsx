@@ -180,7 +180,7 @@ export default async function UnaDistrictPage({ params }: Props) {
             <div className="p-5 sm:p-7">
               <div className="grid grid-cols-2 gap-3">
                 <div className="rounded-xl border border-[#dce4ee] bg-[#f5f7fa] p-4">
-                  <p className="text-3xl font-bold tracking-tight text-[#263e60] tabular-nums">7</p>
+                  <p className="text-3xl font-bold tracking-tight text-[#263e60] tabular-nums">5</p>
                   <p className="mt-1 text-sm font-semibold text-[#263e60]">{t('Tehsils', 'तहसील')}</p>
                 </div>
                 <div className="rounded-xl border border-[#dce4ee] bg-[#f5f7fa] p-4">
