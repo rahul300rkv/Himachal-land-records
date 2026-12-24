@@ -201,6 +201,16 @@ export default async function KulluDistrictPage({ params }: Props) {
                   <p className="mt-1 text-sm font-semibold text-[#263e60]">{t('Sub-tehsils', 'उप-तहसील')}</p>
                 </div>
               </div>
+              <div className="mt-5 grid gap-4 sm:grid-cols-2">
+                <div className="rounded-xl border border-[#dce4ee] bg-[#f5f7fa] p-4">
+                  <p className="font-semibold text-[#263e60]">{t('Tehsils (7)', 'तहसीलें (7)')}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-[#40536b]">{t('Kullu · Bhuntar · Banjar · Sainj · Anni · Nirmand · Manali', 'कुल्लू · भुंतर · बंजार · सैंज · आनी · निरमंड · मनाली')}</p>
+                </div>
+                <div className="rounded-xl border border-[#dce4ee] bg-[#f5f7fa] p-4">
+                  <p className="font-semibold text-[#263e60]">{t('Sub-tehsils (2)', 'उप-तहसीलें (2)')}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-[#40536b]">{t('Jari · Nither', 'जरी · निथर')}</p>
+                </div>
+              </div>
               <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{t('The Himachal Pradesh Statistical Year Book 2025–26 reports 5 subdivisions, 7 tehsils and 2 sub-tehsils (31 March 2026). The tehsils are Kullu, Bhuntar, Banjar, Sainj, Anni, Nirmand and Manali; the sub-tehsils are Jari and Nither. Use the revenue unit printed on the latest Jamabandi or shown in the portal.', 'हिमाचल प्रदेश सांख्यिकी वर्ष-पुस्तिका 2025–26 के अनुसार 31 मार्च 2026 को 5 उपमंडल, 7 तहसील और 2 उप-तहसील थीं। तहसीलें: कुल्लू, भुंतर, बंजार, सैंज, आनी, निरमंड और मनाली; उप-तहसीलें: जरी और निथर। भूमि रिकॉर्ड खोजते समय नवीनतम जमाबंदी या पोर्टल में दर्ज राजस्व इकाई चुनें।')}</p>
               <div className="mt-5 flex flex-wrap gap-3">
                 <Link href="/search" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#263e60] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#1d304b]">{t('Find village Jamabandi', 'गाँव की जमाबंदी खोजें')} <ArrowRight className="size-4" /></Link>
